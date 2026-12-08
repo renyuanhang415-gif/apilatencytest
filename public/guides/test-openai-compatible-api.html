@@ -189,7 +189,7 @@
           <pre class="code">curl -sS "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Reply with OK."}]}'</pre>
+  -d '{"model":"gpt-6.1-sol","messages":[{"role":"user","content":"Reply with OK."}]}'</pre>
           <p>
             Next, add <code>-N</code> (disable curl buffering) and <code>"stream": true</code> to confirm chunks print one by one rather than pausing and dumping all at once. If streaming stalls or fails, follow our <a href="/guides/openai-streaming-not-working">OpenAI streaming debugging guide</a>. For any internet-reachable gateway, save time by running the full automated suite on our <a href="/">OpenAI API tester homepage</a>.
           </p>

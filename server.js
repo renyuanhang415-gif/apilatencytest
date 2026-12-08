@@ -79,12 +79,26 @@ function contentTypeFor(filePath) {
 
 function demoAnswer(payload) {
   const prompt = JSON.stringify(payload?.messages || "").toLowerCase();
-  if (prompt.includes("c1.") && prompt.includes("c2.") && prompt.includes("g2.")) {
-    return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "G1=a-b-c", "G2=OK|2026"].join("\n");
+  if (prompt.includes("c1.") && prompt.includes("c2.")) {
+    if (prompt.includes("g1.") && prompt.includes("g2.")) {
+      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "G1=a-b-c", "G2=GPT"].join("\n");
+    }
+    if (prompt.includes("cl1.") && prompt.includes("cl2.")) {
+      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "CL1=10", "CL2=Claude"].join("\n");
+    }
+    if (prompt.includes("ge1.") && prompt.includes("ge2.")) {
+      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "GE1=purple", "GE2=Gemini"].join("\n");
+    }
+    if (prompt.includes("gn1.") && prompt.includes("gn2.")) {
+      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "GN1=Paris", "GN2=Au"].join("\n");
+    }
   }
+  if (prompt.includes("deterministic benchmark padding")) {
+    return "Benchmark streaming output token sequence for load testing OK.";
+  }
+  if (prompt.includes("one word: ok") || prompt.includes("只输出 ok")) return "OK";
   if (prompt.includes("purple")) return "PURPLE";
-  if (prompt.includes("capital of france")) return "Paris";
-  if (prompt.includes("法国首都")) return "Paris";
+  if (prompt.includes("capital of france") || prompt.includes("法国首都")) return "Paris";
   if (prompt.includes("17 + 28")) return "45";
   if (prompt.includes("ok") && prompt.includes("true")) return '{"ok":true}';
   if (prompt.includes("join")) return "a-b-c";
@@ -212,11 +226,24 @@ async function handleRequest(req, res) {
       return sendJson(res, 200, {
         object: "list",
         data: [
-          { id: "gpt-4o-mini", object: "model", owned_by: "openai" },
-          { id: "gpt-4.1-mini", object: "model", owned_by: "openai" },
-          { id: "claude-3-5-sonnet", object: "model", owned_by: "anthropic" },
-          { id: "gemini-1.5-pro", object: "model", owned_by: "google" },
-          { id: "deepseek-chat", object: "model", owned_by: "deepseek" },
+          { id: "gpt-6.2-astra", object: "model", owned_by: "openai" },
+          { id: "gpt-6.2-sol", object: "model", owned_by: "openai" },
+          { id: "gpt-6.1-sol", object: "model", owned_by: "openai" },
+          { id: "gpt-6-astra", object: "model", owned_by: "openai" },
+          { id: "gpt-6-sol", object: "model", owned_by: "openai" },
+          { id: "claude-fable-5-2", object: "model", owned_by: "anthropic" },
+          { id: "claude-opus-5-5", object: "model", owned_by: "anthropic" },
+          { id: "claude-sonnet-5-5", object: "model", owned_by: "anthropic" },
+          { id: "gemini-4-carbon", object: "model", owned_by: "google" },
+          { id: "gemini-4-neon", object: "model", owned_by: "google" },
+          { id: "gemini-3.8-flash", object: "model", owned_by: "google" },
+          { id: "deepseek-v4-pro", object: "model", owned_by: "deepseek" },
+          { id: "deepseek-v4.1-flash", object: "model", owned_by: "deepseek" },
+          { id: "qwen3.8-max", object: "model", owned_by: "alibaba" },
+          { id: "qwen3.8-flash", object: "model", owned_by: "alibaba" },
+          { id: "grok-4.7", object: "model", owned_by: "xai" },
+          { id: "glm-5.3", object: "model", owned_by: "zhipu" },
+          { id: "kimi-k3.1-pro", object: "model", owned_by: "moonshot" },
         ],
       });
     }
@@ -233,6 +260,7 @@ async function handleRequest(req, res) {
 
       await new Promise((resolve) => setTimeout(resolve, delayMs));
 
+      const reqModel = parsed.model || "gpt-6.1-sol";
       const answer = demoAnswer(parsed);
 
       if (parsed.stream) {
@@ -245,12 +273,19 @@ async function handleRequest(req, res) {
           `data: ${JSON.stringify({
             id: "chatcmpl-demo",
             object: "chat.completion.chunk",
+            model: reqModel,
             choices: [{ index: 0, delta: { content: answer }, finish_reason: null }],
           })}\n\n`
         );
         setTimeout(() => {
           res.write(
-            'data: {"id":"chatcmpl-demo","object":"chat.completion.chunk","choices":[{"index":0,"delta":{},"finish_reason":"stop"}]}\n\n'
+            `data: ${JSON.stringify({
+              id: "chatcmpl-demo",
+              object: "chat.completion.chunk",
+              model: reqModel,
+              choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+              usage: { prompt_tokens: 24, completion_tokens: 16, total_tokens: 40 },
+            })}\n\n`
           );
           res.end("data: [DONE]\n\n");
         }, 150);
@@ -260,7 +295,7 @@ async function handleRequest(req, res) {
       return sendJson(res, 200, {
         id: "chatcmpl-demo",
         object: "chat.completion",
-        model: parsed.model || "gpt-4o-mini",
+        model: reqModel,
         choices: [
           {
             index: 0,
@@ -269,9 +304,9 @@ async function handleRequest(req, res) {
           },
         ],
         usage: {
-          prompt_tokens: 9,
-          completion_tokens: answer === "Paris" ? 1 : 6,
-          total_tokens: answer === "Paris" ? 10 : 15,
+          prompt_tokens: 18,
+          completion_tokens: answer === "Paris" ? 1 : 12,
+          total_tokens: answer === "Paris" ? 19 : 30,
         },
       });
     }

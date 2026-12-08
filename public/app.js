@@ -41,28 +41,30 @@ const debugOutputEl = document.querySelector("[data-debug-output]");
 let speedScoreEl = null;
 const allModels = [];
 const commonModels = [
-  { key: "gpt6astra", name: "GPT 6 Astra", id: "gpt-6-astra", profile: "gpt-6-astra", badge: "NEW" },
+  { key: "gpt62astra", name: "GPT 6.2 Astra", id: "gpt-6.2-astra", profile: "gpt-6.2-astra", badge: "NEW" },
+  { key: "gpt62sol", name: "GPT 6.2 Sol", id: "gpt-6.2-sol", profile: "gpt-6.2-sol", badge: "NEW" },
+  { key: "gpt61sol", name: "GPT 6.1 Sol", id: "gpt-6.1-sol", profile: "gpt-6.1-sol" },
+  { key: "gpt6astra", name: "GPT 6 Astra", id: "gpt-6-astra", profile: "gpt-6-astra" },
   { key: "gpt6sol", name: "GPT 6 Sol", id: "gpt-6-sol", profile: "gpt-6-sol" },
-  { key: "gpt56sol", name: "GPT 5.6 Sol", id: "gpt-5.6-sol", profile: "gpt-5.6-sol" },
-  { key: "deepseekv41flash", name: "DeepSeek V4.1 Flash", id: "deepseek-v4.1-flash", profile: "deepseek-v4.1-flash" },
-  { key: "opus55", name: "Opus 5.5", id: "claude-opus-5-5", profile: "claude-opus-5-5" },
-  { key: "fable51", name: "Fable 5.1", id: "claude-fable-5-1", profile: "claude-fable-5-1" },
+  { key: "fable52", name: "Claude Fable 5.2", id: "claude-fable-5-2", profile: "claude-fable-5-2", badge: "NEW" },
+  { key: "opus55", name: "Claude Opus 5.5", id: "claude-opus-5-5", profile: "claude-opus-5-5" },
+  { key: "sonnet55", name: "Claude Sonnet 5.5", id: "claude-sonnet-5-5", profile: "claude-sonnet-5-5" },
+  { key: "gemini4carbon", name: "Gemini 4 Carbon", id: "gemini-4-carbon", profile: "gemini-4-carbon", badge: "NEW" },
+  { key: "gemini4neon", name: "Gemini 4 Neon", id: "gemini-4-neon", profile: "gemini-4-neon", badge: "NEW" },
   { key: "gemini38flash", name: "Gemini 3.8 Flash", id: "gemini-3.8-flash", profile: "gemini-3.8-flash" },
+  { key: "deepseekv4pro", name: "DeepSeek V4 Pro", id: "deepseek-v4-pro", profile: "deepseek-v4-pro", badge: "NEW" },
+  { key: "deepseekv41flash", name: "DeepSeek V4.1 Flash", id: "deepseek-v4.1-flash", profile: "deepseek-v4.1-flash" },
+  { key: "qwen38max", name: "Qwen 3.8 Max", id: "qwen3.8-max", profile: "qwen3.8-max", badge: "NEW" },
   { key: "grok47", name: "Grok 4.7", id: "grok-4.7", profile: "grok-4.7" },
-  { key: "gpt56terra", name: "GPT 5.6 Terra", id: "gpt-5.6-terra", profile: "gpt-5.6-terra" },
-  { key: "kimiK3", name: "Kimi K3", id: "kimi-k3", profile: "kimi-k3" },
   { key: "glm53", name: "GLM 5.3", id: "glm-5.3", profile: "glm-5.3" },
-  { key: "opus47", name: "Opus 4.7", id: "claude-opus-4-7", profile: "claude-opus-4-7" },
-  { key: "opus46", name: "Opus 4.6", id: "claude-opus-4-5", profile: "claude-opus-4-5" },
-  { key: "sonnet46", name: "Sonnet 4.6", id: "claude-sonnet-4-6", profile: "claude-sonnet-4-6" },
-  { key: "gemini31pro", name: "Gemini 3.1 Pro", id: "gemini-3.1-pro", profile: "gemini-3.1-pro" },
-  { key: "gpt54", name: "GPT 5.4", id: "gpt-5.4", profile: "gpt-5.4" },
-  { key: "gpt55", name: "GPT 5.5", id: "gpt-5.5", profile: "gpt-5.5" },
+  { key: "kimik31pro", name: "Kimi K3.1 Pro", id: "kimi-k3.1-pro", profile: "kimi-k3.1-pro", badge: "NEW" },
+  { key: "kimiK3", name: "Kimi K3", id: "kimi-k3", profile: "kimi-k3" },
 ];
-const defaultCommonModelId = "gpt-5.5";
+const defaultCommonModelId = "gpt-6.1-sol";
+const defaultCommonModelKey = "gpt61sol";
 let selectedModelProfile = defaultCommonModelId;
 let selectedModelMode = "fixed";
-let selectedCommonModelKey = "gpt55";
+let selectedCommonModelKey = defaultCommonModelKey;
 const queryParams = new URLSearchParams(window.location.search);
 const debugMode = queryParams.get("debug") === "1";
 if (!debugMode && debugPanelEl) {
@@ -233,8 +235,8 @@ function demoResultData() {
   return {
     input: {
       baseUrl: "https://demo.apilatencytest.com/v1",
-      model: "gpt-5.5",
-      targetModel: "gpt-5.5",
+      model: "gpt-6.2-sol",
+      targetModel: "gpt-6.2-sol",
       selectionMode: "fixed",
     },
     score: 100,
@@ -757,12 +759,22 @@ function statusText(status) {
 function modelFamily(model) {
   const value = String(model || "").toLowerCase();
   if (value.includes("gpt") || value.includes("openai")) return "gpt";
-  if (value.includes("claude") || value.includes("sonnet") || value.includes("opus")) return "claude";
-  if (value.includes("gemini")) return "gemini";
+  if (
+    value.includes("claude") ||
+    value.includes("anthropic") ||
+    value.includes("sonnet") ||
+    value.includes("opus") ||
+    value.includes("haiku") ||
+    value.includes("fable")
+  ) {
+    return "claude";
+  }
+  if (value.includes("gemini") || value.includes("gemma")) return "gemini";
   if (value.includes("deepseek")) return "deepseek";
+  if (value.includes("qwen") || value.includes("qwq") || value.includes("tongyi")) return "qwen";
   if (value.includes("grok")) return "grok";
-  if (value.includes("glm")) return "glm";
-  if (value.includes("kimi")) return "kimi";
+  if (value.includes("glm") || value.includes("zhipu")) return "glm";
+  if (value.includes("kimi") || value.includes("moonshot")) return "kimi";
   return "other";
 }
 
@@ -1111,7 +1123,7 @@ function resetFlow() {
   if (modelInput) modelInput.value = defaultCommonModelId;
   selectedModelProfile = defaultCommonModelId;
   selectedModelMode = "fixed";
-  selectedCommonModelKey = "gpt55";
+  selectedCommonModelKey = defaultCommonModelKey;
   if (modelSearchInput) {
     modelSearchInput.value = "";
     modelSearchInput.hidden = true;
@@ -1212,7 +1224,11 @@ function selectModel(model, source = "model_list") {
 function preferredDefaultModel(models) {
   const current = String(modelInput?.value || "").trim();
   if (current && models.includes(current)) return current;
-  return models[0] || "";
+  for (const item of commonModels) {
+    if (models.includes(item.id)) return item.id;
+  }
+  const chatCandidate = models.find((id) => !/embed|tts|whisper|dall-e|image|audio|rerank|moderation/i.test(id));
+  return chatCandidate || models[0] || "";
 }
 
 function renderCommonModels(selectedModel = modelInput?.value) {
