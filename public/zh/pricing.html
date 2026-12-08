@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API 中转站比价与价格对比 - 主流大模型输入输出单价</title>
+    <title>AI API 中转站价格对比 (2026.12) - GPT-6.2 与 Claude 5.5 比价</title>
     <meta
       name="description"
-      content="AI API 中转站比价表：汇总主流大模型网关在 GPT 与 Claude 系列模型上的百万 Token 输入价、输出价与渠道分组，方便接入前快速对比测速。"
+      content="2026 年 12 月 AI API 中转站分层比价表：对比 GPT-6.2 Astra/Sol、Claude Opus 5.5、Sonnet 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 在特惠号池、均衡组与官转直连渠道的真实百万 Token 单价。"
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -52,9 +52,9 @@
       </header>
 
       <section class="pricing-hero">
-        <p class="eyebrow">AI API 中转站比价参考</p>
+        <p class="eyebrow">2026 年 12 月公开渠道分层比价</p>
         <h1>AI API 中转站价格对比</h1>
-        <p class="lede">汇总主流中转平台与分组在常用 GPT、Claude 模型上的输入输出单价，比完价格后建议用小额测试 Key 实测延迟与流式质量。</p>
+        <p class="lede">按“特惠号池 / 常规均衡 / 高稳主力 / 官转与云直连”四档抽样对比 GPT-6.2、Claude 5.5、Gemini 4、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的折算百万 Token 实付单价；选好渠道后可直接跳转一键实测首字延迟与模型真伪。</p>
       </section>
 
       <section class="pricing-toolbar" aria-label="价格筛选">
@@ -80,26 +80,26 @@
           <small>¥ / 1M tokens</small>
         </div>
         <div class="price-stat">
-          <span>收录数量</span>
-          <strong data-sample-count>-</strong>
-          <small>价格样本</small>
+          <span>官方基准价</span>
+          <strong data-official-ref>-</strong>
+          <small>输入 / 输出（按 1:7 折算）</small>
         </div>
         <div class="price-stat">
-          <span>更新时间</span>
-          <strong data-updated-at>-</strong>
-          <small>公开页面采样</small>
+          <span>采样日期</span>
+          <strong data-updated-at>2026-12-08</strong>
+          <small data-sample-count>分层公开样本</small>
         </div>
       </section>
 
       <section class="price-table-panel">
         <div class="price-table-head">
           <div>
-            <h2 data-table-title>价格排行榜</h2>
-            <p>价格单位：¥ / 1M tokens。本表保留公开渠道历史采样；GPT-6、Claude Opus 5.5、DeepSeek V4.1 等近期榜单可前往实测榜单，或直接在线测试 2026 最新模型。</p>
+            <h2 data-table-title>分层渠道价格对比</h2>
+            <p>计价单位：人民币 ¥ / 百万 tokens（已将各平台充值汇率与分组倍率统一折算为实际到手单价，官方美元价按 1:7 换算对照）。</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-small" href="/zh/leaderboard">GPT-6 / Opus 5.5 实测榜单</a>
-            <a class="btn btn-primary btn-small" href="/zh">在线测试最新模型</a>
+            <a class="btn btn-secondary btn-small" href="/zh/leaderboard">在线率与延迟榜单</a>
+            <a class="btn btn-primary btn-small" data-test-active-model href="/zh?model=gpt-6.2-astra#test-tool">实测 gpt-6.2-astra 延迟与真伪</a>
           </div>
         </div>
         <div class="price-table-wrap">
@@ -107,14 +107,30 @@
             <thead>
               <tr>
                 <th>服务商</th>
-                <th>分组</th>
-                <th>输入价</th>
-                <th>输出价</th>
+                <th>分组与渠道档位</th>
+                <th>输入单价 (1M)</th>
+                <th>输出单价 (1M)</th>
               </tr>
             </thead>
             <tbody data-price-rows></tbody>
           </table>
         </div>
+      </section>
+
+      <section class="content-section" aria-label="中转站四档渠道选型指南">
+        <h2>为什么同一个模型在中转站差价超过 20 倍？</h2>
+        <p>
+          对比 <code>gpt-6.2-astra</code> 或 <code>claude-opus-5-5</code> 时，不同平台与分组的输入单价从几毛钱到几十元不等。核心差异在于上游供货方式不同，目前市面上主流渠道大致分为四档：
+        </p>
+        <ul>
+          <li><strong>特惠号池档（约官方 0.02x～0.10x）：</strong>多来自订阅号池、IDE 渠道或短期促销额度，价格极低，适合跑本地测试脚本或非关键批处理，但高峰期更容易遇到限流、缓存命中率波动或静默降级。</li>
+          <li><strong>常规均衡档（约官方 0.12x～0.45x）：</strong>通常采用 Plus / Pro / Max 混合池做多号轮询，性价比高，适合日常个人在 Cursor、Claude Code 或 Cline 里写代码。</li>
+          <li><strong>高稳主力档（约官方 0.50x～1.60x）：</strong>独立高配号池或企业折扣额度，首 Token 延迟（TTFT）和长上下文缓存更稳，适合高频研发团队。</li>
+          <li><strong>官转 / 云厂商直连档（Azure / AWS Bedrock / Vertex / 官方 Key）：</strong>零额外提示词注入、原生缓存透传、模型指纹 100% 纯正，适合正式上线的商业 SaaS 产品后端。</li>
+        </ul>
+        <p>
+          <strong>避坑建议：</strong>不要只看平台宣传的“模型倍率”，一定要把“充值比例 × 分组倍率”折算成每百万 Token 的真实人民币成本（上表已全部统一折算完毕），并在大额充值前先拿小额测试 Key 到 <a href="/zh">在线 API 质量检测工具</a> 跑一遍知识问答指纹、协议兼容性与流式 TTFT 实测。
+        </p>
       </section>
 
       <footer class="footer authority-footer">

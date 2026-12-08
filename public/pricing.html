@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API Relay Pricing Comparison - Input &amp; Output Token Rates</title>
+    <title>AI API Relay Pricing Comparison - GPT-6.2 &amp; Claude 5.5</title>
     <meta
       name="description"
-      content="Compare AI API relay and LLM gateway input and output token prices across GPT and Claude models before testing live latency and streaming quality."
+      content="Compare December 2026 AI API relay and LLM gateway input and output token rates across GPT-6.2, Claude Opus 5.5, Sonnet 5.5, Gemini 4 Carbon, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -16,6 +16,49 @@
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/pricing" />
     <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/pricing" />
     <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/pricing" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "name": "AI API Relay Pricing Comparison",
+            "url": "https://apilatencytest.com/pricing",
+            "dateModified": "2026-12-08",
+            "description": "Stratified public market pricing comparison across AI API relay tiers for GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why do AI API relay prices vary by more than 20x for the same model ID?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "OpenAI-compatible relays route requests through four distinct upstream channel tiers: promotional or subscription account pools (0.02x to 0.10x of official list price), balanced shared pools (0.15x to 0.45x), dedicated high-stability enterprise pools (0.50x to 1.60x), and official cloud direct keys via Azure, AWS Bedrock, or Google Vertex AI (2.0x to full official parity)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are relay recharge multipliers and model multipliers calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Actual cost per 1M tokens equals your recharge exchange multiplier multiplied by the channel group multiplier and the upstream official USD list rate. Always compare effective CNY or USD per 1M input and output tokens rather than headline model multipliers alone."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I verify a cheap relay channel is not silently downgrading GPT-6.2 or Claude Opus 5.5?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Before topping up a large balance, generate a small test key and run it through our live OpenAI API Tester to check Knowledge QA pass rate, model-family fingerprint consistency, SSE streaming TTFT, and token output speed."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -53,9 +96,9 @@
       </header>
 
       <section class="pricing-hero">
-        <p class="eyebrow">API relay price radar</p>
+        <p class="eyebrow">December 2026 API relay price radar</p>
         <h1>AI API Relay Pricing Comparison</h1>
-        <p class="lede">Compare sampled public input and output token rates across OpenAI-compatible relay platforms and channel groups, then verify real endpoint quality with our free online API tester.</p>
+        <p class="lede">Compare stratified input and output token rates across promotional pools, balanced daily coding channels, high-stability enterprise routes, and official cloud direct keys for GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max.</p>
       </section>
 
       <section class="pricing-toolbar" aria-label="Pricing filters">
@@ -81,26 +124,26 @@
           <small>¥ / 1M tokens</small>
         </div>
         <div class="price-stat">
-          <span>Entries</span>
-          <strong data-sample-count>-</strong>
-          <small>price samples</small>
+          <span>Official reference</span>
+          <strong data-official-ref>-</strong>
+          <small>Input / Output (1:7 CNY)</small>
         </div>
         <div class="price-stat">
           <span>Updated</span>
-          <strong data-updated-at>-</strong>
-          <small>public page sample</small>
+          <strong data-updated-at>2026-12-08</strong>
+          <small data-sample-count>stratified sample</small>
         </div>
       </section>
 
       <section class="price-table-panel">
         <div class="price-table-head">
           <div>
-            <h2 data-table-title>Price ranking</h2>
-            <p>Pricing unit: CNY (¥) / 1M tokens. Sampled public relay rates; for newer GPT-6, Claude Opus 5.5, and DeepSeek V4.1 benchmarks check the Leaderboard, or test any Dec 2026 model live.</p>
+            <h2 data-table-title>Channel tier pricing</h2>
+            <p>Unit: CNY (¥) / 1M tokens (official USD list rates converted at 1:7 for apples-to-apples comparison). Sampled across four channel tiers from budget pools to official cloud pass-through.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-small" href="/leaderboard">GPT-6 &amp; Opus 5.5 Leaderboard</a>
-            <a class="btn btn-primary btn-small" href="/">Test Dec 2026 models live</a>
+            <a class="btn btn-secondary btn-small" href="/leaderboard">Uptime &amp; Latency Board</a>
+            <a class="btn btn-primary btn-small" data-test-active-model href="/?model=gpt-6.2-astra#test-tool">Test gpt-6.2-astra live</a>
           </div>
         </div>
         <div class="price-table-wrap">
@@ -108,13 +151,96 @@
             <thead>
               <tr>
                 <th>Provider</th>
-                <th>Group</th>
-                <th>Input</th>
-                <th>Output</th>
+                <th>Channel Group &amp; Tier</th>
+                <th>Input (1M)</th>
+                <th>Output (1M)</th>
               </tr>
             </thead>
             <tbody data-price-rows></tbody>
           </table>
+        </div>
+      </section>
+
+      <section class="content-section" aria-label="How AI API relay pricing tiers work">
+        <h2>Why Do AI API Relay Prices Span 20x for the Same Model?</h2>
+        <p>
+          If you compare two OpenAI-compatible gateways offering <code>gpt-6.2-astra</code> or <code>claude-opus-5-5</code>, you will quickly notice input quotes ranging from under ¥0.30 per million tokens to full official parity (¥28–¥56 per million tokens). That spread is not a billing typo—it reflects four fundamentally different upstream sourcing architectures behind modern New API, One API, and custom LLM proxy deployments.
+        </p>
+        <p>
+          Understanding which tier a channel group belongs to prevents two expensive mistakes: paying enterprise rates for an unstable reverse-engineered pool, or wiring a rock-bottom promotional group into a customer-facing production workflow that fails under burst concurrency.
+        </p>
+
+        <div class="price-table-wrap" style="margin:20px 0">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Channel Tier</th>
+                <th>Typical Discount vs Official</th>
+                <th>Upstream Architecture</th>
+                <th>Best Workload Fit &amp; Primary Risk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Promo / Subscription Pool</strong></td>
+                <td>0.02x – 0.10x</td>
+                <td>Aggregated consumer/team subscription quotas, IDE trial channels, or reverse-proxy sessions</td>
+                <td>Local scripts &amp; disposable experiments; higher risk of prompt cache misses, sudden 429 bursts, or silent fallback models</td>
+              </tr>
+              <tr>
+                <td><strong>Balanced Shared Pool</strong></td>
+                <td>0.12x – 0.45x</td>
+                <td>Mixed Plus/Pro/Max quota pools with automated health failover across multiple upstream accounts</td>
+                <td>Daily solo coding in Cursor, Cline, or Claude Code; verify prompt cache hit behavior and streaming TTFT regularly</td>
+              </tr>
+              <tr>
+                <td><strong>High-Stability Enterprise</strong></td>
+                <td>0.50x – 1.60x</td>
+                <td>Dedicated high-quota Pro/Max pools or discounted regional cloud credits with strict rate-limit headroom</td>
+                <td>Internal engineering teams and automated CI agents needing low tail latency and predictable SSE chunk delivery</td>
+              </tr>
+              <tr>
+                <td><strong>Official / Cloud Direct</strong></td>
+                <td>2.00x – 7.00x (Official parity)</td>
+                <td>Direct Anthropic, OpenAI, Azure OpenAI, AWS Bedrock, Google Vertex AI, or Alibaba Bailian enterprise keys</td>
+                <td>Production SaaS backends requiring zero prompt injection, native prompt caching, and guaranteed model identity</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>How to Calculate Effective Token Cost Without Multiplier Traps</h2>
+        <p>
+          Many LLM transit providers advertise headline "model multipliers" (such as <code>0.05x</code> or <code>0.3x</code>) separately from their "recharge exchange ratio" (for example, ¥1 buying $1 of platform credit versus ¥7 buying $1 of official USD credit). Comparing model multipliers alone is misleading: a <code>0.05x</code> model group on a <code>7.0x</code> recharge gateway costs the exact same effective CNY per million tokens as a <code>0.35x</code> group on a <code>1:1</code> gateway.
+        </p>
+        <p>
+          Every row in the comparison table above normalizes both variables into **effective CNY per 1M input and output tokens**, alongside the official 1:7 USD-to-CNY list benchmark (`¥56 / ¥280` for <code>gpt-6.2-astra</code>, `¥14 / ¥70` for <code>gpt-6.2-sol</code> and <code>claude-sonnet-5-5</code>, `¥28 / ¥140` for <code>claude-opus-5-5</code> and <code>gemini-4-carbon</code>, and `¥4.5 / ¥13.5` for <code>deepseek-v4-pro</code>). When estimating your monthly bill for coding agents, pay close attention to **output token rates** and **prompt cache read support**, because multi-turn agent loops typically re-read 10x to 30x more context tokens than they generate.
+        </p>
+
+        <h2>3-Step Verification Checklist Before Topping Up Credits</h2>
+        <p>
+          Low prices mean nothing if an endpoint drops Server-Sent Events mid-stream or routes your <code>claude-opus-5-5</code> request to a smaller distilled model. Before committing your team's budget to any gateway listed above:
+        </p>
+        <ol>
+          <li><strong>Start with a minimal test balance:</strong> Create a scoped API key with $1–$2 of test credit rather than buying large prepaid bundles upfront.</li>
+          <li><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify `/v1/models` availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard `choices` JSON structure.</li>
+          <li><strong>Measure real streaming TTFT under your target workload:</strong> Use our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> during peak hours to confirm first-token latency stays below 1.5 seconds and generation throughput stays above 30 tokens/sec.</li>
+        </ol>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Why do AI API relay prices vary by more than 20x for the same model ID?</summary>
+            <p>Relays source capacity from four different tiers: promotional or IDE subscription pools (0.02x–0.10x), balanced multi-account pools (0.12x–0.45x), dedicated high-stability pools (0.50x–1.60x), and direct enterprise cloud APIs on Azure, AWS Bedrock, or Google Vertex AI.</p>
+          </details>
+          <details>
+            <summary>Does a lower price always mean the model is fake or downgraded?</summary>
+            <p>Not always—many budget groups pool legitimate subscription or promotional cloud credits—but ultra-low tiers carry higher risk of rate limiting, disabled prompt caching, or silent fallback routing when upstream pools run dry. Always re-verify with a live QA and fingerprint test.</p>
+          </details>
+          <details>
+            <summary>Which tier should I pick for Claude Code, Cursor, or production SaaS apps?</summary>
+            <p>For daily solo coding in Cursor or Claude Code, balanced or high-stability groups with strong prompt-cache hit rates offer the best price-performance ratio. For customer-facing production SaaS apps, stick to Cloud Direct or Official Key channels.</p>
+          </details>
         </div>
       </section>
 
@@ -123,6 +249,7 @@
         <div class="footer-links">
           <a href="/">API Tester</a>
           <a href="/api-relay-test">Relay Test</a>
+          <a href="/ttft-test">TTFT Test</a>
           <a href="/leaderboard">Leaderboard</a>
           <a href="/contact">Contact</a>
           <a href="/zh/pricing">中文</a>

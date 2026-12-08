@@ -22,6 +22,7 @@ export default async function handler(req, res) {
       { id: "gemini-3.8-flash", object: "model", owned_by: "google" },
       { id: "deepseek-v4-pro", object: "model", owned_by: "deepseek" },
       { id: "deepseek-v4.1-flash", object: "model", owned_by: "deepseek" },
+      { id: "qwen4-max", object: "model", owned_by: "alibaba" },
       { id: "qwen3.8-max", object: "model", owned_by: "alibaba" },
       { id: "qwen3.8-flash", object: "model", owned_by: "alibaba" },
       { id: "grok-4.7", object: "model", owned_by: "xai" },

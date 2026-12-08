@@ -3,121 +3,164 @@ const locale = document.body.dataset.locale === "en" ? "en" : "zh";
 const copy = {
   zh: {
     lowest: "最低",
-    empty: "暂无",
-    titleSuffix: "价格排行",
-    countSuffix: "条",
+    empty: "—",
+    titleSuffix: "分层渠道价格对比",
+    countSuffix: "条样本",
     currency: "¥",
+    testBtn: (id) => `实测 ${id} 延迟与真伪`,
+    testHref: (id) => `/zh?model=${encodeURIComponent(id)}#test-tool`,
+    tiers: {
+      promo: "特惠号池",
+      balanced: "常规均衡",
+      enterprise: "高稳主力",
+      official: "官转 / 云直连",
+    },
     sorts: {
-      price: "价格最低",
+      price: "输入最低",
       output: "输出最低",
-      name: "名称",
+      name: "按名称",
     },
   },
   en: {
     lowest: "Lowest",
-    empty: "N/A",
-    titleSuffix: "price ranking",
-    countSuffix: "",
+    empty: "—",
+    titleSuffix: "channel tier pricing",
+    countSuffix: "samples",
     currency: "¥",
+    testBtn: (id) => `Test ${id} live`,
+    testHref: (id) => `/?model=${encodeURIComponent(id)}#test-tool`,
+    tiers: {
+      promo: "Promo pool",
+      balanced: "Balanced pool",
+      enterprise: "High-stability",
+      official: "Official / Cloud direct",
+    },
     sorts: {
       price: "Lowest input",
       output: "Lowest output",
-      name: "Name",
+      name: "Provider name",
     },
   },
 };
 
 const modelConfigs = [
-  { key: "gpt55", label: "gpt-5.5" },
-  { key: "opus47", label: "claude-opus-4-7" },
-  { key: "gpt54", label: "gpt-5.4" },
-  { key: "opus46", label: "claude-opus-4-6" },
+  { key: "gpt62astra", label: "gpt-6.2-astra", officialIn: 56, officialOut: 280 },
+  { key: "gpt62sol", label: "gpt-6.2-sol", officialIn: 14, officialOut: 70 },
+  { key: "opus55", label: "claude-opus-5-5", officialIn: 28, officialOut: 140 },
+  { key: "sonnet55", label: "claude-sonnet-5-5", officialIn: 14, officialOut: 70 },
+  { key: "gemini4carbon", label: "gemini-4-carbon", officialIn: 28, officialOut: 140 },
+  { key: "deepseekv4pro", label: "deepseek-v4-pro", officialIn: 4.5, officialOut: 13.5 },
+  { key: "grok47", label: "grok-4.7", officialIn: 14, officialOut: 42 },
+  { key: "qwen4max", label: "qwen4-max", officialIn: 10, officialOut: 30 },
 ];
 
 const providerSets = {
-  gpt55: [
-    { name: "Yunwu", url: "https://yunwu.ai/register", group: "限时特价", input: 1.5, output: 9 },
-    { name: "LinkAPI", url: "https://linkapi.ai/register", group: "default", input: 2.5, output: 15 },
-    { name: "JiKe AI", url: "https://magic666.top/register", group: "default", input: 5, output: 30 },
-    { name: "Plato", url: "https://api.bltcy.ai/register", group: "default", input: 5, output: 30 },
-    { name: "V-API", url: "https://api.gpt.ge/register", group: "default", input: 12.5, output: 75 },
-    { name: "DMX", url: "https://www.dmxapi.com/register", group: "default", input: 25, output: 150 },
-    { name: "AIHubMix", url: "https://aihubmix.com", group: "tier1", input: 36.5, output: 219 },
-    { name: "PoloAPI", url: "https://poloai.top/register", group: "Claude-code稳定", input: 75, output: 450 },
-    { name: "ZetaTechs", url: "https://api.zetatechs.com/register", group: "reverse", input: 75, output: 450 },
-    { name: "BEST AI", url: "https://api.oaibest.com/register", group: "default", input: 225, output: 1350 },
-    { name: "Qianduoduo", url: "https://api2.aigcbest.top/register", group: "default", input: 262.5, output: 1575 },
+  gpt62astra: [
+    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", input: 0.2, output: 1.0 },
+    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", input: 0.32, output: 1.6 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "promo-pool", tier: "promo", input: 0.392, output: 1.96 },
+    { name: "RelayCore", url: "https://relaycore.cn", group: "codex-plus", tier: "balanced", input: 0.64, output: 3.2 },
+    { name: "Top API", url: "https://topapi.io", group: "gpt-pro-value", tier: "balanced", input: 2.8, output: 14.0 },
+    { name: "HubCore", url: "https://hubcore.cn", group: "codex-pro-stable", tier: "enterprise", input: 2.88, output: 14.4 },
+    { name: "HejuAPI", url: "https://www.hejuapi.com", group: "gpt-promax-fast", tier: "enterprise", input: 3.2, output: 16.0 },
+    { name: "APINode", url: "https://apinode.ltd", group: "pro-fast-0.5x", tier: "enterprise", input: 4.0, output: 20.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-pro-stable", tier: "enterprise", input: 5.6, output: 28.0 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "azure-gpt", tier: "official", input: 16.0, output: 80.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-azure-direct", tier: "official", input: 20.0, output: 100.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", input: 40.0, output: 200.0 },
   ],
-  opus47: [
-    { name: "Packy", url: "https://www.packyapi.com/register", group: "aws-q", input: 1.5, output: 7.5 },
-    { name: "LinkAPI", url: "https://linkapi.ai/register", group: "claudecheap", input: 2.5, output: 12.5 },
-    { name: "Yunwu", url: "https://yunwu.ai/register", group: "default", input: 2.5, output: 12.5 },
-    { name: "Plato", url: "https://api.bltcy.ai/register", group: "cc", input: 4, output: 20 },
-    { name: "V-API", url: "https://api.gpt.ge/register", group: "claude_kiro", input: 4.375, output: 21.875 },
-    { name: "JiKe AI", url: "https://magic666.top/register", group: "default", input: 5, output: 25 },
-    { name: "PoloAPI", url: "https://poloai.top/register", group: "Claude-code稳定", input: 5, output: 25 },
-    { name: "ZetaTechs", url: "https://api.zetatechs.com/register", group: "27%", input: 10, output: 50 },
-    { name: "BEST AI", url: "https://api.oaibest.com/register", group: "default", input: 15, output: 75 },
-    { name: "Qianduoduo", url: "https://api2.aigcbest.top/register", group: "default", input: 17.5, output: 87.5 },
-    { name: "DMX", url: "https://www.dmxapi.com/register", group: "default", input: 25, output: 125 },
-    { name: "AIHubMix", url: "https://aihubmix.com", group: "tier1", input: 36.5, output: 182.5 },
+  gpt62sol: [
+    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", input: 0.05, output: 0.25 },
+    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", input: 0.08, output: 0.4 },
+    { name: "HHAPI", url: "https://hhapi.xyz", group: "gpt-value", tier: "promo", input: 0.1, output: 0.5 },
+    { name: "Top API", url: "https://topapi.io", group: "codex-value", tier: "balanced", input: 0.14, output: 0.7 },
+    { name: "NC API", url: "https://ncncapi.top", group: "gpt-standard", tier: "balanced", input: 0.16, output: 0.8 },
+    { name: "Wukong AI", url: "https://x.aiwkapi.com", group: "gpt-enterprise", tier: "enterprise", input: 0.6, output: 3.0 },
+    { name: "HubCore", url: "https://hubcore.cn", group: "codex-pro-stable", tier: "enterprise", input: 0.72, output: 3.6 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-pro-stable", tier: "enterprise", input: 1.4, output: 7.0 },
+    { name: "HejuAPI", url: "https://www.hejuapi.com", group: "gpt-ultrafast", tier: "enterprise", input: 3.2, output: 16.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-azure-direct", tier: "official", input: 5.0, output: 25.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", input: 10.0, output: 50.0 },
   ],
-  gpt54: [
-    { name: "JiKe AI", url: "https://magic666.top/register", group: "gpt特惠", input: 0.125, output: 0.75 },
-    { name: "ZeroCode", url: "https://www.zerocode.sbs/register", group: "畅享满血GPT", input: 0.275, output: 1.65 },
-    { name: "Now Coding", url: "https://nowcoding.ai/register", group: "Codex 官方", input: 0.375, output: 2.25 },
-    { name: "Xcode Best", url: "https://xcode.best/register", group: "default", input: 0.375, output: 2.25 },
-    { name: "Spark Code", url: "https://sparkcode.top/register", group: "codex", input: 0.4995, output: 3.996 },
-    { name: "IKun Code", url: "https://api.ikuncode.cc/register", group: "Codex", input: 0.5, output: 3 },
-    { name: "Right Code", url: "https://www.right.codes/register", group: "Codex 日抛plus", input: 0.5, output: 3 },
-    { name: "VBCode", url: "https://vbcode.io/register", group: "codex", input: 0.5, output: 3 },
-    { name: "Doro", url: "https://doro.lol/register", group: "openai gpt codex", input: 0.5, output: 4 },
-    { name: "Fox Code", url: "https://foxcode.rjj.cc/auth/register", group: "Codex满血官渠", input: 0.585, output: 3.51 },
-    { name: "AiYa", url: "https://api.aiyahmm.com/register", group: "codex", input: 0.75, output: 4.5 },
-    { name: "ByteCat", url: "https://www.bytecatcode.org/register", group: "codex", input: 0.75, output: 4.5 },
-    { name: "DawCode", url: "https://dawclaudecode.com/register", group: "codex-stu", input: 0.75, output: 4.5 },
-    { name: "Yunwu", url: "https://yunwu.ai/register", group: "限时特价", input: 0.75, output: 4.5 },
-    { name: "Monking", url: "https://www.monking.ai/register", group: "codex-Pro", input: 0.875, output: 7 },
-    { name: "Neko", url: "https://nekocode.ai", group: "按量-[Codex]-VIP", input: 0.9, output: 5.4 },
-    { name: "17NAS", url: "https://ai.17nas.com/register", group: "cn", input: 0.912, output: 5.472 },
-    { name: "ClaudeCN", url: "https://claudecn.top/register", group: "CodeX", input: 1.25, output: 7.5 },
-    { name: "LinkAPI", url: "https://linkapi.ai/register", group: "default", input: 1.25, output: 7.5 },
-    { name: "OneXModel", url: "https://1xm.ai/register", group: "openai(x0.5)", input: 1.25, output: 7.5 },
-    { name: "AI Go Code", url: "https://aigocode.com", group: "Codex", input: 1.75, output: 10.5 },
-    { name: "Duck Coding", url: "https://www.duckcoding.ai/register", group: "CodeX专用（Droid/OpenClaw）", input: 2, output: 12 },
-    { name: "Plato", url: "https://api.bltcy.ai/register", group: "default", input: 2.5, output: 15 },
-    { name: "PoloAPI", url: "https://poloai.top/register", group: "Claude-code稳定", input: 2.5, output: 15 },
+  opus55: [
+    { name: "CodeKey", url: "https://codekey.ai", group: "kiro-promo", tier: "promo", input: 0.2, output: 1.0 },
+    { name: "RelayCore", url: "https://relaycore.cn", group: "claude-kiro", tier: "promo", input: 0.24, output: 1.2 },
+    { name: "NC API", url: "https://ncncapi.top", group: "claude-kiro-value", tier: "promo", input: 0.32, output: 1.6 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "claude-aws-quick", tier: "balanced", input: 0.4, output: 2.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "claude-kiro", tier: "balanced", input: 1.0, output: 5.0 },
+    { name: "Zivv", url: "https://zivv.pro", group: "claude-max", tier: "enterprise", input: 5.2, output: 26.0 },
+    { name: "HubCore", url: "https://hubcore.cn", group: "claude-cloud", tier: "enterprise", input: 5.4, output: 27.0 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-max-clean", tier: "enterprise", input: 5.6, output: 28.0 },
+    { name: "Top API", url: "https://topapi.io", group: "cc-enterprise", tier: "enterprise", input: 8.4, output: 42.0 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "aws-bedrock", tier: "official", input: 11.6, output: 58.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "anthropic-direct", tier: "official", input: 18.0, output: 90.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", input: 28.0, output: 140.0 },
   ],
-  opus46: [
-    { name: "Doro", url: "https://doro.lol/register", group: "Claude 逆向A1", input: 0.4, output: 2 },
-    { name: "ZeroCode", url: "https://www.zerocode.sbs/register", group: "无缓claude", input: 0.95, output: 4.75 },
-    { name: "ByteCat", url: "https://www.bytecatcode.org/register", group: "kiro", input: 1, output: 5 },
-    { name: "Now Coding", url: "https://nowcoding.ai/register", group: "Claude Code 特惠", input: 1, output: 5 },
-    { name: "Xcode Best", url: "https://xcode.best/register", group: "claude逆向特价", input: 1.25, output: 6.25 },
-    { name: "Packy", url: "https://www.packyapi.com/register", group: "aws-q", input: 1.5, output: 7.5 },
-    { name: "Right Code", url: "https://www.right.codes/register", group: "Claude awsq", input: 1.5, output: 7.5 },
-    { name: "AiYa", url: "https://api.aiyahmm.com/register", group: "default", input: 1.75, output: 8.75 },
-    { name: "Spark Code", url: "https://sparkcode.top/register", group: "cc逆向1", input: 1.998, output: 9.99 },
-    { name: "Duck Coding", url: "https://www.duckcoding.ai/register", group: "Claude Code专用-逆向", input: 2, output: 10 },
-    { name: "IKun Code", url: "https://api.ikuncode.cc/register", group: "cc逆向", input: 2, output: 10 },
-    { name: "Neko", url: "https://nekocode.ai", group: "按量-[ClaudeCode-KIRO]", input: 2, output: 10 },
-    { name: "VBCode", url: "https://vbcode.io/register", group: "cc-windsurf", input: 2, output: 10 },
-    { name: "DawCode", url: "https://dawclaudecode.com/register", group: "cc-tehui", input: 2.25, output: 11.25 },
-    { name: "Fox Code", url: "https://foxcode.rjj.cc/auth/register", group: "Ultra特价CC", input: 2.34, output: 11.7 },
-    { name: "LinkAPI", url: "https://linkapi.ai/register", group: "claudecheap", input: 2.5, output: 12.5 },
-    { name: "OneXModel", url: "https://1xm.ai/register", group: "cc-windsurf", input: 2.5, output: 12.5 },
-    { name: "Yunwu", url: "https://yunwu.ai/register", group: "default", input: 2.5, output: 12.5 },
-    { name: "Chintao", url: "https://chintao.cn/register", group: "default", input: 3, output: 15 },
-    { name: "AI Go Code", url: "https://aigocode.com", group: "Claude 普通型", input: 3.5, output: 17.5 },
-    { name: "Plato", url: "https://api.bltcy.ai/register", group: "cc", input: 4, output: 20 },
-    { name: "V-API", url: "https://api.gpt.ge/register", group: "claude_kiro", input: 4.375, output: 21.875 },
-    { name: "17NAS", url: "https://ai.17nas.com/register", group: "vip", input: 4.4, output: 22 },
-    { name: "EasyChat", url: "https://easychat.site/#/user/login", group: "default", input: 4.5455, output: 22.7273 },
+  sonnet55: [
+    { name: "CodeKey", url: "https://codekey.ai", group: "kiro-promo", tier: "promo", input: 0.1, output: 0.5 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-kiro-stable", tier: "promo", input: 0.12, output: 0.6 },
+    { name: "Top API", url: "https://topapi.io", group: "cc-kiro", tier: "promo", input: 0.14, output: 0.7 },
+    { name: "MFAPI", url: "https://mfttai.com", group: "kiro-standard", tier: "balanced", input: 0.4, output: 2.0 },
+    { name: "WC AI", url: "https://wcapis.com", group: "cc-kiro", tier: "balanced", input: 0.5, output: 2.5 },
+    { name: "CodeKey", url: "https://codekey.ai", group: "cc-max-direct", tier: "enterprise", input: 2.6, output: 13.0 },
+    { name: "Top API", url: "https://topapi.io", group: "cc-full", tier: "enterprise", input: 2.8, output: 14.0 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "claude-passthrough", tier: "enterprise", input: 2.8, output: 14.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "aws-bedrock-sale", tier: "official", input: 5.0, output: 25.0 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "aws-bedrock", tier: "official", input: 5.8, output: 29.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", input: 14.0, output: 70.0 },
+  ],
+  gemini4carbon: [
+    { name: "CodeKey", url: "https://codekey.ai", group: "gemini-promo", tier: "promo", input: 1.2, output: 6.0 },
+    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gemini", tier: "promo", input: 1.4, output: 7.0 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "gemini-ultra", tier: "balanced", input: 1.52, output: 7.6 },
+    { name: "WC AI", url: "https://wcapis.com", group: "gemini-standard", tier: "balanced", input: 1.8, output: 9.0 },
+    { name: "Fuel API", url: "https://fuelapi.top", group: "gemini-ultra", tier: "balanced", input: 1.9, output: 9.5 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "gemini-ultra", tier: "enterprise", input: 2.0, output: 10.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "gemini", tier: "enterprise", input: 3.2, output: 16.0 },
+    { name: "Top API", url: "https://topapi.io", group: "gemini-full", tier: "enterprise", input: 4.2, output: 21.0 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "gemini-vertex", tier: "official", input: 8.4, output: 42.0 },
+    { name: "ZZShu", url: "https://zzshu.cc", group: "gemini-vertex", tier: "official", input: 9.6, output: 48.0 },
+    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gemini-official", tier: "official", input: 12.0, output: 60.0 },
+  ],
+  deepseekv4pro: [
+    { name: "Wuyou AI", url: "https://wuyouai.online", group: "deepseek-value", tier: "promo", input: 0.264, output: 0.792 },
+    { name: "RelayCore", url: "https://relaycore.cn", group: "cn-promo", tier: "promo", input: 0.63, output: 1.89 },
+    { name: "HHAPI", url: "https://hhapi.xyz", group: "ds-promo", tier: "promo", input: 0.72, output: 2.16 },
+    { name: "RelayCore", url: "https://relaycore.cn", group: "deepseek-standard", tier: "balanced", input: 0.9, output: 2.7 },
+    { name: "NC API", url: "https://ncncapi.top", group: "deepseek-cached", tier: "balanced", input: 1.8, output: 5.4 },
+    { name: "Khala", url: "https://khala.online", group: "deepseek", tier: "enterprise", input: 2.25, output: 6.75 },
+    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "deepseek-pro", tier: "enterprise", input: 2.7, output: 8.1 },
+    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "cn-direct", tier: "official", input: 3.15, output: 9.45 },
+    { name: "Wukong AI", url: "https://x.aiwkapi.com", group: "deepseek-direct", tier: "official", input: 3.42, output: 10.3 },
+    { name: "Zivv", url: "https://zivv.pro", group: "volc-deepseek", tier: "official", input: 4.05, output: 12.2 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "deepseek-officially", tier: "official", input: 4.5, output: 13.5 },
+  ],
+  grok47: [
+    { name: "Wuyou AI", url: "https://wuyouai.online", group: "grok-promo", tier: "promo", input: 0.06, output: 0.18 },
+    { name: "CodeKey", url: "https://codekey.ai", group: "grok-ultra-pool", tier: "promo", input: 0.22, output: 0.66 },
+    { name: "TokenFree", url: "https://tokenfree.dev", group: "grok-ultra", tier: "balanced", input: 0.26, output: 0.78 },
+    { name: "WC AI", url: "https://wcapis.com", group: "grok-heavy", tier: "balanced", input: 0.28, output: 0.84 },
+    { name: "Fuel API", url: "https://fuelapi.top", group: "grok-standard", tier: "balanced", input: 0.3, output: 0.9 },
+    { name: "Wukong AI", url: "https://x.aiwkapi.com", group: "grok", tier: "enterprise", input: 0.4, output: 1.2 },
+    { name: "Khala", url: "https://khala.online", group: "grok-stable", tier: "enterprise", input: 0.5, output: 1.5 },
+    { name: "GPTZZZ", url: "https://gptzzz.ai", group: "grok-heavy", tier: "enterprise", input: 0.5, output: 1.5 },
+    { name: "Top API", url: "https://topapi.io", group: "grok-full", tier: "enterprise", input: 0.7, output: 2.1 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "grok-officially", tier: "official", input: 5.0, output: 15.0 },
+  ],
+  qwen4max: [
+    { name: "Hajimi API", url: "https://hajimi.men", group: "cn-bundle", tier: "promo", input: 2.5, output: 7.5 },
+    { name: "Tianjige", url: "https://yujianwudi.top", group: "china-max", tier: "balanced", input: 3.5, output: 10.5 },
+    { name: "RelayCore", url: "https://relaycore.cn", group: "cn-stable", tier: "balanced", input: 3.9, output: 11.7 },
+    { name: "MFAPI", url: "https://mfttai.com", group: "qwen", tier: "enterprise", input: 5.0, output: 15.0 },
+    { name: "PackyCode", url: "https://www.packyapi.com", group: "bailian", tier: "official", input: 5.0, output: 15.0 },
+    { name: "Xingyi API", url: "https://xingyi888.com", group: "qwen4-direct", tier: "official", input: 5.0, output: 15.0 },
+    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "qwen-enterprise", tier: "enterprise", input: 6.0, output: 18.0 },
+    { name: "OneHop", url: "https://onehop.ai", group: "official", tier: "official", input: 8.16, output: 24.5 },
   ],
 };
 
 const state = {
-  model: "gpt55",
+  model: "gpt62astra",
   sort: "price",
 };
 
@@ -127,8 +170,10 @@ const rowsTarget = document.querySelector("[data-price-rows]");
 const tableTitle = document.querySelector("[data-table-title]");
 const lowestInput = document.querySelector("[data-lowest-input]");
 const lowestOutput = document.querySelector("[data-lowest-output]");
+const officialRef = document.querySelector("[data-official-ref]");
 const sampleCount = document.querySelector("[data-sample-count]");
 const updatedAt = document.querySelector("[data-updated-at]");
+const testModelLink = document.querySelector("[data-test-active-model]");
 
 function activeRows() {
   return providerSets[state.model] || [];
@@ -146,7 +191,7 @@ function sortedRows() {
 
 function formatPrice(price) {
   if (price == null) return copy[locale].empty;
-  const decimals = price < 1 ? 4 : 2;
+  const decimals = price < 1 ? 3 : 2;
   const formatted = price.toFixed(decimals).replace(/0+$/, "").replace(/\.$/, "");
   return `${copy[locale].currency}${formatted}`;
 }
@@ -173,24 +218,36 @@ function renderTabs() {
 
 function renderTable() {
   const rows = sortedRows();
-  const activeModel = modelConfigs.find((model) => model.key === state.model);
+  const activeModel = modelConfigs.find((model) => model.key === state.model) || modelConfigs[0];
   const minInput = Math.min(...rows.map((row) => row.input));
   const minOutput = Math.min(...rows.map((row) => row.output));
 
   tableTitle.textContent = `${activeModel.label} ${copy[locale].titleSuffix}`;
   lowestInput.textContent = formatPrice(minInput);
   lowestOutput.textContent = formatPrice(minOutput);
-  sampleCount.textContent = locale === "zh" ? `${rows.length} ${copy[locale].countSuffix}` : String(rows.length);
-  updatedAt.textContent = "2026-05-20";
+  if (officialRef) {
+    officialRef.textContent = `${formatPrice(activeModel.officialIn)} / ${formatPrice(activeModel.officialOut)}`;
+  }
+  if (sampleCount) {
+    sampleCount.textContent = locale === "zh" ? `${rows.length} ${copy[locale].countSuffix}` : `${rows.length} ${copy[locale].countSuffix}`;
+  }
+  if (updatedAt) {
+    updatedAt.textContent = "2026-12-08";
+  }
+  if (testModelLink) {
+    testModelLink.textContent = copy[locale].testBtn(activeModel.label);
+    testModelLink.setAttribute("href", copy[locale].testHref(activeModel.label));
+  }
 
   rowsTarget.innerHTML = rows
     .map((row) => {
       const inputMark = row.input === minInput ? `<small>${copy[locale].lowest}</small>` : "";
       const outputMark = row.output === minOutput ? `<small>${copy[locale].lowest}</small>` : "";
+      const tierLabel = copy[locale].tiers[row.tier] || row.group;
 
       return `<tr>
-        <td><a href="${row.url}" target="_blank" rel="noopener noreferrer">${row.name}</a></td>
-        <td>${row.group}</td>
+        <td><a href="${row.url}" target="_blank" rel="noopener noreferrer nofollow">${row.name}</a></td>
+        <td><span>${row.group}</span> <small style="opacity:.72">· ${tierLabel}</small></td>
         <td><strong class="${row.input === minInput ? "is-lowest" : ""}">${formatPrice(row.input)}</strong>${inputMark}</td>
         <td><strong class="${row.output === minOutput ? "is-lowest" : ""}">${formatPrice(row.output)}</strong>${outputMark}</td>
       </tr>`;
