@@ -343,6 +343,10 @@ async function handleRequest(req, res) {
   return sendText(res, 404, "Not found");
 }
 
-http.createServer(handleRequest).listen(port, "0.0.0.0", () => {
-  console.log(`AI API Latency Test MVP running at http://localhost:${port}`);
-});
+export default handleRequest;
+
+if (!process.env.VERCEL) {
+  http.createServer(handleRequest).listen(port, "0.0.0.0", () => {
+    console.log(`AI API Latency Test MVP running at http://localhost:${port}`);
+  });
+}
