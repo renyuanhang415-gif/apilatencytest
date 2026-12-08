@@ -1,2 +1,5 @@
+api/
+lib/
 server.js
 render.yaml
+package.json

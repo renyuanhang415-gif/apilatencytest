@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "installCommand": "",
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
@@ -35,6 +38,14 @@
       "destination": "https://apilatencytest.onrender.com/api/test"
     },
     {
+      "source": "/api/load-test",
+      "destination": "https://apilatencytest.onrender.com/api/load-test"
+    },
+    {
+      "source": "/api/contact",
+      "destination": "https://apilatencytest.onrender.com/api/contact"
+    },
+    {
       "source": "/v1/models",
       "destination": "https://apilatencytest.onrender.com/v1/models"
     },
@@ -46,13 +57,5 @@
       "source": "/zh",
       "destination": "/zh/index.html"
     }
-  ],
-  "functions": {
-    "api/models.js": {
-      "maxDuration": 30
-    },
-    "api/test.js": {
-      "maxDuration": 60
-    }
-  }
+  ]
 }
