@@ -3,22 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>How to Test an OpenAI-Compatible API - Models, Chat, Streaming</title>
+    <title>How to Test OpenAI Compatible API Endpoints (Checklist &amp; Tool)</title>
     <meta
       name="description"
-      content="Learn how to test an OpenAI-compatible API endpoint for model access, chat completions, streaming support, latency, and response shape."
+      content="Learn how to test OpenAI compatible API endpoints for /v1/models, chat JSON schema, SSE streaming chunks, TTFT latency, and model routing before production."
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" href="/favicon.ico" sizes="96x96" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/guides/test-openai-compatible-api" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/guides/test-openai-compatible-api" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/guides/test-openai-compatible-api" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "How to Test an OpenAI-Compatible API",
-        "description": "Learn how to test an OpenAI-compatible API endpoint for model access, chat completions, streaming support, latency, and response shape.",
+        "headline": "How to Test OpenAI Compatible API Endpoints Before Production",
+        "description": "Step-by-step developer guide to testing OpenAI-compatible API endpoints for model listing, chat completions, SSE streaming, TTFT, and model routing.",
         "mainEntityOfPage": "https://apilatencytest.com/guides/test-openai-compatible-api"
       }
     </script>
@@ -29,34 +32,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is an OpenAI-compatible API?",
+            "name": "How do I test OpenAI compatible API endpoints quickly?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is an API that follows common OpenAI endpoint paths and payload shapes, so OpenAI client libraries can often connect to it with a custom base URL."
+              "text": "Run four checks in sequence: verify GET /v1/models with Bearer auth, send a non-streaming POST /v1/chat/completions request, repeat with stream: true to confirm SSE data chunks and data: [DONE], and measure TTFT plus tokens/sec."
             }
           },
           {
             "@type": "Question",
-            "name": "Is OpenAI-compatible the same as official OpenAI?",
+            "name": "Why do some OpenAI-compatible gateways crash typed SDKs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A relay, proxy, or gateway can be compatible with OpenAI request formats without being an official OpenAI service."
+              "text": "Strict SDKs such as the Vercel AI SDK, OpenAI TypeScript SDK, and LangChain validate fields like id, choices[0].finish_reason, and usage integers. Gateways that omit these fields or send non-JSON error pages trigger runtime exceptions."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does streaming fail even when chat works?",
+            "name": "Why does streaming fail even when normal chat works?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some providers implement normal chat completions but do not correctly support server-sent event streaming, or a proxy buffers the stream until the full response is ready."
+              "text": "Either the gateway has not implemented Server-Sent Events for that route or an intermediate reverse proxy is buffering text/event-stream chunks until completion."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need an API key to test it?",
+            "name": "Do I need an API key to preview the test workflow?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For a real endpoint test, yes. You can use a temporary or low-scope test key. You can also try the demo mode first to see what the result looks like."
+              "text": "You need a test key to probe your own live provider, or you can click Try demo in our online checker to inspect a complete sample diagnostic report without entering credentials."
             }
           }
         ]
@@ -79,158 +82,153 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
         <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/">Quality Test</a>
-            <a href="/en/pricing">Pricing</a>
-            <a class="header-cta" href="/en/contact">Contact</a>
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/en">EN</a>
-            <a href="/zh">涓枃</a>
+            <a class="active" href="/guides/test-openai-compatible-api">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
       </header>
 
       <article class="guide-page">
         <header class="guide-hero">
-          <p class="eyebrow">OpenAI-compatible API guide</p>
-          <h1>How to Test an OpenAI-Compatible API</h1>
+          <p class="eyebrow">OpenAI-compatible integration checklist</p>
+          <h1>How to Test OpenAI Compatible API Endpoints Before Production</h1>
           <p class="lede">
-            To test an OpenAI-compatible API, check whether it supports model listing, chat completions, streaming
-            responses, OpenAI-style payloads, and acceptable latency before you use it in an app or buy credits.
+            To test OpenAI compatible API endpoints reliably, verify five concrete behaviors before shipping: <code>GET /v1/models</code> authentication, synchronous JSON completion schema, incremental SSE streaming (<code>stream: true</code>), Time to First Token (TTFT), and model-family response consistency. Run all five checks automatically in our <a href="/openai-compatible-api-checker">live OpenAI compatible API checker</a> or follow the manual checklist below.
           </p>
           <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/?baseUrl=https%3A%2F%2Fapi.example.com%2Fv1&model=gpt-5.5">Try a prefilled link</a>
+            <a class="btn btn-primary btn-large" href="/openai-compatible-api-checker">Open Live Compatible API Checker</a>
+            <a class="btn btn-secondary btn-large" href="/guides/openai-api-base-url">Check Base URL List</a>
           </div>
         </header>
 
         <section class="guide-section">
-          <h2>Why This Check Matters</h2>
+          <h2>Why "OpenAI-Compatible" Claims Need Verification</h2>
           <p>
-            Many relays, gateways, and proxy services say they are OpenAI-compatible. In practice, compatibility can be
-            partial: a normal chat request may work while streaming fails, the model list may be missing, or the
-            response shape may not match what OpenAI client libraries expect.
+            Dozens of inference servers (vLLM, SGLang, Ollama, LiteLLM, TGI) and cloud routers (OpenRouter, Groq, Together, DeepSeek, third-party relays) implement the OpenAI REST specification. In real deployments, compatibility is rarely all-or-nothing: an endpoint might pass a basic curl chat prompt while crashing the Vercel AI SDK, Cursor, or LangGraph because <code>finish_reason</code> is null, SSE chunks lack spacing, or <code>/v1/models</code> returns HTML.
           </p>
           <p>
-            A quick health check helps you find these issues before you connect the endpoint to a product, agent
-            workflow, or long-running script.
+            Taking two minutes to test OpenAI compatible API behavior upfront prevents hours of debugging mysterious client-side timeouts after swapping <code>OPENAI_BASE_URL</code>.
           </p>
         </section>
 
         <section class="guide-section">
-          <h2>Steps to Test an Endpoint</h2>
+          <h2>Six-Step Checklist to Test OpenAI Compatible API Gateways</h2>
           <ol class="guide-steps">
-            <li><strong>Confirm the base URL.</strong> Use the API root, such as <code>https://api.example.com/v1</code>, not a dashboard or register page.</li>
-            <li><strong>Check <code>/v1/models</code>.</strong> Make sure the endpoint can return a model list or at least accept the selected model id.</li>
-            <li><strong>Send a chat completion.</strong> Verify that a normal request returns a 2xx JSON response with a <code>choices</code> array.</li>
-            <li><strong>Test streaming.</strong> Send the same request with <code>stream: true</code> and look for server-sent event chunks.</li>
-            <li><strong>Measure latency and TTFT.</strong> Compare normal response latency with time to first streamed token.</li>
-            <li><strong>Inspect model behavior.</strong> Use a few control questions to catch obvious route or model-family mismatches.</li>
+            <li><strong>Verify the exact <code>/v1</code> base URL:</strong> Confirm you are targeting the machine API root (such as <code>https://api.together.xyz/v1</code>) rather than a billing portal. Cross-check our <a href="/guides/openai-api-base-url">OpenAI base URL table</a>.</li>
+            <li><strong>Probe <code>GET /v1/models</code>:</strong> Confirm Bearer authentication succeeds with HTTP 200 and returns <code>{"object": "list", "data": [...]}</code> containing the exact model string you intend to call.</li>
+            <li><strong>Validate non-streaming JSON shape:</strong> Send a short <code>POST /v1/chat/completions</code> request with <code>stream: false</code> and confirm <code>choices[0].message.content</code>, <code>finish_reason</code>, and <code>usage.total_tokens</code> are present.</li>
+            <li><strong>Test incremental SSE streaming:</strong> Repeat the request with <code>stream: true</code>. Confirm the header is <code>text/event-stream</code>, chunks arrive progressively as <code>data: {...}</code> lines, and the stream closes cleanly with <code>data: [DONE]</code>.</li>
+            <li><strong>Benchmark TTFT and tokens/sec:</strong> Measure first-token arrival and sustained throughput using our <a href="/ttft-test">online TTFT test</a> so buffered proxies or overloaded GPU pools do not freeze your UI.</li>
+            <li><strong>Run control prompts for model routing:</strong> Verify structured output and reasoning instructions on third-party gateways using our <a href="/api-relay-test">API relay test</a> to catch silent fallback routing.</li>
           </ol>
         </section>
 
         <section class="guide-section">
-          <h2>What the Checker Looks For</h2>
+          <h2>Pass vs Fail Criteria for OpenAI-Compatible Endpoints</h2>
+          <p>
+            Use the reference matrix below when evaluating automated checker output or raw HTTP traces:
+          </p>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Check</th>
-                  <th>What it means</th>
-                  <th>Good result</th>
+                  <th>Test Layer</th>
+                  <th>Healthy Passing Signal</th>
+                  <th>Red-Flag Failure Mode</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Models endpoint</td>
-                  <td>Can the API list available models or accept the selected model?</td>
-                  <td>HTTP 200 and an OpenAI-style model payload</td>
+                  <td><code>GET /v1/models</code></td>
+                  <td>HTTP 200 JSON array listing callable model IDs</td>
+                  <td>401 bad key, 404 wrong base path, or HTML login redirect</td>
                 </tr>
                 <tr>
-                  <td>Chat completion</td>
-                  <td>Can it answer a normal request?</td>
-                  <td>A JSON response with <code>choices[0].message.content</code></td>
+                  <td>Standard Completion</td>
+                  <td>Non-empty <code>choices[0].message.content</code> + usage block</td>
+                  <td>HTTP 200 with empty content or custom non-OpenAI error JSON</td>
                 </tr>
                 <tr>
-                  <td>Streaming</td>
-                  <td>Does <code>stream: true</code> return event-style chunks?</td>
-                  <td>Chunks that arrive as <code>data:</code> events</td>
+                  <td>SSE Streaming (<code>stream: true</code>)</td>
+                  <td>Progressive <code>choices[0].delta.content</code> chunks + <code>[DONE]</code></td>
+                  <td>All text arrives in one delayed lump (proxy buffering)</td>
                 </tr>
                 <tr>
-                  <td>Latency</td>
-                  <td>How long does the first normal response take?</td>
-                  <td>Lower is better and repeated tests should be stable</td>
+                  <td>First-Token Speed (TTFT)</td>
+                  <td>Under 600 ms for standard non-reasoning chat models</td>
+                  <td>Multi-second stall before first byte on simple prompts</td>
                 </tr>
                 <tr>
-                  <td>TTFT</td>
-                  <td>How long until the first streamed token appears?</td>
-                  <td>Fast first-token time without proxy buffering</td>
-                </tr>
-                <tr>
-                  <td>Response shape</td>
-                  <td>Will OpenAI SDK-style code understand the response?</td>
-                  <td>Expected fields such as <code>choices</code>, <code>message</code>, and usage tokens</td>
+                  <td>Error Contract</td>
+                  <td>4xx/5xx status with <code>{"error": {"message": "...", "type": "..."}}</code></td>
+                  <td>HTTP 200 status masking an upstream rate-limit message</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <section class="guide-section guide-demo">
-          <h2>Run the Check</h2>
+        <section class="guide-section">
+          <h2>Manual curl Commands to Test Chat and Streaming</h2>
           <p>
-            Paste your API base URL, enter a low-scope test key, choose a model, then run the checker. The tool does not
-            store your API key; it is used only for the live request in your current test.
+            If you are debugging a private VPC or localhost endpoint that cannot be reached from public web tools, run these two minimal <code>curl</code> commands from the same network container as your app. First, test synchronous completion:
           </p>
-          <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/guides/openai-api-base-url">Learn about base URLs</a>
-          </div>
+          <pre class="code">curl -sS "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-4o-mini","messages":[{"role":"user","content":"Reply with OK."}]}'</pre>
+          <p>
+            Next, add <code>-N</code> (disable curl buffering) and <code>"stream": true</code> to confirm chunks print one by one rather than pausing and dumping all at once. If streaming stalls or fails, follow our <a href="/guides/openai-streaming-not-working">OpenAI streaming debugging guide</a>. For any internet-reachable gateway, save time by running the full automated suite on our <a href="/">OpenAI API tester homepage</a>.
+          </p>
         </section>
 
         <section class="guide-section">
           <h2>FAQ</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>What is an OpenAI-compatible API?</summary>
-              <p>It is an API that follows common OpenAI endpoint paths and payload shapes, so OpenAI client libraries can often connect to it with a custom base URL.</p>
+              <summary>How do I test OpenAI compatible API endpoints without installing tools?</summary>
+              <p>Open our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a>, paste your base URL and test key, fetch or choose a model, and run the one-click browser diagnostic.</p>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" open>
               <summary>Is OpenAI-compatible the same as official OpenAI?</summary>
-              <p>No. A relay, proxy, or gateway can be compatible with OpenAI request formats without being an official OpenAI service.</p>
+              <p>No. It means the server adopts OpenAI's HTTP request and response format so existing OpenAI client libraries can talk to non-OpenAI models or self-hosted GPU servers.</p>
             </details>
-            <details class="faq-item">
-              <summary>Why does streaming fail even when chat works?</summary>
-              <p>Some providers implement normal chat completions but do not correctly support server-sent event streaming, or a proxy buffers the stream until the full response is ready.</p>
+            <details class="faq-item" open>
+              <summary>Why does streaming fail even when normal chat works?</summary>
+              <p>Either the proxy does not implement SSE framing or an Nginx/CDN layer buffers <code>text/event-stream</code> packets until the upstream request finishes.</p>
             </details>
-            <details class="faq-item">
-              <summary>Do I need an API key to test it?</summary>
-              <p>For a real endpoint test, yes. You can use a temporary or low-scope test key. You can also try the demo mode first to see what the result looks like.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can this prove a provider is reliable?</summary>
-              <p>No single test can prove long-term reliability. Use it as a technical health check, then repeat tests over time before relying on a provider.</p>
+            <details class="faq-item" open>
+              <summary>Do I need an API key to test an endpoint?</summary>
+              <p>Live provider tests require a valid key (always prefer a low-quota temporary test key). To preview the report format first, click Try demo on any tool page.</p>
             </details>
           </div>
         </section>
       </article>
 
       <footer class="footer authority-footer">
-        <a class="footer-brand" href="/en"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/">Checker</a>
-          <a href="/guides/test-openai-compatible-api">Testing Guide</a>
-          <a href="/guides/openai-api-base-url">Base URL Guide</a>
-          <a href="/guides/openai-streaming-not-working">Streaming Guide</a>
-          <a href="/en/pricing">Pricing</a>
-          <a href="/en/contact">Contact</a>
-          <span>漏 2026</span>
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/openai-api-latency-test">Latency Test</a>
+          <a href="/guides/openai-api-base-url">Base URL List</a>
+          <a href="/guides/openai-streaming-not-working">Streaming Debug</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
       </footer>
     </main>

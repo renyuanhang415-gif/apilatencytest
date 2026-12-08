@@ -3,23 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenAI Streaming Not Working? How to Debug API Streaming</title>
+    <title>OpenAI Streaming Not Working? Fix SSE Buffering &amp; Slow TTFT</title>
     <meta
       name="description"
-      content="Debug OpenAI-compatible API streaming problems, including stream true failures, proxy buffering, missing SSE chunks, slow TTFT, and wrong base URLs."
+      content="Fix OpenAI streaming not working issues: debug stream: true failures, Nginx and CDN proxy buffering, malformed SSE data chunks, and high TTFT latency."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" href="/favicon.ico" sizes="96x96" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/guides/openai-streaming-not-working" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/guides/openai-streaming-not-working" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/guides/openai-streaming-not-working" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "OpenAI Streaming Not Working? How to Debug API Streaming",
-        "description": "Debug OpenAI-compatible API streaming problems, including stream true failures, proxy buffering, missing SSE chunks, slow TTFT, and wrong base URLs.",
+        "headline": "OpenAI Streaming Not Working: Debug SSE Buffering and TTFT",
+        "description": "Troubleshooting guide for OpenAI and OpenAI-compatible API streaming failures, reverse-proxy buffering, malformed SSE frames, and slow first-token latency.",
         "mainEntityOfPage": "https://apilatencytest.com/guides/openai-streaming-not-working"
       }
     </script>
@@ -30,34 +32,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Why does streaming fail when normal chat works?",
+            "name": "Why is OpenAI streaming not working while normal chat requests succeed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some providers support normal chat completions but do not correctly implement server-sent event streaming, or a proxy buffers the stream until the full response is ready."
+              "text": "Normal completions return a single application/json payload, whereas stream: true requires continuous text/event-stream flushing. Reverse proxies, compression middleware, or incomplete custom gateways frequently buffer or reject SSE streams."
             }
           },
           {
             "@type": "Question",
-            "name": "What should a streaming response look like?",
+            "name": "Why do all streamed tokens arrive at once at the very end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A working OpenAI-style stream returns event chunks, usually as data lines, before the final done marker."
+              "text": "When every token appears simultaneously after several seconds, Nginx, Cloudflare, AWS ALB, or Node/Python response compression middleware is buffering chunks in memory. Adding X-Accel-Buffering: no and disabling gzip on event streams resolves it."
             }
           },
           {
             "@type": "Question",
-            "name": "Can a CDN or gateway break streaming?",
+            "name": "What should a valid OpenAI SSE streaming response look like?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Some proxies and gateways buffer responses, which makes streaming appear to arrive only after the full answer is complete."
+              "text": "It must return Content-Type: text/event-stream, emit incremental lines formatted as data: {\"choices\":[{\"delta\":{\"content\":\"...\"}}]} separated by double newlines, and finish with data: [DONE]."
             }
           },
           {
             "@type": "Question",
-            "name": "Is slow TTFT the same as broken streaming?",
+            "name": "Is high TTFT the same as broken streaming?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Slow time to first token means streaming eventually starts, while broken streaming means chunks are missing, buffered, malformed, or never delivered."
+              "text": "No. High TTFT followed by steady incremental tokens indicates upstream prefill queueing or model reasoning. Broken or buffered streaming shows TTFT nearly equal to total response completion time."
             }
           }
         ]
@@ -80,153 +82,153 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
         <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/">Quality Test</a>
-            <a href="/en/pricing">Pricing</a>
-            <a class="header-cta" href="/en/contact">Contact</a>
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a href="/ttft-test">TTFT Test</a>
+            <a href="/pricing">Pricing</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/en">EN</a>
-            <a href="/zh">ZH</a>
+            <a class="active" href="/guides/openai-streaming-not-working">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
       </header>
 
       <article class="guide-page">
         <header class="guide-hero">
-          <p class="eyebrow">OpenAI-compatible API guide</p>
-          <h1>OpenAI Streaming Not Working?</h1>
+          <p class="eyebrow">SSE &amp; reverse-proxy troubleshooting guide</p>
+          <h1>OpenAI Streaming Not Working: Debug SSE Buffering and TTFT</h1>
           <p class="lede">
-            If OpenAI-style streaming is not working, first confirm that normal chat completions work, then test whether
-            <code>stream: true</code> returns real server-sent event chunks instead of a buffered full response.
+            When you encounter OpenAI streaming not working in production—either failing outright when <code>stream: true</code> is enabled or dumping the entire answer in one delayed block—the culprit is almost always reverse-proxy response buffering, gzip compression on <code>text/event-stream</code>, or a non-compliant third-party relay. Test your endpoint right now with our <a href="/ttft-test">live TTFT &amp; streaming test</a> to isolate whether the fault is upstream or inside your own stack.
           </p>
           <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/?baseUrl=https%3A%2F%2Fapi.example.com%2Fv1&model=gpt-4o-mini">Try a prefilled endpoint</a>
+            <a class="btn btn-primary btn-large" href="/ttft-test">Test Streaming &amp; TTFT Live</a>
+            <a class="btn btn-secondary btn-large" href="/openai-compatible-api-checker">Check SSE Protocol Compliance</a>
           </div>
         </header>
 
         <section class="guide-section">
-          <h2>Why Streaming Breaks</h2>
+          <h2>How to Tell Upstream Failures Apart from Proxy Buffering</h2>
           <p>
-            Streaming can fail even when the same endpoint answers normal chat requests. The provider may not implement
-            server-sent events, a proxy may buffer chunks, the selected model may not support streaming through that
-            route, or the client may be parsing the stream incorrectly.
+            Before rewriting frontend stream parsers, compare non-streaming completion behavior against streaming timing in an external tool outside your backend. If our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> streams tokens smoothly with a 300 ms TTFT using your key, your upstream provider is healthy and your own Nginx, Next.js route handler, or FastAPI middleware is buffering the stream.
+          </p>
+          <p>
+            Conversely, if the external test also shows <code>TTFT &approx; Streaming Total</code> (for example, 4.1 s TTFT and 4.2 s total stream time for 150 tokens) or throws a chunk parse error, the upstream relay itself is broken.
           </p>
         </section>
 
         <section class="guide-section">
-          <h2>Steps to Debug Streaming</h2>
-          <ol class="guide-steps">
-            <li><strong>Verify the base URL.</strong> Use the API root, such as <code>https://api.example.com/v1</code>, not a dashboard URL.</li>
-            <li><strong>Run a normal chat request.</strong> Confirm the endpoint can return a valid non-streaming answer first.</li>
-            <li><strong>Enable <code>stream: true</code>.</strong> Check whether chunks arrive before the full answer is complete.</li>
-            <li><strong>Inspect the stream format.</strong> Look for event-style <code>data:</code> chunks and a final done marker.</li>
-            <li><strong>Measure TTFT.</strong> A high time to first token usually means buffering, slow routing, or overloaded upstreams.</li>
-            <li><strong>Compare another model or route.</strong> If one model fails but another streams, the issue may be provider routing rather than your code.</li>
-          </ol>
-        </section>
-
-        <section class="guide-section">
-          <h2>Common Streaming Symptoms</h2>
+          <h2>Symptom-to-Fix Reference Table for OpenAI Streaming Bugs</h2>
+          <p>
+            Match your exact failure symptom below to fix OpenAI streaming not working across gateways and web servers:
+          </p>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>Symptom</th>
-                  <th>Likely cause</th>
-                  <th>What to test</th>
+                  <th>Observed Symptom</th>
+                  <th>Root Cause</th>
+                  <th>Exact Engineering Fix</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Normal chat works, streaming fails</td>
-                  <td>Streaming is not implemented or not enabled for the route</td>
-                  <td>Run the same model with and without <code>stream: true</code></td>
+                  <td>All text arrives in one burst at completion</td>
+                  <td>Nginx, CDN, or compression middleware buffering chunks</td>
+                  <td>Set <code>proxy_buffering off;</code>, <code>Cache-Control: no-cache, no-transform</code>, and <code>X-Accel-Buffering: no</code></td>
                 </tr>
                 <tr>
-                  <td>All text arrives at once</td>
-                  <td>Proxy or CDN buffering</td>
-                  <td>Check TTFT and whether chunks arrive before completion</td>
+                  <td><code>stream: false</code> works, <code>stream: true</code> returns 400/500</td>
+                  <td>Gateway wrapper or organization tier blocks streaming</td>
+                  <td>Verify org verification (for newest flagship models) or switch routes after running an <a href="/api-relay-test">API relay test</a></td>
                 </tr>
                 <tr>
-                  <td>Client throws a parse error</td>
-                  <td>Malformed SSE chunks or non-OpenAI response shape</td>
-                  <td>Inspect raw chunks and response headers</td>
+                  <td>SDK throws JSON parse error mid-stream</td>
+                  <td>Missing <code>\n\n</code> frame delimiter or raw HTML 502 injected mid-stream</td>
+                  <td>Inspect raw SSE lines; ensure error handlers close cleanly and do not mix JSON into <code>data:</code> frames</td>
                 </tr>
                 <tr>
-                  <td>Very slow first token</td>
-                  <td>Slow upstream, overloaded relay, or distant region</td>
-                  <td>Repeat the test and compare TTFT across providers</td>
+                  <td>Stream hangs forever at connection close</td>
+                  <td>Custom proxy omits final <code>data: [DONE]\n\n</code> marker</td>
+                  <td>Emit explicit <code>finish_reason: "stop"</code> chunk followed by <code>data: [DONE]\n\n</code></td>
+                </tr>
+                <tr>
+                  <td>404 Not Found as soon as streaming starts</td>
+                  <td>Wrong base URL missing <code>/v1</code> or pointing to web console</td>
+                  <td>Verify exact root endpoint in our <a href="/guides/openai-api-base-url">OpenAI base URL list</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
 
-        <section class="guide-section" id="example-result">
-          <h2>Example Result</h2>
+        <section class="guide-section">
+          <h2>Required HTTP Headers for Unbuffered SSE Proxies</h2>
           <p>
-            A streaming check should show whether chunks arrive, how long the first token takes, and whether the
-            endpoint behaves like an OpenAI-compatible API.
+            If your Node.js, Next.js App Router, Go, or Python FastAPI backend proxies OpenAI streams to browser clients, return these three response headers on every streaming route so Nginx, Docker ingress, and Cloudflare edges flush chunks immediately:
           </p>
-          <div class="seo-screenshot-card" aria-label="OpenAI-compatible streaming check example">
-            <div class="seo-window-bar"><span></span><span></span><span></span></div>
-            <img class="seo-real-shot" src="/assets/seo/watch-result.png" alt="API relay test result showing slower latency, TTFT, and output speed signals." loading="lazy" />
-            <div class="seo-shot-caption">Example report showing latency, TTFT, streaming total, and output speed signals.</div>
-          </div>
+          <pre class="code">Content-Type: text/event-stream; charset=utf-8
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+X-Accel-Buffering: no</pre>
+          <p>
+            Note the <code>no-transform</code> directive inside <code>Cache-Control</code>: without it, gzip/brotli middleware in Express, Next.js, or CDN proxies often waits to accumulate a 4 KB compression window before flushing bytes, making real-time token streaming look completely frozen on short answers.
+          </p>
         </section>
 
-        <section class="guide-section guide-demo">
-          <h2>Run the Check</h2>
-          <p>
-            Use the checker to test normal chat, streaming, TTFT, and response shape in one run. Demo mode is available
-            if you want to see the report before entering an API key.
-          </p>
-          <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/guides/openai-api-base-url">Check your base URL first</a>
-          </div>
+        <section class="guide-section">
+          <h2>Six-Step Workflow to Debug Streaming End to End</h2>
+          <ol class="guide-steps">
+            <li><strong>Confirm non-streaming chat first:</strong> Run our <a href="/openai-api-validator">OpenAI API validator</a> to rule out 401 key errors, 404 base URL mistakes, or exhausted 429 quotas.</li>
+            <li><strong>Benchmark external TTFT vs total time:</strong> Run the <a href="/openai-api-latency-test">OpenAI API latency test</a> directly against your upstream key to verify that TTFT is significantly shorter than total streaming duration.</li>
+            <li><strong>Test direct <code>curl -N</code> from your server:</strong> Execute <code>curl -N</code> with <code>"stream": true</code> inside your backend container to confirm outbound firewall rules do not buffer chunked transfers.</li>
+            <li><strong>Audit reverse-proxy headers:</strong> Add <code>X-Accel-Buffering: no</code> and <code>Cache-Control: no-cache, no-transform</code> to your backend route response.</li>
+            <li><strong>Check reasoning model behavior:</strong> If testing reasoning models, expect a multi-second silent pause while reasoning tokens compute before visible content tokens stream rapidly.</li>
+            <li><strong>Compare alternative routes:</strong> If a third-party relay consistently fails SSE checks, compare verified alternatives on the <a href="/leaderboard">relay leaderboard</a>.</li>
+          </ol>
         </section>
 
         <section class="guide-section">
           <h2>FAQ</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Why does streaming fail when normal chat works?</summary>
-              <p>Some providers support normal chat completions but do not correctly implement server-sent event streaming, or a proxy buffers the stream until the full response is ready.</p>
+              <summary>Why is OpenAI streaming not working while normal chat requests succeed?</summary>
+              <p>Standard completions send one finished JSON document, whereas SSE streaming keeps an HTTP connection open and flushes small chunks. Proxies and gateways that buffer responses break streaming while leaving normal JSON intact.</p>
             </details>
-            <details class="faq-item">
-              <summary>What should a streaming response look like?</summary>
-              <p>A working OpenAI-style stream returns event chunks, usually as <code>data:</code> lines, before the final done marker.</p>
+            <details class="faq-item" open>
+              <summary>Why do all streamed tokens arrive at once at the end?</summary>
+              <p>Intermediate gzip compression or Nginx <code>proxy_buffering on</code> holds chunks in memory until the upstream connection closes. Add <code>X-Accel-Buffering: no</code> and <code>no-transform</code> to flush each delta immediately.</p>
             </details>
-            <details class="faq-item">
-              <summary>Can a CDN or gateway break streaming?</summary>
-              <p>Yes. Some proxies and gateways buffer responses, which makes streaming appear to arrive only after the full answer is complete.</p>
+            <details class="faq-item" open>
+              <summary>What should a valid OpenAI streaming response look like?</summary>
+              <p>It serves <code>Content-Type: text/event-stream</code>, sends <code>data: {...}</code> JSON lines containing <code>choices[0].delta.content</code> separated by blank lines, and ends with <code>data: [DONE]</code>.</p>
             </details>
-            <details class="faq-item">
+            <details class="faq-item" open>
               <summary>Is slow TTFT the same as broken streaming?</summary>
-              <p>No. Slow time to first token means streaming eventually starts, while broken streaming means chunks are missing, buffered, malformed, or never delivered.</p>
+              <p>No. Slow TTFT with smooth token output afterward points to prompt prefill delay or reasoning tokens, whereas broken streaming either errors out or flushes zero intermediate chunks before completion.</p>
             </details>
           </div>
         </section>
       </article>
 
       <footer class="footer authority-footer">
-        <a class="footer-brand" href="/en"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/">Checker</a>
-          <a href="/guides/test-openai-compatible-api">Testing Guide</a>
-          <a href="/guides/openai-api-base-url">Base URL Guide</a>
-          <a href="/guides/openai-streaming-not-working">Streaming Guide</a>
-          <a href="/en/pricing">Pricing</a>
-          <a href="/en/contact">Contact</a>
-          <span>2026</span>
+          <a href="/">API Tester</a>
+          <a href="/ttft-test">TTFT Test</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/guides/openai-api-base-url">Base URL List</a>
+          <a href="/guides/test-openai-compatible-api">Test Compatible API</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
       </footer>
     </main>

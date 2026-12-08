@@ -1,70 +1,123 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API 中转服务商公开榜单参考 - API Latency Test</title>
-    <meta name="description" content="按模型查看 AI API 中转服务商公开榜单快照，包括排名、在线率、延迟与输入价格。数据仅供参考，非本站独立实测。" />
+    <title>AI API Relay Leaderboard - Uptime, Latency &amp; Price Snapshot</title>
+    <meta name="description" content="Compare public AI API relay leaderboard snapshots across GPT, Claude, Gemini, DeepSeek, Grok, GLM, and Kimi models for uptime, latency, and token pricing." />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href="https://apilatencytest.com/leaderboard" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/leaderboard" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/leaderboard" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI API Relay Leaderboard Snapshot",
+        "url": "https://apilatencytest.com/leaderboard",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Filterable public AI API relay leaderboard comparing observed uptime, response latency, and input token pricing across popular LLM gateways."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How should I use this AI API relay leaderboard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the leaderboard as a quick shortlist by model, then open the live OpenAI API tester with your own low-quota test key to verify current TTFT, streaming stability, and protocol compliance before buying bulk credits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the uptime and latency figures live real-time guarantees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. They represent a third-party public snapshot captured on 2026-09-25. Relay upstream pools change frequently, so always run a fresh live endpoint test before integrating."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are some image or video models marked as not testable here?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our live online diagnostic probes OpenAI-style text chat completions (/v1/models and /v1/chat/completions), whereas image and video generation models use different media task endpoints."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body data-locale="zh">
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/zh">质量检测</a>
-            <a href="/pricing">价格对比</a>
-            <a class="active" href="/leaderboard">模型实测榜单</a>
-            <a class="header-cta" href="/contact">联系我们</a>
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a href="/pricing">Pricing</a>
+            <a class="active" href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a href="/leaderboard-en">EN</a>
-            <a class="active" href="/leaderboard">中文</a>
+            <a class="active" href="/leaderboard">EN</a>
+            <a href="/zh/leaderboard">中文</a>
           </div>
         </div>
       </header>
 
       <section class="pricing-hero">
-        <p class="eyebrow">External public snapshot</p>
-        <h1>AI API 中转服务商榜单参考</h1>
-        <p class="lede">按模型查看第三方公开榜单快照，作为候选服务商的初步筛选参考；数据不代表本站测试或背书。</p>
+        <p class="eyebrow">Public LLM gateway comparison · Filter by model &amp; provider</p>
+        <h1>AI API Relay Leaderboard and Latency Snapshot</h1>
+        <p class="lede">Compare observed uptime, response latency, and input token pricing across public AI API relay snapshots, then click through to benchmark any chat model live with your own test key.</p>
       </section>
 
-      <section class="leaderboard-source" aria-label="数据说明">
+      <section class="leaderboard-source" aria-label="Data notes">
         <div>
-          <strong>第三方公开数据快照，仅供参考</strong>
-          <p>页面采样日期：<time datetime="2026-09-25">2026-09-25</time>。本站未独立复测在线率、延迟、价格或模型路由；现有数据未提供完整观测窗口和排名方法。数据可能已变化，购买或接入前请核对服务商页面，并用自己的 API Key 小额测试。</p>
+          <strong>Third-party public data snapshot — for reference only</strong>
+          <p>Snapshot date: <time datetime="2026-09-25">2026-09-25</time>. This table summarizes publicly posted gateway metrics and is not an endorsement. Relay routing and upstream capacity shift daily; always verify your shortlisted endpoint using our <a href="/api-relay-test">live API relay test</a> before purchasing credits.</p>
         </div>
       </section>
 
-      <section class="pricing-toolbar leaderboard-toolbar" aria-label="模型筛选">
+      <section class="pricing-toolbar leaderboard-toolbar" aria-label="Model and provider filter">
         <div>
-          <div class="toolbar-label">选择模型</div>
+          <div class="toolbar-label">Choose a model</div>
           <div class="pricing-tabs" data-leaderboard-models></div>
         </div>
+        <div style="min-width: 240px;">
+          <label class="toolbar-label" for="leaderboardSearch">Filter provider or domain</label>
+          <input id="leaderboardSearch" type="search" data-leaderboard-search placeholder="Search provider or host..." />
+        </div>
       </section>
 
-      <section class="price-summary" aria-label="当前模型说明">
+      <section class="price-summary" aria-label="Selected model details">
         <div class="price-stat">
-          <span>榜单模型</span>
+          <span>Model</span>
           <strong class="leaderboard-model-name" data-model-name>-</strong>
           <small data-model-id>-</small>
         </div>
         <div class="price-stat">
-          <span>榜单条目</span>
+          <span>Listed entries</span>
           <strong data-result-count>-</strong>
-          <small>当前公开快照条目</small>
+          <small>matching current filter</small>
         </div>
         <div class="price-stat">
-          <span>采样日期</span>
+          <span>Snapshot date</span>
           <strong>2026-09-25</strong>
-          <small>非实时数据</small>
+          <small>public reference sample</small>
         </div>
         <div class="price-stat">
-          <span>检测支持</span>
+          <span>Test support</span>
           <strong data-test-support>-</strong>
           <small data-test-support-note>-</small>
         </div>
@@ -75,21 +128,21 @@
       <section class="price-table-panel">
         <div class="price-table-head">
           <div>
-            <h2 data-table-title>榜单快照</h2>
-            <p>排名顺序按公开数据快照展示；价格仅显示输入价，单位为人民币 / 百万 tokens。</p>
+            <h2 data-table-title>Leaderboard snapshot</h2>
+            <p>Ranking order follows the public snapshot. Input prices are listed in CNY per 1M tokens where available.</p>
           </div>
-          <a class="btn btn-primary btn-small" data-test-link href="/zh?model=gpt-6-astra#test-tool">检测这个聊天模型</a>
-          <span class="hint" data-no-test hidden>图片/视频生成模型不适用于本站的文本聊天接口检测。</span>
+          <a class="btn btn-primary btn-small" data-test-link href="/?model=gpt-6-astra#test-tool">Test this chat model</a>
+          <span class="hint" data-no-test hidden>Image/video generation models are not supported by this text-chat API test.</span>
         </div>
         <div class="price-table-wrap">
           <table class="price-table leaderboard-table">
             <thead>
               <tr>
-                <th>名次</th>
-                <th>服务商</th>
-                <th>在线率</th>
-                <th>延迟</th>
-                <th>输入价格</th>
+                <th>Rank</th>
+                <th>Provider</th>
+                <th>Uptime</th>
+                <th>Latency</th>
+                <th>Input price</th>
               </tr>
             </thead>
             <tbody data-leaderboard-rows></tbody>
@@ -97,12 +150,65 @@
         </div>
       </section>
 
+      <section class="page-band compact-copy">
+        <h2>How to Interpret AI API Relay Leaderboard Metrics</h2>
+        <p>
+          An AI API relay leaderboard helps developers narrow dozens of OpenAI-compatible gateways down to two or three candidates for hands-on testing. However, aggregate uptime percentages and single average latency numbers hide critical production details that only a live protocol probe can expose.
+        </p>
+        <p>
+          First, reported uptime in public snapshots usually reflects whether an HTTP endpoint returned status 200 to a lightweight synthetic ping. As our <a href="/openai-api-latency-test">OpenAI API latency test</a> documentation explains, a gateway can report 99% HTTP uptime while buffering Server-Sent Events chunks, truncating long completions, or throttling output decoding below 15 tokens per second during busy hours.
+        </p>
+        <p>
+          Second, latency values in multi-model tables depend heavily on prompt length and reasoning settings. A four-second completion time is brisk for a deep reasoning model emitting chain-of-thought tokens, yet sluggish for a lightweight flash chat model where Time to First Token (TTFT) should stay under 400 milliseconds. Use our <a href="/ttft-test">online TTFT test</a> to separate initial queue delay from steady token generation speed.
+        </p>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>Three-Step Verification Workflow Before Buying Relay Credits</h2>
+        <ol class="guide-steps">
+          <li><strong>Cross-check pricing tiers and channel groups:</strong> Compare input and output token rates on our <a href="/pricing">API relay pricing page</a>. Notice that ultra-low promotional channels often carry stricter rate limits or lower routing priority than default enterprise groups.</li>
+          <li><strong>Validate protocol and SSE streaming with a test key:</strong> Grab a minimum trial key from the provider and run our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> to confirm <code>/v1/models</code>, JSON choices schema, and unbuffered <code>data: [DONE]</code> streaming frames.</li>
+          <li><strong>Re-test during peak traffic hours:</strong> Run the <a href="/api-relay-test">API relay test</a> twice across different times of day to verify that latency, TTFT, and model-family behavior stay consistent under real load.</li>
+        </ol>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>Relay Channel Tiers vs Direct Official Endpoints</h2>
+        <p>
+          When comparing entries on an AI API relay leaderboard, pay close attention to how upstream capacity is sourced. Direct official provider endpoints offer guaranteed SLA boundaries, predictable prompt caching, and zero intermediary payload rewriting, whereas third-party multi-model gateways trade absolute upstream control for unified billing and cross-region failover.
+        </p>
+        <p>
+          For latency-sensitive coding assistants, voice pipelines, and customer-facing chat widgets, keep at least one verified backup base URL configured in your environment variables. Testing both primary and fallback gateways weekly with our <a href="/openai-api-validator">OpenAI API validator</a> ensures you spot degraded streaming routes or unexpected 429 rate caps before your end users experience errors.
+        </p>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How should I use this AI API relay leaderboard?</summary>
+            <p>Treat this AI API relay leaderboard as an initial discovery shortlist. Once you pick a candidate gateway and model ID, click "Test this chat model" to benchmark live latency, streaming chunks, and response quality with your own test key.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Are the uptime and latency numbers live guarantees?</summary>
+            <p>No. They come from a static third-party snapshot taken on 2026-09-25. Always run a fresh live check before committing production traffic.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Why do prices differ so widely for the same model name?</summary>
+            <p>Relays source capacity from different upstream channels—official enterprise tiers, cached batch pools, or promotional credits—each with distinct stability, concurrency caps, and routing reliability.</p>
+          </details>
+        </div>
+      </section>
+
       <footer class="footer authority-footer">
-        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/zh">质量检测</a>
-          <a href="/pricing">价格对比</a>
-          <a href="/leaderboard-en">English</a>
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/api-relay-test">Relay Test</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <a href="/zh/leaderboard">中文</a>
           <span>© 2026</span>
         </div>
       </footer>

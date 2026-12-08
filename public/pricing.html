@@ -1,18 +1,28 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>中转站价格对比 - API Latency Test</title>
+    <title>AI API Relay Pricing Comparison - Input &amp; Output Token Rates</title>
     <meta
       name="description"
-      content="AI API 中转站价格对比，查看 gpt-5.5、claude-opus-4-7、gpt-5.4 和 claude-opus-4-6 的输入输出价格排行榜。"
+      content="Compare AI API relay and LLM gateway input and output token prices across GPT and Claude models before testing live latency and streaming quality."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/pricing" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
     <script>
       var _hmt = _hmt || [];
       (function() {
@@ -23,80 +33,81 @@
       })();
     </script>
   </head>
-  <body data-locale="zh">
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
         <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/">质量检测</a>
-            <a class="active" href="/pricing">中转站价格对比</a>
-            <a href="/leaderboard">模型实测榜单</a>
-            <a class="header-cta" href="/contact">联系我们</a>
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a class="active" href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a href="/en/pricing">EN</a>
-            <a class="active" href="/pricing">中文</a>
+            <a class="active" href="/pricing">EN</a>
+            <a href="/zh/pricing">中文</a>
           </div>
         </div>
       </header>
 
       <section class="pricing-hero">
         <p class="eyebrow">API relay price radar</p>
-        <h1>中转站价格对比</h1>
-        <p class="lede">默认先看 gpt-5.5，把主流平台的输入输出价格和分组放在一张表里，方便快速筛选。</p>
+        <h1>AI API Relay Pricing Comparison</h1>
+        <p class="lede">Compare sampled public input and output token rates across OpenAI-compatible relay platforms and channel groups, then verify real endpoint quality with our free online API tester.</p>
       </section>
 
-      <section class="pricing-toolbar" aria-label="价格筛选">
+      <section class="pricing-toolbar" aria-label="Pricing filters">
         <div>
-          <div class="toolbar-label">模型</div>
+          <div class="toolbar-label">Model</div>
           <div class="pricing-tabs" data-price-models></div>
         </div>
         <div>
-          <div class="toolbar-label">排序</div>
+          <div class="toolbar-label">Sort</div>
           <div class="pricing-tabs" data-price-sorts></div>
         </div>
       </section>
 
-      <section class="price-summary" aria-label="价格摘要">
+      <section class="price-summary" aria-label="Pricing summary">
         <div class="price-stat">
-          <span>最低输入价</span>
+          <span>Lowest input</span>
           <strong data-lowest-input>-</strong>
           <small>¥ / 1M tokens</small>
         </div>
         <div class="price-stat">
-          <span>最低输出价</span>
+          <span>Lowest output</span>
           <strong data-lowest-output>-</strong>
           <small>¥ / 1M tokens</small>
         </div>
         <div class="price-stat">
-          <span>收录数量</span>
+          <span>Entries</span>
           <strong data-sample-count>-</strong>
-          <small>价格样本</small>
+          <small>price samples</small>
         </div>
         <div class="price-stat">
-          <span>更新时间</span>
+          <span>Updated</span>
           <strong data-updated-at>-</strong>
-          <small>公开页面采样</small>
+          <small>public page sample</small>
         </div>
       </section>
 
       <section class="price-table-panel">
         <div class="price-table-head">
           <div>
-            <h2 data-table-title>价格排行榜</h2>
-            <p>价格单位：¥ / 1M tokens。数据来自公开页面采样，仅用于快速比价。</p>
+            <h2 data-table-title>Price ranking</h2>
+            <p>Pricing unit: CNY (¥) / 1M tokens. Data is sampled from public pages for reference; always test streaming and TTFT before buying credits.</p>
           </div>
-          <a class="btn btn-secondary btn-small" href="/">去检测质量</a>
+          <a class="btn btn-secondary btn-small" href="/">Run API quality test</a>
         </div>
         <div class="price-table-wrap">
           <table class="price-table">
             <thead>
               <tr>
-                <th>服务商</th>
-                <th>分组</th>
-                <th>输入价</th>
-                <th>输出价</th>
+                <th>Provider</th>
+                <th>Group</th>
+                <th>Input</th>
+                <th>Output</th>
               </tr>
             </thead>
             <tbody data-price-rows></tbody>
@@ -107,9 +118,11 @@
       <footer class="footer authority-footer">
         <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/">质量检测</a>
-          <a href="/pricing">中转站价格对比</a>
-          <a href="/contact">联系我们</a>
+          <a href="/">API Tester</a>
+          <a href="/api-relay-test">Relay Test</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <a href="/zh/pricing">中文</a>
           <span>© 2026</span>
         </div>
       </footer>

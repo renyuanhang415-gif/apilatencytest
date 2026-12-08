@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>API Relay Test - Check OpenAI-Compatible Relay Quality</title>
+    <title>API Relay Test &amp; LLM Gateway Checker - Verify Model Routing</title>
     <meta
       name="description"
-      content="Test an OpenAI-compatible API relay for model access, chat completions, streaming, TTFT, latency, output speed, empty output, and model mismatch risks."
+      content="Run a free online API relay test and LLM gateway check. Detect empty HTTP 200 replies, buffered SSE streams, slow TTFT, and model-family mismatch risks."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
@@ -14,6 +14,60 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/api-relay-test" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/api-relay-test" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/api-relay-test" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "API Relay Test & LLM Gateway Quality Checker",
+        "url": "https://apilatencytest.com/api-relay-test",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Audit third-party OpenAI-compatible API relays and LLM gateways for streaming integrity, latency, TTFT, empty 200 replies, and model routing consistency."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an AI API relay or LLM gateway?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An API relay or LLM gateway exposes a single OpenAI-compatible base URL and routes requests to one or more upstream model providers such as OpenAI, Anthropic, Google, or DeepSeek."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can a relay pass HTTP 200 checks yet fail in real apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unreliable relays often return HTTP 200 with empty message strings, break SSE streaming deltas, drop usage token counts, or silently route expensive flagship model IDs to cheaper small models."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can a single API relay test prove a model is 100% genuine?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No single prompt guarantees absolute cryptographic proof, but combining protocol checks, latency/TTFT fingerprints, and multi-question model-family probes quickly flags obvious downgrades and broken routes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What key should I use when testing a third-party relay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Always generate a dedicated low-quota test key so you can verify endpoint quality safely and revoke or rotate the key anytime."
+            }
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -31,127 +85,236 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark"></span><span>AI API Latency Test</span></div>
-        <nav class="nav">
-          <a href="/">Tool</a>
-          <a href="/openai-api-latency-test">API Latency Test</a>
-          <a class="active" href="/api-relay-test">API Relay Test</a>
-          <a href="/ttft-test">TTFT Test</a>
-        </nav>
-      </header>
-      <section class="tool-map" aria-label="Tool types">
-        <a class="tool-map-item" href="/openai-api-latency-test">
-          <strong>API Latency Test</strong>
-          <span>Checks if it feels fast.</span>
-        </a>
-        <a class="tool-map-item is-active" href="/api-relay-test">
-          <strong>API Relay Test</strong>
-          <span>Checks if a relay is usable.</span>
-        </a>
-        <a class="tool-map-item" href="/ttft-test">
-          <strong>TTFT Test</strong>
-          <span>Checks first-token speed.</span>
-        </a>
-      </section>
-      <section class="seo-hero">
-        <div>
-          <p class="seo-kicker">API relay quality test</p>
-          <h1>Find risky API relays before they reach production.</h1>
-          <p class="seo-lede">
-            Test whether an OpenAI-compatible relay can list models, complete chat requests, stream correctly, return
-            usable output, and route to the model family you expected.
-          </p>
-          <div class="seo-actions">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the API relay test</a>
-            <a class="btn btn-secondary btn-large" href="#example-result">View risk example</a>
-          </div>
-          <div class="seo-proof-row" aria-label="Relay risks checked">
-            <span>Empty output</span>
-            <span>Model mismatch</span>
-            <span>Slow streaming</span>
-            <span>Unavailable models</span>
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a class="active" href="/api-relay-test">Relay Test</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/api-relay-test">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
-        <aside class="seo-preview-card is-screenshot" aria-label="Real API relay watch result screenshot">
-          <div class="seo-preview-top">
-            <div class="seo-preview-title">
-              <strong>Real relay watch result</strong>
-              <span>HTTP 200 passed, but speed still needs review</span>
+      </header>
+
+      <section class="tester-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Audit gateways before buying bulk credits</p>
+          <h1>API Relay Test and LLM Gateway Quality Checker</h1>
+          <p class="lede">
+            Run a live API relay test on any third-party OpenAI proxy or multi-model LLM gateway. Check model listing, chat completion schema, SSE streaming chunks, TTFT speed, and model-family routing signals before routing production traffic.
+          </p>
+        </div>
+
+        <section class="test-card" id="test-tool" aria-label="API relay quality test">
+          <form data-test-form>
+            <div class="config-grid">
+              <div class="field">
+                <label for="baseUrl">Relay / Gateway Base URL</label>
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.example.com/v1" />
+              </div>
+              <div class="field">
+                <label for="apiKey">Relay API Key</label>
+                <div class="secret-field">
+                  <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
+                </div>
+                <p class="field-note">Keys are never saved. Use a low-limit test key when auditing third-party relays.</p>
+              </div>
             </div>
-            <span class="seo-status seo-status-watch">Watch</span>
-          </div>
-          <img class="seo-real-shot" src="/assets/seo/watch-result.png" alt="API relay test result showing a 74 percent watch score with HTTP 200 checks but slower latency, TTFT, and output speed." />
-          <div class="seo-shot-caption">A relay can pass protocol checks and still be slow enough to deserve caution.</div>
-        </aside>
+
+            <div class="model-step" data-model-step>
+              <label>Target model</label>
+              <div class="common-models" data-common-models></div>
+              <p class="model-source-note">Click Fetch models to inspect which upstream models the relay exposes, then pick one to audit.</p>
+              <div class="model-filters" hidden data-model-filters>
+                <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
+                <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+              </div>
+              <input class="model-search" hidden data-model-search placeholder="Search models..." />
+              <div class="model-picker" hidden data-model-picker>
+                <span class="hint">Choose a common model above.</span>
+              </div>
+            </div>
+
+            <input id="model" name="model" type="hidden" value="" />
+            <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+            <div class="action-row">
+              <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
+              <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
+              <button class="btn btn-primary btn-large" type="submit" data-run-test>Start test</button>
+              <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
+            </div>
+            <div class="hint" data-model-status>Catch empty 200 responses, buffered streams, and routing mismatches fast.</div>
+          </form>
+        </section>
       </section>
+
+      <section class="results" hidden data-results>
+        <div class="result-summary" data-result-loading>
+          <div class="score-card"><span data-score>-</span><small>quality score</small></div>
+          <div class="verdict">
+            <div class="label">Result</div>
+            <h2 data-verdict-title>Not tested</h2>
+            <p data-verdict-text>Fetch models, choose one, then start the test.</p>
+          </div>
+          <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+        </div>
+
+        <div hidden data-result-details>
+          <div class="result-board">
+            <div class="result-panel model-score-panel">
+              <div class="model-score-head">
+                <div class="label">Model score</div>
+                <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
+              </div>
+              <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+              <p data-model-score-note></p>
+              <div class="score-side-status" data-result-status-summary hidden></div>
+              <p class="result-error score-error" data-result-error hidden></p>
+              <div class="score-factors" data-model-score-factors></div>
+            </div>
+            <div class="result-main">
+              <div class="check-list" data-checks></div>
+              <div class="metric-strip">
+                <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
+                <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
+                <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
+                <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
+              </div>
+            </div>
+          </div>
+          <details class="result-panel debug-panel" hidden data-debug-panel>
+            <summary>Internal debug</summary>
+            <pre class="code" data-debug-output>{}</pre>
+          </details>
+        </div>
+      </section>
+
       <section class="page-band" id="example-result">
         <div class="seo-section-grid">
           <div>
-            <h2>Catch the problems HTTP checks miss</h2>
+            <h2>Why Run an API Relay Test Before Topping Up Credits</h2>
             <p>
-              A relay can return HTTP 200 while producing empty output, broken stream chunks, or answers from a
-              different model family. The result view makes those failures visible.
+              Third-party LLM gateways and OpenAI relays let teams call GPT, Claude, Gemini, and DeepSeek models through a single endpoint, often without regional billing hurdles. However, relay quality varies dramatically across providers and upstream channel groups.
+            </p>
+            <p>
+              Running an independent API relay test exposes hidden failures that simple uptime badges miss: HTTP 200 responses carrying blank message strings, broken SSE chunk framing, severe peak-hour queueing, and silent fallback routing where a flagship model ID actually answers like a smaller model.
             </p>
           </div>
           <div class="seo-screenshot-card" aria-label="Real API relay watch result screenshot">
             <div class="seo-window-bar"><span></span><span></span><span></span></div>
-            <img class="seo-real-shot" src="/assets/seo/watch-result.png" alt="API relay test result showing a 74 percent watch score with HTTP 200 checks but slower latency, TTFT, and output speed." loading="lazy" />
-            <div class="seo-shot-caption">HTTP 200 passed, but the score still warns about slower latency, TTFT, and output speed.</div>
+            <img class="seo-real-shot" src="/assets/seo/watch-result.png" alt="API relay test report showing a 74 percent watch score where HTTP 200 passed but TTFT and streaming throughput lagged." loading="lazy" />
+            <div class="seo-shot-caption">Watch report: protocol passed HTTP 200, while slow latency and throughput triggered a caution rating.</div>
           </div>
         </div>
       </section>
+
       <section class="page-band">
-        <h2>What Relay Quality Means</h2>
+        <h2>Common LLM Gateway Risk Signals Caught by This Test</h2>
         <p>
-          A good relay should expose OpenAI-style endpoints, route requests to the expected model family, support
-          streaming chunks, avoid empty output, and keep TTFT and output speed within a usable range.
+          Every API relay test evaluates five failure dimensions that commonly break production chat apps and coding agents:
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Risk Signal</th>
+                <th>What Happens Under the Hood</th>
+                <th>How This Relay Test Catches It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ghost Model Catalog</td>
+                <td><code>/v1/models</code> lists dozens of models that immediately 500 or 403 on call</td>
+                <td>Pairs live catalog fetch with real completion execution</td>
+              </tr>
+              <tr>
+                <td>Empty HTTP 200 Replies</td>
+                <td>Upstream timeout caught by proxy and returned as blank <code>content: ""</code></td>
+                <td>Verifies non-empty message body and valid <code>finish_reason</code></td>
+              </tr>
+              <tr>
+                <td>Buffered Fake Streaming</td>
+                <td>Gateway waits for full upstream text and dumps one giant SSE chunk</td>
+                <td>Compares <a href="/ttft-test">TTFT</a> against total streaming completion time</td>
+              </tr>
+              <tr>
+                <td>Model-Family Mismatch</td>
+                <td>Proxy maps an expensive model alias to a cheaper fallback model</td>
+                <td>Runs control prompts checking expected family behavior and structure</td>
+              </tr>
+              <tr>
+                <td>Throttled Output Speed</td>
+                <td>Over-subscribed shared keys cap decoding below 12 tokens/sec</td>
+                <td>Measures real tokens/sec throughput across streamed deltas</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-band">
+        <h2>How to Evaluate Gateways Alongside Pricing and Leaderboards</h2>
+        <p>
+          Low per-million-token prices mean little if 15% of streaming calls stall or drop chunks. Shortlist candidates using our <a href="/pricing">API relay pricing table</a> and <a href="/leaderboard">public relay leaderboard snapshot</a>, grab a minimum test key, and run this API relay test twice—once during quiet hours and once during US/Asia peak overlap—before committing production workloads.
         </p>
       </section>
-      <section class="page-band">
-        <h2>Relay Problems This Test Looks For</h2>
-        <p>
-          The test can surface relays that list unavailable models, return HTTP 200 with no useful answer, stream too
-          slowly, fail /v1/models, or route a claimed Gemini, Claude, GPT, or DeepSeek model to another family.
-        </p>
-      </section>
-      <section class="page-band">
-        <h2>Who Should Use It</h2>
-        <p>
-          Use it before buying relay credits, switching a production app to a new gateway, comparing proxy providers,
-          or sharing an OpenAI-compatible endpoint with a team.
-        </p>
-      </section>
+
       <section class="page-band">
         <h2>FAQ</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Is an API relay the same as an official model provider?</summary>
-            <p>No. A relay usually forwards requests to one or more upstream model providers through an OpenAI-compatible interface.</p>
+          <details class="faq-item" open>
+            <summary>What is an AI API relay or LLM gateway?</summary>
+            <p>It is an intermediary proxy or router that accepts standard OpenAI SDK requests and forwards them to one or more upstream model providers under unified billing or load balancing.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why can a relay pass HTTP checks but fail quality checks?</summary>
-            <p>HTTP status only shows that the server responded. It does not prove streaming, output speed, model routing, or response content quality.</p>
+          <details class="faq-item" open>
+            <summary>Why can a relay pass HTTP 200 checks yet fail in real apps?</summary>
+            <p>HTTP 200 only means the proxy web server responded. Broken SSE framing, empty message payloads, or 8-second queueing still break interactive chat and agent tools.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can this test prove a model is fake?</summary>
-            <p>No single prompt can prove that absolutely, but mismatched model-family answers are useful risk signals for further checking.</p>
+          <details class="faq-item" open>
+            <summary>Can a single API relay test prove a model is 100% genuine?</summary>
+            <p>No single test guarantees absolute proof, so treat model-family mismatch warnings as high-value risk signals and verify critical workloads with your own domain-specific evals.</p>
           </details>
-          <details class="faq-item">
-            <summary>Should I test both streaming and non-streaming requests?</summary>
-            <p>Yes. Some relays handle normal chat completions but break or delay streaming responses.</p>
+          <details class="faq-item" open>
+            <summary>Should I test both streaming and non-streaming modes?</summary>
+            <p>Yes. Many relays pass non-streaming JSON completions while corrupting or buffering <code>stream: true</code> responses, which is why our API relay test checks both automatically.</p>
           </details>
         </div>
       </section>
-      <section class="seo-final-cta">
-        <div>
-          <h2>Do not buy relay credits blind.</h2>
-          <p>Run a quick relay check before switching a real app or sharing an endpoint with your team.</p>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/openai-api-latency-test">Latency Test</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
-        <a class="btn btn-primary btn-large" href="/#test-tool">Test a relay now</a>
-      </section>
+      </footer>
     </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

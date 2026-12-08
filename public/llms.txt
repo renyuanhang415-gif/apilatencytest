@@ -1,0 +1,24 @@
+# API Latency Test (apilatencytest.com)
+
+> Free browser-based OpenAI API tester, OpenAI-compatible endpoint checker, TTFT benchmark, and LLM gateway validator. No account required; API keys are never stored.
+
+## Live Online Tools
+
+- [OpenAI API Tester & Compatibility Checker](https://apilatencytest.com/): Test `/v1/models`, `POST /v1/chat/completions`, SSE streaming (`stream: true`), time to first token (TTFT), tokens/sec throughput, and model-family routing in one live run.
+- [OpenAI Compatible API Checker](https://apilatencytest.com/openai-compatible-api-checker): Verify whether OpenRouter, vLLM, LiteLLM, Ollama, DeepSeek, Groq, Together, or custom API gateways follow OpenAI request/response schemas and SSE chunk formatting.
+- [OpenAI API Latency Test](https://apilatencytest.com/openai-api-latency-test): Measure end-to-end chat completion latency alongside streaming TTFT and token generation speed.
+- [OpenAI API Validator](https://apilatencytest.com/openai-api-validator): Validate an OpenAI API key, custom base URL, model availability, and HTTP error codes (`401`, `403`, `404`, `429`, `502`).
+- [TTFT Test Online](https://apilatencytest.com/ttft-test): Benchmark Time to First Token (TTFT) and separate first-chunk delay from output throughput.
+- [API Relay Test](https://apilatencytest.com/api-relay-test): Detect risky third-party relays, empty HTTP 200 replies, buffered streams, and silent model downgrades.
+- [LLM Relay Leaderboard Snapshot](https://apilatencytest.com/leaderboard): Filter public relay uptime, latency, and token price snapshots by model.
+- [API Relay Pricing Comparison](https://apilatencytest.com/pricing): Compare public input and output token prices across gateways.
+
+## Technical Troubleshooting Guides
+
+- [OpenAI Base URL Reference List & Live Tester](https://apilatencytest.com/guides/openai-api-base-url): Copy-paste `/v1` base URLs for Official OpenAI, Azure OpenAI, OpenRouter, Together, Groq, DeepSeek, Ollama, vLLM, and LiteLLM, with an embedded live endpoint tester.
+- [How to Test an OpenAI-Compatible API](https://apilatencytest.com/guides/test-openai-compatible-api): Step-by-step checklist for validating `/v1/models`, chat JSON schema, SSE streaming, and model routing.
+- [OpenAI Streaming Not Working: Debugging Guide](https://apilatencytest.com/guides/openai-streaming-not-working): Diagnose `stream: true` failures, Nginx/CDN proxy buffering, malformed `data:` chunks, and high TTFT.
+
+## Chinese Edition
+
+- [AI API 中转站质量与延迟检测（中文版）](https://apilatencytest.com/zh)

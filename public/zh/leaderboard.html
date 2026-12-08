@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI API 中转服务商公开榜单参考 - 在线率、延迟与价格对比</title>
+    <meta name="description" content="按模型与平台域名筛选查看 AI API 中转服务商与大模型网关公开榜单参考快照，横向对比 GPT、Claude、Gemini、DeepSeek 等主流模型的在线率、响应延迟与百万 Token 输入单价，并支持一键跳转实时流式 TTFT 与兼容性接口测速。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/leaderboard" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/leaderboard" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/leaderboard" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI API 中转服务商公开榜单参考",
+        "url": "https://apilatencytest.com/zh/leaderboard",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "description": "按模型和名称检索 AI API 中转服务商在线率、响应延迟与输入单价的公开参考快照。"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "这份 AI API 中转站榜单数据如何用来选型？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "建议先用榜单和比价表筛出 2 到 3 家价格与在线率合适的候选平台，再去申请最低额度的测试 Key，通过本站的实时质量检测工具复测流式 TTFT、吐字速度和模型一致性后再决定是否主力接入。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么榜单上在线率 100% 的平台实际调用仍可能卡顿？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "公开快照中的在线率通常只反映普通状态探针是否返回 HTTP 200，不能反映流式输出是否被缓冲、晚高峰是否限速或特定分组是否存在模型降级，因此必须配合实时流式测试一起核验。"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/zh">质量检测</a>
+            <a href="/zh/pricing">中转站比价</a>
+            <a class="active" href="/zh/leaderboard">模型实测榜单</a>
+            <a class="header-cta" href="/zh/contact">联系我们</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/leaderboard">EN</a>
+            <a class="active" href="/zh/leaderboard">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="pricing-hero">
+        <p class="eyebrow">大模型网关公开采样快照 · 支持按平台与域名检索</p>
+        <h1>AI API 中转服务商榜单与延迟参考</h1>
+        <p class="lede">按模型查看第三方公开采样快照中的在线率、平均响应耗时与百万 Token 输入价格，作为初步筛选清单，并支持一键带参跳转实时接口检测。</p>
+      </section>
+
+      <section class="leaderboard-source" aria-label="数据说明">
+        <div>
+          <strong>第三方公开数据快照，仅供参考</strong>
+          <p>页面采样日期：<time datetime="2026-09-25">2026-09-25</time>。以下数据汇总自公开页面快照，不代表本站实时监测或商业背书。各中转站上游渠道与负载每天都在变化，正式充值或写入生产配置前，请务必用自己的测试 Key 到 <a href="/zh">在线质量检测页</a> 实测验证。</p>
+        </div>
+      </section>
+
+      <section class="pricing-toolbar leaderboard-toolbar" aria-label="模型与平台筛选">
+        <div>
+          <div class="toolbar-label">选择模型</div>
+          <div class="pricing-tabs" data-leaderboard-models></div>
+        </div>
+        <div style="min-width: 240px;">
+          <label class="toolbar-label" for="leaderboardSearchZh">搜索服务商或域名</label>
+          <input id="leaderboardSearchZh" type="search" data-leaderboard-search placeholder="输入平台名或域名筛选..." />
+        </div>
+      </section>
+
+      <section class="price-summary" aria-label="当前模型说明">
+        <div class="price-stat">
+          <span>榜单模型</span>
+          <strong class="leaderboard-model-name" data-model-name>-</strong>
+          <small data-model-id>-</small>
+        </div>
+        <div class="price-stat">
+          <span>匹配条目</span>
+          <strong data-result-count>-</strong>
+          <small>当前筛选结果数</small>
+        </div>
+        <div class="price-stat">
+          <span>采样日期</span>
+          <strong>2026-09-25</strong>
+          <small>静态参考样本</small>
+        </div>
+        <div class="price-stat">
+          <span>检测支持</span>
+          <strong data-test-support>-</strong>
+          <small data-test-support-note>-</small>
+        </div>
+      </section>
+
+      <section class="leaderboard-note" data-model-note hidden></section>
+
+      <section class="price-table-panel">
+        <div class="price-table-head">
+          <div>
+            <h2 data-table-title>榜单快照</h2>
+            <p>排名顺序按公开采样快照展示；价格列仅展示输入单价，单位为人民币 / 百万 tokens。</p>
+          </div>
+          <a class="btn btn-primary btn-small" data-test-link href="/zh?model=gpt-6-astra#test-tool">检测这个聊天模型</a>
+          <span class="hint" data-no-test hidden>图片与视频生成模型暂不适用文本聊天兼容接口检测。</span>
+        </div>
+        <div class="price-table-wrap">
+          <table class="price-table leaderboard-table">
+            <thead>
+              <tr>
+                <th>名次</th>
+                <th>服务商</th>
+                <th>在线率</th>
+                <th>延迟</th>
+                <th>输入价格</th>
+              </tr>
+            </thead>
+            <tbody data-leaderboard-rows></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>如何结合榜单与实时测速挑选稳定中转站</h2>
+        <p>很多开发者在挑选 OpenAI、Claude、Gemini 或 DeepSeek 兼容接口时，容易只盯着每百万 Token 的最低折扣价或面板上展示的 100% 在线率。但在实际工程接入中，单纯的 HTTP 存活探针无法测出流式输出分片（SSE）是否顺畅：有些网关为了省连接开销会把整段回答攒完才一次性返回，放在网页聊天框或 Cursor 编辑器里就会表现为长时间假死。</p>
+        <p>此外，同一家服务商往往同时提供“默认官渠”、“特惠逆向”或“专属高并发”等多个不同分组，不同分组背后的上游号池、限流阈值、上下文截断策略和首字响应延迟（TTFT）差距极大。如果某条特价线路虽然便宜，但每秒吐字速度长期低于 15 Tokens/sec，或者在高峰期频繁出现空回复与模型降级，反而会拖垮整个 Agent 工作流的用户体验。</p>
+        <p>比较稳妥的做法分三步走：第一步先结合本页榜单与 <a href="/zh/pricing">AI API 中转站比价页</a> 圈定两三家输入输出价格透明的候选平台；第二步注册领取或充值最低测试额度，在 <a href="/zh">AI API 质量与延迟检测工具</a> 中依次跑通模型列表读取、非流式 JSON 校验、流式 TTFT 计时与模型家族对照题；第三步在工作日白天与晚间高峰各复测一次，确认首字延迟和吞吐稳定后再切入正式业务。</p>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>常见问题 FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>榜单里的在线率和延迟是实时自动刷新的吗？</summary>
+            <p>不是。本页展示的是固定时间点的第三方公开采样快照，仅用于帮你快速建立候选名单。具体当下哪条线路最快，请直接点击表格右上角的「检测这个聊天模型」做实时测试。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>为什么同一个模型在不同平台的价格能差出十倍？</summary>
+            <p>不同平台与分组背后的上游来源不同，有的对接官方企业直连通道，有的来自批量折扣额度或混合转发池，稳定性、并发上限以及是否支持完整上下文缓存均有差异，选型时不要只看最低单价。</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">质量检测</a>
+          <a href="/zh/pricing">中转站比价</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/leaderboard">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/leaderboard.js"></script>
+  </body>
+</html>

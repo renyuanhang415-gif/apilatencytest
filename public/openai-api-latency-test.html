@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenAI API Latency Test - Check TTFT, Streaming, and Output Speed</title>
+    <title>OpenAI API Latency Test - Free Online TTFT &amp; Speed Benchmark</title>
     <meta
       name="description"
-      content="Test OpenAI-compatible API endpoints for latency, TTFT, streaming behavior, output speed, model access, empty output, and model mismatch before integration."
+      content="Run a free online OpenAI API latency test to benchmark round-trip response delay, TTFT, SSE streaming time, and tokens/sec output speed before production."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
@@ -14,6 +14,60 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/openai-api-latency-test" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/openai-api-latency-test" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/openai-api-latency-test" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OpenAI API Latency Test & Streaming Speed Benchmark",
+        "url": "https://apilatencytest.com/openai-api-latency-test",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free online OpenAI API latency test measuring non-streaming completion delay, streaming TTFT, total stream duration, and tokens per second."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is my OpenAI API slow even when HTTP 200 returns?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "High latency on an OpenAI or OpenAI-compatible API usually comes from upstream queue congestion, large prompt prefill, reasoning tokens generated before visible output, or a reverse proxy buffering SSE chunks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between total API latency and TTFT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TTFT (Time to First Token) measures how long users wait until the first streamed token arrives, whereas total latency measures the full duration until the entire completion finishes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What latency and tokens-per-second numbers are healthy for production chat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For interactive chat UIs using non-reasoning models, aim for TTFT under 500 ms and output throughput above 40 tokens/sec. Voice agents typically require TTFT below 300 ms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this OpenAI API latency test work on custom gateways?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enter any OpenAI-compatible base URL such as OpenRouter, Together, Groq, DeepSeek, LiteLLM, or vLLM to benchmark real latency and streaming speed."
+            }
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -31,134 +85,243 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark"></span><span>AI API Latency Test</span></div>
-        <nav class="nav">
-          <a href="/">Tool</a>
-          <a href="/openai-api-validator">OpenAI API Validator</a>
-          <a href="/openai-compatible-api-checker">Compatible API Checker</a>
-          <a class="active" href="/openai-api-latency-test">API Latency Test</a>
-        </nav>
-      </header>
-      <section class="tool-map" aria-label="Tool types">
-        <a class="tool-map-item is-active" href="/openai-api-latency-test">
-          <strong>API Latency Test</strong>
-          <span>Checks if it feels fast.</span>
-        </a>
-        <a class="tool-map-item" href="/openai-api-validator">
-          <strong>API Validator</strong>
-          <span>Checks if it works.</span>
-        </a>
-        <a class="tool-map-item" href="/openai-compatible-api-checker">
-          <strong>Compatible Checker</strong>
-          <span>Checks if it looks like OpenAI.</span>
-        </a>
-      </section>
-      <section class="seo-hero">
-        <div>
-          <p class="seo-kicker">OpenAI-compatible API latency test</p>
-          <h1>HTTP 200 is not enough.</h1>
-          <p class="seo-lede">
-            Before integrating an OpenAI-compatible API endpoint, test latency, TTFT, streaming behavior, output speed,
-            model access, empty output, and model mismatch signals in one run.
-          </p>
-          <div class="seo-actions">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the API latency test</a>
-            <a class="btn btn-secondary btn-large" href="#example-result">View example result</a>
-          </div>
-          <div class="seo-proof-row" aria-label="Checks included">
-            <span>/v1/models</span>
-            <span>Streaming</span>
-            <span>TTFT</span>
-            <span>Tokens/sec</span>
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a class="active" href="/openai-api-latency-test">Latency Test</a>
+            <a href="/ttft-test">TTFT Test</a>
+            <a href="/pricing">Pricing</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/openai-api-latency-test">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
-        <aside class="seo-preview-card is-screenshot" aria-label="Real API latency result screenshot">
-          <div class="seo-preview-top">
-            <div class="seo-preview-title">
-              <strong>Real endpoint result</strong>
-              <span>100% score with fast TTFT and strong output speed</span>
+      </header>
+
+      <section class="tester-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">HTTP 200 is not enough · Live speed benchmark</p>
+          <h1>OpenAI API Latency Test and Streaming Speed Benchmark</h1>
+          <p class="lede">
+            Run a live OpenAI API latency test to measure non-streaming round-trip delay, Time to First Token (TTFT), full SSE streaming time, and tokens-per-second throughput on official OpenAI or any compatible LLM gateway.
+          </p>
+        </div>
+
+        <section class="test-card" id="test-tool" aria-label="OpenAI API latency test">
+          <form data-test-form>
+            <div class="config-grid">
+              <div class="field">
+                <label for="baseUrl">API Base URL</label>
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="field">
+                <label for="apiKey">API Key</label>
+                <div class="secret-field">
+                  <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
+                </div>
+                <p class="field-note">Your API key is never stored or logged. It runs only this live benchmark request.</p>
+              </div>
             </div>
-            <span class="seo-status">Excellent</span>
-          </div>
-          <img class="seo-real-shot" src="/assets/seo/excellent-result.png" alt="API latency test result showing a 100 percent excellent score, pass checks, 189 ms TTFT, and 123.4 tokens per second." />
-          <div class="seo-shot-caption">Models, chat, streaming, speed, and QA checks in one report.</div>
-        </aside>
+
+            <div class="model-step" data-model-step>
+              <label>Target model</label>
+              <div class="common-models" data-common-models></div>
+              <p class="model-source-note">Click Fetch models to measure <code>/v1/models</code> discovery speed and pick an exact model ID.</p>
+              <div class="model-filters" hidden data-model-filters>
+                <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
+                <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+              </div>
+              <input class="model-search" hidden data-model-search placeholder="Search models..." />
+              <div class="model-picker" hidden data-model-picker>
+                <span class="hint">Choose a common model above.</span>
+              </div>
+            </div>
+
+            <input id="model" name="model" type="hidden" value="" />
+            <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+            <div class="action-row">
+              <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
+              <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
+              <button class="btn btn-primary btn-large" type="submit" data-run-test>Start test</button>
+              <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
+            </div>
+            <div class="hint" data-model-status>Instant latency, TTFT, and tokens/sec measurement with zero signup.</div>
+          </form>
+        </section>
       </section>
+
+      <section class="results" hidden data-results>
+        <div class="result-summary" data-result-loading>
+          <div class="score-card"><span data-score>-</span><small>quality score</small></div>
+          <div class="verdict">
+            <div class="label">Result</div>
+            <h2 data-verdict-title>Not tested</h2>
+            <p data-verdict-text>Fetch models, choose one, then start the test.</p>
+          </div>
+          <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+        </div>
+
+        <div hidden data-result-details>
+          <div class="result-board">
+            <div class="result-panel model-score-panel">
+              <div class="model-score-head">
+                <div class="label">Model score</div>
+                <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
+              </div>
+              <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+              <p data-model-score-note></p>
+              <div class="score-side-status" data-result-status-summary hidden></div>
+              <p class="result-error score-error" data-result-error hidden></p>
+              <div class="score-factors" data-model-score-factors></div>
+            </div>
+            <div class="result-main">
+              <div class="check-list" data-checks></div>
+              <div class="metric-strip">
+                <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
+                <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
+                <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
+                <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
+              </div>
+            </div>
+          </div>
+          <details class="result-panel debug-panel" hidden data-debug-panel>
+            <summary>Internal debug</summary>
+            <pre class="code" data-debug-output>{}</pre>
+          </details>
+        </div>
+      </section>
+
       <section class="page-band" id="example-result">
         <div class="seo-section-grid">
           <div>
-            <h2>See the kind of result you get</h2>
+            <h2>What This OpenAI API Latency Test Measures</h2>
             <p>
-              The report explains why an endpoint scored well or poorly, so you can share a screenshot with a clear
-              reason instead of just saying an API feels slow.
+              An accurate OpenAI API latency test separates network and queue startup delay from token generation throughput. A plain HTTP ping only measures TCP handshake time to a CDN edge, telling you nothing about how long an LLM cluster queues your prompt before generating tokens.
+            </p>
+            <p>
+              In a single automated sequence, this benchmark records model-list round-trip time, synchronous chat completion latency, streaming Time to First Token (TTFT), total streaming duration, and sustained tokens per second alongside response quality checks.
             </p>
           </div>
           <div class="seo-screenshot-card" aria-label="Real API latency report screenshot">
             <div class="seo-window-bar"><span></span><span></span><span></span></div>
-            <img class="seo-real-shot" src="/assets/seo/excellent-result.png" alt="API latency test result showing a 100 percent excellent score, pass checks, 189 ms TTFT, and 123.4 tokens per second." loading="lazy" />
-            <div class="seo-shot-caption">A real run with 100% score, fast TTFT, short streaming time, and strong output speed.</div>
+            <img class="seo-real-shot" src="/assets/seo/excellent-result.png" alt="OpenAI API latency test report showing 189 ms TTFT, 123.4 tokens per second throughput, and 100 percent quality score." loading="lazy" />
+            <div class="seo-shot-caption">Sample run showing 189 ms first-token latency and 123.4 tokens/sec streaming throughput.</div>
           </div>
         </div>
       </section>
+
       <section class="page-band">
-        <h2>What This Test Checks</h2>
+        <h2>Production LLM Latency and Throughput Benchmarks</h2>
         <p>
-          The test checks /v1/models, chat completions, streaming support, TTFT, total latency, tokens per second,
-          empty output, model access, and model mismatch signals.
+          Acceptable speed depends on whether you are building a real-time voice assistant, an interactive chat UI, or an asynchronous background job. Use the reference table below when evaluating your OpenAI API latency test numbers:
         </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Workload Type</th>
+                <th>Target Streaming TTFT</th>
+                <th>Target Output Speed</th>
+                <th>User Experience Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Real-time Voice &amp; Live Coding Autocomplete</td>
+                <td><code>&lt; 300 ms</code></td>
+                <td><code>&gt; 70 tokens/sec</code></td>
+                <td>Feels instantaneous; delays above 600 ms cause awkward pauses</td>
+              </tr>
+              <tr>
+                <td>Interactive Web &amp; Mobile Chat Apps</td>
+                <td><code>300 – 700 ms</code></td>
+                <td><code>35 – 70 tokens/sec</code></td>
+                <td>Faster than human reading speed once streaming starts</td>
+              </tr>
+              <tr>
+                <td>Multi-step Agent &amp; Tool-Calling Loops</td>
+                <td><code>400 – 1,000 ms</code></td>
+                <td><code>&gt; 50 tokens/sec</code></td>
+                <td>Total step latency compounds across 5–10 sequential calls</td>
+              </tr>
+              <tr>
+                <td>Deep Reasoning Models &amp; Batch Extraction</td>
+                <td><code>1,500 – 8,000+ ms</code></td>
+                <td><code>20 – 60 tokens/sec</code></td>
+                <td>Needs UI progress indicators while hidden reasoning runs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
+
       <section class="page-band">
-        <h2>Why OpenAI API Latency Matters</h2>
+        <h2>Why Is My OpenAI API Slow? Four Common Bottlenecks</h2>
         <p>
-          A relay, gateway, or proxy can accept the request and still feel slow in a real chat app. Slow first tokens,
-          weak output speed, or unstable streaming can make a technically valid endpoint unusable for production.
+          When developers notice an OpenAI API slow response in production, comparing TTFT against tokens per second immediately isolates the root cause:
         </p>
+        <ol class="guide-steps">
+          <li><strong>High TTFT + normal tokens/sec:</strong> Upstream GPU prefill queueing, cold model loading, or long system prompts without prompt caching.</li>
+          <li><strong>TTFT equals total latency:</strong> A reverse proxy (such as Nginx without <code>proxy_buffering off</code> or a misconfigured Cloudflare Worker) is buffering the entire SSE stream until completion. See our <a href="/guides/openai-streaming-not-working">streaming debugging guide</a>.</li>
+          <li><strong>Fast TTFT + low tokens/sec:</strong> Saturated GPU memory bandwidth on overloaded third-party relays. Compare providers on the <a href="/leaderboard">relay leaderboard snapshot</a>.</li>
+          <li><strong>Fast HTTP 200 + empty or wrong output:</strong> Broken gateway routing. Cross-check with our <a href="/api-relay-test">API relay test</a> and <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a>.</li>
+        </ol>
       </section>
-      <section class="page-band">
-        <h2>TTFT vs Total Latency</h2>
-        <p>
-          TTFT is the time to first token, which affects how quickly the user sees the answer begin. Total latency is
-          the full time to complete the response. For streaming LLM apps, both numbers matter.
-        </p>
-      </section>
-      <section class="page-band">
-        <h2>Common Problems This Can Catch</h2>
-        <p>
-          Some endpoints return HTTP 200 but produce empty output, stream very slowly, list a model that cannot be used,
-          or route a request to a different model family than the one selected.
-        </p>
-      </section>
+
       <section class="page-band">
         <h2>FAQ</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Is this only for the official OpenAI API?</summary>
-            <p>No. It is designed for OpenAI-compatible APIs, including relays, proxies, gateways, and provider endpoints that expose OpenAI-style paths.</p>
+          <details class="faq-item" open>
+            <summary>Why is my OpenAI API slow even when HTTP 200 returns?</summary>
+            <p>HTTP 200 only confirms the gateway accepted your connection. Upstream batching queues, uncached multi-thousand-token prompts, reasoning warm-up, or proxy buffering can still add several seconds of delay.</p>
           </details>
-          <details class="faq-item">
-            <summary>What is a good TTFT?</summary>
-            <p>Lower is better. The right threshold depends on model size and use case, but a fast first token is important for interactive chat apps.</p>
+          <details class="faq-item" open>
+            <summary>What is the difference between total API latency and TTFT?</summary>
+            <p>TTFT measures the wait until the first streamed token appears on screen. Total latency measures the full clock time until the final token finishes. For streaming apps, TTFT drives perceived responsiveness. Run a focused check on our <a href="/ttft-test">TTFT test page</a>.</p>
           </details>
-          <details class="faq-item">
-            <summary>Why test streaming separately?</summary>
-            <p>Some APIs can complete a normal chat request but fail, delay, or format streaming chunks incorrectly.</p>
+          <details class="faq-item" open>
+            <summary>Should I run an OpenAI API latency test more than once?</summary>
+            <p>Yes. Cloud gateways route across multiple upstream pools whose load shifts throughout the day. Testing 2–3 times during your users' peak hours gives a far more reliable latency baseline.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can a fast endpoint still be risky?</summary>
-            <p>Yes. Fast empty output, model mismatch, or broken response shape is still a bad result, so the test looks beyond speed alone.</p>
+          <details class="faq-item" open>
+            <summary>Can a fast endpoint still be unsafe for production?</summary>
+            <p>Yes. A misconfigured relay can return an instant empty message or route requests to a tiny quantized model, which is why our OpenAI API latency test verifies protocol and answer quality alongside speed.</p>
           </details>
         </div>
       </section>
-      <section class="seo-final-cta">
-        <div>
-          <h2>Test your endpoint before you trust it.</h2>
-          <p>Run a quick check for latency, streaming, output speed, model access, and response quality.</p>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/ttft-test">TTFT Test</a>
+          <a href="/api-relay-test">Relay Test</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
-        <a class="btn btn-primary btn-large" href="/#test-tool">Start testing</a>
-      </section>
+      </footer>
     </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

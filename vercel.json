@@ -5,14 +5,24 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/",
-      "destination": "/en",
-      "permanent": false
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
     },
     {
-      "source": "/index.html",
-      "destination": "/en",
-      "permanent": false
+      "source": "/en/pricing",
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/leaderboard-en",
+      "destination": "/leaderboard",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/contact",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -33,44 +43,8 @@
       "destination": "https://apilatencytest.onrender.com/v1/chat/completions"
     },
     {
-      "source": "/pricing",
-      "destination": "/pricing.html"
-    },
-    {
-      "source": "/zh/pricing",
-      "destination": "/pricing.html"
-    },
-    {
-      "source": "/en/pricing",
-      "destination": "/pricing-en.html"
-    },
-    {
-      "source": "/leaderboard",
-      "destination": "/leaderboard.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/zh/contact",
-      "destination": "/contact.html"
-    },
-    {
-      "source": "/en/contact",
-      "destination": "/contact-en.html"
-    },
-    {
-      "source": "/openai-api-latency-test",
-      "destination": "/openai-api-latency-test.html"
-    },
-    {
-      "source": "/api-relay-test",
-      "destination": "/api-relay-test.html"
-    },
-    {
-      "source": "/ttft-test",
-      "destination": "/ttft-test.html"
+      "source": "/zh",
+      "destination": "/zh/index.html"
     }
   ],
   "functions": {

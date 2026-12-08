@@ -4,6 +4,7 @@ import { createReadStream } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildModelsResult, buildQuickTestResult, buildSupplementTestResult, buildTestResult } from "./lib/api-core.js";
+import { buildLoadTestResult } from "./lib/load-test.js";
 import contactHandler from "./api/contact.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -11,18 +12,22 @@ const __dirname = path.dirname(__filename);
 const publicDir = path.join(__dirname, "public");
 const port = Number(process.env.PORT || 3000);
 
+const legacyRedirects = {
+  "/en": "/",
+  "/en/pricing": "/pricing",
+  "/leaderboard-en": "/leaderboard",
+  "/en/contact": "/contact",
+};
+
 const pages = {
   "/": "index.html",
-  "/zh": "zh.html",
-  "/en": "en.html",
+  "/zh": "zh/index.html",
   "/pricing": "pricing.html",
-  "/zh/pricing": "pricing.html",
-  "/en/pricing": "pricing-en.html",
+  "/zh/pricing": "zh/pricing.html",
   "/leaderboard": "leaderboard.html",
-  "/leaderboard-en": "leaderboard-en.html",
+  "/zh/leaderboard": "zh/leaderboard.html",
   "/contact": "contact.html",
-  "/zh/contact": "contact.html",
-  "/en/contact": "contact-en.html",
+  "/zh/contact": "zh/contact.html",
   "/guides/test-openai-compatible-api": "guides/test-openai-compatible-api.html",
   "/guides/openai-api-base-url": "guides/openai-api-base-url.html",
   "/guides/openai-streaming-not-working": "guides/openai-streaming-not-working.html",
@@ -31,6 +36,7 @@ const pages = {
   "/openai-api-latency-test": "openai-api-latency-test.html",
   "/api-relay-test": "api-relay-test.html",
   "/ttft-test": "ttft-test.html",
+  "/load-test": "load-test.html",
 };
 
 const contentTypes = {
@@ -159,6 +165,25 @@ async function handleApiModels(req, res) {
   }
 }
 
+async function handleApiLoadTest(req, res) {
+  let body = "";
+  for await (const chunk of req) body += chunk;
+
+  let payload;
+  try {
+    payload = JSON.parse(body || "{}");
+  } catch {
+    return sendJson(res, 400, { error: "Invalid JSON body." });
+  }
+
+  try {
+    const result = await buildLoadTestResult(payload, req.headers.host);
+    return sendJson(res, 200, result);
+  } catch (error) {
+    return sendJson(res, 400, { error: error.message || "Load test failed." });
+  }
+}
+
 async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
@@ -168,6 +193,10 @@ async function handleRequest(req, res) {
 
   if (req.method === "POST" && url.pathname === "/api/models") {
     return handleApiModels(req, res);
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/load-test") {
+    return handleApiLoadTest(req, res);
   }
 
   if (req.method === "POST" && url.pathname === "/api/contact") {
@@ -253,6 +282,13 @@ async function handleRequest(req, res) {
   }
 
   const pathname = safePath(url.pathname);
+  if (legacyRedirects[pathname]) {
+    const dst = legacyRedirects[pathname] + (url.search || "");
+    res.writeHead(301, { Location: dst });
+    res.end();
+    return;
+  }
+
   const mapped = pages[pathname];
 
   if (mapped) {
@@ -264,6 +300,11 @@ async function handleRequest(req, res) {
     return serveStatic(req, res, candidate);
   }
 
+  const notFoundPage = path.join(publicDir, "404.html");
+  if (await fileExists(notFoundPage)) {
+    const html404 = await readFile(notFoundPage, "utf8");
+    return sendText(res, 404, html404, "text/html; charset=utf-8");
+  }
   return sendText(res, 404, "Not found");
 }
 

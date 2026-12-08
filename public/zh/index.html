@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI API 中转站质量与延迟检测 - 在线测 TTFT、流式输出与兼容性</title>
+    <meta
+      name="description"
+      content="免费在线检测 OpenAI 兼容 API、大模型中转站与网关接口的延迟、首 Token 时间（TTFT）、流式 SSE 输出、模型列表及模型路由一致性，无需注册且不保存 Key。"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "AI API 中转站质量与延迟检测工具",
+        "url": "https://apilatencytest.com/zh",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "description": "在线测试 OpenAI 兼容 API 与中转站网关的 /v1/models、聊天补全、流式输出、首字延迟（TTFT）与吞吐速度。"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "这个 API 检测工具实际会测试哪些指标？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "工具会依次请求 /v1/models 模型列表、非流式 chat/completions 和流式 stream: true 输出，同步统计普通响应延迟、首 Token 时间（TTFT）、流式总耗时、每秒输出 Token 数（Tokens/sec），并通过一组对照题检查指令遵循和模型家族一致性。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "检测过程中会保存我的 API Key 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。API Key 仅用于发起当次实时测试请求，不写入任何账号系统、数据库或公开榜单。测试第三方中转站时，建议优先创建小额度临时测试 Key。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a class="active" href="/zh">质量检测</a>
+            <a href="/zh/pricing">中转站比价</a>
+            <a href="/zh/leaderboard">模型实测榜单</a>
+            <a class="header-cta" href="/zh/contact">联系我们</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/">EN</a>
+            <a class="active" href="/zh">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="tester-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">OpenAI 兼容接口与网关在线体检 · 免登录</p>
+          <h1>AI API 中转站质量与延迟检测</h1>
+          <p class="lede">输入 API Base URL 和测试 Key，一键检测 <code>/v1/models</code>、聊天返回结构、SSE 流式分片、首字延迟（TTFT）、吐字速度与模型路由风险。</p>
+        </div>
+
+        <section class="test-card" id="test-tool" aria-label="AI API 中转站质量检测">
+          <form data-test-form>
+            <div class="config-grid">
+              <div class="field">
+                <label for="baseUrl">API 接口地址（Base URL）</label>
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="field">
+                <label for="apiKey">API Key</label>
+                <div class="secret-field">
+                  <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="icon-btn" type="button" data-toggle-key aria-label="显示 API Key" title="显示 API Key">显示</button>
+                </div>
+                <p class="field-note">我们不保存你的 API Key。它只用于本次实时请求，不写入数据库或公开榜单，建议使用小额度测试 Key。</p>
+              </div>
+            </div>
+
+            <div class="model-step" data-model-step>
+              <label>目标模型</label>
+              <div class="common-models" data-common-models></div>
+              <p class="model-source-note">快捷模型 ID 仅供参考，不同中转站命名可能略有差异；建议点击「获取模型」拉取该接口实际开放的模型列表。</p>
+              <div class="model-filters" hidden data-model-filters>
+                <button type="button" class="filter-chip is-active" data-model-filter="">全部</button>
+                <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+              </div>
+              <input class="model-search" hidden data-model-search placeholder="搜索模型..." />
+              <div class="model-picker" hidden data-model-picker>
+                <span class="hint">可直接选择上方常用模型。</span>
+              </div>
+            </div>
+
+            <input id="model" name="model" type="hidden" value="" />
+            <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+            <div class="action-row">
+              <button class="btn btn-secondary btn-large" type="button" data-demo-test>体验示例</button>
+              <button class="btn btn-primary btn-large" type="button" data-fetch-models>获取模型</button>
+              <button class="btn btn-primary btn-large" type="submit" data-run-test>开始检测</button>
+              <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>更换接口</button>
+            </div>
+            <div class="hint" data-model-status>无需注册登录。可先点「体验示例」查看完整评分报告样式。</div>
+          </form>
+        </section>
+      </section>
+
+      <section class="results" hidden data-results>
+        <div class="result-summary" data-result-loading>
+          <div class="score-card"><span data-score>-</span><small>质量评分</small></div>
+          <div class="verdict">
+            <div class="label">检测结论</div>
+            <h2 data-verdict-title>未检测</h2>
+            <p data-verdict-text>获取模型并选择目标模型后，点击开始检测。</p>
+          </div>
+          <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+        </div>
+
+        <div hidden data-result-details>
+          <div class="result-board">
+            <div class="result-panel model-score-panel">
+              <div class="model-score-head">
+                <div class="label">模型整体评分</div>
+                <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="复制分享链接"><span>分享链接</span></button>
+              </div>
+              <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+              <p data-model-score-note></p>
+              <div class="score-side-status" data-result-status-summary hidden></div>
+              <p class="result-error score-error" data-result-error hidden></p>
+              <div class="score-factors" data-model-score-factors></div>
+            </div>
+
+            <div class="result-main">
+              <div class="check-list" data-checks></div>
+              <div class="metric-strip">
+                <div class="metric"><div class="label">普通延迟</div><div class="value" data-chat-latency>-</div></div>
+                <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                <div class="metric"><div class="label">流式总耗时</div><div class="value" data-stream-total>-</div></div>
+                <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                <div class="metric"><div class="label">输入 tokens</div><div class="value" data-input-tokens>-</div></div>
+                <div class="metric"><div class="label">输出 tokens</div><div class="value" data-output-tokens>-</div></div>
+              </div>
+            </div>
+          </div>
+          <details class="result-panel debug-panel" hidden data-debug-panel>
+            <summary>调试信息</summary>
+            <pre class="code" data-debug-output>{}</pre>
+          </details>
+        </div>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>为什么接入前要先测 API 延迟与兼容性</h2>
+        <p>在 Cursor、Claude Code、Dify、n8n 或自研业务里接入第三方 OpenAI 兼容网关时，单纯能返回 HTTP 200 并不代表线上可用。常见问题包括：普通对话正常但开启 <code>stream: true</code> 流式输出直接报错；反向代理把流式分片全部攒到最后一次性吐出，导致前端长时间卡死；或者部分特价分组在高峰期排队数秒、甚至将高阶模型请求静默降级到轻量小模型。</p>
+        <p>通过一次在线检测把模型列表、JSON 字段结构、流式首 Token 响应（TTFT）、吐字吞吐率（Tokens/sec）以及基础对照题跑完，可以在充值大额额度或切入生产流量前快速排雷。采购前也可以先对照本站的 <a href="/zh/pricing">AI API 中转站价格对比表</a> 与 <a href="/zh/leaderboard">公开模型实测榜单快照</a> 筛选候选渠道。</p>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>FAQ 常见问题</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>这个工具具体检测哪些内容？</summary>
+            <p>工具会检测模型列表读取、目标模型可用性、OpenAI 兼容 JSON 返回结构、SSE 流式分片行为、普通延迟、TTFT 与每秒吐字速度，并用固定控制题检验基础指令遵循、结构化输出及模型家族特征是否吻合。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>延迟、TTFT、流式总耗时和 Tokens/sec 分别怎么看？</summary>
+            <p>普通延迟是非流式请求从发出到拿到完整回复的时间；TTFT 是流式请求收到第一个有效文字分片的时间，直接决定聊天界面“反应快不快”；流式总耗时是整段流式输出结束的时间；Tokens/sec 则是开始吐字后的生成速度。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>你们会记录或存储我的 API Key 吗？</summary>
+            <p>不会。API Key 只在当次请求内存中转发测试，不落盘、不进数据库，也不会出现在分享链接里。测试陌生平台时建议随手建一个限额测试 Key，测完即可删除。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>单次高分能不能证明某个中转站绝对稳定？</summary>
+            <p>不能。单次得分只能反映当下这一轮请求的技术健康度。部分中转站会在不同时段切换上游号池或线路，建议在晚高峰多测两三次，并结合自己的真实业务提示词综合判断。</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh/pricing">中转站比价</a>
+          <a href="/zh/leaderboard">模型实测榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/">English</a>
+          <a href="https://github.com/renyuanhang415-gif/apilatencytest" rel="noopener noreferrer" target="_blank">GitHub</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

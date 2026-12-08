@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI API 中转站比价与价格对比 - 主流大模型输入输出单价</title>
+    <meta
+      name="description"
+      content="AI API 中转站比价表：汇总主流大模型网关在 GPT 与 Claude 系列模型上的百万 Token 输入价、输出价与渠道分组，方便接入前快速对比测速。"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/pricing" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/zh">质量检测</a>
+            <a class="active" href="/zh/pricing">中转站比价</a>
+            <a href="/zh/leaderboard">模型实测榜单</a>
+            <a class="header-cta" href="/zh/contact">联系我们</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/pricing">EN</a>
+            <a class="active" href="/zh/pricing">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="pricing-hero">
+        <p class="eyebrow">AI API 中转站比价参考</p>
+        <h1>AI API 中转站价格对比</h1>
+        <p class="lede">汇总主流中转平台与分组在常用 GPT、Claude 模型上的输入输出单价，比完价格后建议用小额测试 Key 实测延迟与流式质量。</p>
+      </section>
+
+      <section class="pricing-toolbar" aria-label="价格筛选">
+        <div>
+          <div class="toolbar-label">模型</div>
+          <div class="pricing-tabs" data-price-models></div>
+        </div>
+        <div>
+          <div class="toolbar-label">排序</div>
+          <div class="pricing-tabs" data-price-sorts></div>
+        </div>
+      </section>
+
+      <section class="price-summary" aria-label="价格摘要">
+        <div class="price-stat">
+          <span>最低输入价</span>
+          <strong data-lowest-input>-</strong>
+          <small>¥ / 1M tokens</small>
+        </div>
+        <div class="price-stat">
+          <span>最低输出价</span>
+          <strong data-lowest-output>-</strong>
+          <small>¥ / 1M tokens</small>
+        </div>
+        <div class="price-stat">
+          <span>收录数量</span>
+          <strong data-sample-count>-</strong>
+          <small>价格样本</small>
+        </div>
+        <div class="price-stat">
+          <span>更新时间</span>
+          <strong data-updated-at>-</strong>
+          <small>公开页面采样</small>
+        </div>
+      </section>
+
+      <section class="price-table-panel">
+        <div class="price-table-head">
+          <div>
+            <h2 data-table-title>价格排行榜</h2>
+            <p>价格单位：¥ / 1M tokens。数据来自各平台公开价格页采样，仅作比价参考。</p>
+          </div>
+          <a class="btn btn-secondary btn-small" href="/zh">去检测接口质量</a>
+        </div>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>服务商</th>
+                <th>分组</th>
+                <th>输入价</th>
+                <th>输出价</th>
+              </tr>
+            </thead>
+            <tbody data-price-rows></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">质量检测</a>
+          <a href="/zh/leaderboard">模型实测榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/pricing">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/pricing.js"></script>
+  </body>
+</html>

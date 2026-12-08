@@ -3,18 +3,84 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenAI API Checker - Test Compatibility, Latency, Streaming</title>
+    <title>OpenAI API Tester &amp; Checker - Free Online Latency &amp; TTFT</title>
     <meta
       name="description"
-      content="Test latency, streaming, model access, and OpenAI-compatible response behavior before you buy or integrate an API relay."
+      content="Free online OpenAI API tester and compatibility checker. Test /v1/models, chat completions, SSE streaming, TTFT, and output speed with no login required."
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/" />
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/" />
     <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "OpenAI API Tester & Compatibility Checker",
+        "url": "https://apilatencytest.com/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Browser-based OpenAI API tester for checking /v1/models, chat completions, SSE streaming, time to first token (TTFT), tokens per second, and model-family consistency."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does this OpenAI API tester check in a single run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It sends live requests to GET /v1/models and POST /v1/chat/completions (both non-streaming and stream: true), measuring HTTP status, response JSON schema, time to first token (TTFT), total streaming time, tokens per second, and control-question accuracy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you store or log my API key during testing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your API key is used only to execute the immediate live request and is never saved to an account database, public leaderboard, or log archive. Using a temporary or low-quota test key is always good practice."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test OpenRouter, vLLM, LiteLLM, Ollama, or third-party relays?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Paste any public OpenAI-compatible base URL (such as https://openrouter.ai/api/v1 or your self-hosted vLLM gateway) and a valid key, fetch the available models or choose a preset model ID, and run the full check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good TTFT and tokens-per-second score for interactive chat?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For standard non-reasoning chat models, a TTFT below 500 ms and an output speed above 40 tokens/sec feel snappy to end users. Reasoning models that think before emitting visible text naturally show higher first-token latency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did an endpoint pass HTTP 200 but receive a low quality score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Many unstable gateways return HTTP 200 while sending empty content, buffering the entire SSE stream until completion, dropping token usage fields, or routing your request to a cheaper fallback model family."
+            }
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -38,14 +104,15 @@
         <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a class="active" href="/">Quality Test</a>
+            <a class="active" href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
             <a href="#guides">Guides</a>
-            <a href="/en/pricing">Pricing</a>
-            <a href="/leaderboard-en">Model leaderboard</a>
-            <a class="header-cta" href="/en/contact">Contact</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/en">EN</a>
+            <a class="active" href="/">EN</a>
             <a href="/zh">中文</a>
           </div>
         </div>
@@ -53,9 +120,11 @@
 
       <section class="tester-hero">
         <div class="hero-copy">
-          <p class="eyebrow">OpenAI-compatible API checker</p>
-          <h1>OpenAI API Checker</h1>
-          <p class="lede">Test latency, streaming, model access, and OpenAI-compatible response behavior before you buy or integrate an API relay.</p>
+          <p class="eyebrow">Free online endpoint diagnostics · No login</p>
+          <h1>OpenAI API Tester and Compatibility Checker</h1>
+          <p class="lede">
+            Run an instant OpenAI API test in your browser to verify <code>/v1/models</code>, chat completions, SSE streaming, time to first token (TTFT), output throughput, and model-family routing before shipping code or buying gateway credits.
+          </p>
         </div>
 
         <section class="test-card" id="test-tool" aria-label="AI API quality test">
@@ -63,7 +132,7 @@
             <div class="config-grid">
               <div class="field">
                 <label for="baseUrl">API Base URL</label>
-                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com" />
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
               </div>
               <div class="field">
                 <label for="apiKey">API Key</label>
@@ -73,14 +142,14 @@
                     Show
                   </button>
                 </div>
-                <p class="field-note">We do not store your API key. It is used only for this live request, not saved to accounts, rankings, or hosted-key features. A low-scope test key is recommended.</p>
+                <p class="field-note">We never store your API key. It is used only for this live request and is never written to accounts or public logs. Use a low-quota test key whenever possible.</p>
               </div>
             </div>
 
             <div class="model-step" data-model-step>
               <label>Target model</label>
               <div class="common-models" data-common-models></div>
-              <p class="model-source-note">Common model IDs are suggestions and may differ by relay. If unavailable, fetch the endpoint's model list or edit the ID. The leaderboard shows public model information; image/video models are not chat-test shortcuts.</p>
+              <p class="model-source-note">Preset model IDs are quick suggestions and may vary across providers. Click Fetch models to pull the exact IDs exposed by your endpoint.</p>
               <div class="model-filters" hidden data-model-filters>
                 <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
                 <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
@@ -106,7 +175,7 @@
               <button class="btn btn-primary btn-large" type="submit" data-run-test>Start test</button>
               <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
             </div>
-            <div class="hint" data-model-status>No account. API keys are used only for this live test.</div>
+            <div class="hint" data-model-status>No account required. Click "Try demo" to preview a full diagnostic report without a key.</div>
           </form>
         </section>
       </section>
@@ -190,24 +259,122 @@
             <summary>Internal debug</summary>
             <pre class="code" data-debug-output>{}</pre>
           </details>
-
         </div>
       </section>
 
-      <section class="page-band compact-copy" id="guides">
-        <h2>Guides</h2>
-        <div class="tool-map" aria-label="OpenAI-compatible API guides">
-          <a class="tool-map-item" href="/guides/test-openai-compatible-api">
-            <strong>Test an OpenAI-compatible API</strong>
-            <span>Check models, chat, streaming, latency, and response shape.</span>
+      <section class="page-band compact-copy">
+        <h2>Why Developers Use This OpenAI API Tester Before Shipping</h2>
+        <p>
+          An online OpenAI API tester verifies whether an endpoint actually honors the full OpenAI HTTP contract under real requests, rather than merely returning a <code>200 OK</code> status code. In under ten seconds, this checker validates model discovery, JSON completion structure, live Server-Sent Events (SSE) streaming, first-token speed, and basic model identity.
+        </p>
+        <p>
+          When teams connect an application, IDE extension, or multi-step AI agent to OpenRouter, LiteLLM, vLLM, Azure proxies, or third-party relays, subtle protocol mismatches often hide until production traffic hits. Running a quick OpenAI API checker probe catches missing <code>choices[0].delta</code> chunks, buffered reverse proxies, wrong <code>/v1</code> base paths, and silent fallback routing before your users see timeouts.
+        </p>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>OpenAI API Checker vs Manual curl and Status Pages</h2>
+        <p>
+          Status dashboards only report global outages, and a single <code>curl</code> command rarely measures streaming chunk arrival or structured JSON compliance together. The comparison below shows what each diagnostic method actually covers when validating an OpenAI or OpenAI-compatible endpoint.
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Diagnostic Signal</th>
+                <th>Provider Status Page</th>
+                <th>Basic curl Command</th>
+                <th>This OpenAI API Tester</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>GET /v1/models</code> authentication &amp; list</td>
+                <td>Not checked per key</td>
+                <td>Manual separate request</td>
+                <td><strong>Automated + model picker</strong></td>
+              </tr>
+              <tr>
+                <td>Non-streaming <code>choices[0].message</code> JSON</td>
+                <td>No</td>
+                <td>Yes (raw JSON text)</td>
+                <td><strong>Validated + total latency ms</strong></td>
+              </tr>
+              <tr>
+                <td>SSE streaming (<code>stream: true</code>) &amp; TTFT</td>
+                <td>No</td>
+                <td>Hard to time first chunk</td>
+                <td><strong>Exact TTFT + stream duration</strong></td>
+              </tr>
+              <tr>
+                <td>Output generation speed (<code>Tokens/sec</code>)</td>
+                <td>No</td>
+                <td>Requires custom script</td>
+                <td><strong>Calculated automatically</strong></td>
+              </tr>
+              <tr>
+                <td>Control prompts &amp; model-family verification</td>
+                <td>No</td>
+                <td>No</td>
+                <td><strong>Multi-prompt quality score</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>How to Run an OpenAI API Test in Three Steps</h2>
+        <p>
+          You do not need Postman collections or local Python scripts to run a complete OpenAI API test. Follow these three steps to benchmark any official or compatible gateway in your browser:
+        </p>
+        <ol class="guide-steps">
+          <li><strong>Enter your API Base URL and key:</strong> Use <code>https://api.openai.com/v1</code> for official OpenAI keys, or paste your custom provider root (see our <a href="/guides/openai-api-base-url">OpenAI base URL reference list</a> if you are unsure whether to include <code>/v1</code>).</li>
+          <li><strong>Fetch or pick the target model:</strong> Click <strong>Fetch models</strong> to query <code>/v1/models</code> live and inspect response latency, or click a preset chip for GPT, Claude, Gemini, DeepSeek, Grok, GLM, or Kimi.</li>
+          <li><strong>Inspect the score, TTFT, and protocol checks:</strong> Click <strong>Start test</strong> to run both standard and streaming completions, then review the 0–100 quality score, TTFT milliseconds, tokens/sec throughput, and shareable report link.</li>
+        </ol>
+      </section>
+
+      <section class="page-band compact-copy">
+        <h2>Specialized API Testing Tools and Troubleshooting Guides</h2>
+        <p>
+          Different integration bugs require focused diagnostics. Jump directly to any specialized tool or troubleshooting guide below depending on what failed in your stack:
+        </p>
+        <div class="tool-map" aria-label="Specialized OpenAI API testing tools">
+          <a class="tool-map-item" href="/openai-compatible-api-checker">
+            <strong>OpenAI Compatible API Checker</strong>
+            <span>Verify third-party gateway payloads, SSE chunks, and schema compliance.</span>
           </a>
+          <a class="tool-map-item" href="/openai-api-latency-test">
+            <strong>OpenAI API Latency Test</strong>
+            <span>Benchmark round-trip completion delay vs streaming responsiveness.</span>
+          </a>
+          <a class="tool-map-item" href="/openai-api-validator">
+            <strong>OpenAI API Validator</strong>
+            <span>Check API keys, base URLs, and 401/403/404/429 connection errors.</span>
+          </a>
+          <a class="tool-map-item" href="/ttft-test">
+            <strong>Online TTFT Test</strong>
+            <span>Measure Time to First Token for real-time chat and voice agents.</span>
+          </a>
+          <a class="tool-map-item" href="/api-relay-test">
+            <strong>API Relay Quality Test</strong>
+            <span>Spot empty 200 responses, proxy buffering, and model downgrades.</span>
+          </a>
+        </div>
+
+        <div class="tool-map" id="guides" style="margin-top: 16px;" aria-label="OpenAI-compatible API guides">
           <a class="tool-map-item" href="/guides/openai-api-base-url">
-            <strong>OpenAI API base URL</strong>
-            <span>Find the right endpoint before using a relay or gateway.</span>
+            <strong>OpenAI API Base URL List</strong>
+            <span>Copy-paste <code>/v1</code> endpoints for OpenAI, OpenRouter, Azure, Ollama, and vLLM.</span>
+          </a>
+          <a class="tool-map-item" href="/guides/test-openai-compatible-api">
+            <strong>How to Test Compatible APIs</strong>
+            <span>Step-by-step protocol checklist before switching LLM gateways.</span>
           </a>
           <a class="tool-map-item" href="/guides/openai-streaming-not-working">
-            <strong>Streaming not working</strong>
-            <span>Debug stream true failures, buffering, and slow TTFT.</span>
+            <strong>Fix Streaming Not Working</strong>
+            <span>Debug <code>stream: true</code> failures, Nginx buffering, and stalled chunks.</span>
           </a>
         </div>
       </section>
@@ -216,43 +383,38 @@
         <h2>FAQ</h2>
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>What does this tool actually check?</summary>
-            <p>It checks model listing, selected model availability, OpenAI-compatible response shape, streaming behavior, latency, and a fixed set of control questions for instruction following, basic knowledge, structured output, and model-family behavior.</p>
+            <summary>What does this OpenAI API tester check in a single run?</summary>
+            <p>It checks <code>/v1/models</code> availability, selected model access, OpenAI-compatible JSON structure, SSE streaming (<code>stream: true</code>), end-to-end latency, TTFT, tokens/sec speed, and control prompts for instruction following and model-family consistency.</p>
           </details>
           <details class="faq-item" open>
-            <summary>What do latency, TTFT, streaming total, and tokens mean?</summary>
-            <p>Latency is the time from sending a normal request to getting the first response. TTFT, or first token time, is when the first streamed word or chunk appears. Streaming total is the full end-to-end streaming time. Tokens/sec is output speed. Input tokens are the prompt tokens you sent, and output tokens are the tokens the model returned.</p>
+            <summary>Do you store or log my API key during testing?</summary>
+            <p>No. Your API key is used exclusively for the immediate live request and is never saved to an account database, public leaderboard, or hosted key vault. Using a low-limit test key is always recommended.</p>
           </details>
           <details class="faq-item" open>
-            <summary>Why is the result useful?</summary>
-            <p>The score combines multiple technical signals instead of trusting one field. That makes it easier to notice relays that look usable at first but have unstable structure, weak model behavior, or slow response patterns.</p>
+            <summary>Can I test OpenRouter, vLLM, LiteLLM, Ollama, or third-party relays?</summary>
+            <p>Yes. Any publicly reachable endpoint that implements OpenAI-style <code>/v1/models</code> or <code>/v1/chat/completions</code> routes can be tested with this OpenAI API checker.</p>
           </details>
           <details class="faq-item" open>
-            <summary>Do you store API keys?</summary>
-            <p>No. The API key is used only for this live test. It is not saved to an account system, ranking database, or hosted-key feature. Prefer a low-scope or temporary test key.</p>
+            <summary>What is a good TTFT and tokens-per-second score for interactive chat?</summary>
+            <p>For standard chat models, a TTFT under 500 ms and generation speed above 40 tokens/sec feel responsive in UI chat boxes. Large reasoning models naturally take longer before emitting their first visible answer token.</p>
           </details>
           <details class="faq-item" open>
-            <summary>Can this prove a relay is absolutely safe?</summary>
-            <p>No. Treat it as a technical health check before buying, integrating, or relying on a relay. Long-term stability and business risk still require repeated testing and your own judgment.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>What does the score actually mean?</summary>
-            <p>The score is a single-run quick-check score built from question accuracy, model-target match, protocol and response-shape consistency, plus streaming and latency signals. It is not a long-term benchmark or statistical confidence score.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Why can the same model get different scores?</summary>
-            <p>Relays may switch upstream providers, routes, or regions. Latency and response behavior can also fluctuate, so repeated tests are more meaningful than a single result.</p>
+            <summary>Why can the same endpoint get different latency scores across runs?</summary>
+            <p>Gateways and relays dynamically balance load across upstream clusters and regions. Running two or three tests during peak traffic hours gives a more realistic baseline than relying on a single cold request.</p>
           </details>
         </div>
       </section>
 
       <footer class="footer authority-footer">
-        <a class="footer-brand" href="/en"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/guides/test-openai-compatible-api">Guides</a>
-          <a href="https://platform.openai.com/docs/api-reference/models/list" rel="noopener noreferrer" target="_blank">Models</a>
-          <a href="https://platform.openai.com/docs/api-reference/chat/create-chat-completion" rel="noopener noreferrer" target="_blank">Chat Completions</a>
-          <a href="https://platform.openai.com/docs/api-reference/chat-streaming" rel="noopener noreferrer" target="_blank">Streaming</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/openai-api-latency-test">Latency Test</a>
+          <a href="/ttft-test">TTFT Test</a>
+          <a href="/guides/openai-api-base-url">Base URL Guide</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
           <a href="https://github.com/renyuanhang415-gif/apilatencytest" rel="noopener noreferrer" target="_blank">GitHub</a>
           <span>© 2026</span>
         </div>

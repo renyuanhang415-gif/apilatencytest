@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI API 并发压测 - TTFT、TPS、TPOT</title>
+    <meta name="description" content="使用固定输入和输出上限测试 OpenAI 兼容 API 的 TTFT、TPS、TPOT、P95 和最大合规并发。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://apilatencytest.com/load-test" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <nav class="nav">
+          <a href="/zh">基础检测</a>
+          <a class="active" href="/load-test">并发压测</a>
+          <a href="/ttft-test">TTFT 说明</a>
+        </nav>
+      </header>
+
+      <section class="tester-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Streaming load test</p>
+          <h1>AI API 并发压测</h1>
+          <p class="lede">固定输入规模和输出上限，测试流式 API 的 TTFT、TPS、TPOT、P95、错误率与最大合规并发。</p>
+        </div>
+
+        <section class="test-card" aria-label="AI API load test">
+          <form data-load-form>
+            <div class="config-grid load-grid">
+              <div class="field field-wide">
+                <label for="load-base-url">API Base URL</label>
+                <input id="load-base-url" name="baseUrl" placeholder="https://api.example.com" required />
+              </div>
+              <div class="field field-wide">
+                <label for="load-api-key">API Key</label>
+                <input id="load-api-key" name="apiKey" type="password" placeholder="临时测试 key" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="load-model">模型</label>
+                <input id="load-model" name="model" placeholder="gpt-4o-mini" required />
+              </div>
+              <div class="field">
+                <label for="load-input-tokens">目标输入 token</label>
+                <input id="load-input-tokens" name="inputTokens" type="number" min="16" max="8192" value="1024" />
+              </div>
+              <div class="field">
+                <label for="load-output-tokens">输出上限 token</label>
+                <input id="load-output-tokens" name="outputTokens" type="number" min="16" max="2048" value="512" />
+              </div>
+              <div class="field">
+                <label for="load-min-ratio">最低输出比例</label>
+                <input id="load-min-ratio" name="minOutputRatio" type="number" min="0" max="1" step="0.05" value="0.8" />
+                <p class="field-note">0.8 表示少于 410 token 的成功请求不纳入性能统计。</p>
+              </div>
+              <div class="field field-wide">
+                <label for="load-concurrency">并发阶梯</label>
+                <input id="load-concurrency" name="concurrency" value="1,5,10" />
+                <p class="field-note">MVP 默认先测 1、5、10；确认稳定后再填 20,50,100。</p>
+              </div>
+              <div class="field">
+                <label for="load-duration">每档秒数</label>
+                <input id="load-duration" name="durationSeconds" type="number" min="1" max="60" value="5" />
+              </div>
+              <div class="field">
+                <label for="load-warmup">预热秒数</label>
+                <input id="load-warmup" name="warmupSeconds" type="number" min="0" max="30" value="1" />
+              </div>
+            </div>
+
+            <div class="load-slo-note">
+              默认 SLO：TTFT P95 ≤ 3000ms，TPOT P95 ≤ 100ms，错误率 &lt; 5%。页面不会保存 API Key；请使用临时或限额 key。
+            </div>
+            <div class="action-row">
+              <button class="btn btn-primary btn-large" type="submit" data-start-load>开始压测</button>
+              <button class="btn btn-secondary btn-large" type="button" data-demo-load>使用本地 Demo</button>
+            </div>
+            <p class="hint" data-load-status>尚未开始。压测期间请不要关闭页面。</p>
+          </form>
+        </section>
+      </section>
+
+      <section class="results" hidden data-load-results>
+        <div class="result-summary">
+          <div class="score-card">
+            <span data-max-concurrency>-</span>
+            <small>最大合规并发</small>
+          </div>
+          <div class="verdict">
+            <div class="label">Load test result</div>
+            <h2 data-load-verdict>等待结果</h2>
+            <p data-load-summary></p>
+          </div>
+        </div>
+        <div class="result-panel load-table-wrap">
+          <div class="load-config-summary" data-load-config></div>
+          <div class="table-scroll">
+            <table class="load-table">
+              <thead>
+                <tr>
+                  <th>并发</th><th>请求数</th><th>有效数</th><th>错误率</th>
+                  <th>TTFT 平均 / P95</th><th>TPS 平均 / P95</th><th>TPOT 平均 / P95</th><th>SLO</th>
+                </tr>
+              </thead>
+              <tbody data-load-rows></tbody>
+            </table>
+          </div>
+          <details class="debug-panel" open>
+            <summary>测试说明</summary>
+            <ul class="load-notes" data-load-notes></ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/load-test.js"></script>
+  </body>
+</html>

@@ -145,12 +145,32 @@ const boards = [
 ];
 
 const locale = document.body.dataset.locale === "en" ? "en" : "zh";
-const labels = {
-  zh: { supported: "支持文本聊天测试", unsupported: "非文本聊天模型", supportNote: "使用聊天兼容接口", unsupportedNote: "图片/视频类型", latency: (value) => value === "—" ? "—" : `${value} 秒`, price: (value) => value === "—" ? "—" : `¥${value} / 百万 tokens`, testHref: (id) => `/zh?model=${encodeURIComponent(id)}#test-tool` },
-  en: { supported: "Text chat test available", unsupported: "Not a chat model", supportNote: "Requires a chat-compatible API", unsupportedNote: "Image/video modality", latency: (value) => value === "—" ? "—" : `${value} s`, price: (value) => value === "—" ? "—" : `¥${value} / 1M tokens`, testHref: (id) => `/en?model=${encodeURIComponent(id)}#test-tool` },
-}[locale];
+const labelsByLocale = {
+  zh: {
+    supported: "支持文本聊天测试",
+    unsupported: "非文本聊天模型",
+    supportNote: "使用聊天兼容接口",
+    unsupportedNote: "图片/视频类型",
+    latency: (value) => (value === "—" ? "—" : value + " 秒"),
+    price: (value) => (value === "—" ? "—" : "¥" + value + " / 百万 tokens"),
+    testHref: (id) => "/zh?model=" + encodeURIComponent(id) + "#test-tool",
+    emptyFilter: "未找到匹配该关键词的服务商或域名。",
+  },
+  en: {
+    supported: "Text chat test available",
+    unsupported: "Not a chat model",
+    supportNote: "Requires a chat-compatible API",
+    unsupportedNote: "Image/video modality",
+    latency: (value) => (value === "—" ? "—" : value + " s"),
+    price: (value) => (value === "—" ? "—" : "¥" + value + " / 1M tokens"),
+    testHref: (id) => "/?model=" + encodeURIComponent(id) + "#test-tool",
+    emptyFilter: "No providers matched your filter.",
+  },
+};
+const labels = labelsByLocale[locale];
 
 const tabs = document.querySelector("[data-leaderboard-models]");
+const searchInput = document.querySelector("[data-leaderboard-search]");
 const modelName = document.querySelector("[data-model-name]");
 const modelId = document.querySelector("[data-model-id]");
 const resultCount = document.querySelector("[data-result-count]");
@@ -165,13 +185,18 @@ let selectedIndex = 0;
 
 function render() {
   const current = boards[selectedIndex];
+  const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+  const visibleRows = q
+    ? current.rows.filter((row) => row[0].toLowerCase().includes(q) || row[1].toLowerCase().includes(q))
+    : current.rows;
+
   tabs.innerHTML = boards.map((item, index) =>
     `<button class="filter-chip ${index === selectedIndex ? "is-active" : ""}" type="button" data-model-index="${index}">${item.name}</button>`
   ).join("");
 
   modelName.textContent = current.name;
   modelId.textContent = current.modelId;
-  resultCount.textContent = String(current.rows.length);
+  resultCount.textContent = String(visibleRows.length);
   testSupport.textContent = current.kind === "chat" ? labels.supported : labels.unsupported;
   testSupportNote.textContent = current.kind === "chat" ? labels.supportNote : labels.unsupportedNote;
   testLink.hidden = current.kind !== "chat";
@@ -180,7 +205,11 @@ function render() {
   modelNote.textContent = locale === "en" ? (current.noteEn || "") : (current.note || "");
   modelNote.hidden = !modelNote.textContent;
   tableTitle.textContent = `${current.name} ${locale === "en" ? "snapshot" : "榜单快照"}`;
-  rowsTarget.innerHTML = current.rows.map((row, index) => `
+  if (!visibleRows.length) {
+    rowsTarget.innerHTML = `<tr><td colspan="5">${labels.emptyFilter}</td></tr>`;
+    return;
+  }
+  rowsTarget.innerHTML = visibleRows.map((row, index) => `
     <tr>
       <td>${index + 1}</td>
       <td><strong>${row[0]}</strong><br /><span class="leaderboard-domain">${row[1]}</span></td>
@@ -195,6 +224,10 @@ tabs.addEventListener("click", (event) => {
   const button = event.target.closest("[data-model-index]");
   if (!button) return;
   selectedIndex = Number(button.dataset.modelIndex);
+  render();
+});
+
+searchInput?.addEventListener("input", () => {
   render();
 });
 

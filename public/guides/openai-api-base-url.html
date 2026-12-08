@@ -3,23 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>What Is an OpenAI API Base URL? How to Find and Test It</title>
+    <title>OpenAI Base URL List &amp; Live API Tester (Official, vLLM, Azure)</title>
     <meta
       name="description"
-      content="Learn what an OpenAI API base URL is, how it differs from a dashboard URL, and how to test a custom OpenAI-compatible endpoint before integration."
+      content="Copy-paste OpenAI base URL reference for Official OpenAI, OpenRouter, Azure, DeepSeek, Groq, Ollama, and vLLM, plus an instant browser endpoint tester."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
-    <link rel="icon" href="/favicon.ico" sizes="96x96" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/guides/openai-api-base-url" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/guides/openai-api-base-url" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/guides/openai-api-base-url" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "What Is an OpenAI API Base URL?",
-        "description": "Learn what an OpenAI API base URL is, how it differs from a dashboard URL, and how to test a custom OpenAI-compatible endpoint before integration.",
+        "headline": "OpenAI Base URL Reference List and Live Endpoint Tester",
+        "description": "Copy-paste OpenAI base URL list for Official OpenAI, OpenRouter, Azure, Groq, DeepSeek, Ollama, and vLLM, with an embedded live endpoint tester.",
         "mainEntityOfPage": "https://apilatencytest.com/guides/openai-api-base-url"
       }
     </script>
@@ -30,34 +32,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Does the base URL always end in /v1?",
+            "name": "What is the official OpenAI base URL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For OpenAI-compatible APIs, it commonly ends in /v1. Some providers hide that detail in SDK examples, so follow the provider's API documentation and test the final endpoint."
+              "text": "The official OpenAI base URL is https://api.openai.com/v1. Official Python and Node.js OpenAI SDKs automatically append paths such as /models and /chat/completions to that /v1 root."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use a provider homepage as the base URL?",
+            "name": "Should my OpenAI base URL include /v1 at the end?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. A homepage or dashboard URL is meant for humans. Your app needs the API root that accepts OpenAI-style HTTP requests."
+              "text": "Yes for almost all OpenAI SDKs, Cursor, Continue, LangChain, and Dify configurations. Omitting /v1 usually causes HTTP 404 errors, while writing /v1/chat/completions as the base URL causes duplicate path errors."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does /v1/models fail but chat works?",
+            "name": "Can I use a provider dashboard URL as the OpenAI API base URL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Some relays do not expose model listing even though they accept a known model id. In that case, test chat and streaming with the exact model you plan to use."
+              "text": "No. Dashboard and billing URLs serve HTML pages for human browsers. Always use the dedicated API root documented by your provider and test it with the live checker on this page."
             }
           },
           {
             "@type": "Question",
-            "name": "Should I include my API key in a share link?",
+            "name": "What environment variable sets the OpenAI base URL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Share links should include only safe values such as the base URL and model name. Never put an API key in a URL."
+              "text": "Modern OpenAI v1+ Python and TypeScript SDKs read OPENAI_BASE_URL automatically. Older legacy scripts and certain third-party wrappers sometimes read OPENAI_API_BASE."
             }
           }
         ]
@@ -80,74 +82,197 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
         <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/">Quality Test</a>
-            <a href="/en/pricing">Pricing</a>
-            <a class="header-cta" href="/en/contact">Contact</a>
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/en">EN</a>
-            <a href="/zh">ZH</a>
+            <a class="active" href="/guides/openai-api-base-url">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
       </header>
 
       <article class="guide-page">
         <header class="guide-hero">
-          <p class="eyebrow">OpenAI-compatible API guide</p>
-          <h1>What Is an OpenAI API Base URL?</h1>
+          <p class="eyebrow">Endpoint reference &amp; instant connectivity check</p>
+          <h1>OpenAI Base URL Reference List and Live Endpoint Tester</h1>
           <p class="lede">
-            An OpenAI API base URL is the root endpoint your client sends API requests to, usually ending in
-            <code>/v1</code>. For OpenAI-compatible relays and gateways, the base URL replaces the official OpenAI API
-            host while keeping familiar paths such as <code>/v1/models</code> and <code>/v1/chat/completions</code>.
+            The standard OpenAI base URL is <code>https://api.openai.com/v1</code>. When connecting an OpenAI SDK, IDE assistant, or agent framework to OpenRouter, Groq, DeepSeek, Ollama, vLLM, or a third-party gateway, you replace that OpenAI base URL with the provider's <code>/v1</code> API root so requests resolve cleanly to <code>/models</code> and <code>/chat/completions</code>.
           </p>
-          <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/?baseUrl=https%3A%2F%2Fapi.example.com%2Fv1&model=gpt-4o-mini">Try a prefilled base URL</a>
-          </div>
         </header>
 
-        <section class="guide-section">
-          <h2>Base URL vs Dashboard URL</h2>
+        <section class="guide-section" aria-label="Live OpenAI Base URL Tester">
+          <h2>Test Any OpenAI Base URL Live in Your Browser</h2>
           <p>
-            A dashboard URL is where you log in, manage credits, or create API keys. A base URL is the machine-readable
-            API root that SDKs and HTTP clients call. If you paste a dashboard page into an OpenAI client, requests will
-            usually fail because the client will append API paths to the wrong host.
+            Before pasting a new OpenAI base URL into production environment variables, verify right here whether it resolves <code>GET /v1/models</code>, returns valid chat JSON, and streams SSE tokens without 404 path errors:
+          </p>
+          <section class="test-card" id="test-tool" aria-label="OpenAI base URL live tester">
+            <form data-test-form>
+              <div class="config-grid">
+                <div class="field">
+                  <label for="baseUrl">OpenAI Base URL to Test</label>
+                  <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
+                </div>
+                <div class="field">
+                  <label for="apiKey">API Key</label>
+                  <div class="secret-field">
+                    <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                    <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
+                  </div>
+                  <p class="field-note">Keys are never saved. Used only for this immediate endpoint probe.</p>
+                </div>
+              </div>
+
+              <div class="model-step" data-model-step>
+                <label>Target model</label>
+                <div class="common-models" data-common-models></div>
+                <p class="model-source-note">Click Fetch models to confirm your base URL path resolves <code>/models</code> without a 404 or HTML redirect.</p>
+                <div class="model-filters" hidden data-model-filters>
+                  <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
+                  <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                  <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                  <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                  <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                  <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                  <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                  <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+                </div>
+                <input class="model-search" hidden data-model-search placeholder="Search models..." />
+                <div class="model-picker" hidden data-model-picker>
+                  <span class="hint">Choose a common model above.</span>
+                </div>
+              </div>
+
+              <input id="model" name="model" type="hidden" value="" />
+              <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+              <div class="action-row">
+                <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
+                <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
+                <button class="btn btn-primary btn-large" type="submit" data-run-test>Test Base URL</button>
+                <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
+              </div>
+              <div class="hint" data-model-status>No account required. Instant HTTP status, schema, and TTFT diagnosis.</div>
+            </form>
+          </section>
+
+          <section class="results" hidden data-results style="margin-top: 20px;">
+            <div class="result-summary" data-result-loading>
+              <div class="score-card"><span data-score>-</span><small>quality score</small></div>
+              <div class="verdict">
+                <div class="label">Result</div>
+                <h2 data-verdict-title>Not tested</h2>
+                <p data-verdict-text>Fetch models, choose one, then start the test.</p>
+              </div>
+              <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+            </div>
+
+            <div hidden data-result-details>
+              <div class="result-board">
+                <div class="result-panel model-score-panel">
+                  <div class="model-score-head">
+                    <div class="label">Model score</div>
+                    <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
+                  </div>
+                  <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+                  <p data-model-score-note></p>
+                  <div class="score-side-status" data-result-status-summary hidden></div>
+                  <p class="result-error score-error" data-result-error hidden></p>
+                  <div class="score-factors" data-model-score-factors></div>
+                </div>
+                <div class="result-main">
+                  <div class="check-list" data-checks></div>
+                  <div class="metric-strip">
+                    <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
+                    <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                    <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
+                    <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                    <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
+                    <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
+                  </div>
+                </div>
+              </div>
+              <details class="result-panel debug-panel" hidden data-debug-panel>
+                <summary>Internal debug</summary>
+                <pre class="code" data-debug-output>{}</pre>
+              </details>
+            </div>
+          </section>
+        </section>
+
+        <section class="guide-section">
+          <h2>Copy-Paste OpenAI Base URL Table for Popular Providers</h2>
+          <p>
+            Notice how version suffixes vary by platform: most cloud gateways use <code>/v1</code>, OpenRouter uses <code>/api/v1</code>, and Groq uses <code>/openai/v1</code>. Copy the exact string below into <code>OPENAI_BASE_URL</code>:
           </p>
           <div class="guide-table-wrap">
             <table class="guide-table">
               <thead>
                 <tr>
-                  <th>URL type</th>
-                  <th>Example</th>
-                  <th>Use it in code?</th>
+                  <th>Provider / Engine</th>
+                  <th>Exact OpenAI Base URL</th>
+                  <th>Path Note</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Official OpenAI base URL</td>
+                  <td>Official OpenAI</td>
                   <td><code>https://api.openai.com/v1</code></td>
-                  <td>Yes, for official OpenAI requests</td>
+                  <td>Default in official Python &amp; JS SDKs</td>
                 </tr>
                 <tr>
-                  <td>Relay or gateway base URL</td>
-                  <td><code>https://api.example.com/v1</code></td>
-                  <td>Yes, if the provider is OpenAI-compatible</td>
+                  <td>OpenRouter</td>
+                  <td><code>https://openrouter.ai/api/v1</code></td>
+                  <td>Includes <code>/api/v1</code> prefix</td>
                 </tr>
                 <tr>
-                  <td>Dashboard or billing page</td>
-                  <td><code>https://example.com/dashboard</code></td>
-                  <td>No, this is not an API endpoint</td>
+                  <td>Groq Cloud</td>
+                  <td><code>https://api.groq.com/openai/v1</code></td>
+                  <td>Requires <code>/openai/v1</code> subpath</td>
                 </tr>
                 <tr>
-                  <td>Documentation page</td>
-                  <td><code>https://example.com/docs</code></td>
-                  <td>No, use it only to find the real base URL</td>
+                  <td>DeepSeek Official</td>
+                  <td><code>https://api.deepseek.com/v1</code></td>
+                  <td>Also accepts <code>https://api.deepseek.com</code></td>
+                </tr>
+                <tr>
+                  <td>Together AI</td>
+                  <td><code>https://api.together.xyz/v1</code></td>
+                  <td>Uses <code>.xyz</code> domain, not <code>.ai</code></td>
+                </tr>
+                <tr>
+                  <td>Fireworks AI</td>
+                  <td><code>https://api.fireworks.ai/inference/v1</code></td>
+                  <td>Requires <code>/inference/v1</code> segment</td>
+                </tr>
+                <tr>
+                  <td>Azure OpenAI (v1 compatible)</td>
+                  <td><code>https://&lt;resource&gt;.openai.azure.com/openai/v1/</code></td>
+                  <td>Uses deployment name or model router</td>
+                </tr>
+                <tr>
+                  <td>Ollama (Local Server)</td>
+                  <td><code>http://localhost:11434/v1</code></td>
+                  <td>Localhost only unless tunneled</td>
+                </tr>
+                <tr>
+                  <td>vLLM / SGLang</td>
+                  <td><code>http://&lt;host&gt;:8000/v1</code></td>
+                  <td>Standard OpenAI-compatible serving port</td>
+                </tr>
+                <tr>
+                  <td>LiteLLM / NewAPI / OneAPI</td>
+                  <td><code>https://&lt;your-gateway-domain&gt;/v1</code></td>
+                  <td>Verify with our <a href="/openai-compatible-api-checker">compatible API checker</a></td>
                 </tr>
               </tbody>
             </table>
@@ -155,89 +280,67 @@
         </section>
 
         <section class="guide-section">
-          <h2>Why Base URL Problems Happen</h2>
+          <h2>Base URL vs Dashboard URL vs Full Endpoint Path</h2>
           <p>
-            Base URL mistakes are common because every provider labels it differently. Some call it an API endpoint,
-            proxy URL, relay URL, compatible endpoint, gateway host, or server URL. The safest check is to test the
-            final path your client will call, not just whether the provider's website opens in a browser.
+            Three URL mistakes cause over 80% of failed integrations when configuring an OpenAI base URL in Cursor, Dify, LangChain, or custom services:
           </p>
-        </section>
-
-        <section class="guide-section">
-          <h2>How to Check a Base URL</h2>
           <ol class="guide-steps">
-            <li><strong>Find the API root.</strong> Look for a URL that ends in <code>/v1</code> or is documented as an OpenAI-compatible endpoint.</li>
-            <li><strong>Open the models path.</strong> The checker will try <code>/v1/models</code> to confirm the endpoint can expose or accept model access.</li>
-            <li><strong>Run a chat request.</strong> A valid base URL should work with an OpenAI-style chat completions payload.</li>
-            <li><strong>Test streaming.</strong> A relay can accept normal chat but still fail when <code>stream: true</code> is used.</li>
-            <li><strong>Save a share link.</strong> Share only the base URL and model, never the API key.</li>
+            <li><strong>Pasting the web console URL:</strong> Entering <code>https://provider.com/console</code> returns an HTML login page instead of JSON, causing <code>Unexpected token '&lt;'</code> parser errors.</li>
+            <li><strong>Dropping the <code>/v1</code> prefix:</strong> Official SDKs append <code>/chat/completions</code> directly to your base URL. Without <code>/v1</code>, requests hit <code>/chat/completions</code> instead of <code>/v1/chat/completions</code> and return HTTP 404.</li>
+            <li><strong>Pasting the full completion URL:</strong> Setting the base URL to <code>https://api.example.com/v1/chat/completions</code> makes the SDK call <code>.../v1/chat/completions/chat/completions</code>. Only include up to <code>/v1</code> unless a raw HTTP client asks for the complete endpoint.</li>
           </ol>
         </section>
 
-        <section class="guide-section" id="example-result">
-          <h2>Example Result</h2>
+        <section class="guide-section">
+          <h2>How to Set OPENAI_BASE_URL in Python, Node.js, and .env</h2>
           <p>
-            A good base URL should pass model access, chat, streaming, and response-shape checks. Speed can still vary,
-            so test more than once before connecting a production app.
+            Both official OpenAI SDKs automatically read <code>OPENAI_BASE_URL</code> and <code>OPENAI_API_KEY</code> from environment variables, so you rarely need to hardcode URLs inside application files:
           </p>
-          <div class="seo-screenshot-card" aria-label="OpenAI-compatible API base URL check example">
-            <div class="seo-window-bar"><span></span><span></span><span></span></div>
-            <img class="seo-real-shot" src="/assets/seo/good-throughput-result.png" alt="OpenAI-compatible API check result showing model access, streaming behavior, and response performance." loading="lazy" />
-            <div class="seo-shot-caption">Example report for an OpenAI-compatible endpoint with working streaming and response checks.</div>
-          </div>
-        </section>
-
-        <section class="guide-section guide-demo">
-          <h2>Run the Check</h2>
+          <pre class="code">export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
+export OPENAI_API_KEY="sk-or-v1-your-test-key"</pre>
           <p>
-            Paste the base URL, choose a model, and run a live compatibility check. You can also use demo mode first if
-            you do not want to enter an API key.
+            If you instantiate clients explicitly in code, pass <code>base_url</code> in Python (<code>OpenAI(base_url="...", api_key="...")</code>) or <code>baseURL</code> in TypeScript/JavaScript (<code>new OpenAI({ baseURL: "...", apiKey: "..." })</code>). Note that some older third-party libraries still look for <code>OPENAI_API_BASE</code>; setting both environment variables avoids version mismatches across mixed toolchains. Once configured, benchmark real response speed with our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/openai-api-validator">OpenAI API validator</a>.
           </p>
-          <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the checker</a>
-            <a class="btn btn-secondary btn-large" href="/guides/test-openai-compatible-api">Read the full testing guide</a>
-          </div>
         </section>
 
         <section class="guide-section">
           <h2>FAQ</h2>
           <div class="faq-list">
             <details class="faq-item" open>
-              <summary>Does the base URL always end in /v1?</summary>
-              <p>For OpenAI-compatible APIs, it commonly ends in <code>/v1</code>. Some providers hide that detail in SDK examples, so follow the provider's API documentation and test the final endpoint.</p>
+              <summary>What is the official OpenAI base URL?</summary>
+              <p>The official OpenAI base URL is <code>https://api.openai.com/v1</code>. All standard OpenAI SDK routes such as <code>/models</code>, <code>/chat/completions</code>, and <code>/responses</code> build on that root.</p>
             </details>
-            <details class="faq-item">
-              <summary>Can I use a provider homepage as the base URL?</summary>
-              <p>No. A homepage or dashboard URL is meant for humans. Your app needs the API root that accepts OpenAI-style HTTP requests.</p>
+            <details class="faq-item" open>
+              <summary>Should my OpenAI base URL end with a trailing slash?</summary>
+              <p>Leave off the trailing slash (write <code>https://api.example.com/v1</code>). While official SDKs normalize trailing slashes cleanly, several lightweight HTTP wrappers concatenate paths literally and fail on double slashes <code>/v1//chat/completions</code>.</p>
             </details>
-            <details class="faq-item">
-              <summary>Why does /v1/models fail but chat works?</summary>
-              <p>Some relays do not expose model listing even though they accept a known model id. In that case, test chat and streaming with the exact model you plan to use.</p>
+            <details class="faq-item" open>
+              <summary>Why does /v1/models return 404 when chat works?</summary>
+              <p>Certain custom relays only proxy <code>POST /v1/chat/completions</code> and block model listing. Pick or enter your exact model ID manually in the tester above and click Test Base URL to verify chat and streaming directly.</p>
             </details>
-            <details class="faq-item">
-              <summary>Should I include my API key in a share link?</summary>
-              <p>No. Share links should include only safe values such as the base URL and model name. Never put an API key in a URL.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Is a working base URL enough for production?</summary>
-              <p>No. A working base URL proves the endpoint shape is usable, but you should still check latency, TTFT, streaming stability, and provider reliability over time.</p>
+            <details class="faq-item" open>
+              <summary>Should I ever put my API key inside a base URL or share link?</summary>
+              <p>Never. API keys belong exclusively in the <code>Authorization: Bearer</code> HTTP header. Share links generated on this site carry only non-sensitive metadata such as the host and model ID.</p>
             </details>
           </div>
         </section>
       </article>
 
       <footer class="footer authority-footer">
-        <a class="footer-brand" href="/en"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/">Checker</a>
-          <a href="/guides/test-openai-compatible-api">Testing Guide</a>
-          <a href="/guides/openai-api-base-url">Base URL Guide</a>
-          <a href="/guides/openai-streaming-not-working">Streaming Guide</a>
-          <a href="/en/pricing">Pricing</a>
-          <a href="/en/contact">Contact</a>
-          <span>2026</span>
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/openai-api-validator">Validator</a>
+          <a href="/guides/test-openai-compatible-api">Test Compatible API</a>
+          <a href="/guides/openai-streaming-not-working">Streaming Debug</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
       </footer>
     </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

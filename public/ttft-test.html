@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TTFT Test for OpenAI-Compatible APIs - Measure First Token Latency</title>
+    <title>TTFT Test Online - Measure OpenAI API Time to First Token</title>
     <meta
       name="description"
-      content="Measure TTFT for OpenAI-compatible APIs and compare first token latency with total latency, streaming behavior, output speed, and response quality."
+      content="Free online TTFT test for OpenAI and streaming LLM APIs. Measure Time to First Token, total streaming latency, and tokens/sec throughput instantly."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
@@ -14,6 +14,60 @@
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="canonical" href="https://apilatencytest.com/ttft-test" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/ttft-test" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/ttft-test" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Online TTFT Test for OpenAI & Streaming LLM APIs",
+        "url": "https://apilatencytest.com/ttft-test",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Measure Time to First Token (TTFT), total SSE streaming time, and tokens/sec output speed on OpenAI and OpenAI-compatible LLM endpoints."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does TTFT mean in LLM and OpenAI API benchmarks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TTFT stands for Time to First Token. It measures the elapsed milliseconds from sending a streaming chat completion request (stream: true) until the client receives the first non-empty content token chunk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is TTFT almost equal to total streaming latency on my endpoint?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When TTFT is nearly identical to total completion time, an intermediate Nginx proxy, CDN, or API gateway is buffering the Server-Sent Events stream and flushing all chunks together at the end."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an LLM API have fast TTFT but slow overall generation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Prefill and first-token emission can finish in 200 ms while subsequent decoding runs at only 10 tokens/sec due to memory-bandwidth limits, which is why this TTFT test reports tokens/sec alongside first-token latency."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good OpenAI TTFT target for chat and voice apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Voice pipelines need TTFT under 300 ms to feel natural, while web chat UIs feel responsive below 500 to 700 ms. Reasoning models take longer because hidden chain-of-thought tokens run before visible text begins."
+            }
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -31,127 +85,236 @@
       })();
     </script>
   </head>
-  <body>
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <div class="brand"><span class="brand-mark"></span><span>AI API Latency Test</span></div>
-        <nav class="nav">
-          <a href="/">Tool</a>
-          <a href="/openai-api-latency-test">API Latency Test</a>
-          <a href="/api-relay-test">API Relay Test</a>
-          <a class="active" href="/ttft-test">TTFT Test</a>
-        </nav>
-      </header>
-      <section class="tool-map" aria-label="Tool types">
-        <a class="tool-map-item" href="/openai-api-latency-test">
-          <strong>API Latency Test</strong>
-          <span>Checks if it feels fast.</span>
-        </a>
-        <a class="tool-map-item" href="/api-relay-test">
-          <strong>API Relay Test</strong>
-          <span>Checks if a relay is usable.</span>
-        </a>
-        <a class="tool-map-item is-active" href="/ttft-test">
-          <strong>TTFT Test</strong>
-          <span>Checks first-token speed.</span>
-        </a>
-      </section>
-      <section class="seo-hero">
-        <div>
-          <p class="seo-kicker">TTFT test for streaming APIs</p>
-          <h1>Measure how fast the first token appears.</h1>
-          <p class="seo-lede">
-            TTFT means time to first token. It shows how long users wait before a streaming LLM response starts, which
-            often matters more than the final completion time.
-          </p>
-          <div class="seo-actions">
-            <a class="btn btn-primary btn-large" href="/#test-tool">Run the TTFT test</a>
-            <a class="btn btn-secondary btn-large" href="#example-result">See TTFT example</a>
-          </div>
-          <div class="seo-proof-row" aria-label="TTFT related metrics">
-            <span>First token</span>
-            <span>Total latency</span>
-            <span>Streaming total</span>
-            <span>Tokens/sec</span>
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a href="/openai-compatible-api-checker">Compatible Checker</a>
+            <a href="/openai-api-latency-test">Latency Test</a>
+            <a class="active" href="/ttft-test">TTFT Test</a>
+            <a href="/pricing">Pricing</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/ttft-test">EN</a>
+            <a href="/zh">中文</a>
           </div>
         </div>
-        <aside class="seo-preview-card is-screenshot" aria-label="Real TTFT and output speed result screenshot">
-          <div class="seo-preview-top">
-            <div class="seo-preview-title">
-              <strong>Real TTFT result</strong>
-              <span>183 ms first token, but output speed explains the score</span>
+      </header>
+
+      <section class="tester-hero">
+        <div class="hero-copy">
+          <p class="eyebrow">First-token streaming responsiveness · No login</p>
+          <h1>TTFT Test for OpenAI and Streaming LLM APIs</h1>
+          <p class="lede">
+            Run an online TTFT test to measure exact Time to First Token in milliseconds on OpenAI, OpenRouter, Groq, DeepSeek, vLLM, or any streaming LLM gateway, and compare first-token delay against tokens-per-second throughput.
+          </p>
+        </div>
+
+        <section class="test-card" id="test-tool" aria-label="Online TTFT test">
+          <form data-test-form>
+            <div class="config-grid">
+              <div class="field">
+                <label for="baseUrl">Streaming API Base URL</label>
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="field">
+                <label for="apiKey">API Key</label>
+                <div class="secret-field">
+                  <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
+                </div>
+                <p class="field-note">Keys are never stored or logged. Used strictly for this live SSE timing run.</p>
+              </div>
             </div>
-            <span class="seo-status">Good</span>
-          </div>
-          <img class="seo-real-shot" src="/assets/seo/good-throughput-result.png" alt="TTFT test result showing 97 percent score, 183 ms TTFT, 3.8 seconds streaming total, and 21.6 tokens per second." />
-          <div class="seo-shot-caption">TTFT, streaming total, and tokens/sec are shown separately so the bottleneck is clear.</div>
-        </aside>
+
+            <div class="model-step" data-model-step>
+              <label>Target model</label>
+              <div class="common-models" data-common-models></div>
+              <p class="model-source-note">Select a model or click Fetch models, then run Start test to measure live SSE first-token arrival.</p>
+              <div class="model-filters" hidden data-model-filters>
+                <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
+                <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+              </div>
+              <input class="model-search" hidden data-model-search placeholder="Search models..." />
+              <div class="model-picker" hidden data-model-picker>
+                <span class="hint">Choose a common model above.</span>
+              </div>
+            </div>
+
+            <input id="model" name="model" type="hidden" value="" />
+            <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+            <div class="action-row">
+              <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
+              <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
+              <button class="btn btn-primary btn-large" type="submit" data-run-test>Start test</button>
+              <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
+            </div>
+            <div class="hint" data-model-status>Click "Try demo" to see how TTFT, streaming total, and tokens/sec are reported.</div>
+          </form>
+        </section>
       </section>
+
+      <section class="results" hidden data-results>
+        <div class="result-summary" data-result-loading>
+          <div class="score-card"><span data-score>-</span><small>quality score</small></div>
+          <div class="verdict">
+            <div class="label">Result</div>
+            <h2 data-verdict-title>Not tested</h2>
+            <p data-verdict-text>Fetch models, choose one, then start the test.</p>
+          </div>
+          <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+        </div>
+
+        <div hidden data-result-details>
+          <div class="result-board">
+            <div class="result-panel model-score-panel">
+              <div class="model-score-head">
+                <div class="label">Model score</div>
+                <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
+              </div>
+              <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+              <p data-model-score-note></p>
+              <div class="score-side-status" data-result-status-summary hidden></div>
+              <p class="result-error score-error" data-result-error hidden></p>
+              <div class="score-factors" data-model-score-factors></div>
+            </div>
+            <div class="result-main">
+              <div class="check-list" data-checks></div>
+              <div class="metric-strip">
+                <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
+                <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
+                <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
+                <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
+              </div>
+            </div>
+          </div>
+          <details class="result-panel debug-panel" hidden data-debug-panel>
+            <summary>Internal debug</summary>
+            <pre class="code" data-debug-output>{}</pre>
+          </details>
+        </div>
+      </section>
+
       <section class="page-band" id="example-result">
         <div class="seo-section-grid">
           <div>
-            <h2>TTFT is only the beginning</h2>
+            <h2>What Does TTFT Mean and How Is It Measured?</h2>
             <p>
-              A low first-token delay makes an app feel responsive, but users still care whether the rest of the answer
-              streams smoothly. The report separates first token latency from total response time.
+              TTFT (Time to First Token) is the elapsed time from sending an HTTP <code>POST /v1/chat/completions</code> request with <code>stream: true</code> until the client receives the very first non-empty content delta in the Server-Sent Events stream. It combines network round-trip latency, gateway authentication, upstream scheduler queueing, and GPU prompt prefill time.
+            </p>
+            <p>
+              In streaming chat interfaces, users judge speed by how fast words start appearing on screen, not when a 400-word essay finishes ten seconds later. Running a dedicated TTFT test reveals whether a provider feels snappy or sluggish in real interactive sessions.
             </p>
           </div>
           <div class="seo-screenshot-card" aria-label="Real TTFT and output speed report screenshot">
             <div class="seo-window-bar"><span></span><span></span><span></span></div>
-            <img class="seo-real-shot" src="/assets/seo/good-throughput-result.png" alt="TTFT test result showing 97 percent score, 183 ms TTFT, 3.8 seconds streaming total, and 21.6 tokens per second." loading="lazy" />
-            <div class="seo-shot-caption">A fast first token can still be limited by output speed, which is why the report explains the score.</div>
+            <img class="seo-real-shot" src="/assets/seo/good-throughput-result.png" alt="Online TTFT test report showing 183 ms first-token latency, 3.8 seconds streaming total, and 21.6 tokens per second." loading="lazy" />
+            <div class="seo-shot-caption">A real run with fast 183 ms TTFT alongside 21.6 tokens/sec generation speed.</div>
           </div>
         </div>
       </section>
+
       <section class="page-band">
-        <h2>What TTFT Measures</h2>
+        <h2>TTFT vs TPOT vs Total Latency vs Tokens per Second</h2>
         <p>
-          TTFT captures the delay between sending a chat completion request and receiving the first streamed content
-          token. It includes routing, queueing, upstream model startup, and network delay.
+          LLM inference benchmarks track four distinct timing metrics. Understanding how they relate prevents misdiagnosing a slow streaming endpoint:
+        </p>
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Definition</th>
+                <th>Primary Bottleneck</th>
+                <th>Healthy Chat Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TTFT</strong> (Time to First Token)</td>
+                <td>Request start &rarr; first streamed content token</td>
+                <td>Queue wait, prompt prefill compute, or reasoning tokens</td>
+                <td><code>150 – 600 ms</code></td>
+              </tr>
+              <tr>
+                <td><strong>TPOT</strong> (Time Per Output Token)</td>
+                <td>Average gap between consecutive streamed tokens</td>
+                <td>GPU VRAM bandwidth and batch concurrency</td>
+                <td><code>10 – 28 ms / token</code></td>
+              </tr>
+              <tr>
+                <td><strong>Tokens/sec</strong> (Throughput)</td>
+                <td>Output tokens generated per second (<code>1000 / TPOT</code>)</td>
+                <td>Decoding throughput and network flush cadence</td>
+                <td><code>35 – 100+ tok/s</code></td>
+              </tr>
+              <tr>
+                <td><strong>Total Streaming Latency</strong></td>
+                <td><code>TTFT + (Output Tokens &times; TPOT)</code></td>
+                <td>Total output length and max_tokens cap</td>
+                <td><code>1.5 – 6.0 s</code> (for ~200 tok)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-band">
+        <h2>How to Lower OpenAI TTFT in Production</h2>
+        <p>
+          If your TTFT test consistently exceeds one second on a non-reasoning model, apply three high-impact fixes: enable prompt caching by keeping static system instructions and tool definitions at the exact prefix of your messages array; disable response buffering (<code>X-Accel-Buffering: no</code>) on every Nginx or proxy hop (see our <a href="/guides/openai-streaming-not-working">streaming troubleshooting guide</a>); and benchmark alternative gateways using our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/api-relay-test">API relay test</a>.
         </p>
       </section>
-      <section class="page-band">
-        <h2>TTFT vs Latency vs Tokens per Second</h2>
-        <p>
-          TTFT is about when the answer begins. Total latency is about when the answer finishes. Tokens per second is
-          about how quickly the answer continues after it starts.
-        </p>
-      </section>
-      <section class="page-band">
-        <h2>Why First Token Latency Matters</h2>
-        <p>
-          A low TTFT makes an API feel responsive. A high TTFT can make users think a chat app is stuck, even if the
-          final answer eventually arrives at a reasonable speed.
-        </p>
-      </section>
+
       <section class="page-band">
         <h2>FAQ</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Is TTFT the same as full response time?</summary>
-            <p>No. TTFT measures the first token. Full response time measures the whole completion.</p>
+          <details class="faq-item" open>
+            <summary>What does TTFT mean in LLM and OpenAI API benchmarks?</summary>
+            <p>TTFT means Time to First Token: the milliseconds between dispatching a <code>stream: true</code> completion request and receiving the first visible text token chunk.</p>
           </details>
-          <details class="faq-item">
-            <summary>Does TTFT only matter for streaming?</summary>
-            <p>It matters most for streaming, because users can see the response begin before the full answer is done.</p>
+          <details class="faq-item" open>
+            <summary>Why is TTFT almost equal to total streaming latency on my endpoint?</summary>
+            <p>When TTFT matches total completion time, a proxy or gateway along the route is buffering the entire response instead of flushing SSE chunks incrementally.</p>
           </details>
-          <details class="faq-item">
-            <summary>Can an API have good TTFT but poor output speed?</summary>
-            <p>Yes. An endpoint can start quickly but generate the rest of the answer slowly, so both metrics matter.</p>
+          <details class="faq-item" open>
+            <summary>Can an API have fast TTFT but poor output speed?</summary>
+            <p>Yes. An endpoint can emit the first token in 200 ms and then crawl at 10 tokens/sec under heavy batch load, which is why this TTFT test measures both numbers side by side.</p>
           </details>
-          <details class="faq-item">
-            <summary>Should I compare TTFT across models?</summary>
-            <p>Yes, but compare similar model sizes and providers. Larger reasoning models often have naturally higher first-token latency.</p>
+          <details class="faq-item" open>
+            <summary>Why do reasoning models show multi-second TTFT?</summary>
+            <p>Reasoning models generate internal thought tokens before emitting the first visible answer token, so a 2–8 second TTFT is normal when reasoning effort is enabled.</p>
           </details>
         </div>
       </section>
-      <section class="seo-final-cta">
-        <div>
-          <h2>Check first-token speed before users notice it.</h2>
-          <p>Measure TTFT alongside streaming total time and output speed in one quick test.</p>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-api-latency-test">Latency Test</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/guides/openai-streaming-not-working">Streaming Guide</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
         </div>
-        <a class="btn btn-primary btn-large" href="/#test-tool">Measure TTFT now</a>
-      </section>
+      </footer>
     </main>
+
+    <script type="module" src="/app.js"></script>
   </body>
 </html>
