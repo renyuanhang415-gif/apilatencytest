@@ -61,6 +61,14 @@
               "@type": "Answer",
               "text": "Modern OpenAI v1+ Python and TypeScript SDKs read OPENAI_BASE_URL automatically. Older legacy scripts and certain third-party wrappers sometimes read OPENAI_API_BASE."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For OpenRouter, set base_url to https://openrouter.ai/api/v1. For CometAPI and most NewAPI or OneAPI gateways, set base_url to https://api.cometapi.com/v1 (ending at /v1 without appending /chat/completions)."
+            }
           }
         ]
       }
@@ -227,33 +235,107 @@
               <tbody>
                 <tr>
                   <td>Official OpenAI</td>
-                  <td><code>https://api.openai.com/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.openai.com/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.openai.com/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.openai.com/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Default in official Python &amp; JS SDKs</td>
                 </tr>
                 <tr>
                   <td>OpenRouter</td>
-                  <td><code>https://openrouter.ai/api/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://openrouter.ai/api/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://openrouter.ai/api/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://openrouter.ai/api/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Includes <code>/api/v1</code> prefix</td>
                 </tr>
                 <tr>
+                  <td>Google Gemini (OpenAI SDK)</td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://generativelanguage.googleapis.com/v1beta/openai</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://generativelanguage.googleapis.com/v1beta/openai">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://generativelanguage.googleapis.com/v1beta/openai">Test</button>
+                      </span>
+                    </div>
+                  </td>
+                  <td>Official Gemini OpenAI-compatible root</td>
+                </tr>
+                <tr>
                   <td>Groq Cloud</td>
-                  <td><code>https://api.groq.com/openai/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.groq.com/openai/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.groq.com/openai/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.groq.com/openai/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Requires <code>/openai/v1</code> subpath</td>
                 </tr>
                 <tr>
                   <td>DeepSeek Official</td>
-                  <td><code>https://api.deepseek.com/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.deepseek.com/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.deepseek.com/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.deepseek.com/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Also accepts <code>https://api.deepseek.com</code></td>
                 </tr>
                 <tr>
                   <td>Together AI</td>
-                  <td><code>https://api.together.xyz/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.together.xyz/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.together.xyz/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.together.xyz/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Uses <code>.xyz</code> domain, not <code>.ai</code></td>
                 </tr>
                 <tr>
                   <td>Fireworks AI</td>
-                  <td><code>https://api.fireworks.ai/inference/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.fireworks.ai/inference/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.fireworks.ai/inference/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.fireworks.ai/inference/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Requires <code>/inference/v1</code> segment</td>
+                </tr>
+                <tr>
+                  <td>SiliconFlow / CometAPI</td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>https://api.cometapi.com/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="https://api.cometapi.com/v1">Copy</button>
+                        <button class="inline-action-btn" type="button" data-fill-url="https://api.cometapi.com/v1">Test</button>
+                      </span>
+                    </div>
+                  </td>
+                  <td>SiliconFlow uses <code>https://api.siliconflow.cn/v1</code></td>
                 </tr>
                 <tr>
                   <td>Azure OpenAI (v1 compatible)</td>
@@ -262,7 +344,14 @@
                 </tr>
                 <tr>
                   <td>Ollama (Local Server)</td>
-                  <td><code>http://localhost:11434/v1</code></td>
+                  <td>
+                    <div class="url-action-cell">
+                      <code>http://localhost:11434/v1</code>
+                      <span class="url-inline-actions">
+                        <button class="inline-action-btn" type="button" data-copy-url="http://localhost:11434/v1">Copy</button>
+                      </span>
+                    </div>
+                  </td>
                   <td>Localhost only unless tunneled</td>
                 </tr>
                 <tr>
@@ -322,6 +411,10 @@ export OPENAI_API_KEY="sk-or-v1-your-test-key"</pre>
             <details class="faq-item" open>
               <summary>Should I ever put my API key inside a base URL or share link?</summary>
               <p>Never. API keys belong exclusively in the <code>Authorization: Bearer</code> HTTP header. Share links generated on this site carry only non-sensitive metadata such as the host and model ID.</p>
+            </details>
+            <details class="faq-item" open>
+              <summary>What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?</summary>
+              <p>For OpenRouter, use <code>https://openrouter.ai/api/v1</code>. For CometAPI and standard OneAPI or NewAPI gateways, use <code>https://api.cometapi.com/v1</code> (stop at <code>/v1</code> and let the SDK append <code>/chat/completions</code> or <code>/models</code> automatically).</p>
             </details>
           </div>
         </section>

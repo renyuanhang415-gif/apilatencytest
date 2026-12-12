@@ -61,6 +61,14 @@
               "@type": "Answer",
               "text": "No. High TTFT followed by steady incremental tokens indicates upstream prefill queueing or model reasoning. Broken or buffered streaming shows TTFT nearly equal to total response completion time."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I fix 'stream disconnected before completion' or 'responses stream failed' errors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mid-stream disconnects usually happen when Nginx or cloud load balancers hit a 60-second idle read timeout during long reasoning pauses, or when an upstream relay drops the TCP socket. Increase proxy_read_timeout to 300s, enable exponential retry on premature EOF, and fall back to /v1/chat/completions if a third-party gateway has incomplete /v1/responses SSE or WebSocket support."
+            }
           }
         ]
       }
@@ -155,9 +163,19 @@
                   <td>Inspect raw SSE lines; ensure error handlers close cleanly and do not mix JSON into <code>data:</code> frames</td>
                 </tr>
                 <tr>
-                  <td>Stream hangs forever at connection close</td>
-                  <td>Custom proxy omits final <code>data: [DONE]\n\n</code> marker</td>
-                  <td>Emit explicit <code>finish_reason: "stop"</code> chunk followed by <code>data: [DONE]\n\n</code></td>
+                  <td>Stream hangs silently with no error at connection close</td>
+                  <td>Custom proxy omits final <code>data: [DONE]\n\n</code> marker or TCP idle drop</td>
+                  <td>Emit explicit <code>finish_reason: "stop"</code> chunk followed by <code>data: [DONE]\n\n</code>, and enforce a per-chunk inactivity watchdog timer on the client</td>
+                </tr>
+                <tr>
+                  <td><code>stream disconnected before completion</code> mid-answer</td>
+                  <td>Proxy 60 s <code>proxy_read_timeout</code> exceeded during reasoning pause or upstream worker reset</td>
+                  <td>Raise <code>proxy_read_timeout 300s;</code> on Nginx/ALB, send SSE comment heartbeats (<code>: keep-alive\n\n</code>), and retry incomplete streams</td>
+                </tr>
+                <tr>
+                  <td><code>responses stream failed</code> or WebSocket stream failure</td>
+                  <td>Third-party gateway only implements <code>/v1/chat/completions</code>, not <code>/v1/responses</code> or Realtime WebSockets</td>
+                  <td>Switch your SDK call to standard <code>/v1/chat/completions</code> or verify gateway protocol coverage with our <a href="/openai-compatible-api-checker">compatible API checker</a></td>
                 </tr>
                 <tr>
                   <td>404 Not Found as soon as streaming starts</td>
@@ -213,6 +231,10 @@ X-Accel-Buffering: no</pre>
             <details class="faq-item" open>
               <summary>Is slow TTFT the same as broken streaming?</summary>
               <p>No. Slow TTFT with smooth token output afterward points to prompt prefill delay or reasoning tokens, whereas broken streaming either errors out or flushes zero intermediate chunks before completion.</p>
+            </details>
+            <details class="faq-item" open>
+              <summary>Why does my AI stream hang with no error or throw "stream disconnected before completion"?</summary>
+              <p>Silent hangs happen when a proxy buffers small chunks or drops an idle TCP socket without sending <code>data: [DONE]</code>. Explicit <code>stream disconnected before completion</code> or <code>responses stream failed</code> errors occur when an upstream gateway times out during reasoning pauses (default 60 s Nginx timeout) or lacks full <code>/v1/responses</code> streaming support. Add a 15–30 second inter-chunk read timeout in your client and raise <code>proxy_read_timeout</code> on your server.</p>
             </details>
           </div>
         </section>

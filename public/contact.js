@@ -190,7 +190,24 @@ async function submitContact(payload) {
     statusEl.textContent = copy[locale].sent;
   } catch (error) {
     statusEl.className = "contact-status is-fail";
-    statusEl.textContent = error.message || copy[locale].failed;
+    const ghIssueUrl = new URL("https://github.com/renyuanhang415-gif/apilatencytest/issues/new");
+    ghIssueUrl.searchParams.set("title", `[Feedback] ${payload.name}`);
+    ghIssueUrl.searchParams.set("body", `${payload.note}\n\nContact: ${payload.contact}\nSource: ${payload.source}`);
+    const fallbackLabel =
+      locale === "zh"
+        ? "直接通过 GitHub Issues 提交（已自动预填内容）"
+        : "Submit via GitHub Issues instead (pre-filled)";
+    statusEl.innerHTML = "";
+    const msgSpan = document.createElement("span");
+    msgSpan.textContent = `${error.message || copy[locale].failed} `;
+    const link = document.createElement("a");
+    link.href = ghIssueUrl.toString();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.textDecoration = "underline";
+    link.style.fontWeight = "800";
+    link.textContent = fallbackLabel;
+    statusEl.append(msgSpan, link);
   } finally {
     submitBtn.disabled = false;
   }

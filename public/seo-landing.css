@@ -212,7 +212,7 @@
 @media (max-width: 920px) {
   .seo-hero,
   .seo-section-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .seo-final-cta,

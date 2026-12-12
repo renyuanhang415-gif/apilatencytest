@@ -10,15 +10,23 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
   </head>
-  <body>
+  <body data-locale="zh">
     <main class="site-shell">
       <header class="topbar">
         <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <nav class="nav">
-          <a href="/zh">基础检测</a>
-          <a class="active" href="/load-test">并发压测</a>
-          <a href="/ttft-test">TTFT 说明</a>
-        </nav>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/zh">质量检测</a>
+            <a class="active" href="/load-test">并发压测</a>
+            <a href="/zh/pricing">中转站比价</a>
+            <a href="/zh/leaderboard">模型实测榜单</a>
+            <a class="header-cta" href="/zh/contact">联系我们</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/ttft-test">EN</a>
+            <a class="active" href="/load-test">中文</a>
+          </div>
+        </div>
       </header>
 
       <section class="tester-hero">

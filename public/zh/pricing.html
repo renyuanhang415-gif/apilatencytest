@@ -16,6 +16,57 @@
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/pricing" />
     <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/pricing" />
     <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/pricing" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "name": "AI API 中转站价格对比 (2026.12)",
+            "url": "https://apilatencytest.com/zh/pricing",
+            "dateModified": "2026-12-08",
+            "description": "2026 年 12 月 AI API 中转站分层价格对比：涵盖 GPT-6.2、Claude 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的特惠号池、常规均衡、高稳主力与官转直连百万 Token 实付单价。"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "为什么同一个模型在 AI 中转站比价表里差价超过 20 倍？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "中转站背后的上游渠道主要分为四档：特惠订阅号池（约官方 0.02x 至 0.10x）、常规多号均衡池（0.12x 至 0.45x）、独立高稳主力池（0.50x 至 1.60x）以及 Azure、AWS Bedrock、Vertex AI 等云厂商官转直连（2.0x 至官方原价）。价格越低，高峰期限流与缓存失效概率通常越高。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "中转站的充值汇率与模型分组倍率怎么换算真实成本？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "真实每百万 Token 人民币成本 = 平台充值汇率（充多少元换 1 美元额度）× 分组倍率 × 模型官方美元基准价。只看分组倍率容易踩坑，本页比价表已将两项倍率统一折算为每百万输入与输出 Token 的人民币实付价。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "低价中转 API 会不会偷偷把 Claude Opus 5.5 或 GPT-6.2 降级成小模型？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "部分超低价特惠池在号池枯竭时确实存在静默回退风险。建议大额充值前先开 1 至 5 元测试额度，用本站在线 API 质量检测工具跑一遍模型家族对照题、流式 TTFT 首字延迟与 SSE 协议完整性校验。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "在 Cursor、Claude Code 写代码和上线商业产品分别该选哪一档？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "个人日常在 Cursor、Cline 或 Claude Code 编码推荐选支持提示词缓存的常规均衡档或高稳主力档；面向付费客户的正式 SaaS 生产后端则应优先选用官转或云厂商直连档。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -118,19 +169,84 @@
       </section>
 
       <section class="content-section" aria-label="中转站四档渠道选型指南">
-        <h2>为什么同一个模型在中转站差价超过 20 倍？</h2>
+        <h2>为什么同一个模型在 AI 中转站比价时差价超过 20 倍？</h2>
         <p>
-          对比 <code>gpt-6.2-astra</code> 或 <code>claude-opus-5-5</code> 时，不同平台与分组的输入单价从几毛钱到几十元不等。核心差异在于上游供货方式不同，目前市面上主流渠道大致分为四档：
+          做 AI 中转站比价时，同一个 <code>gpt-6.2-astra</code> 或 <code>claude-opus-5-5</code> 模型 ID，不同平台与分组报出的每百万输入 Token 单价可以从两三毛钱跨到四五十元。这不是标错小数点，而是因为各家 New API / One API 网关背后的上游供货架构分为四个截然不同的档位。看懂档位差异，既能避免花官转高价买到逆向号池，也能防止把不抗并发的特惠渠道直接接进线上业务。
         </p>
-        <ul>
-          <li><strong>特惠号池档（约官方 0.02x～0.10x）：</strong>多来自订阅号池、IDE 渠道或短期促销额度，价格极低，适合跑本地测试脚本或非关键批处理，但高峰期更容易遇到限流、缓存命中率波动或静默降级。</li>
-          <li><strong>常规均衡档（约官方 0.12x～0.45x）：</strong>通常采用 Plus / Pro / Max 混合池做多号轮询，性价比高，适合日常个人在 Cursor、Claude Code 或 Cline 里写代码。</li>
-          <li><strong>高稳主力档（约官方 0.50x～1.60x）：</strong>独立高配号池或企业折扣额度，首 Token 延迟（TTFT）和长上下文缓存更稳，适合高频研发团队。</li>
-          <li><strong>官转 / 云厂商直连档（Azure / AWS Bedrock / Vertex / 官方 Key）：</strong>零额外提示词注入、原生缓存透传、模型指纹 100% 纯正，适合正式上线的商业 SaaS 产品后端。</li>
-        </ul>
+
+        <div class="price-table-wrap" style="margin:20px 0">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>渠道档位</th>
+                <th>折合官方折扣</th>
+                <th>上游供货形态</th>
+                <th>适用场景与核心风险点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>特惠号池档</strong></td>
+                <td>0.02x – 0.10x</td>
+                <td>个人/团队订阅号池聚合、IDE 试用额度或逆向会话转发</td>
+                <td>适合本地跑批脚本与一次性测试；晚高峰易遇 429 限流、Prompt 缓存失效或号池枯竭回退</td>
+              </tr>
+              <tr>
+                <td><strong>常规均衡档</strong></td>
+                <td>0.12x – 0.45x</td>
+                <td>Plus / Pro / Max 多账号混合轮询池，带自动健康摘除</td>
+                <td>适合个人日常在 Cursor、Cline、Claude Code 写代码；建议定期复测流式 TTFT 与缓存命中</td>
+              </tr>
+              <tr>
+                <td><strong>高稳主力档</strong></td>
+                <td>0.50x – 1.60x</td>
+                <td>独立高配额度池或企业区域云折扣通道，并发余量充足</td>
+                <td>适合研发团队协作与自动化 CI Agent，长上下文首字延迟与 SSE 分片输出更平稳</td>
+              </tr>
+              <tr>
+                <td><strong>官转 / 云直连档</strong></td>
+                <td>2.00x – 7.00x（官方同价）</td>
+                <td>OpenAI、Anthropic、Azure、AWS Bedrock、Vertex AI 或百炼企业直连 Key</td>
+                <td>适合正式商业 SaaS 生产环境，无额外提示词注入、原生支持缓存透传、模型身份 100% 一致</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>怎么识破“低倍率、高充值汇率”的数字套路？</h2>
         <p>
-          <strong>避坑建议：</strong>不要只看平台宣传的“模型倍率”，一定要把“充值比例 × 分组倍率”折算成每百万 Token 的真实人民币成本（上表已全部统一折算完毕），并在大额充值前先拿小额测试 Key 到 <a href="/zh">在线 API 质量检测工具</a> 跑一遍知识问答指纹、协议兼容性与流式 TTFT 实测。
+          不少低价中转 API 会把“模型分组倍率”（如 <code>0.05x</code>、<code>0.3x</code>）和“充值兑换比例”（例如 1 元人民币兑 1 刀平台额度，还是 7 元人民币兑 1 刀官方额度）拆开宣传。单看分组倍率很容易误判：在充值比例 <code>7:1</code> 的平台上选 <code>0.05x</code> 分组，实际每百万 Token 花费的人民币，与充值 <code>1:1</code> 平台上 <code>0.35x</code> 分组完全一样。
         </p>
+        <p>
+          上方比价表已将两项参数统一换算为<strong>每百万输入 / 输出 Token 的人民币实际到手价</strong>，并附上官方美元价按 1:7 折算的基准线（如 <code>gpt-6.2-astra</code> 官方基准为 <code>¥56 / ¥280</code>，<code>gpt-6.2-sol</code> 与 <code>claude-sonnet-5-5</code> 为 <code>¥14 / ¥70</code>，<code>claude-opus-5-5</code> 与 <code>gemini-4-carbon</code> 为 <code>¥28 / ¥140</code>，<code>deepseek-v4-pro</code> 为 <code>¥4.5 / ¥13.5</code>）。如果你主要跑多轮编程 Agent，除了盯输出单价外，还要重点关注该分组是否支持<strong>提示词缓存读取计费（Cache Read）</strong>，因为多轮改代码时重复读取的上下文 Token 往往是新生成 Token 的 10 到 30 倍。
+        </p>
+
+        <h2>大额充值前的 3 步在线验真清单</h2>
+        <ol class="guide-steps">
+          <li><strong>先用最小额度开测试 Key：</strong>首次接入任何新中转站时，先按最低门槛（如 1～5 元或按量试用包）创建独立测试 Key，不要一上来囤大额预付卡。</li>
+          <li><strong>跑一遍协议与模型家族对照检测：</strong>点击上方表格右上角的「实测延迟与真伪」按钮（或直接打开 <a href="/zh">在线 API 质量与延迟检测工具</a>），一次性核验 <code>/v1/models</code> 列表、知识问答对照题得分以及 OpenAI 标准 JSON 结构。</li>
+          <li><strong>在晚高峰复测流式 TTFT 与并发表现：</strong>工作日晚上 8 点至 11 点是共享号池最容易拥堵的时段，确认流式首 Token 延迟（TTFT）保持在 1.5 秒以内、吐字速度高于 30 tokens/sec 后再切为主力线路；也可以对比 <a href="/zh/leaderboard">AI API 中转服务商实测榜单</a> 留好备用接口。</li>
+        </ol>
+
+        <h2>常见问题 FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>为什么同一个模型在 AI 中转站比价表里差价超过 20 倍？</summary>
+            <p>上游渠道成本完全不同：特惠号池聚合的是订阅或促销额度（0.02x～0.10x），常规与高稳组采用多号轮询或企业折扣池（0.12x～1.60x），而官转直连走的是 Azure、AWS Bedrock、Google Vertex AI 或官方企业账单，稳定性与并发上限逐档递增。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>低价中转 API 一定代表模型掺水或偷换小模型吗？</summary>
+            <p>不一定。很多低价分组确实来自真实的订阅池或云赠金，但当上游额度紧张时，超低价分组更容易出现 429 报错、上下文截断或静默切到轻量模型。每次换新分组前用在线检测工具实测一次问答指纹和流式速度最稳妥。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>在 Cursor、Claude Code 写代码和上线正式产品分别选哪档最划算？</summary>
+            <p>个人日常写代码选支持缓存命中的常规均衡档或高稳主力档性价比最高；如果是面向外部付费用户的线上 SaaS 或高并发客服接口，直接选官转或云厂商直连档，省去半夜排查限流断连的麻烦。</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>比价表里的价格多久更新一次？如何提交新渠道或纠错？</summary>
+            <p>比价表按月抽样校准公开渠道实付单价（当前样本更新于 2026 年 12 月）。如果你发现某家分组倍率调整或希望补充新的中转服务商样本，可通过 <a href="/zh/contact">联系我们</a> 页面提交反馈。</p>
+          </details>
+        </div>
       </section>
 
       <footer class="footer authority-footer">

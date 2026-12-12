@@ -231,13 +231,39 @@ let isTesting = false;
 let verificationModal = null;
 let noticeTimer = null;
 let lastShareInput = null;
+let backendWarmupStarted = false;
+
+function warmUpBackend() {
+  if (backendWarmupStarted) return;
+  backendWarmupStarted = true;
+  fetch("/v1/models", { method: "GET", cache: "no-store", keepalive: true }).catch(() => {});
+}
+
+function demoBankLabelForModel(modelId) {
+  const family = modelFamily(modelId);
+  const labels = {
+    gpt: "GPT",
+    claude: "Claude",
+    gemini: "Gemini",
+    deepseek: "DeepSeek",
+    qwen: "Qwen",
+    grok: "Grok",
+    glm: "GLM",
+    kimi: "Kimi",
+    other: "General",
+  };
+  return labels[family] || "GPT";
+}
 
 function demoResultData() {
+  const activeModel = String(modelInput?.value || defaultCommonModelId || "gpt-6.2-sol").trim();
+  const bankLabel = demoBankLabelForModel(activeModel);
+  const bankLabelZh = bankLabel === "General" ? "通用" : bankLabel;
   return {
     input: {
       baseUrl: "https://demo.apilatencytest.com/v1",
-      model: "gpt-6.2-sol",
-      targetModel: "gpt-6.2-sol",
+      model: activeModel,
+      targetModel: activeModel,
       selectionMode: "fixed",
     },
     score: 100,
@@ -257,8 +283,8 @@ function demoResultData() {
         label: "Knowledge QA",
         labelZh: "知识问答校验",
         status: "pass",
-        detail: "Knowledge QA pass rate 100%. Matched GPT question bank.",
-        detailZh: "知识问答通过率 100%，已匹配 GPT 题库。",
+        detail: `Knowledge QA pass rate 100%. Matched ${bankLabel} question bank.`,
+        detailZh: `知识问答通过率 100%，已匹配 ${bankLabelZh} 题库。`,
       },
       {
         key: "model",
@@ -317,7 +343,7 @@ function demoResultData() {
         passed: 6,
         total: 6,
         rate: 100,
-        bankLabel: "GPT",
+        bankLabel,
         results: [{ latencyMs: 780 }, { latencyMs: 820 }, { latencyMs: 860 }],
       },
       tokens: {
@@ -1267,13 +1293,13 @@ function renderCommonModels(selectedModel = modelInput?.value) {
     idInput.value = item.model;
     idInput.spellcheck = false;
     idInput.autocomplete = "off";
-    idInput.setAttribute("aria-label", `${item.name} model id`);
+    idInput.setAttribute("aria-label", locale === "zh" ? `${item.name} 模型 ID` : `${item.name} model id`);
     idInput.hidden = true;
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "common-model-edit";
-    editBtn.setAttribute("aria-label", `Edit ${item.name} model id`);
-    editBtn.title = "Edit model id";
+    editBtn.setAttribute("aria-label", locale === "zh" ? `编辑 ${item.name} 模型 ID` : `Edit ${item.name} model id`);
+    editBtn.title = locale === "zh" ? "编辑模型 ID" : "Edit model id";
     editBtn.innerHTML = "✎";
     card.append(title, idText, idInput, editBtn);
 
@@ -1646,12 +1672,60 @@ shareLinkBtn?.addEventListener("click", async () => {
 
 demoTestBtn?.addEventListener("click", () => {
   if (isTesting) return;
+  warmUpBackend();
   resetResults();
   if (resultWrap) resultWrap.hidden = false;
   renderTestResult(demoResultData());
   setModelStatus(t.demoReady, "pass");
   resultWrap?.scrollIntoView({ behavior: "smooth", block: "start" });
   trackEvent("demo_test_viewed");
+});
+
+baseUrlInput?.addEventListener("focus", warmUpBackend, { once: true });
+apiKeyInput?.addEventListener("focus", warmUpBackend, { once: true });
+
+document.addEventListener("click", async (event) => {
+  const copyBtn = event.target.closest?.("[data-copy-url]");
+  if (copyBtn) {
+    const urlToCopy = String(copyBtn.dataset.copyUrl || "").trim();
+    if (!urlToCopy) return;
+    try {
+      await copyText(urlToCopy);
+      const original = copyBtn.dataset.originalLabel || copyBtn.textContent;
+      copyBtn.dataset.originalLabel = original;
+      copyBtn.textContent = locale === "zh" ? "已复制" : "Copied";
+      copyBtn.classList.add("is-copied");
+      window.setTimeout(() => {
+        copyBtn.textContent = original;
+        copyBtn.classList.remove("is-copied");
+      }, 1600);
+      showTemporaryNotice(locale === "zh" ? `已复制：${urlToCopy}` : `Copied: ${urlToCopy}`, "success");
+      trackEvent("base_url_copied", { copied_url: urlToCopy });
+    } catch {
+      showTemporaryNotice(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy manually.", "fail");
+    }
+    return;
+  }
+
+  const fillBtn = event.target.closest?.("[data-fill-url]");
+  if (fillBtn && baseUrlInput) {
+    const urlToFill = String(fillBtn.dataset.fillUrl || "").trim();
+    if (!urlToFill) return;
+    warmUpBackend();
+    baseUrlInput.value = urlToFill;
+    const toolEl = document.querySelector("#test-tool") || form;
+    toolEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      apiKeyInput?.focus();
+    }, 280);
+    setModelStatus(
+      locale === "zh"
+        ? `已填入 ${urlToFill}，输入 API Key 即可开始检测。`
+        : `Filled ${urlToFill}. Paste your API key to test connectivity.`,
+      "pass"
+    );
+    trackEvent("base_url_prefilled", { filled_url: urlToFill });
+  }
 });
 
 baseUrlInput?.addEventListener("blur", () => {
