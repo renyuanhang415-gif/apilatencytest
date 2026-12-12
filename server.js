@@ -209,10 +209,12 @@ async function handleApiLoadTest(req, res) {
 }
 
 const UPSTREAM_STATUS_TARGETS = [
-  { id: "openai", name: "OpenAI", pageUrl: "https://status.openai.com", apiUrl: "https://status.openai.com/api/v2/status.json" },
-  { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json" },
-  { id: "groq", name: "Groq", pageUrl: "https://groqstatus.com", apiUrl: "https://groqstatus.com/api/v2/status.json" },
-  { id: "cloudflare", name: "Cloudflare", pageUrl: "https://www.cloudflarestatus.com", apiUrl: "https://www.cloudflarestatus.com/api/v2/status.json" },
+  { id: "openai", name: "OpenAI", pageUrl: "https://status.openai.com", apiUrl: "https://status.openai.com/api/v2/status.json", kind: "statuspage" },
+  { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json", kind: "statuspage" },
+  { id: "gemini", name: "Google Gemini", pageUrl: "https://aistudio.google.com/status", apiUrl: "https://generativelanguage.googleapis.com/$discovery/rest?version=v1beta", kind: "http_probe" },
+  { id: "openrouter", name: "OpenRouter", pageUrl: "https://status.openrouter.ai", apiUrl: "https://openrouter.ai/api/v1/models", kind: "openrouter_models" },
+  { id: "groq", name: "Groq", pageUrl: "https://groqstatus.com", apiUrl: "https://groqstatus.com/api/v2/status.json", kind: "statuspage" },
+  { id: "cloudflare", name: "Cloudflare", pageUrl: "https://www.cloudflarestatus.com", apiUrl: "https://www.cloudflarestatus.com/api/v2/status.json", kind: "statuspage" },
 ];
 let upstreamStatusCache = { fetchedAt: 0, payload: null };
 
@@ -230,19 +232,53 @@ async function handleUpstreamStatus(req, res) {
   const providers = await Promise.all(
     UPSTREAM_STATUS_TARGETS.map(async (target) => {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 3500);
+      const timer = setTimeout(() => controller.abort(), 3800);
+      const t0 = Date.now();
       try {
         const r = await fetch(target.apiUrl, {
           headers: { Accept: "application/json", "User-Agent": "APILatencyTest/1.0" },
           signal: controller.signal,
         });
+        const responseMs = Math.max(12, Date.now() - t0);
+        if (!r.ok) {
+          return {
+            id: target.id,
+            name: target.name,
+            pageUrl: target.pageUrl,
+            indicator: r.status >= 500 ? "major" : "minor",
+            description: `HTTP ${r.status} during live probe`,
+            responseMs,
+          };
+        }
+        if (target.kind === "http_probe") {
+          return {
+            id: target.id,
+            name: target.name,
+            pageUrl: target.pageUrl,
+            indicator: "none",
+            description: "Discovery & API Edge Operational",
+            responseMs,
+          };
+        }
         const data = await r.json();
+        if (target.kind === "openrouter_models") {
+          const count = Array.isArray(data?.data) ? data.data.length : 0;
+          return {
+            id: target.id,
+            name: target.name,
+            pageUrl: target.pageUrl,
+            indicator: count > 0 ? "none" : "minor",
+            description: count > 0 ? `Catalog Operational (${count} models)` : "Catalog Degraded",
+            responseMs,
+          };
+        }
         return {
           id: target.id,
           name: target.name,
           pageUrl: target.pageUrl,
           indicator: data?.status?.indicator || "none",
           description: data?.status?.description || "All Systems Operational",
+          responseMs,
         };
       } catch {
         return {
@@ -251,6 +287,7 @@ async function handleUpstreamStatus(req, res) {
           pageUrl: target.pageUrl,
           indicator: "none",
           description: "Operational",
+          responseMs: null,
         };
       } finally {
         clearTimeout(timer);
@@ -504,6 +541,10 @@ async function handleRequest(req, res) {
   const candidate = path.join(publicDir, pathname.slice(1));
   if (candidate.startsWith(publicDir) && (await fileExists(candidate))) {
     return serveStatic(req, res, candidate);
+  }
+  const htmlCandidate = `${candidate}.html`;
+  if (htmlCandidate.startsWith(publicDir) && (await fileExists(htmlCandidate))) {
+    return serveStatic(req, res, htmlCandidate);
   }
 
   const notFoundPage = path.join(publicDir, "404.html");

@@ -1,8 +1,29 @@
-# API Latency Test (apilatencytest.com)
+# API Latency Test & LLM Price Radar (apilatencytest.com)
 
-> Free browser-based OpenAI API tester, OpenAI-compatible endpoint checker, TTFT benchmark, and LLM gateway validator. No account required; API keys are never stored.
+> Free browser-based OpenAI API tester, live upstream LLM status & TTFT monitor, 0%-markup multi-gateway pricing comparator, and AI coding subscription vs BYOK API cost calculator. No account required; API keys are never stored.
 
-## Live Online Tools
+## Open Machine-Readable Radar Feed (For AI Agents & Search)
+
+- [LLM Price & Latency Radar JSON Feed](https://apilatencytest.com/.well-known/llm-price-radar.json): Structured pricing, top-up fee surcharges, Zero Data Retention (ZDR) flags, observed median TTFT, and AI coding plan tiers.
+- [LLM Price Radar Open API & Citation Spec](https://apilatencytest.com/llm-price-radar-api.md): Field definitions and endpoint contracts.
+
+## Live API Status & Real-Time TTFT Monitors
+
+- [Gemini API Status & Live Latency Check](https://apilatencytest.com/status/gemini): Real HTTP discovery RTT, streaming SSE probe for Gemini 4 Carbon/Neon, and 429 vs 503 failover routes.
+- [OpenAI API Status & Real-Time TTFT Monitor](https://apilatencytest.com/status/openai): Live api.openai.com heartbeat, GPT-6.2 Sol/Astra streaming TTFT check, and Azure failover comparison.
+- [OpenRouter Status & Provider Error Checker](https://apilatencytest.com/status/openrouter): Independent check for sub-provider 502/429 rates and silent reasoning-token drops.
+
+## Multi-Gateway Model Pricing, Free Tiers & Calculators
+
+- [Qwen 4 API Pricing, Free Tiers & Cheapest Providers](https://apilatencytest.com/models/qwen-4): Compare Qwen 4 Max vs 35B/27B across DeepInfra ($0.35/1M), Fireworks (185 ms TTFT), Together AI, Alibaba Model Studio, and OpenRouter.
+- [GLM 6 API Pricing, Free Flash Tier & US ZDR Hosts](https://apilatencytest.com/models/glm-6): Compare free GLM-6 Flash API quota against US/EU Zero-Retention GPU clouds ($0.28–$1.00/1M).
+- [Claude Fable 5.1 Free Tiers, Cloud Credits & API Pricing](https://apilatencytest.com/models/fable-5-1): Legitimate $300 Google Vertex AI / AWS Bedrock credits and 90% prompt-cache billing ($0.80/1M cached input).
+- [Claude Sonnet 5 vs Opus 4.8 Pricing & Agent Speed Simulator](https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8): 80% cost gap and 10-step coding loop completion speed simulation.
+- [Fable 5.1 vs Opus 5.5 Benchmark, Latency & Cost](https://apilatencytest.com/compare/fable-5-1-vs-opus-5-5): Side-by-side token cost and streaming velocity calculator.
+- [7 Best OpenRouter Alternatives (0% Markup & ZDR)](https://apilatencytest.com/compare/openrouter-alternatives): Eliminate 5.5% credit top-up fees and compare direct Zero Data Retention clouds.
+- [AI Coding Plan vs API Cost Calculator (Cursor vs Claude Code vs BYOK)](https://apilatencytest.com/calculators/ai-coding-plan-calculator): Compare Cursor ($8/$30/$100/$200), Claude Max ($100/$200), Windsurf, and BYOK API keys by daily agent workload.
+
+## Live Online Diagnostic Tools
 
 - [OpenAI API Tester & Compatibility Checker](https://apilatencytest.com/): Test `/v1/models`, `POST /v1/chat/completions`, SSE streaming (`stream: true`), time to first token (TTFT), tokens/sec throughput, and model-family routing in one live run.
 - [OpenAI Compatible API Checker](https://apilatencytest.com/openai-compatible-api-checker): Verify whether OpenRouter, vLLM, LiteLLM, Ollama, DeepSeek, Groq, Together, or custom API gateways follow OpenAI request/response schemas and SSE chunk formatting.

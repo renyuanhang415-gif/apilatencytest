@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Coding Plan vs API Cost Calculator: Cursor &amp; Claude (2026)</title>
+    <meta name="description" content="Compare real monthly AI coding costs across Cursor ($8/$30/$100/$200 tiers), Claude Code Pro &amp; Max ($100/$200), Windsurf, and BYOK API keys for teams and solo devs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/ai-coding-plan-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/ai-coding-plan-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/ai-coding-plan-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Coding Plan vs BYOK API Break-Even Calculator",
+  "url": "https://apilatencytest.com/calculators/ai-coding-plan-calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compare real monthly AI coding costs across Cursor ($8/$30/$100/$200 tiers), Claude Code Pro & Max ($100/$200), Windsurf, and BYOK API keys for teams and solo devs."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How did Cursor pricing change in late 2026 ($8 / $30 / $100 / $200 tiers)?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cursor restructured its plans around usage-backed tiers ($0 Free, $8 Starter, $30 Standard, $100 Scale, and $200 Ultra) and tightened how third-party frontier models like Claude Opus and GPT-6.2 Astra draw down included credit pools before switching to pay-as-you-go API overage rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Claude Max ($100 or $200) cheaper than paying per token via an API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For heavy daily agentic coding using Sonnet 5.5 or Opus 5.5, yes. A developer running 90+ long-context terminal turns per day easily burns $250 to $600/month in raw uncached API tokens, making Claude Max ($100 for 5x Pro quota or $200 for 20x Pro quota) significantly cheaper than raw frontier API billing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is BYOK Direct API (Cline / Roo Code / OpenCode) cheaper than subscriptions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BYOK API wins decisively in two scenarios: light-to-moderate coding (<25 agent runs/day with 70%+ prompt cache hits, costing $12–$24/month) OR teams routing routine coding to open-weight Qwen 4 35B, DeepSeek V4, or GLM 6 on 0%-markup clouds ($0.30–$0.50/1M input), which keeps full-time monthly spend under $15/developer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why are teams cancelling overlapping AI coding subscriptions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paying simultaneously for Cursor ($30–$200), Claude Max ($100–$200), and ChatGPT/Codex ($20–$200) routinely pushes solo bills to $300–$400/month. Standardizing on one flat-rate frontier plan (such as Claude Max) paired with a zero-markup open-weight BYOK API key for fast inline edits cuts total spend by 60% to 75%."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="active" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/calculators/ai-coding-plan-calculator">EN</a>
+            <a href="/zh">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="radar-hero" data-coding-calc-widget>
+        <p class="radar-eyebrow">December 2026 Subscription vs BYOK API Break-Even Simulator</p>
+        <h1>AI Coding Cost Comparison: Cursor vs Claude Code vs API Keys</h1>
+        <p class="radar-lede">Run an accurate AI coding cost comparison across Cursor's updated $8 / $30 / $100 / $200 tiers, Claude Code Pro &amp; Max ($20 / $100 / $200), Windsurf Pro, and Bring-Your-Own-Key (BYOK) direct APIs in Cline, Roo Code, or OpenCode. Find the exact daily usage threshold where flat-rate plans beat pay-as-you-go tokens—or where hidden overages blow up your team budget.</p>
+
+        <div class="radar-widget-card">
+          <div class="radar-kpi-grid">
+            <div class="radar-kpi">
+              <span class="kpi-label">Lowest-Cost Option</span>
+              <span class="kpi-val" data-calc-winner>Claude Pro</span>
+              <span class="kpi-sub">Best quality-adjusted spend</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">BYOK Direct API Est.</span>
+              <span class="kpi-val" data-calc-api-cost>$49/mo</span>
+              <span class="kpi-sub">0%-markup cloud + prompt cache</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Cursor Est. (Incl. Overage)</span>
+              <span class="kpi-val" data-calc-cursor-cost>$56/mo</span>
+              <span class="kpi-sub">$8 / $30 / $100 / $200 + overage</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Claude Code Est.</span>
+              <span class="kpi-val" data-calc-claude-cost>$100/mo</span>
+              <span class="kpi-sub">Pro $20 · Max $100 · Max $200</span>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="radar-controls">
+              <div class="radar-field">
+                <label for="calcSeats">Developer Seats</label>
+                <input id="calcSeats" type="number" min="1" max="500" step="1" value="1" data-calc-seats />
+              </div>
+              <div class="radar-field">
+                <label for="calcRuns"><span>Agent Runs / Day / Dev</span><span data-calc-runs-label>45 runs/day</span></label>
+                <input id="calcRuns" type="range" min="5" max="250" step="5" value="45" data-calc-runs />
+              </div>
+              <div class="radar-field">
+                <label for="calcCtx"><span>Avg Context / Run</span><span data-calc-ctx-label>35K input tok/run</span></label>
+                <input id="calcCtx" type="range" min="10" max="120" step="5" value="35" data-calc-ctx />
+              </div>
+              <div class="radar-field">
+                <label for="calcTier">Primary Coding Model Mix</label>
+                <select id="calcTier" data-calc-tier>
+                  <option value="balanced" selected>Balanced Frontier (Sonnet 5.5 / GPT-6.2 Sol)</option>
+                  <option value="frontier">Heavy Frontier (Opus 5.5 / Fable 5.1 / Astra)</option>
+                  <option value="open">Open-Weight Fast (Qwen 4 / DeepSeek V4 / GLM 6)</option>
+                </select>
+              </div>
+              <div class="radar-field">
+                <label for="calcCache">Prompt Cache Hit Rate (%)</label>
+                <input id="calcCache" type="number" min="0" max="90" step="5" value="65" data-calc-cache />
+              </div>
+              <div class="radar-field" style="justify-content:flex-end">
+                <button type="button" class="btn btn-secondary" data-calc-team-preset style="height:38px">Load 8-Engineer Team Workload</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="radar-table-wrap">
+            <table class="radar-table">
+              <thead>
+                <tr>
+                  <th>Coding Plan / BYOK Stack</th>
+                  <th>Effective Cost / Dev</th>
+                  <th>Total Monthly Team Spend</th>
+                </tr>
+              </thead>
+              <tbody data-calc-tbody>
+                <tr class="is-winner">
+                  <td><strong>BYOK Direct API (Cline / OpenCode)</strong> <span class="radar-badge is-ok">Lowest Spend</span><br><small style="color:var(--muted)">Calculated with 65% prompt caching on 0%-markup API</small></td>
+                  <td class="mono">$49.00 / dev</td>
+                  <td class="mono"><strong>$49.00 / mo</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Cursor Standard ($30) + Overage</strong><br><small style="color:var(--muted)">Dec 2026 $8/$30/$100/$200 tier + pay-as-you-go frontier overage</small></td>
+                  <td class="mono">$56.40 / dev</td>
+                  <td class="mono"><strong>$56.40 / mo</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Max 5x ($100)</strong><br><small style="color:var(--muted)">Flat-rate 5h session windows; best value above 75 heavy runs/day</small></td>
+                  <td class="mono">$100.00 / dev</td>
+                  <td class="mono"><strong>$100.00 / mo</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="answer-summary-box">
+          <strong>3-Rule Break-Even Summary for December 2026</strong>
+          <span>(1) Under 30 agent turns/day: BYOK Direct API or a single $15–$30 IDE tier is cheapest. (2) 70 to 200+ heavy Sonnet/Opus turns/day: Claude Max ($100 or $200 flat rate) subsidizes 2x–4x its sticker value in raw frontier tokens, beating pay-as-you-go API overages. (3) Hybrid sweet spot: pair one flat-rate terminal plan with a $10/mo Fireworks or DeepInfra key running Qwen 4 35B / DeepSeek V4 for bulk edits.</span>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>How to Stop $200+ Surprise AI Coding Bills</h2>
+        <ol class="guide-steps">
+          <li><strong>Audit pay-as-you-go fallback toggles:</strong> In Cursor's updated $8 / $30 / $100 / $200 structure, leaving usage-based overage uncapped while running Opus-class agents across large repositories can add $50 to $300/week without warning.</li>
+          <li><strong>Eliminate overlapping subscriptions:</strong> Pick one primary frontier subscription instead of paying simultaneously for Cursor Ultra, Claude Max, and ChatGPT Pro.</li>
+          <li><strong>Verify prompt caching on BYOK keys:</strong> Uncached 60K-token repository turns cost 5x to 8x more than cached turns. Avoid third-party meta-proxies that add 5.5% credit top-up fees or break cache-prefix affinity.</li>
+          <li><strong>Route boilerplate to $0.35/1M open weights:</strong> Configure <a href="/models/qwen-4">Qwen 4 35B</a> or <a href="/models/glm-6">GLM 6</a> for unit tests, docstrings, and lint fixes, saving frontier quota strictly for hard multi-file logic.</li>
+        </ol>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Cursor Pricing Explained vs Claude Code &amp; Windsurf (Late-2026 Matrix)</h2>
+        <p>Engineering managers running a Q1 2027 AI coding cost comparison face opaque credit units because vendors bundle model markups, background indexing, and rolling weekly/5-hour caps differently. To make any team AI coding cost comparison apples-to-apples, convert marketing 'credits' back into effective frontier input/output millions of tokens.</p>
+        <p>Flat-rate subscriptions directly from model makers (like Anthropic's Claude Pro and Claude Max) carry an inherent structural advantage on heavy frontier usage because Anthropic does not pay an external gross-margin markup to itself, whereas third-party IDE wrappers must either cap frontier third-party models aggressively or pass raw API overages straight to your invoice.</p>
+        <div class="radar-table-wrap" style="margin-top:14px">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>Plan / Stack</th>
+                <th>Monthly Sticker</th>
+                <th>Frontier Model Inclusion</th>
+                <th>Overage Risk</th>
+                <th>Ideal Developer Profile</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cursor ($8 / $30 / $100 / $200)</td>
+                <td>$8 – $200 / seat</td>
+                <td>Tiered credit pool; third-party frontier draws down fast</td>
+                <td>High if PAYG overage enabled</td>
+                <td>Developers prioritizing native Cursor Tab &amp; UI UX</td>
+              </tr>
+              <tr>
+                <td>Claude Code (Pro $20 / Max $100–$200)</td>
+                <td>$20 – $200 / seat</td>
+                <td>High rolling 5h Sonnet 5.5 &amp; Opus 5.5 allowance</td>
+                <td>Zero surprise bill (hard window reset)</td>
+                <td>Heavy terminal/agent coders burning 50M+ frontier tok/mo</td>
+              </tr>
+              <tr>
+                <td>Windsurf Pro / Copilot Pro</td>
+                <td>$10 – $15 / seat</td>
+                <td>Base completions + capped premium model requests</td>
+                <td>Low (predictable add-on packs)</td>
+                <td>Moderate daily autocomplete &amp; enterprise compliance</td>
+              </tr>
+              <tr>
+                <td>BYOK API (Cline / OpenCode + Fireworks/Direct)</td>
+                <td>Pay exact tokens ($8–$90+)</td>
+                <td>100% choice: Sonnet, Fable, Qwen 4, DeepSeek V4</td>
+                <td>Controlled via hard cloud spend caps</td>
+                <td>Cost-optimized devs mixing open weights + frontier escalation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How did Cursor pricing change in late 2026 ($8 / $30 / $100 / $200 tiers)?</summary>
+            <p>Cursor restructured its plans around usage-backed tiers ($0 Free, $8 Starter, $30 Standard, $100 Scale, and $200 Ultra) and tightened how third-party frontier models like Claude Opus and GPT-6.2 Astra draw down included credit pools before switching to pay-as-you-go API overage rates.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Is Claude Max ($100 or $200) cheaper than paying per token via an API key?</summary>
+            <p>For heavy daily agentic coding using Sonnet 5.5 or Opus 5.5, yes. A developer running 90+ long-context terminal turns per day easily burns $250 to $600/month in raw uncached API tokens, making Claude Max ($100 for 5x Pro quota or $200 for 20x Pro quota) significantly cheaper than raw frontier API billing.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>When is BYOK Direct API (Cline / Roo Code / OpenCode) cheaper than subscriptions?</summary>
+            <p>BYOK API wins decisively in two scenarios: light-to-moderate coding (&lt;25 agent runs/day with 70%+ prompt cache hits, costing $12–$24/month) OR teams routing routine coding to open-weight Qwen 4 35B, DeepSeek V4, or GLM 6 on 0%-markup clouds ($0.30–$0.50/1M input), which keeps full-time monthly spend under $15/developer.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Why are teams cancelling overlapping AI coding subscriptions?</summary>
+            <p>Paying simultaneously for Cursor ($30–$200), Claude Max ($100–$200), and ChatGPT/Codex ($20–$200) routinely pushes solo bills to $300–$400/month. Standardizing on one flat-rate frontier plan (such as Claude Max) paired with a zero-markup open-weight BYOK API key for fast inline edits cuts total spend by 60% to 75%.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="answer-brick" style="border-bottom:none">
+        <h2>Related Model Pricing &amp; Latency Benchmarks</h2>
+        <div class="related-radar-grid">
+          <a class="related-radar-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>Simulate 80/20 task-split savings &amp; 10-step agent speed.</span></a>
+          <a class="related-radar-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>Compare $8/$40 vs $15/$75 frontier coding tiers.</span></a>
+          <a class="related-radar-card" href="/compare/openrouter-alternatives"><strong>0%-Fee OpenRouter Alternatives</strong><span>Stop paying 5.5% credit top-up fees on BYOK coding keys.</span></a>
+          <a class="related-radar-card" href="/"><strong>Live OpenAI &amp; Gateway TTFT Tester</strong><span>Benchmark your coding API key's real latency in 8 seconds.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/openrouter">OpenRouter Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/models/glm-6">GLM 6 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost Calculator</a>
+          <a href="/pricing">Relay Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/radar-widgets.js"></script>
+  </body>
+</html>

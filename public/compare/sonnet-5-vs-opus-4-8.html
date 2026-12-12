@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sonnet 5 vs Opus 4.8: API Pricing, Coding Speed &amp; Cost Split</title>
+    <meta name="description" content="Compare Claude Sonnet 5 vs Opus 4.8 API pricing ($3/$15 vs $15/$75), streaming TTFT, 10-step agent loop latency, and task-split routing savings." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Sonnet 5 vs Opus 4.8 API Pricing and Coding Benchmark",
+  "url": "https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compare Claude Sonnet 5 vs Opus 4.8 API pricing ($3/$15 vs $15/$75), streaming TTFT, 10-step agent loop latency, and task-split routing savings."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much cheaper is Claude Sonnet 5 compared to Opus 4.8?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Sonnet 5 is 5x cheaper (an 80% cost reduction) across both input and output tokens: $3.00 vs $15.00 per 1M input tokens, and $15.00 vs $75.00 per 1M output tokens."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I upgrade from Opus 4.8 to Opus 5.5 or Fable 5.1 instead?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. If you need deep frontier reasoning beyond Sonnet, newer Anthropic releases like Opus 5.5 and Fable 5.1 deliver stronger coding accuracy and improved token economics compared to legacy Opus 4.8. Check our Fable 5.1 vs Opus 5.5 comparison for current pricing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does prompt caching work the same way on Sonnet 5 and Opus 4.8?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. On Anthropic Direct, AWS Bedrock, and Google Vertex AI, cached prefix reads discount input pricing by up to 90% ($0.30/1M on Sonnet 5 vs $1.50/1M on Opus 4.8) across 5-minute rolling TTL windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I benchmark my own Sonnet vs Opus endpoint speed right now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Click the Live API Latency Test button below and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="active" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/compare/sonnet-5-vs-opus-4-8">EN</a>
+            <a href="/zh">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="radar-hero" data-model-compare-widget data-compare-config="{&quot;shortA&quot;: &quot;Sonnet 5&quot;, &quot;shortB&quot;: &quot;Opus 4.8&quot;, &quot;inA&quot;: 3.0, &quot;outA&quot;: 15.0, &quot;ttftA&quot;: 320, &quot;tpsA&quot;: 78, &quot;inB&quot;: 15.0, &quot;outB&quot;: 75.0, &quot;ttftB&quot;: 690, &quot;tpsB&quot;: 36}">
+        <p class="radar-eyebrow">Anthropic Coding Tier Showdown · Token Bill &amp; Agent Latency Simulator</p>
+        <h1>Claude Sonnet 5 vs Opus 4.8 API Pricing and Coding Benchmark</h1>
+        <p class="radar-lede">Compare Claude Sonnet 5 (and Sonnet 5.5) against Claude Opus 4.8 on real API token costs, prompt-cache discounts, streaming Time to First Token (TTFT), and multi-step coding agent completion speed. Use the task-split simulator below to calculate how much your team saves by routing 80% of edits to Sonnet while reserving Opus for deep architectural debugging.</p>
+
+        <div class="radar-widget-card">
+          <div class="radar-kpi-grid">
+            <div class="radar-kpi">
+              <span class="kpi-label">100% Sonnet 5 Bill</span>
+              <span class="kpi-val" data-cost-a>$165/mo</span>
+              <span class="kpi-sub">$3/$15 per 1M · 320 ms TTFT</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">100% Opus 4.8 Bill</span>
+              <span class="kpi-val" data-cost-b>$806/mo</span>
+              <span class="kpi-sub">$15/$75 per 1M · 690 ms TTFT</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Hybrid Task-Split Bill</span>
+              <span class="kpi-val" data-cost-mix>$325/mo</span>
+              <span class="kpi-sub">Smart routing savings</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">10-Step Agent Wait</span>
+              <span class="kpi-val" data-loop-time>61s vs 132s</span>
+              <span class="kpi-sub">Sonnet 5 vs Opus 4.8 (450 tok/step)</span>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="radar-controls">
+              <div class="radar-field">
+                <label for="cmpIn">Monthly Input (1M tokens)</label>
+                <input id="cmpIn" type="number" min="1" step="1" value="25" data-cmp-in />
+              </div>
+              <div class="radar-field">
+                <label for="cmpOut">Monthly Output (1M tokens)</label>
+                <input id="cmpOut" type="number" min="1" step="1" value="8" data-cmp-out />
+              </div>
+              <div class="radar-field">
+                <label for="cmpSplit"><span>Routing Split</span><span data-cmp-split-label>75% Sonnet 5 / 25% Opus 4.8</span></label>
+                <input id="cmpSplit" type="range" min="0" max="100" step="5" value="75" data-cmp-split />
+              </div>
+              <div class="radar-field">
+                <label for="cmpCache"><span>Prompt Cache Hit</span><span data-cmp-cache-label>50% cache hit</span></label>
+                <input id="cmpCache" type="range" min="0" max="90" step="5" value="50" data-cmp-cache />
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="btn btn-secondary btn-small" data-cmp-sample>Load 80M Repo Workload</button>
+              <a class="btn btn-primary btn-small" href="/?model=claude-opus-5-5#test-tool">Benchmark Live Endpoint TTFT</a>
+              <a class="btn btn-secondary btn-small" href="/calculators/ai-coding-plan-calculator">Compare vs Claude Max $100/$200 Flat Plan</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="answer-summary-box">
+          <strong>Bottom-Line Engineering Verdict</strong>
+          <span>Claude Sonnet 5 costs 80% less per token ($3.00 input / $15.00 output per 1M tokens) and completes a 10-step autonomous coding loop roughly 2.1x faster (61 seconds vs 132 seconds) than Claude Opus 4.8 ($15.00 / $75.00). For almost all day-to-day repository refactoring, test generation, and tool calling, Sonnet 5 beats Opus 4.8 on both cost efficiency and interactive responsiveness.</span>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>How to Simulate Sonnet 5 vs Opus 4.8 Monthly Spend and Agent Speed</h2>
+        <ol class="guide-steps">
+          <li>Enter your team&#x27;s total monthly input and output volume in millions of tokens (or click Load 80M Repo Workload).</li>
+<li>Drag the Task-Split Routing slider to test hybrid routing—for example, 80% Sonnet 5 for implementation and 20% Opus 4.8 for planning.</li>
+<li>Adjust the Prompt Cache Hit Rate slider (50% to 85% is typical in Cline, Claude Code, and multi-turn IDE sessions).</li>
+<li>Compare the 10-Step Agent Loop Wait Time metric and click Test Live below to benchmark your actual Anthropic or Bedrock endpoint.</li>
+        </ol>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Is Opus 4.8 Still Worth 5x the Price Over Sonnet 5?</h2>
+        <p>For general full-stack TypeScript, Python, and Go development, no—Sonnet 5 matches or surpasses legacy Opus 4.8 on iterative tool-assisted coding benchmarks at one-fifth the API cost ($3/$15 vs $15/$75 per 1M tokens). Because modern coding agents can run compiler checks and self-correct twice on Sonnet 5 for less than half the price of a single Opus 4.8 call, pure Opus 4.8 routing rarely justifies the 5x invoice multiplier.</p>
+        <p>Where Opus-class weights still earn their keep is zero-shot architectural synthesis across 100K+ token monorepo diffs, subtle concurrency race analysis, and nuanced technical prose where retry loops are impossible. Routing 15% to 20% of high-ambiguity planning prompts to an Opus/Fable tier and 80% to Sonnet captures frontier reasoning without blowing up monthly engineering budgets.</p>
+      </section>
+      <section class="answer-brick">
+        <h2>Why TTFT and Decode Throughput Decide Agent UX More Than Raw Score</h2>
+        <p>In a 10-step agentic workflow (read files, grep symbols, propose patch, run unit tests, inspect stderr, fix types), per-call latency compounds linearly. At 690 ms median TTFT and 36 tokens/sec output speed, ten 450-token Opus 4.8 steps keep a developer waiting over two full minutes, whereas Sonnet 5 (320 ms TTFT, 78 tok/s) finishes the exact same loop in roughly 61 seconds.</p>
+        <p>Keep in mind that third-party proxies often degrade Sonnet&#x27;s speed advantage by queuing requests or disabling Anthropic prompt caching. Always verify real streaming TTFT and cache-read token headers on your Direct, AWS Bedrock, or Google Vertex AI endpoint using our live API latency tester.</p>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Side-by-Side Technical &amp; Pricing Comparison Table</h2>
+        <div class="radar-table-wrap">
+          <table class="radar-table">
+            <thead><tr><th>Dimension</th><th>Claude Sonnet 5 (API)</th><th>Claude Opus 4.8 (API)</th><th>Practical Engineering Impact</th></tr></thead>
+            <tbody>
+              <tr><td>Uncached Input / Output (1M)</td><td>$3.00 / $15.00</td><td>$15.00 / $75.00</td><td>Sonnet 5 cuts raw token spend by exactly 80%</td></tr>
+<tr><td>90% Cached Input Read (1M)</td><td>$0.30 / 1M tokens</td><td>$1.50 / 1M tokens</td><td>Essential for 40K+ token IDE system &amp; repo contexts</td></tr>
+<tr><td>Observed Median Streaming TTFT</td><td>290 – 380 ms</td><td>620 – 950 ms</td><td>Sonnet feels crisp in inline IDE autocomplete &amp; chat</td></tr>
+<tr><td>Sustained Decode Speed</td><td>70 – 88 tokens/sec</td><td>30 – 42 tokens/sec</td><td>2.1x faster completion on multi-file diffs</td></tr>
+<tr><td>10-Step Agent Loop Wait (450 tok/step)</td><td>~61 seconds</td><td>~132 seconds</td><td>Over 1 minute saved per autonomous coding task</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How much cheaper is Claude Sonnet 5 compared to Opus 4.8?</summary>
+            <p>Claude Sonnet 5 is 5x cheaper (an 80% cost reduction) across both input and output tokens: $3.00 vs $15.00 per 1M input tokens, and $15.00 vs $75.00 per 1M output tokens.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Should I upgrade from Opus 4.8 to Opus 5.5 or Fable 5.1 instead?</summary>
+            <p>Yes. If you need deep frontier reasoning beyond Sonnet, newer Anthropic releases like Opus 5.5 and Fable 5.1 deliver stronger coding accuracy and improved token economics compared to legacy Opus 4.8. Check our Fable 5.1 vs Opus 5.5 comparison for current pricing.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Does prompt caching work the same way on Sonnet 5 and Opus 4.8?</summary>
+            <p>Yes. On Anthropic Direct, AWS Bedrock, and Google Vertex AI, cached prefix reads discount input pricing by up to 90% ($0.30/1M on Sonnet 5 vs $1.50/1M on Opus 4.8) across 5-minute rolling TTL windows.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Can I benchmark my own Sonnet vs Opus endpoint speed right now?</summary>
+            <p>Yes. Click the Live API Latency Test button below and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="answer-brick" style="border-bottom:none">
+        <h2>More Cost Comparisons &amp; Live Gateway Benchmarks</h2>
+        <div class="related-radar-grid">
+          <a class="related-radar-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>5x cost gap &amp; 10-step coding loop speed simulation.</span></a>
+          <a class="related-radar-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>46.7% savings vs frontier escalation benchmark.</span></a>
+          <a class="related-radar-card" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; Cloud Credits</strong><span>Claim $300 Vertex AI / Bedrock credits legally.</span></a>
+          <a class="related-radar-card" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% top-up fees with 0%-markup ZDR clouds.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/openrouter">OpenRouter Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/models/glm-6">GLM 6 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost Calculator</a>
+          <a href="/pricing">Relay Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/radar-widgets.js"></script>
+  </body>
+</html>

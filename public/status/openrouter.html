@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenRouter Status &amp; Provider Error Check - Is OpenRouter Down?</title>
+    <meta name="description" content="Check live OpenRouter status, catalog latency, 5% upstream provider error rates, 429 limits, and silent reasoning-token drops across routed LLM backends." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/status/openrouter" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/status/openrouter" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/status/openrouter" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OpenRouter Status and Upstream Provider Error Checker",
+  "url": "https://apilatencytest.com/status/openrouter",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Check live OpenRouter status, catalog latency, 5% upstream provider error rates, 429 limits, and silent reasoning-token drops across routed LLM backends."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is OpenRouter down right now or just a specific model provider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Look at the live catalog probe above. If openrouter.ai responds in under 450 ms, OpenRouter's core gateway is up and the failure belongs to the specific upstream provider serving your chosen model ID. Blacklisting the failing sub-provider or calling Together/Fireworks directly resolves it immediately."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why did my OpenRouter bill cost more than the listed $/1M token price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenRouter charges list token rates during inference but adds roughly a 5.5% fee when purchasing credits (5% card/crypto processing surcharge plus fixed fees), and adds local sales tax or VAT at checkout in many regions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does OpenRouter log prompts by default?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "While OpenRouter itself offers privacy controls, default multi-provider routing can send prompts to sub-providers that retain logs unless you explicitly enable the Zero Data Retention (ZDR) enforcement setting in your account or request."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test if an OpenRouter model is dropping reasoning tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste https://openrouter.ai/api/v1 and a temporary key into our main API Latency Tester with a reasoning model selected; our engine inspects reasoning_content chunks, TTFB vs TTFT split, and output integrity automatically."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="header-actions">
+          <nav class="nav">
+            <a href="/">API Tester</a>
+            <a class="active" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a class="header-cta" href="/contact">Contact</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a class="active" href="/status/openrouter">EN</a>
+            <a href="/zh">中文</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="radar-hero" data-status-widget data-provider-id="openrouter">
+        <p class="radar-eyebrow">Independent gateway verification · Defeat the &#x27;100% Uptime&#x27; dashboard blind spot</p>
+        <h1>OpenRouter Status and Upstream Provider Error Checker</h1>
+        <p class="radar-lede">Check live OpenRouter API status, public model-catalog response latency, and per-model upstream routing health. Even when OpenRouter&#x27;s core gateway edge is online, individual sub-providers serving DeepSeek V4, Qwen 4, GLM 6, or Claude models frequently throw HTTP 502/429 errors or silently strip reasoning tokens.</p>
+
+        <div class="radar-widget-card">
+          <div class="radar-kpi-grid">
+            <div class="radar-kpi">
+              <span class="kpi-label">Live Automated Probe</span>
+              <span class="kpi-val"><span class="radar-badge is-ok" data-live-badge>Operational (HTTP 200)</span></span>
+              <span class="kpi-sub">10-min heartbeat + real-time check</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Upstream Edge RTT</span>
+              <span class="kpi-val" data-live-rtt>Checking...</span>
+              <span class="kpi-sub">Measured HTTP discovery reply</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Healthy Streaming Baseline</span>
+              <span class="kpi-val">390 ms</span>
+              <span class="kpi-sub">Median TTFT · 74 tok/s</span>
+            </div>
+            <div class="radar-kpi">
+              <span class="kpi-label">Last Checked</span>
+              <span class="kpi-val" data-live-updated>Live now</span>
+              <span class="kpi-sub"><button type="button" class="btn btn-secondary btn-small" data-refresh-status style="margin-top:4px">Re-ping Edge</button></span>
+            </div>
+          </div>
+
+          <div class="radar-toggles" aria-label="Quick endpoint presets">
+            <button type="button" class="radar-check" data-fill-gateway="https://openrouter.ai/api/v1" data-fill-model="qwen4-max">Fill: OpenRouter (/api/v1)</button>
+<button type="button" class="radar-check" data-fill-gateway="https://api.together.xyz/v1" data-fill-model="qwen4-max">Fill: Together AI Direct (0% Fee)</button>
+<button type="button" class="radar-check" data-fill-gateway="https://api.fireworks.ai/inference/v1" data-fill-model="deepseek-v4-pro">Fill: Fireworks AI Direct (0% Fee)</button>
+          </div>
+
+          <form data-inline-probe-form>
+            <div class="radar-controls">
+              <div class="radar-field">
+                <label for="probeBaseUrl">OpenAI-Compatible Base URL</label>
+                <input id="probeBaseUrl" type="text" value="https://openrouter.ai/api/v1" required />
+              </div>
+              <div class="radar-field">
+                <label for="probeModel">Target Model ID</label>
+                <select id="probeModel">
+                  <option value="qwen4-max">qwen4-max</option>
+<option value="deepseek-v4-pro">deepseek-v4-pro</option>
+<option value="claude-sonnet-5-5">claude-sonnet-5-5</option>
+                </select>
+              </div>
+              <div class="radar-field">
+                <label for="probeApiKey">Optional Test Key (Blank = Free Demo Probe)</label>
+                <input id="probeApiKey" type="password" placeholder="Leave blank for instant Demo Stream Probe" autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <button type="submit" class="btn btn-primary">Run Live Stream Probe</button>
+              <a class="btn btn-secondary" href="/openai-api-latency-test">Open Full 4-Check Inspector</a>
+              <a class="btn btn-secondary" href="/compare/openrouter-alternatives">Compare 0%-Fee Backup Gateways</a>
+            </div>
+          </form>
+
+          <pre class="probe-output-box" data-probe-output hidden></pre>
+
+          <div class="alert-cta-box">
+            <div>
+              <strong>Want instant Slack / Webhook alerts when OPENROUTER TTFT spikes &gt; 2,000 ms or drops reasoning?</strong>
+              <span style="display:block;font-size:12.5px;color:var(--muted)">Pro Latency &amp; Silent-Downgrade Monitor ($9/mo early access — zero charge today, no auto-renewal trap).</span>
+            </div>
+            <form class="alert-cta-form" data-alert-form data-alert-topic="status-openrouter">
+              <input type="email" placeholder="you@company.com" aria-label="Work email for outage alerts" required style="height:36px;padding:0 10px;border:1px solid var(--line-strong);border-radius:8px" />
+              <button type="submit" class="btn btn-secondary btn-small">Notify Me</button>
+              <span data-alert-msg style="font-size:12px"></span>
+            </form>
+          </div>
+        </div>
+
+        <div class="answer-summary-box">
+          <strong>Quick Diagnostic Summary</strong>
+          <span>OpenRouter acts as a meta-proxy routing each model ID across dozens of third-party inference clouds. Because aggregate uptime metrics average healthy and broken sub-providers together, developers regularly encounter consecutive provider errors, 429 rate limits on :free endpoints, or degraded quantized outputs while the top-level status dashboard still reports 100% uptime.</span>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>How to Diagnose OpenRouter Status, 429 Errors, and Bad Sub-Providers</h2>
+        <ol class="guide-steps">
+          <li>Inspect the live OpenRouter catalog probe above to confirm openrouter.ai/api/v1/models is reachable and responding under 500 ms.</li>
+<li>Run the instant Demo Stream Probe or paste a temporary OpenRouter key with https://openrouter.ai/api/v1 and your exact model slug.</li>
+<li>Check Streaming TTFT and Decode tok/s; if TTFT exceeds 1,500 ms or fails, OpenRouter&#x27;s default cheapest-provider router may be hitting a degraded host.</li>
+<li>Pin provider.order / allow_fallbacks: false in your request payload, or compare 0%-fee direct providers on our OpenRouter alternatives benchmark.</li>
+        </ol>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Why Does OpenRouter Show 100% Uptime While My Model Fails?</h2>
+        <p>OpenRouter&#x27;s status indicator primarily reflects whether its Cloudflare proxy edge and credit ledger are accepting HTTP connections—not whether every downstream GPU vendor is healthy. When a low-cost sub-provider hosting Qwen 4, Kimi K3, or DeepSeek V4 runs out of KV-cache memory, 5% to 20% of routed requests can fail or stall before fallback triggers.</p>
+        <p>Another frequent late-2026 developer complaint involves silent reasoning-field omission: certain backend providers drop reasoning_content chunks or serve heavily quantized weights when traffic spikes. Running an independent live probe verifies actual SSE chunk structure, decode speed, and reasoning output rather than trusting self-reported status badges.</p>
+      </section>
+      <section class="answer-brick">
+        <h2>Fixing OpenRouter 429 Too Many Requests and Unexpected Account Restrictions</h2>
+        <p>If you hit relentless HTTP 429 Too Many Requests errors on OpenRouter :free models (such as free DeepSeek, Gemma, or Nemotron variants), note that OpenRouter enforces tight daily request caps that shrink sharply for accounts holding under $10 in purchased credits, plus shared upstream pool throttling during peak hours.</p>
+        <p>For paid production workloads, relying on a single meta-proxy introduces two extra risks: an extra 40 to 110 ms proxy hop plus a 5.5% credit purchase surcharge (often 15% to 25% total overhead once regional VAT applies). Keeping direct 0%-markup keys for Together AI, Fireworks AI, or Groq eliminates both the fee markup and single-account ban risk.</p>
+      </section>
+
+      <section class="answer-brick">
+        <h2>OpenRouter Failure Symptoms vs Direct Inference Cloud Behavior</h2>
+        <div class="radar-table-wrap">
+          <table class="radar-table">
+            <thead><tr><th>Symptom Seen in Logs</th><th>Root Cause on OpenRouter</th><th>Immediate Fix in Payload / Config</th><th>Zero-Markup Direct Alternative</th></tr></thead>
+            <tbody>
+              <tr><td>HTTP 502 / Provider returned error</td><td>Cheapest upstream sub-provider crashed mid-prefill</td><td>Set provider.ignore to blacklist broken host</td><td>Fireworks AI or Together AI direct</td></tr>
+<tr><td>HTTP 429 on :free model IDs</td><td>Shared free pool saturated or &lt;$10 credit tier cap</td><td>Switch off :free suffix or use Groq free dev tier</td><td>GroqCloud / Z.ai free Flash tier</td></tr>
+<tr><td>Missing reasoning_content in SSE</td><td>Upstream host strips thinking blocks on OpenAI compat</td><td>Pin official/verified reasoning providers only</td><td>DeepSeek / Alibaba / Anthropic direct</td></tr>
+<tr><td>TTFT &gt; 2,000 ms on short prompts</td><td>Double proxy hop + cold-start queue on bargain host</td><td>Sort routing by latency/throughput instead of price</td><td>Groq (115 ms) or Fireworks (190 ms)</td></tr>
+<tr><td>20%+ higher invoice than token math</td><td>5.5% credit top-up fee stacked with regional VAT</td><td>Compare effective landed bill before pre-funding</td><td>See full OpenRouter Alternatives table</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="answer-brick">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is OpenRouter down right now or just a specific model provider?</summary>
+            <p>Look at the live catalog probe above. If openrouter.ai responds in under 450 ms, OpenRouter&#x27;s core gateway is up and the failure belongs to the specific upstream provider serving your chosen model ID. Blacklisting the failing sub-provider or calling Together/Fireworks directly resolves it immediately.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Why did my OpenRouter bill cost more than the listed $/1M token price?</summary>
+            <p>OpenRouter charges list token rates during inference but adds roughly a 5.5% fee when purchasing credits (5% card/crypto processing surcharge plus fixed fees), and adds local sales tax or VAT at checkout in many regions.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>Does OpenRouter log prompts by default?</summary>
+            <p>While OpenRouter itself offers privacy controls, default multi-provider routing can send prompts to sub-providers that retain logs unless you explicitly enable the Zero Data Retention (ZDR) enforcement setting in your account or request.</p>
+          </details>
+          <details class="faq-item" open>
+            <summary>How do I test if an OpenRouter model is dropping reasoning tokens?</summary>
+            <p>Paste https://openrouter.ai/api/v1 and a temporary key into our main API Latency Tester with a reasoning model selected; our engine inspects reasoning_content chunks, TTFB vs TTFT split, and output integrity automatically.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="answer-brick" style="border-bottom:none">
+        <h2>Related Status Monitors &amp; Cost Benchmarks</h2>
+        <div class="related-radar-grid">
+          <a class="related-radar-card" href="/status/gemini"><strong>Gemini API Status</strong><span>Check Google AI Studio vs Vertex AI live latency and 429 limits.</span></a>
+          <a class="related-radar-card" href="/status/openai"><strong>OpenAI API Status</strong><span>Verify api.openai.com streaming TTFT and Azure failover health.</span></a>
+          <a class="related-radar-card" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Audit sub-provider 502 error rates and reasoning-token drops.</span></a>
+          <a class="related-radar-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Compare Cursor, Claude Code Max, and BYOK API monthly spend.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/openrouter">OpenRouter Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/models/glm-6">GLM 6 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost Calculator</a>
+          <a href="/pricing">Relay Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/radar-widgets.js"></script>
+  </body>
+</html>

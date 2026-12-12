@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2026-12-13T00:00:00Z",
+  "publisher": {
+    "name": "API Latency Test",
+    "url": "https://apilatencytest.com",
+    "mcpEndpoint": "https://apilatencytest.com/api/mcp",
+    "mcpRegistryId": "com.apilatencytest/checker",
+    "liveStatusEndpoint": "https://apilatencytest.com/api/upstream-status"
+  },
+  "gateways": [
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "baseUrl": "https://api.together.xyz/v1",
+      "website": "https://www.together.ai/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "$1–$5 starter credits on verified dev accounts",
+      "regions": "US / EU Dedicated Clusters",
+      "observedMedianTtftMs": 235,
+      "observedDecodeTps": 118,
+      "bestFor": "Zero-markup open-weight inference (Qwen 4, DeepSeek V4, GLM 6) with SOC2 & ZDR options"
+    },
+    {
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "baseUrl": "https://api.fireworks.ai/inference/v1",
+      "website": "https://fireworks.ai/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "$1 free inference credits on signup",
+      "regions": "US / EU Multi-Region",
+      "observedMedianTtftMs": 190,
+      "observedDecodeTps": 142,
+      "bestFor": "Sub-200ms TTFT production coding agents and structured JSON output"
+    },
+    {
+      "id": "groq",
+      "name": "GroqCloud",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "website": "https://console.groq.com/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "Generous free rate-limited developer tier (no card required)",
+      "regions": "Global LPU Regions",
+      "observedMedianTtftMs": 115,
+      "observedDecodeTps": 390,
+      "bestFor": "Ultra-low latency voice agents and instant autocomplete (<150ms TTFT)"
+    },
+    {
+      "id": "deepinfra",
+      "name": "DeepInfra",
+      "baseUrl": "https://api.deepinfra.com/v1/openai",
+      "website": "https://deepinfra.com/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "Pay-as-you-go postpaid or low minimum top-up, zero platform surcharge",
+      "regions": "US / EU",
+      "observedMedianTtftMs": 280,
+      "observedDecodeTps": 92,
+      "bestFor": "Lowest raw $/1M token pricing on Qwen 4, DeepSeek V4, and Llama weights"
+    },
+    {
+      "id": "cloudflare-ai-gateway",
+      "name": "Cloudflare AI Gateway (BYOK)",
+      "baseUrl": "https://gateway.ai.cloudflare.com/v1",
+      "website": "https://developers.cloudflare.com/ai-gateway/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "Free tier included on Cloudflare plans (Bring Your Own API Keys)",
+      "regions": "300+ Global Edge Cities",
+      "observedMedianTtftMs": 210,
+      "observedDecodeTps": 105,
+      "bestFor": "Routing your own OpenAI, Anthropic, and Bedrock keys with 0% token fee and automatic fallback"
+    },
+    {
+      "id": "aws-bedrock",
+      "name": "AWS Bedrock (OpenAI Compat / SDK)",
+      "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com",
+      "website": "https://aws.amazon.com/bedrock/?utm_source=apilatencytest&utm_medium=radar",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 0,
+      "zeroDataRetention": true,
+      "freeTrialCredits": "Eligible for AWS Activate & enterprise committed-use credits",
+      "regions": "US, EU, APAC Enterprise Regions",
+      "observedMedianTtftMs": 310,
+      "observedDecodeTps": 78,
+      "bestFor": "Enterprise Claude Opus 5.5 / Fable 5.1 / Sonnet 5.5 with strict HIPAA/SOC2 zero prompt logging"
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "website": "https://openrouter.ai",
+      "platformMarkupPct": 0,
+      "creditTopupFeePct": 5.5,
+      "zeroDataRetention": false,
+      "zdrNote": "Requires explicit ZDR filter enabled per request; default routing includes non-ZDR sub-providers",
+      "freeTrialCredits": "Rate-limited :free models (50–200 req/day depending on credit balance)",
+      "regions": "Global proxy (US edge + mixed upstream hosts)",
+      "observedMedianTtftMs": 390,
+      "observedDecodeTps": 74,
+      "bestFor": "Single-key prototyping across 300+ models when 5.5% credit fee + regional VAT is acceptable"
+    }
+  ],
+  "models": [
+    {
+      "slug": "qwen-4",
+      "id": "qwen4-max",
+      "name": "Qwen 4 (Max / 35B / 27B)",
+      "maker": "Alibaba Qwen",
+      "contextWindow": "256K – 1M tokens",
+      "lowestInputUsdPer1M": 0.35,
+      "lowestOutputUsdPer1M": 1.10,
+      "officialInputUsdPer1M": 1.40,
+      "officialOutputUsdPer1M": 4.20,
+      "hasFreeTier": true,
+      "url": "https://apilatencytest.com/models/qwen-4",
+      "providers": [
+        { "provider": "DeepInfra (Qwen 4 35B / 27B)", "inputUsd": 0.35, "outputUsd": 1.10, "feePct": 0, "ttftMs": 270, "tps": 96, "freeTier": "Low-cost PAYG", "zdr": true, "baseUrl": "https://api.deepinfra.com/v1/openai" },
+        { "provider": "Fireworks AI (Qwen 4 35B Fast)", "inputUsd": 0.45, "outputUsd": 1.40, "feePct": 0, "ttftMs": 185, "tps": 148, "freeTier": "$1 signup credit", "zdr": true, "baseUrl": "https://api.fireworks.ai/inference/v1" },
+        { "provider": "Together AI (Qwen 4 Series)", "inputUsd": 0.50, "outputUsd": 1.50, "feePct": 0, "ttftMs": 225, "tps": 122, "freeTier": "Starter credit", "zdr": true, "baseUrl": "https://api.together.xyz/v1" },
+        { "provider": "Alibaba Model Studio (Qwen 4 Max)", "inputUsd": 1.40, "outputUsd": 4.20, "feePct": 0, "ttftMs": 320, "tps": 74, "freeTier": "1M free trial tokens (new accounts)", "zdr": true, "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1" },
+        { "provider": "OpenRouter (Qwen 4 Max / Free)", "inputUsd": 1.40, "outputUsd": 4.20, "feePct": 5.5, "ttftMs": 410, "tps": 68, "freeTier": "Rate-limited :free tier on smaller variants", "zdr": false, "baseUrl": "https://openrouter.ai/api/v1" }
+      ]
+    },
+    {
+      "slug": "glm-6",
+      "id": "glm-6",
+      "name": "GLM 6 (Pro / Air / Flash)",
+      "maker": "Z.ai (Zhipu)",
+      "contextWindow": "200K tokens",
+      "lowestInputUsdPer1M": 0.28,
+      "lowestOutputUsdPer1M": 0.88,
+      "officialInputUsdPer1M": 1.00,
+      "officialOutputUsdPer1M": 3.00,
+      "hasFreeTier": true,
+      "url": "https://apilatencytest.com/models/glm-6",
+      "providers": [
+        { "provider": "Z.ai Official (GLM-6 Flash Free)", "inputUsd": 0.00, "outputUsd": 0.00, "feePct": 0, "ttftMs": 295, "tps": 110, "freeTier": "Free Flash API tier (concurrency-capped)", "zdr": true, "baseUrl": "https://open.bigmodel.cn/api/paas/v4" },
+        { "provider": "DeepInfra (GLM-6 Open Weights)", "inputUsd": 0.28, "outputUsd": 0.88, "feePct": 0, "ttftMs": 290, "tps": 89, "freeTier": "No minimum fee", "zdr": true, "baseUrl": "https://api.deepinfra.com/v1/openai" },
+        { "provider": "Together AI (GLM-6 Serverless)", "inputUsd": 0.45, "outputUsd": 1.35, "feePct": 0, "ttftMs": 240, "tps": 115, "freeTier": "Starter credit", "zdr": true, "baseUrl": "https://api.together.xyz/v1" },
+        { "provider": "Z.ai Global API (GLM-6 Pro)", "inputUsd": 1.00, "outputUsd": 3.00, "feePct": 0, "ttftMs": 340, "tps": 72, "freeTier": "New account bonus tokens", "zdr": true, "baseUrl": "https://api.z.ai/api/paas/v4" },
+        { "provider": "OpenRouter (GLM-6 Routed)", "inputUsd": 1.00, "outputUsd": 3.00, "feePct": 5.5, "ttftMs": 435, "tps": 64, "freeTier": "Occasional community :free endpoint", "zdr": false, "baseUrl": "https://openrouter.ai/api/v1" }
+      ]
+    },
+    {
+      "slug": "fable-5-1",
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.1 & 5.2",
+      "maker": "Anthropic",
+      "contextWindow": "200K – 500K tokens",
+      "lowestInputUsdPer1M": 0.80,
+      "lowestOutputUsdPer1M": 4.00,
+      "officialInputUsdPer1M": 8.00,
+      "officialOutputUsdPer1M": 40.00,
+      "hasFreeTier": true,
+      "url": "https://apilatencytest.com/models/fable-5-1",
+      "providers": [
+        { "provider": "Claude.ai Web Free Tier (Rate-Limited)", "inputUsd": 0.00, "outputUsd": 0.00, "feePct": 0, "ttftMs": 480, "tps": 58, "freeTier": "Daily message cap (non-API web chat)", "zdr": false, "baseUrl": "https://api.anthropic.com/v1" },
+        { "provider": "Anthropic Direct API (90% Prompt Cache Hit)", "inputUsd": 0.80, "outputUsd": 40.00, "feePct": 0, "ttftMs": 330, "tps": 68, "freeTier": "Workbench evaluation credits where eligible", "zdr": true, "baseUrl": "https://api.anthropic.com/v1" },
+        { "provider": "Anthropic Direct API (Standard Uncached)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 0, "ttftMs": 360, "tps": 66, "freeTier": "Pay-as-you-go ($5 min)", "zdr": true, "baseUrl": "https://api.anthropic.com/v1" },
+        { "provider": "Google Vertex AI (Claude Fable 5.1 / 5.2)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 0, "ttftMs": 345, "tps": 65, "freeTier": "$300 GCP new-account cloud credits", "zdr": true, "baseUrl": "https://us-east5-aiplatform.googleapis.com/v1" },
+        { "provider": "AWS Bedrock (Anthropic Fable)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 0, "ttftMs": 355, "tps": 64, "freeTier": "AWS Activate startup credits", "zdr": true, "baseUrl": "https://bedrock-runtime.us-east-1.amazonaws.com" },
+        { "provider": "OpenRouter (Anthropic Fable)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 5.5, "ttftMs": 440, "tps": 61, "freeTier": "None (prepaid credits required)", "zdr": false, "baseUrl": "https://openrouter.ai/api/v1" }
+      ]
+    }
+  ],
+  "codingPlans": [
+    { "id": "cursor-free", "tool": "Cursor", "tier": "Free", "monthlyUsd": 0, "includedPoolNote": "Strict trial completions & limited agent requests; no frontier third-party pool" },
+    { "id": "cursor-entry", "tool": "Cursor", "tier": "Starter ($8)", "monthlyUsd": 8, "includedPoolNote": "Light daily tab & composer quota; third-party frontier models billed separately at API rates" },
+    { "id": "cursor-pro", "tool": "Cursor", "tier": "Standard ($30)", "monthlyUsd": 30, "includedPoolNote": "Updated late-2026 mid-tier replacing legacy $20 Pro; overage usage billed pay-as-you-go" },
+    { "id": "cursor-high", "tool": "Cursor", "tier": "Scale ($100)", "monthlyUsd": 100, "includedPoolNote": "Expanded agentic pool for daily full-stack dev; heavy Opus/Astra loops still hit weekly caps" },
+    { "id": "cursor-ultra", "tool": "Cursor", "tier": "Ultra ($200)", "monthlyUsd": 200, "includedPoolNote": "Highest bundled Cursor pool before pay-as-you-go fallback triggers" },
+    { "id": "claude-pro", "tool": "Claude Code", "tier": "Claude Pro ($20)", "monthlyUsd": 20, "includedPoolNote": "5-hour rolling session quota shared across Claude web & Claude Code CLI" },
+    { "id": "claude-max-5x", "tool": "Claude Code", "tier": "Max 5x ($100)", "monthlyUsd": 100, "includedPoolNote": "5x Pro usage ceiling for sustained Sonnet 5.5 & Opus 5.5 terminal agent loops" },
+    { "id": "claude-max-20x", "tool": "Claude Code", "tier": "Max 20x ($200)", "monthlyUsd": 200, "includedPoolNote": "20x Pro usage ceiling; highest flat-rate frontier token value for heavy coding" },
+    { "id": "windsurf-pro", "tool": "Windsurf", "tier": "Pro ($15)", "monthlyUsd": 15, "includedPoolNote": "Predictable Cascade credit bundle for daily IDE editing" },
+    { "id": "copilot-pro", "tool": "GitHub Copilot", "tier": "Pro / Pro+ ($10–$39)", "monthlyUsd": 10, "includedPoolNote": "Unlimited base completions + monthly premium request allowance; supports BYOK" }
+  ]
+}

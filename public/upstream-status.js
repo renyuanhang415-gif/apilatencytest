@@ -1,6 +1,8 @@
 const UPSTREAM_PROVIDERS = [
-  { id: "openai", name: "OpenAI", pageUrl: "https://status.openai.com", apiUrl: "https://status.openai.com/api/v2/status.json" },
+  { id: "openai", name: "OpenAI", pageUrl: "/status/openai", apiUrl: "https://status.openai.com/api/v2/status.json" },
   { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json" },
+  { id: "gemini", name: "Google Gemini", pageUrl: "/status/gemini", apiUrl: "https://aistudio.google.com/status" },
+  { id: "openrouter", name: "OpenRouter", pageUrl: "/status/openrouter", apiUrl: "https://status.openrouter.ai" },
   { id: "groq", name: "Groq", pageUrl: "https://groqstatus.com", apiUrl: "https://groqstatus.com/api/v2/status.json" },
   { id: "cloudflare", name: "Cloudflare", pageUrl: "https://www.cloudflarestatus.com", apiUrl: "https://www.cloudflarestatus.com/api/v2/status.json" },
 ];

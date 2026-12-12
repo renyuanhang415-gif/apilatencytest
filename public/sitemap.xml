@@ -49,6 +49,46 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://apilatencytest.com/status/gemini</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/status/openai</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/status/openrouter</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/models/qwen-4</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/models/glm-6</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/models/fable-5-1</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/compare/fable-5-1-vs-opus-5-5</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/compare/openrouter-alternatives</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/calculators/ai-coding-plan-calculator</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://apilatencytest.com/zh</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
