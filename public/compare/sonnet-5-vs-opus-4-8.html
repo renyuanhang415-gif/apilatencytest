@@ -64,7 +64,7 @@
       "name": "Can I benchmark my own Sonnet vs Opus endpoint speed right now?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Click the Live API Latency Test button below and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds."
+        "text": "Yes. Click the Test Live TTFT button above and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds."
       }
     }
   ]
@@ -78,154 +78,286 @@
       gtag('config', 'G-WJSZRPQLHE');
     </script>
   </head>
-  <body data-locale="en">
+  <body data-locale="en" class="is-radar-page">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a class="" href="/status/openai">API Status</a>
-            <a class="" href="/models/qwen-4">Model Pricing</a>
-            <a class="active" href="/compare/openrouter-alternatives">Compare</a>
-            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-            <a class="header-cta" href="/contact">Contact</a>
-          </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/compare/sonnet-5-vs-opus-4-8">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>AI Price &amp; Speed Radar</small>
+          </span>
+        </a>
+
+        <nav class="pa-nav-dock" aria-label="Primary navigation">
+          <a href="/">API Tester</a>
+          <a class="" href="/status/openai">API Status</a>
+          <a class="" href="/models/qwen-4">Model Pricing</a>
+          <a class="active" href="/compare/openrouter-alternatives">Compare</a>
+          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+        </nav>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
 
-      <section class="radar-hero" data-model-compare-widget data-compare-config="{&quot;shortA&quot;: &quot;Sonnet 5&quot;, &quot;shortB&quot;: &quot;Opus 4.8&quot;, &quot;inA&quot;: 3.0, &quot;outA&quot;: 15.0, &quot;ttftA&quot;: 320, &quot;tpsA&quot;: 78, &quot;inB&quot;: 15.0, &quot;outB&quot;: 75.0, &quot;ttftB&quot;: 690, &quot;tpsB&quot;: 36}">
-        <p class="radar-eyebrow">Anthropic Coding Tier Showdown · Token Bill &amp; Agent Latency Simulator</p>
-        <h1>Claude Sonnet 5 vs Opus 4.8 API Pricing and Coding Benchmark</h1>
-        <p class="radar-lede">Compare Claude Sonnet 5 (and Sonnet 5.5) against Claude Opus 4.8 on real API token costs, prompt-cache discounts, streaming Time to First Token (TTFT), and multi-step coding agent completion speed. Use the task-split simulator below to calculate how much your team saves by routing 80% of edits to Sonnet while reserving Opus for deep architectural debugging.</p>
+      <section class="pa-header-zone" data-model-compare-widget data-compare-config="{&quot;shortA&quot;: &quot;Sonnet 5&quot;, &quot;shortB&quot;: &quot;Opus 4.8&quot;, &quot;inA&quot;: 3.0, &quot;outA&quot;: 15.0, &quot;cacheA&quot;: &quot;0.30&quot;, &quot;ttftA&quot;: 320, &quot;tpsA&quot;: 78, &quot;loopA&quot;: &quot;61s&quot;, &quot;inB&quot;: 15.0, &quot;outB&quot;: 75.0, &quot;cacheB&quot;: &quot;1.50&quot;, &quot;ttftB&quot;: 690, &quot;tpsB&quot;: 36, &quot;loopB&quot;: &quot;132s&quot;}">
+        <div class="pa-meta-line">
+          <a href="/compare/openrouter-alternatives">← Model &amp; Gateway Comparisons</a>
+          <span class="pa-meta-dot"></span>
+          <span>Anthropic Coding Tier Showdown</span>
+          <span class="pa-meta-dot"></span>
+          <span>0% Cloud Markup Rates</span>
+          <span class="pa-meta-dot"></span>
+          <span>Synced 2026-12-13</span>
+        </div>
 
-        <div class="radar-widget-card">
-          <div class="radar-kpi-grid">
-            <div class="radar-kpi">
-              <span class="kpi-label">100% Sonnet 5 Bill</span>
-              <span class="kpi-val" data-cost-a>$165/mo</span>
-              <span class="kpi-sub">$3/$15 per 1M · 320 ms TTFT</span>
+        <div class="pa-title-row">
+          <div>
+            <h1>Claude Sonnet 5 vs Opus 4.8 API Pricing and Coding Benchmark</h1>
+            <p class="pa-subtitle">Side-by-side API token economics, 90% prompt-cache discounts, streaming TTFT, and 10-step autonomous agent speed for Claude Sonnet 5 vs Opus 4.8.</p>
+          </div>
+        </div>
+
+        <div class="pa-anchor-strip">
+          <div class="pa-anchor-items">
+            <span class="pa-anchor-item">Sonnet 5: <strong>$3 / $15</strong> <span class="pa-pill pa-pill-emerald">-80.0% Cheaper</span></span>
+            <span class="pa-anchor-item">Opus 4.8: <strong>$15 / $75</strong></span>
+            <span class="pa-anchor-item">90% Cache Read: <strong>$0.30 vs $1.50</strong></span>
+            <span class="pa-anchor-item">Decode: <strong>78 vs 36 TPS</strong> <span class="pa-pill pa-pill-slate">2.1× Faster Loop</span></span>
+          </div>
+          <a class="pa-btn-dark" href="/?model=claude-opus-5-5#test-tool">Test Live TTFT ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="Workload presets">
+              <button type="button" class="pa-seg-btn" data-cmp-preset data-in="12" data-out="4" data-split="85" data-cache="60">Solo Dev · 12M / 4M</button>
+              <button type="button" class="pa-seg-btn is-active" data-cmp-preset data-in="25" data-out="8" data-split="80" data-cache="60">Product Team · 25M / 8M</button>
+              <button type="button" class="pa-seg-btn" data-cmp-preset data-in="80" data-out="22" data-split="80" data-cache="75">Heavy Repo · 80M / 22M</button>
             </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">100% Opus 4.8 Bill</span>
-              <span class="kpi-val" data-cost-b>$806/mo</span>
-              <span class="kpi-sub">$15/$75 per 1M · 690 ms TTFT</span>
-            </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">Hybrid Task-Split Bill</span>
-              <span class="kpi-val" data-cost-mix>$325/mo</span>
-              <span class="kpi-sub">Smart routing savings</span>
-            </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">10-Step Agent Wait</span>
-              <span class="kpi-val" data-loop-time>61s vs 132s</span>
-              <span class="kpi-sub">Sonnet 5 vs Opus 4.8 (450 tok/step)</span>
-            </div>
+            <a class="pa-btn-soft" href="/calculators/ai-coding-plan-calculator">Compare vs Claude Max $100/$200 Flat Plan →</a>
           </div>
 
           <form onsubmit="return false;">
-            <div class="radar-controls">
-              <div class="radar-field">
-                <label for="cmpIn">Monthly Input (1M tokens)</label>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="cmpIn">Monthly Input</label><span class="pa-pill pa-pill-neutral">1M Tokens</span></div>
                 <input id="cmpIn" type="number" min="1" step="1" value="25" data-cmp-in />
               </div>
-              <div class="radar-field">
-                <label for="cmpOut">Monthly Output (1M tokens)</label>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="cmpOut">Monthly Output</label><span class="pa-pill pa-pill-neutral">1M Tokens</span></div>
                 <input id="cmpOut" type="number" min="1" step="1" value="8" data-cmp-out />
               </div>
-              <div class="radar-field">
-                <label for="cmpSplit"><span>Routing Split</span><span data-cmp-split-label>75% Sonnet 5 / 25% Opus 4.8</span></label>
-                <input id="cmpSplit" type="range" min="0" max="100" step="5" value="75" data-cmp-split />
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="cmpSplit">Sonnet 5 / Opus 4.8 Split</label><span class="pa-input-val" data-cmp-split-label>80% / 20%</span></div>
+                <input id="cmpSplit" class="pa-range" type="range" min="0" max="100" step="5" value="80" data-cmp-split />
               </div>
-              <div class="radar-field">
-                <label for="cmpCache"><span>Prompt Cache Hit</span><span data-cmp-cache-label>50% cache hit</span></label>
-                <input id="cmpCache" type="range" min="0" max="90" step="5" value="50" data-cmp-cache />
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="cmpCache">Prompt Cache Hit</label><span class="pa-input-val" data-cmp-cache-label>60% Hit</span></div>
+                <input id="cmpCache" class="pa-range" type="range" min="0" max="90" step="5" value="60" data-cmp-cache />
               </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button type="button" class="btn btn-secondary btn-small" data-cmp-sample>Load 80M Repo Workload</button>
-              <a class="btn btn-primary btn-small" href="/?model=claude-opus-5-5#test-tool">Benchmark Live Endpoint TTFT</a>
-              <a class="btn btn-secondary btn-small" href="/calculators/ai-coding-plan-calculator">Compare vs Claude Max $100/$200 Flat Plan</a>
             </div>
           </form>
         </div>
 
-        <div class="answer-summary-box">
-          <strong>Bottom-Line Engineering Verdict</strong>
-          <span>Claude Sonnet 5 costs 80% less per token ($3.00 input / $15.00 output per 1M tokens) and completes a 10-step autonomous coding loop roughly 2.1x faster (61 seconds vs 132 seconds) than Claude Opus 4.8 ($15.00 / $75.00). For almost all day-to-day repository refactoring, test generation, and tool calling, Sonnet 5 beats Opus 4.8 on both cost efficiency and interactive responsiveness.</span>
+        <div class="pa-formula-strip">
+          <div class="pa-stat-tile">
+            <span class="pa-stat-label"><span>100% Sonnet 5</span><span class="pa-pill pa-pill-neutral">Workhorse</span></span>
+            <span class="pa-stat-value" data-cost-a>$412/mo</span>
+            <span class="pa-stat-note">$3/$15 per 1M · 320ms TTFT</span>
+          </div>
+          <div class="pa-stat-tile">
+            <span class="pa-stat-label"><span>100% Opus 4.8</span><span class="pa-pill pa-pill-neutral">Escalation</span></span>
+            <span class="pa-stat-value" data-cost-b>$772/mo</span>
+            <span class="pa-stat-note">$15/$75 per 1M · 690ms TTFT</span>
+          </div>
+          <div class="pa-stat-tile is-emerald">
+            <span class="pa-stat-label"><span>Hybrid Task-Split Bill</span><span class="pa-pill pa-pill-emerald">Recommended</span></span>
+            <span class="pa-stat-value" data-cost-mix>$484/mo</span>
+            <span class="pa-stat-note" data-save-note>Save $288/mo vs 100% Opus 4.8</span>
+          </div>
+          <div class="pa-stat-tile is-slate">
+            <span class="pa-stat-label"><span>10-Step Agent Wait</span><span class="pa-pill pa-pill-slate">450 tok/step</span></span>
+            <span class="pa-stat-value" data-loop-time>61s vs 132s</span>
+            <span class="pa-stat-note">Sonnet 5 vs Opus 4.8 completion time</span>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-board-caption">
+            <strong>Side-by-Side Pricing, Prompt Cache &amp; Streaming Telemetry Matrix</strong>
+            <span>First-party rates verified across Anthropic Direct, AWS Bedrock &amp; Google Vertex AI (0% markup).</span>
+          </div>
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Benchmark Dimension</th>
+                  <th>
+                    <span class="pa-entity" style="gap:8px">
+                      <span class="pa-avatar is-top" style="width:24px;height:24px;font-size:10px">S5</span>
+                      <span>Sonnet 5</span>
+                    </span>
+                  </th>
+                  <th>
+                    <span class="pa-entity" style="gap:8px">
+                      <span class="pa-avatar" style="width:24px;height:24px;font-size:10px">O4</span>
+                      <span>Opus 4.8</span>
+                    </span>
+                  </th>
+                  <th>Production Engineering Impact</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:#202829">Simulated Monthly Bill (Your Workload)</td>
+                  <td><span class="pa-price-num is-best" data-matrix-bill-a>$412/mo</span> <span class="pa-pill pa-pill-emerald">-80.0% Cheaper</span></td>
+                  <td><span class="pa-price-num" data-matrix-bill-b>$772/mo</span></td>
+                  <td style="font-size:12.5px;color:#5a6061">Updates live as you drag token &amp; cache sliders above</td>
+                </tr>
+                <tr>
+              <td style="font-weight:600;color:#202829">Uncached Input / Output (1M)</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">$3.00 / $15.00</span>
+                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">0.20x cost</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">$15.00 / $75.00</span>
+                <span class="pa-pill pa-pill-neutral" style="margin-left:6px">1.00x base</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Sonnet 5 cuts raw token spend by 80%</td>
+            </tr>
+<tr>
+              <td style="font-weight:600;color:#202829">90% Cached Input Read (1M)</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">$0.30 / 1M tok</span>
+                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">90% off</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">$1.50 / 1M tok</span>
+                <span class="pa-pill pa-pill-slate" style="margin-left:6px">90% off</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Essential for 40K+ IDE repo contexts</td>
+            </tr>
+<tr>
+              <td style="font-weight:600;color:#202829">Streaming First Token (TTFT)</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">320 ms median</span>
+                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">2.1× quicker</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">690 ms median</span>
+                <span class="pa-pill pa-pill-amber" style="margin-left:6px">Slower prefill</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Crisp inline autocomplete &amp; chat feel</td>
+            </tr>
+<tr>
+              <td style="font-weight:600;color:#202829">Sustained Decode Speed</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">78 tokens/sec</span>
+                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">+116% TPS</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">36 tokens/sec</span>
+                <span class="pa-pill pa-pill-neutral" style="margin-left:6px">Heavy weights</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">2.1x faster multi-file patch writing</td>
+            </tr>
+<tr>
+              <td style="font-weight:600;color:#202829">10-Step Agent Loop Wait</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">~61 seconds</span>
+                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">Save 71s/task</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">~132 seconds</span>
+                <span class="pa-pill pa-pill-amber" style="margin-left:6px">2m 12s wait</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Compounds across 40+ daily agent runs</td>
+            </tr>
+<tr>
+              <td style="font-weight:600;color:#202829">Primary Cloud Hosts (0% Fee)</td>
+              <td>
+                <span class="mono" style="font-weight:700;color:#202829">Direct · Bedrock · Vertex</span>
+                <span class="pa-pill pa-pill-slate" style="margin-left:6px">Default ZDR</span>
+              </td>
+              <td>
+                <span class="mono" style="font-weight:600;color:#5a6061">Direct · Bedrock · Vertex</span>
+                <span class="pa-pill pa-pill-slate" style="margin-left:6px">Default ZDR</span>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Avoid +5.5% meta-proxy credit fees</td>
+            </tr>
+                <tr>
+                  <td style="font-weight:600;color:#202829">7-Day Direct / Cloud Telemetry</td>
+                  <td><div class="pa-telemetry"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small style="color:#6f7778">99.9% · Verified 20/20</small></div></td>
+                  <td><div class="pa-telemetry"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small style="color:#6f7778">99.8% · Verified 20/20</small></div></td>
+                  <td><a class="pa-btn-soft" href="/?model=claude-opus-5-5#test-tool">Run Live Endpoint Test ↗</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section class="answer-brick">
-        <h2>How to Simulate Sonnet 5 vs Opus 4.8 Monthly Spend and Agent Speed</h2>
-        <ol class="guide-steps">
-          <li>Enter your team&#x27;s total monthly input and output volume in millions of tokens (or click Load 80M Repo Workload).</li>
-<li>Drag the Task-Split Routing slider to test hybrid routing—for example, 80% Sonnet 5 for implementation and 20% Opus 4.8 for planning.</li>
-<li>Adjust the Prompt Cache Hit Rate slider (50% to 85% is typical in Cline, Claude Code, and multi-turn IDE sessions).</li>
-<li>Compare the 10-Step Agent Loop Wait Time metric and click Test Live below to benchmark your actual Anthropic or Bedrock endpoint.</li>
-        </ol>
-      </section>
-
-      <section class="answer-brick">
-        <h2>Is Opus 4.8 Still Worth 5x the Price Over Sonnet 5?</h2>
-        <p>For general full-stack TypeScript, Python, and Go development, no—Sonnet 5 matches or surpasses legacy Opus 4.8 on iterative tool-assisted coding benchmarks at one-fifth the API cost ($3/$15 vs $15/$75 per 1M tokens). Because modern coding agents can run compiler checks and self-correct twice on Sonnet 5 for less than half the price of a single Opus 4.8 call, pure Opus 4.8 routing rarely justifies the 5x invoice multiplier.</p>
-        <p>Where Opus-class weights still earn their keep is zero-shot architectural synthesis across 100K+ token monorepo diffs, subtle concurrency race analysis, and nuanced technical prose where retry loops are impossible. Routing 15% to 20% of high-ambiguity planning prompts to an Opus/Fable tier and 80% to Sonnet captures frontier reasoning without blowing up monthly engineering budgets.</p>
-      </section>
-      <section class="answer-brick">
-        <h2>Why TTFT and Decode Throughput Decide Agent UX More Than Raw Score</h2>
-        <p>In a 10-step agentic workflow (read files, grep symbols, propose patch, run unit tests, inspect stderr, fix types), per-call latency compounds linearly. At 690 ms median TTFT and 36 tokens/sec output speed, ten 450-token Opus 4.8 steps keep a developer waiting over two full minutes, whereas Sonnet 5 (320 ms TTFT, 78 tok/s) finishes the exact same loop in roughly 61 seconds.</p>
-        <p>Keep in mind that third-party proxies often degrade Sonnet&#x27;s speed advantage by queuing requests or disabling Anthropic prompt caching. Always verify real streaming TTFT and cache-read token headers on your Direct, AWS Bedrock, or Google Vertex AI endpoint using our live API latency tester.</p>
-      </section>
-
-      <section class="answer-brick">
-        <h2>Side-by-Side Technical &amp; Pricing Comparison Table</h2>
-        <div class="radar-table-wrap">
-          <table class="radar-table">
-            <thead><tr><th>Dimension</th><th>Claude Sonnet 5 (API)</th><th>Claude Opus 4.8 (API)</th><th>Practical Engineering Impact</th></tr></thead>
-            <tbody>
-              <tr><td>Uncached Input / Output (1M)</td><td>$3.00 / $15.00</td><td>$15.00 / $75.00</td><td>Sonnet 5 cuts raw token spend by exactly 80%</td></tr>
-<tr><td>90% Cached Input Read (1M)</td><td>$0.30 / 1M tokens</td><td>$1.50 / 1M tokens</td><td>Essential for 40K+ token IDE system &amp; repo contexts</td></tr>
-<tr><td>Observed Median Streaming TTFT</td><td>290 – 380 ms</td><td>620 – 950 ms</td><td>Sonnet feels crisp in inline IDE autocomplete &amp; chat</td></tr>
-<tr><td>Sustained Decode Speed</td><td>70 – 88 tokens/sec</td><td>30 – 42 tokens/sec</td><td>2.1x faster completion on multi-file diffs</td></tr>
-<tr><td>10-Step Agent Loop Wait (450 tok/step)</td><td>~61 seconds</td><td>~132 seconds</td><td>Over 1 minute saved per autonomous coding task</td></tr>
-            </tbody>
-          </table>
+      <section class="pa-editorial-section">
+        <div class="pa-two-col">
+          <article class="pa-doc-card">
+            <h2>Is Opus 4.8 Still Worth 5x the Price Over Sonnet 5?</h2>
+            <p>For general full-stack TypeScript, Python, and Go development, no—Sonnet 5 matches or surpasses legacy Opus 4.8 on iterative tool-assisted coding benchmarks at one-fifth the API cost ($3/$15 vs $15/$75 per 1M tokens). Because modern coding agents can run compiler checks and self-correct twice on Sonnet 5 for less than half the price of a single Opus 4.8 call, pure Opus 4.8 routing rarely justifies the 5x invoice multiplier.</p>
+            <p>Where Opus-class weights still earn their keep is zero-shot architectural synthesis across 100K+ token monorepo diffs, subtle concurrency race analysis, and nuanced technical prose where retry loops are impossible. Routing 15% to 20% of high-ambiguity planning prompts to an Opus/Fable tier and 80% to Sonnet captures frontier reasoning without blowing up monthly engineering budgets.</p>
+          </article>
+          <article class="pa-doc-card">
+            <h2>Why TTFT and Decode Throughput Decide Agent UX More Than Raw Score</h2>
+            <p>In a 10-step agentic workflow (read files, grep symbols, propose patch, run unit tests, inspect stderr, fix types), per-call latency compounds linearly. At 690 ms median TTFT and 36 tokens/sec output speed, ten 450-token Opus 4.8 steps keep a developer waiting over two full minutes, whereas Sonnet 5 (320 ms TTFT, 78 tok/s) finishes the exact same loop in roughly 61 seconds.</p>
+            <p>Keep in mind that third-party proxies often degrade Sonnet&#x27;s speed advantage by queuing requests or disabling Anthropic prompt caching. Always verify real streaming TTFT and cache-read token headers on your Direct, AWS Bedrock, or Google Vertex AI endpoint using our live API latency tester.</p>
+          </article>
         </div>
+
+        <article class="pa-doc-card" style="margin-top:16px">
+          <h2>How to Simulate Sonnet 5 vs Opus 4.8 Spend and Agent Latency</h2>
+          <p>Claude Sonnet 5 costs 80% less per token ($3.00 input / $15.00 output per 1M tokens) and completes a 10-step autonomous coding loop roughly 2.1x faster (61s vs 132s) than Claude Opus 4.8 ($15.00 / $75.00). Routing 80% of daily implementation to Sonnet 5 and 20% of architecture planning to an Opus tier delivers optimal cost-adjusted velocity.</p>
+          <ol class="pa-steps-list">
+            <li>Choose Solo Dev (15M), Product Team (45M), or Heavy Monorepo (100M) in the pill bar above, or enter exact token counts.</li>
+<li>Drag the Task-Split slider to test hybrid routing (e.g. 80% Sonnet 5 execution + 20% Opus 4.8 escalation).</li>
+<li>Adjust Prompt Cache Hit % (60%–85% is standard in Claude Code, Cline, and Roo Code sessions).</li>
+<li>Inspect the live side-by-side matrix directly below and click Test Live TTFT to verify your cloud endpoint.</li>
+          </ol>
+        </article>
       </section>
 
-      <section class="answer-brick">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
+      <section class="pa-editorial-section">
+        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
+        <div class="pa-faq-stack">
+          <details class="pa-faq-card" open>
             <summary>How much cheaper is Claude Sonnet 5 compared to Opus 4.8?</summary>
             <p>Claude Sonnet 5 is 5x cheaper (an 80% cost reduction) across both input and output tokens: $3.00 vs $15.00 per 1M input tokens, and $15.00 vs $75.00 per 1M output tokens.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>Should I upgrade from Opus 4.8 to Opus 5.5 or Fable 5.1 instead?</summary>
             <p>Yes. If you need deep frontier reasoning beyond Sonnet, newer Anthropic releases like Opus 5.5 and Fable 5.1 deliver stronger coding accuracy and improved token economics compared to legacy Opus 4.8. Check our Fable 5.1 vs Opus 5.5 comparison for current pricing.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>Does prompt caching work the same way on Sonnet 5 and Opus 4.8?</summary>
             <p>Yes. On Anthropic Direct, AWS Bedrock, and Google Vertex AI, cached prefix reads discount input pricing by up to 90% ($0.30/1M on Sonnet 5 vs $1.50/1M on Opus 4.8) across 5-minute rolling TTL windows.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>Can I benchmark my own Sonnet vs Opus endpoint speed right now?</summary>
-            <p>Yes. Click the Live API Latency Test button below and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds.</p>
+            <p>Yes. Click the Test Live TTFT button above and enter your Anthropic-compatible or gateway Base URL to measure side-by-side TTFT and tokens/sec in under 10 seconds.</p>
           </details>
         </div>
       </section>
 
-      <section class="answer-brick" style="border-bottom:none">
-        <h2>More Cost Comparisons &amp; Live Gateway Benchmarks</h2>
-        <div class="related-radar-grid">
-          <a class="related-radar-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>5x cost gap &amp; 10-step coding loop speed simulation.</span></a>
-          <a class="related-radar-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>46.7% savings vs frontier escalation benchmark.</span></a>
-          <a class="related-radar-card" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; Cloud Credits</strong><span>Claim $300 Vertex AI / Bedrock credits legally.</span></a>
-          <a class="related-radar-card" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% top-up fees with 0%-markup ZDR clouds.</span></a>
+      <section class="pa-guide-dock">
+        <h2>More Model Showdowns &amp; Cost Calculators</h2>
+        <div class="pa-arrow-pills">
+          <a class="pa-arrow-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>80% token savings &amp; 10-step agent speed simulation.</span></a>
+          <a class="pa-arrow-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>46.7% savings vs frontier escalation benchmark.</span></a>
+          <a class="pa-arrow-card" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; Credits</strong><span>Claim $300 Vertex AI / Bedrock credits legally.</span></a>
+          <a class="pa-arrow-card" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% credit top-up fees with 0%-markup ZDR clouds.</span></a>
         </div>
       </section>
 

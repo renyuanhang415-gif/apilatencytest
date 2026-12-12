@@ -40,7 +40,9 @@ export function mountUpstreamStatusStrip() {
               : isZh
                 ? "异常"
                 : "Outage";
-        return `<a class="upstream-item" href="${item.pageUrl}" target="_blank" rel="noopener noreferrer" title="${item.description || shortText}"><span class="${dotClass}"></span><span>${item.name}</span><small>${shortText}</small></a>`;
+        const shortName = item.id === "gemini" ? "Gemini" : item.name;
+      const msTag = item.responseMs && indicator === "none" ? `${item.responseMs}ms` : shortText;
+      return `<a class="upstream-item" href="${item.pageUrl}" target="${item.pageUrl.startsWith("/") ? "_self" : "_blank"}" rel="noopener noreferrer" title="${item.description || shortText}"><span class="${dotClass}"></span><span>${shortName}</span><small>${msTag}</small></a>`;
       })
       .join("");
 

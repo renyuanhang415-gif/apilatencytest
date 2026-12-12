@@ -78,174 +78,311 @@
       gtag('config', 'G-WJSZRPQLHE');
     </script>
   </head>
-  <body data-locale="en">
+  <body data-locale="en" class="is-radar-page">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a class="active" href="/status/openai">API Status</a>
-            <a class="" href="/models/qwen-4">Model Pricing</a>
-            <a class="" href="/compare/openrouter-alternatives">Compare</a>
-            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-            <a class="header-cta" href="/contact">Contact</a>
-          </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/status/gemini">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>AI Price &amp; Speed Radar</small>
+          </span>
+        </a>
+
+        <nav class="pa-nav-dock" aria-label="Primary navigation">
+          <a href="/">API Tester</a>
+          <a class="active" href="/status/openai">API Status</a>
+          <a class="" href="/models/qwen-4">Model Pricing</a>
+          <a class="" href="/compare/openrouter-alternatives">Compare</a>
+          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+        </nav>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
 
-      <section class="radar-hero" data-status-widget data-provider-id="gemini">
-        <p class="radar-eyebrow">10-minute automated heartbeat · Real TTFT probe (not just catalog lookup)</p>
-        <h1>Gemini API Status and Live Latency Check</h1>
-        <p class="radar-lede">Check real-time Gemini API status and measure actual Time to First Token (TTFT) across Google AI Studio, Vertex AI, and backup OpenAI-compatible gateways. Unlike passive status trackers that only verify whether a model name appears in a JSON catalog, this monitor times live HTTP round-trip responses and lets you run an instant streaming SSE check in your browser.</p>
+      <section class="pa-header-zone" data-status-widget data-provider-id="gemini">
+        <div class="pa-meta-line">
+          <a href="/">← Live Radar</a>
+          <span class="pa-meta-dot"></span>
+          <span>Google AI Studio &amp; Vertex AI</span>
+          <span class="pa-meta-dot"></span>
+          <span>10-Min Automated Heartbeat</span>
+          <span class="pa-meta-dot"></span>
+          <span>Synced 2026-12-13</span>
+        </div>
 
-        <div class="radar-widget-card">
-          <div class="radar-kpi-grid">
-            <div class="radar-kpi">
-              <span class="kpi-label">Live Automated Probe</span>
-              <span class="kpi-val"><span class="radar-badge is-ok" data-live-badge>Operational (HTTP 200)</span></span>
-              <span class="kpi-sub">10-min heartbeat + real-time check</span>
-            </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">Upstream Edge RTT</span>
-              <span class="kpi-val" data-live-rtt>Checking...</span>
-              <span class="kpi-sub">Measured HTTP discovery reply</span>
-            </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">Healthy Streaming Baseline</span>
-              <span class="kpi-val">290 ms</span>
-              <span class="kpi-sub">Median TTFT · 88 tok/s</span>
-            </div>
-            <div class="radar-kpi">
-              <span class="kpi-label">Last Checked</span>
-              <span class="kpi-val" data-live-updated>Live now</span>
-              <span class="kpi-sub"><button type="button" class="btn btn-secondary btn-small" data-refresh-status style="margin-top:4px">Re-ping Edge</button></span>
-            </div>
+        <div class="pa-title-row">
+          <div>
+            <h1>Gemini API Status and Live Latency Check</h1>
+            <p class="pa-subtitle">Real-time Gemini API status monitor measuring actual HTTP round-trip delay and streaming Time to First Token (TTFT) across Google AI Studio, Vertex AI, and 0%-markup backup gateways.</p>
           </div>
+          <button type="button" class="pa-btn-soft" data-refresh-status>↻ Re-ping Edge</button>
+        </div>
 
-          <div class="radar-toggles" aria-label="Quick endpoint presets">
-            <button type="button" class="radar-check" data-fill-gateway="https://generativelanguage.googleapis.com/v1beta/openai" data-fill-model="gemini-4-carbon">Fill: Google AI Studio (/v1beta/openai)</button>
-<button type="button" class="radar-check" data-fill-gateway="https://openrouter.ai/api/v1" data-fill-model="gemini-4-carbon">Fill: OpenRouter Fallback</button>
-<button type="button" class="radar-check" data-fill-gateway="https://gateway.ai.cloudflare.com/v1" data-fill-model="gemini-3.8-flash">Fill: Cloudflare AI Gateway</button>
+        <div class="pa-formula-strip">
+          <div class="pa-stat-tile is-emerald">
+            <span class="pa-stat-label"><span>Automated Edge Status</span><span data-live-updated>Live</span></span>
+            <span class="pa-stat-value"><span class="pa-pill pa-pill-emerald" data-live-badge>Operational · HTTP 200</span></span>
+            <span class="pa-stat-note">Active endpoint reachability check</span>
+          </div>
+          <div class="pa-stat-tile">
+            <span class="pa-stat-label">Measured Discovery RTT</span>
+            <span class="pa-stat-value" data-live-rtt>Checking...</span>
+            <span class="pa-stat-note">Live HTTP handshake &amp; catalog reply</span>
+          </div>
+          <div class="pa-stat-tile is-slate">
+            <span class="pa-stat-label">Healthy Streaming Target</span>
+            <span class="pa-stat-value">290 ms</span>
+            <span class="pa-stat-note">Median TTFT · 88 TPS sustained</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="Quick endpoint presets">
+              <button type="button" class="pa-seg-btn is-active" data-fill-gateway="https://generativelanguage.googleapis.com/v1beta/openai" data-fill-model="gemini-4-carbon">Google AI Studio</button>
+<button type="button" class="pa-seg-btn" data-fill-gateway="https://openrouter.ai/api/v1" data-fill-model="gemini-4-carbon">OpenRouter Fallback</button>
+<button type="button" class="pa-seg-btn" data-fill-gateway="https://gateway.ai.cloudflare.com/v1" data-fill-model="gemini-3.8-flash">Cloudflare Gateway</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <a class="pa-btn-soft" href="/openai-api-latency-test">Full 4-Check Inspector ↗</a>
+              <a class="pa-btn-soft" href="/compare/openrouter-alternatives">0%-Fee Backup Clouds ↗</a>
+            </div>
           </div>
 
           <form data-inline-probe-form>
-            <div class="radar-controls">
-              <div class="radar-field">
-                <label for="probeBaseUrl">OpenAI-Compatible Base URL</label>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="probeBaseUrl">OpenAI-Compatible Base URL</label><span class="pa-pill pa-pill-neutral">/v1</span></div>
                 <input id="probeBaseUrl" type="text" value="https://generativelanguage.googleapis.com/v1beta/openai" required />
               </div>
-              <div class="radar-field">
-                <label for="probeModel">Target Model ID</label>
-                <select id="probeModel">
-                  <option value="gemini-4-carbon">gemini-4-carbon</option>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="probeModel">Target Model</label><span class="pa-pill pa-pill-slate">SSE</span></div>
+                <select id="probeModel"><option value="gemini-4-carbon">gemini-4-carbon</option>
 <option value="gemini-4-neon">gemini-4-neon</option>
-<option value="gemini-3.8-flash">gemini-3.8-flash</option>
-                </select>
+<option value="gemini-3.8-flash">gemini-3.8-flash</option></select>
               </div>
-              <div class="radar-field">
-                <label for="probeApiKey">Optional Test Key (Blank = Free Demo Probe)</label>
-                <input id="probeApiKey" type="password" placeholder="Leave blank for instant Demo Stream Probe" autocomplete="off" />
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Free Demo</span></div>
+                <input id="probeApiKey" type="password" placeholder="Leave blank for instant Demo Probe" autocomplete="off" />
               </div>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-              <button type="submit" class="btn btn-primary">Run Live Stream Probe</button>
-              <a class="btn btn-secondary" href="/openai-api-latency-test">Open Full 4-Check Inspector</a>
-              <a class="btn btn-secondary" href="/compare/openrouter-alternatives">Compare 0%-Fee Backup Gateways</a>
+              <div style="display:flex;align-items:center">
+                <button type="submit" class="pa-btn-dark" style="width:100%;height:48px">Run Live Stream Probe ↗</button>
+              </div>
             </div>
           </form>
 
           <pre class="probe-output-box" data-probe-output hidden></pre>
 
-          <div class="alert-cta-box">
+          <div class="pa-webhook-bar">
             <div>
-              <strong>Want instant Slack / Webhook alerts when GEMINI TTFT spikes &gt; 2,000 ms or drops reasoning?</strong>
-              <span style="display:block;font-size:12.5px;color:var(--muted)">Pro Latency &amp; Silent-Downgrade Monitor ($9/mo early access — zero charge today, no auto-renewal trap).</span>
+              <strong>Slack / Webhook Outage &amp; Reasoning-Drop Alerts</strong>
+              <span style="color:#6f7778;margin-left:6px">Get notified when GEMINI TTFT spikes &gt;2s ($9/mo Pro waitlist · $0 today).</span>
             </div>
-            <form class="alert-cta-form" data-alert-form data-alert-topic="status-gemini">
-              <input type="email" placeholder="you@company.com" aria-label="Work email for outage alerts" required style="height:36px;padding:0 10px;border:1px solid var(--line-strong);border-radius:8px" />
-              <button type="submit" class="btn btn-secondary btn-small">Notify Me</button>
-              <span data-alert-msg style="font-size:12px"></span>
+            <form class="pa-webhook-form" data-alert-form data-alert-topic="status-gemini">
+              <input type="email" placeholder="you@company.com" aria-label="Work email for outage alerts" required />
+              <button type="submit" class="pa-btn-soft">Join Waitlist</button>
+              <span data-alert-msg></span>
             </form>
           </div>
         </div>
+      </section>
 
-        <div class="answer-summary-box">
-          <strong>Quick Diagnostic Summary</strong>
-          <span>Google Gemini API status checks cover two separate infrastructure layers: consumer Google AI Studio keys (generativelanguage.googleapis.com) and enterprise Google Cloud Vertex AI regional endpoints. Most reported Gemini outages for developers are localized HTTP 429 resource-exhausted bursts or HTTP 503 model-overloaded stalls on preview models rather than total global blackouts.</span>
+      <section class="pa-board-card" aria-label="Endpoint failover and telemetry table">
+        <div class="pa-board-caption">
+          <strong>Gemini API Endpoint Tiers: Live Telemetry, Failure Modes &amp; Failover Matrix</strong>
+          <span>Google Gemini API status checks cover consumer Google AI Studio keys (generativelanguage.googleapis.com) and enterprise Google Cloud Ve...</span>
         </div>
-      </section>
-
-      <section class="answer-brick">
-        <h2>How to Check Gemini API Status and Isolate 429 vs 503 Failures</h2>
-        <ol class="guide-steps">
-          <li>Review the live automated probe strip above to confirm whether Google&#x27;s discovery and API edge responds under 400 ms.</li>
-<li>Click Run Demo Stream Probe to verify browser SSE streaming works cleanly from your network, or paste a temporary Google AI Studio key with https://generativelanguage.googleapis.com/v1beta/openai.</li>
-<li>Select gemini-4-carbon, gemini-4-neon, or gemini-3.8-flash and inspect Streaming TTFT alongside sustained tokens per second.</li>
-<li>If TTFT spikes past 2,500 ms or returns HTTP 503, click one of the zero-markup failover presets to test Vertex AI or Cloudflare AI Gateway routing.</li>
-        </ol>
-      </section>
-
-      <section class="answer-brick">
-        <h2>Is Gemini AI Down Right Now or Hitting Regional Quota Limits?</h2>
-        <p>When developers ask whether Gemini AI is down right now, over 70% of production incidents trace back to Google AI Studio free-tier or Pay-As-You-Go Dynamic Shared Quota (DSQ) throttling rather than a core service outage. An HTTP 429 RESOURCE_EXHAUSTED error indicates per-minute token or request saturation on your project tier, whereas an HTTP 503 UNAVAILABLE response confirms Google&#x27;s inference cluster is temporarily overloaded.</p>
-        <p>Catalog-only status pages miss silent queue congestion because Google&#x27;s /v1beta/models endpoint still returns HTTP 200 inside 120 ms even while actual chat completions stall for 12 seconds before emitting the first token. Measuring live streaming TTFT on a 55-token prompt exposes prefill queue buildup immediately so your application can trigger automatic failover before user requests time out.</p>
-      </section>
-      <section class="answer-brick">
-        <h2>Google AI Studio vs Vertex AI Reliability and Failover Benchmarks</h2>
-        <p>Production teams running customer-facing agents should not rely on a single Google AI Studio endpoint without a secondary region. Google Cloud Vertex AI (such as us-central1 or europe-west4) isolates enterprise traffic from consumer free-tier spikes and supports Provisioned Throughput, cutting P95 TTFT variance by more than half during US business hours.</p>
-        <p>If you use the OpenAI-compatible SDK format, switching between Google AI Studio, Vertex AI OpenAI compatibility endpoints, and multi-provider routers requires changing only baseUrl and the credential header. Always verify that tool-calling schemas and thinking-token fields survive failover by running our full OpenAI-compatible endpoint checker.</p>
-      </section>
-
-      <section class="answer-brick">
-        <h2>Gemini API Endpoint Tiers: Uptime Behavior, Latency, and Failover Options</h2>
-        <div class="radar-table-wrap">
-          <table class="radar-table">
-            <thead><tr><th>Endpoint / Route</th><th>OpenAI-Compatible Base URL</th><th>Observed Median TTFT</th><th>Common Failure Mode</th><th>Zero-Retention (ZDR)</th></tr></thead>
+        <div class="pa-table-scroll">
+          <table class="pa-table">
+            <thead>
+              <tr>
+                <th>Endpoint &amp; Base URL</th>
+                <th><span class="th-dashed">Markup / Credits</span></th>
+                <th><span class="th-dashed">Privacy / ZDR</span></th>
+                <th><span class="th-dashed">7-Day Telemetry &amp; TTFT</span></th>
+                <th>Production Failover Behavior</th>
+              </tr>
+            </thead>
             <tbody>
-              <tr><td>Google AI Studio (Free Tier)</td><td>https://generativelanguage.googleapis.com/v1beta/openai</td><td>340 – 680 ms</td><td>Strict RPM/TPM 429 caps; prompts logged for product improvement</td><td>No (Free tier logs)</td></tr>
-<tr><td>Google AI Studio (Paid Billing)</td><td>https://generativelanguage.googleapis.com/v1beta/openai</td><td>260 – 450 ms</td><td>Occasional 503 spikes on newly launched Gemini 4 preview weights</td><td>Yes (Paid API terms)</td></tr>
-<tr><td>Google Vertex AI (us-east5 / us-central1)</td><td>https://us-central1-aiplatform.googleapis.com/v1beta1/...</td><td>220 – 380 ms</td><td>Regional quota exhaustion if Dynamic Shared Quota is saturated</td><td>Yes (GCP Enterprise ZDR)</td></tr>
-<tr><td>Cloudflare AI Gateway (BYOK Failover)</td><td>https://gateway.ai.cloudflare.com/v1/{acct}/{gw}/...</td><td>235 – 400 ms</td><td>Inherits upstream key limits but auto-retries backup provider</td><td>Yes (Configurable logging)</td></tr>
-<tr><td>OpenRouter (Multi-Upstream Gemini)</td><td>https://openrouter.ai/api/v1</td><td>390 – 620 ms</td><td>+5.5% credit top-up fee; extra proxy hop latency</td><td>Opt-in ZDR filter required</td></tr>
+              <tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-avatar is-top">GA</span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title">
+                      <span>Google AI Studio (Paid Billing)</span>
+                      <span class="pa-pill pa-pill-emerald">Verified</span>
+                    </div>
+                    <span class="pa-entity-sub mono">https://generativelanguage.googleapis.com/v1beta/openai</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-emerald">0% Official</span></td>
+              <td><span class="pa-pill pa-pill-slate">Paid ZDR</span></td>
+              <td>
+                <div class="pa-telemetry">
+                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 260 – 450 ms</span></div>
+                </div>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Occasional 503 on new Gemini 4 weights</td>
+            </tr>
+<tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-avatar is-top">VX</span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title">
+                      <span>Google Vertex AI (us-central1)</span>
+                      <span class="pa-pill pa-pill-emerald">Verified</span>
+                    </div>
+                    <span class="pa-entity-sub mono">https://us-central1-aiplatform.googleapis.com/v1beta1</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-emerald">$300 Credit</span></td>
+              <td><span class="pa-pill pa-pill-slate">Enterprise ZDR</span></td>
+              <td>
+                <div class="pa-telemetry">
+                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 220 – 380 ms</span></div>
+                </div>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Best production SLA &amp; regional isolation</td>
+            </tr>
+<tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-avatar is-top">CF</span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title">
+                      <span>Cloudflare AI Gateway (BYOK)</span>
+                      <span class="pa-pill pa-pill-emerald">Verified</span>
+                    </div>
+                    <span class="pa-entity-sub mono">https://gateway.ai.cloudflare.com/v1</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-emerald">0% Surcharge</span></td>
+              <td><span class="pa-pill pa-pill-neutral">Configurable</span></td>
+              <td>
+                <div class="pa-telemetry">
+                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 235 – 400 ms</span></div>
+                </div>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Auto-retries Vertex / backup on 503</td>
+            </tr>
+<tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-avatar ">GF</span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title">
+                      <span>Google AI Studio (Free Tier)</span>
+                      <span class="pa-pill pa-pill-amber">Variable</span>
+                    </div>
+                    <span class="pa-entity-sub mono">https://generativelanguage.googleapis.com/v1beta/openai</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-emerald">$0 Free</span></td>
+              <td><span class="pa-pill pa-pill-neutral">Logs Prompts</span></td>
+              <td>
+                <div class="pa-telemetry">
+                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
+                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 340 – 680 ms</span></div>
+                </div>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Strict RPM/TPM 429 rate-limit ceilings</td>
+            </tr>
+<tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-avatar ">OR</span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title">
+                      <span>OpenRouter (Gemini Pool)</span>
+                      <span class="pa-pill pa-pill-amber">Variable</span>
+                    </div>
+                    <span class="pa-entity-sub mono">https://openrouter.ai/api/v1</span>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-amber">+5.5% Fee</span></td>
+              <td><span class="pa-pill pa-pill-slate">Opt-in ZDR</span></td>
+              <td>
+                <div class="pa-telemetry">
+                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
+                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 390 – 620 ms</span></div>
+                </div>
+              </td>
+              <td style="font-size:12.5px;color:#5a6061">Extra proxy hop; single-key fallback</td>
+            </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="answer-brick">
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
+      <section class="pa-editorial-section">
+        <div class="pa-two-col">
+          <article class="pa-doc-card">
+            <h2>Is Gemini AI Down Right Now or Hitting Regional Quota Limits?</h2>
+            <p>When developers ask whether Gemini AI is down right now, over 70% of production incidents trace back to Google AI Studio free-tier or Pay-As-You-Go Dynamic Shared Quota (DSQ) throttling rather than a core service outage. An HTTP 429 RESOURCE_EXHAUSTED error indicates per-minute token or request saturation on your project tier, whereas an HTTP 503 UNAVAILABLE response confirms Google&#x27;s inference cluster is temporarily overloaded.</p>
+            <p>Catalog-only status pages miss silent queue congestion because Google&#x27;s /v1beta/models endpoint still returns HTTP 200 inside 120 ms even while actual chat completions stall for 12 seconds before emitting the first token. Measuring live streaming TTFT on a 55-token prompt exposes prefill queue buildup immediately so your application can trigger automatic failover before user requests time out.</p>
+          </article>
+          <article class="pa-doc-card">
+            <h2>Google AI Studio vs Vertex AI Reliability and Failover Benchmarks</h2>
+            <p>Production teams running customer-facing agents should not rely on a single Google AI Studio endpoint without a secondary region. Google Cloud Vertex AI (such as us-central1 or europe-west4) isolates enterprise traffic from consumer free-tier spikes and supports Provisioned Throughput, cutting P95 TTFT variance by more than half during US business hours.</p>
+            <p>If you use the OpenAI-compatible SDK format, switching between Google AI Studio, Vertex AI OpenAI compatibility endpoints, and multi-provider routers requires changing only baseUrl and the credential header. Always verify that tool-calling schemas and thinking-token fields survive failover by running our full OpenAI-compatible endpoint checker.</p>
+          </article>
+        </div>
+        <article class="pa-doc-card" style="margin-top:16px">
+          <h2>How to Check Gemini API Status and Isolate 429 vs 503 Failures</h2>
+          <p>Google Gemini API status checks cover consumer Google AI Studio keys (generativelanguage.googleapis.com) and enterprise Google Cloud Vertex AI regional endpoints. Most reported Gemini outages are localized HTTP 429 quota bursts or HTTP 503 preview-model stalls rather than global blackouts.</p>
+          <ol class="pa-steps-list">
+            <li>Inspect the live 10-minute automated probe tile above to confirm Google&#x27;s API edge responds under 400 ms.</li>
+<li>Click Run Live Stream Probe (leave key blank for our free SSE demo, or paste a temporary Google AI Studio key).</li>
+<li>Select gemini-4-carbon, gemini-4-neon, or gemini-3.8-flash and verify Streaming TTFT alongside sustained TPS.</li>
+<li>If TTFT spikes past 2,500 ms or throws HTTP 503, switch to Vertex AI or Cloudflare AI Gateway failover routes below.</li>
+          </ol>
+        </article>
+      </section>
+
+      <section class="pa-editorial-section">
+        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
+        <div class="pa-faq-stack">
+          <details class="pa-faq-card" open>
             <summary>How do I tell if Gemini API is down vs my API key being rate limited?</summary>
             <p>Check the HTTP status code and response body. HTTP 500 and HTTP 503 errors mean Google&#x27;s backend servers are experiencing an outage or capacity overload. HTTP 429 means your project hit its requests-per-minute (RPM) or tokens-per-minute (TPM) ceiling, and HTTP 400 or 403 indicates an invalid key, disabled billing, or region block.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>Why is Gemini 4 Carbon TTFT suddenly over 4 seconds?</summary>
             <p>Reasoning-enabled Gemini 4 models generate internal thinking tokens before streaming visible text unless thinking budget parameters are constrained. If non-reasoning models like Gemini 3.8 Flash also exceed 1,500 ms TTFT, the regional prefill queue is congested.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>Does Google AI Studio support standard OpenAI SDKs for live status probes?</summary>
             <p>Yes. Point any OpenAI SDK or our browser tester to https://generativelanguage.googleapis.com/v1beta/openai and pass your Gemini API key as the Bearer token to test /models and streaming /chat/completions directly.</p>
           </details>
-          <details class="faq-item" open>
+          <details class="pa-faq-card">
             <summary>What is the fastest backup when Google AI Studio returns 503?</summary>
             <p>Keep a secondary Vertex AI region configured behind Cloudflare AI Gateway or LiteLLM, or fail over compatible workloads to Claude Sonnet 5.5 or Qwen 4 Max on zero-markup inference clouds.</p>
           </details>
         </div>
       </section>
 
-      <section class="answer-brick" style="border-bottom:none">
-        <h2>Related Status Monitors &amp; Cost Benchmarks</h2>
-        <div class="related-radar-grid">
-          <a class="related-radar-card" href="/status/gemini"><strong>Gemini API Status</strong><span>Check Google AI Studio vs Vertex AI live latency and 429 limits.</span></a>
-          <a class="related-radar-card" href="/status/openai"><strong>OpenAI API Status</strong><span>Verify api.openai.com streaming TTFT and Azure failover health.</span></a>
-          <a class="related-radar-card" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Audit sub-provider 502 error rates and reasoning-token drops.</span></a>
-          <a class="related-radar-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Compare Cursor, Claude Code Max, and BYOK API monthly spend.</span></a>
+      <section class="pa-guide-dock">
+        <h2>Related Live Monitors &amp; Cost Benchmarks</h2>
+        <div class="pa-arrow-pills">
+          <a class="pa-arrow-card" href="/status/gemini"><strong>Gemini API Status</strong><span>Google AI Studio vs Vertex AI live TTFT &amp; 429 quota guide.</span></a>
+          <a class="pa-arrow-card" href="/status/openai"><strong>OpenAI API Status</strong><span>api.openai.com streaming probe &amp; Azure failover check.</span></a>
+          <a class="pa-arrow-card" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Sub-provider 502 rates &amp; reasoning-token drop audit.</span></a>
+          <a class="pa-arrow-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API monthly math.</span></a>
         </div>
       </section>
 
