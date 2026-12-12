@@ -46,6 +46,14 @@
       "destination": "https://apilatencytest.onrender.com/api/contact"
     },
     {
+      "source": "/api/mcp",
+      "destination": "https://apilatencytest.onrender.com/api/mcp"
+    },
+    {
+      "source": "/.well-known/mcp-registry-auth",
+      "destination": "https://apilatencytest.onrender.com/.well-known/mcp-registry-auth"
+    },
+    {
       "source": "/v1/models",
       "destination": "https://apilatencytest.onrender.com/v1/models"
     },

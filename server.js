@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildModelsResult, buildQuickTestResult, buildSupplementTestResult, buildTestResult } from "./lib/api-core.js";
 import { buildLoadTestResult } from "./lib/load-test.js";
+import { handleMcpHttp, MCP_REGISTRY_AUTH_RECORD } from "./lib/mcp-handler.js";
 import contactHandler from "./api/contact.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -200,6 +201,14 @@ async function handleApiLoadTest(req, res) {
 
 async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (url.pathname === "/.well-known/mcp-registry-auth") {
+    return sendText(res, 200, MCP_REGISTRY_AUTH_RECORD);
+  }
+
+  if (url.pathname === "/api/mcp") {
+    return handleMcpHttp(req, res);
+  }
 
   if (req.method === "POST" && url.pathname === "/api/test") {
     return handleApiTest(req, res);

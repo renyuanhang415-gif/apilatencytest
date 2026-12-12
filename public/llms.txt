@@ -22,3 +22,11 @@
 ## Chinese Edition
 
 - [AI API 中转站质量与延迟检测（中文版）](https://apilatencytest.com/zh)
+- [AI API 中转站价格对比 (2026.12)](https://apilatencytest.com/zh/pricing)
+- [AI API 中转服务商实测榜单](https://apilatencytest.com/zh/leaderboard)
+
+## Remote MCP Server (Model Context Protocol)
+
+- **Registry ID**: `com.apilatencytest/checker`
+- **Streamable HTTP Endpoint**: `https://apilatencytest.com/api/mcp`
+- **Tools**: `lookup_openai_base_url`, `probe_public_openai_endpoint`, `diagnose_streaming_error`, `compare_llm_gateway_pricing`
