@@ -1,0 +1,25 @@
+name: Keep Render Backend Warm
+
+on:
+  schedule:
+    # Ping every 10 minutes to prevent Render free-tier 15-minute idle spin-down
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Warm Render upstream-status endpoint
+        run: |
+          code=$(curl -sS -o /tmp/resp.json -w "%{http_code}" --max-time 60 "https://apilatencytest.com/api/upstream-status")
+          echo "GET https://apilatencytest.com/api/upstream-status -> HTTP $code"
+          cat /tmp/resp.json | head -c 300
+          echo ""
+          if [ "$code" != "200" ]; then
+            exit 1
+          fi
