@@ -79,36 +79,45 @@ function contentTypeFor(filePath) {
 }
 
 function demoAnswer(payload) {
-  const prompt = JSON.stringify(payload?.messages || "").toLowerCase();
-  if (prompt.includes("c1.") && prompt.includes("c2.")) {
-    if (prompt.includes("g1.") && prompt.includes("g2.")) {
-      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "G1=a-b-c", "G2=GPT"].join("\n");
-    }
-    if (prompt.includes("cl1.") && prompt.includes("cl2.")) {
-      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "CL1=10", "CL2=Claude"].join("\n");
-    }
-    if (prompt.includes("ge1.") && prompt.includes("ge2.")) {
-      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "GE1=purple", "GE2=Gemini"].join("\n");
-    }
-    if (prompt.includes("gn1.") && prompt.includes("gn2.")) {
-      return ["C1=PURPLE", "C2=45", 'C3={"ok":true}', "GN1=Paris", "GN2=Au"].join("\n");
-    }
+  const rawPrompt = String(
+    Array.isArray(payload?.messages)
+      ? payload.messages.map((m) => (typeof m?.content === "string" ? m.content : JSON.stringify(m?.content || ""))).join("\n")
+      : ""
+  );
+  const prompt = rawPrompt.toLowerCase();
+
+  // Dynamic 4-item verification suite
+  if (rawPrompt.includes("D1=") && rawPrompt.includes("D2=") && rawPrompt.includes("D3=") && rawPrompt.includes("D4=")) {
+    const nonceMatch = rawPrompt.match(/CHK-[A-F0-9]{4}/i);
+    const nonce = nonceMatch ? nonceMatch[0].toUpperCase() : "CHK-0000";
+    const sumMatch = rawPrompt.match(/(\d+)\s*\+\s*(\d+)/);
+    const sum = sumMatch ? String(Number(sumMatch[1]) + Number(sumMatch[2])) : "42";
+    const arrMatch = rawPrompt.match(/\["([a-z]+)","([a-z]+)","([a-z]+)"\]/i);
+    const joined = arrMatch ? `${arrMatch[2]}:${arrMatch[1]}` : "beta:alpha";
+    return [
+      `D1=${nonce}`,
+      `D2=${sum}`,
+      `D3={"ok":true,"code":"${nonce}"}`,
+      `D4=${joined}`,
+    ].join("\n");
   }
-  if (prompt.includes("deterministic benchmark padding")) {
-    return "Benchmark streaming output token sequence for load testing OK.";
+
+  // Streaming throughput probe (~55 tokens)
+  if (prompt.includes("count from 1 to 25")) {
+    return "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 HTTP streaming sends response chunks incrementally over SSE so clients display tokens immediately without waiting for full completion.";
+  }
+
+  // Structured output json_schema probe
+  if (payload?.response_format?.type === "json_schema") {
+    return '{"status":"ok","code":200}';
+  }
+
+  if (prompt.includes("benchmark padding")) {
+    return "Benchmark streaming output token sequence for load testing with realistic incremental chunks and stable latency OK.";
   }
   if (prompt.includes("one word: ok") || prompt.includes("只输出 ok")) return "OK";
   if (prompt.includes("purple")) return "PURPLE";
   if (prompt.includes("capital of france") || prompt.includes("法国首都")) return "Paris";
-  if (prompt.includes("17 + 28")) return "45";
-  if (prompt.includes("ok") && prompt.includes("true")) return '{"ok":true}';
-  if (prompt.includes("join")) return "a-b-c";
-  if (prompt.includes("第一行 ok") || prompt.includes("second line 2026")) return "OK\n2026";
-  if (prompt.includes("苹果")) return "10";
-  if (prompt.includes("model_family")) return '{"model_family":"claude"}';
-  if (prompt.includes("紫色")) return "purple";
-  if (prompt.includes("第三个词")) return "stone";
-  if (prompt.includes("金的化学符号")) return "Au";
   return "Hello from the demo endpoint.";
 }
 
@@ -289,9 +298,8 @@ async function handleRequest(req, res) {
     return contactHandler(req, res);
   }
 
-  if (url.pathname === "/v1/models" || url.pathname === "/v1/chat/completions") {
+  if (url.pathname === "/v1/models" || url.pathname === "/v1/chat/completions" || url.pathname === "/v1/responses") {
     const delayMs = 180;
-    const isStream = req.method === "POST" && url.pathname === "/v1/chat/completions";
 
     if (url.pathname === "/v1/models") {
       await new Promise((resolve) => setTimeout(resolve, delayMs));
@@ -321,6 +329,50 @@ async function handleRequest(req, res) {
       });
     }
 
+    if (url.pathname === "/v1/responses") {
+      let body = "";
+      for await (const chunk of req) body += chunk;
+      let parsed = {};
+      try {
+        parsed = JSON.parse(body || "{}");
+      } catch {
+        parsed = {};
+      }
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+      const reqModel = parsed.model || "gpt-6.2-sol";
+      if (parsed.stream) {
+        res.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+        });
+        res.write(`event: response.created\ndata: ${JSON.stringify({ type: "response.created", response: { id: "resp_demo", model: reqModel } })}\n\n`);
+        await new Promise((resolve) => setTimeout(resolve, 40));
+        res.write(`event: response.output_text.delta\ndata: ${JSON.stringify({ type: "response.output_text.delta", delta: "OK" })}\n\n`);
+        await new Promise((resolve) => setTimeout(resolve, 35));
+        res.write(
+          `event: response.completed\ndata: ${JSON.stringify({
+            type: "response.completed",
+            response: {
+              id: "resp_demo",
+              model: reqModel,
+              output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: "OK" }] }],
+              usage: { input_tokens: 12, output_tokens: 2, total_tokens: 14 },
+            },
+          })}\n\n`
+        );
+        res.end();
+        return;
+      }
+      return sendJson(res, 200, {
+        id: "resp_demo",
+        object: "response",
+        model: reqModel,
+        output: [{ type: "message", role: "assistant", content: [{ type: "output_text", text: "OK" }] }],
+        usage: { input_tokens: 12, output_tokens: 2, total_tokens: 14 },
+      });
+    }
+
     if (url.pathname === "/v1/chat/completions") {
       let body = "";
       for await (const chunk of req) body += chunk;
@@ -333,8 +385,43 @@ async function handleRequest(req, res) {
 
       await new Promise((resolve) => setTimeout(resolve, delayMs));
 
-      const reqModel = parsed.model || "gpt-6.1-sol";
+      const reqModel = parsed.model || "gpt-6.2-sol";
+      const promptChars = JSON.stringify(parsed.messages || "").length;
+      const promptTokensEst = Math.max(12, Math.ceil(promptChars / 4));
+
+      // Tool calling probe response
+      if (Array.isArray(parsed.tools) && parsed.tools.length > 0 && !parsed.stream) {
+        const fnName = parsed.tools[0]?.function?.name || "get_weather";
+        return sendJson(res, 200, {
+          id: "chatcmpl-demo-tool",
+          object: "chat.completion",
+          model: reqModel,
+          choices: [
+            {
+              index: 0,
+              message: {
+                role: "assistant",
+                content: null,
+                tool_calls: [
+                  {
+                    id: "call_demo_1",
+                    type: "function",
+                    function: {
+                      name: fnName,
+                      arguments: JSON.stringify({ city: "Tokyo" }),
+                    },
+                  },
+                ],
+              },
+              finish_reason: "tool_calls",
+            },
+          ],
+          usage: { prompt_tokens: promptTokensEst, completion_tokens: 14, total_tokens: promptTokensEst + 14 },
+        });
+      }
+
       const answer = demoAnswer(parsed);
+      const outputTokensEst = Math.max(4, Math.ceil(answer.length / 4));
 
       if (parsed.stream) {
         res.writeHead(200, {
@@ -342,26 +429,37 @@ async function handleRequest(req, res) {
           "Cache-Control": "no-cache, no-transform",
           Connection: "keep-alive",
         });
-        res.write(
-          `data: ${JSON.stringify({
-            id: "chatcmpl-demo",
-            object: "chat.completion.chunk",
-            model: reqModel,
-            choices: [{ index: 0, delta: { content: answer }, finish_reason: null }],
-          })}\n\n`
-        );
-        setTimeout(() => {
+
+        // Emit realistic multi-chunk SSE stream losslessly (preserving all newlines)
+        const pieces = answer.match(/[\s\S]{1,18}/g) || [answer];
+        for (let i = 0; i < pieces.length; i += 1) {
           res.write(
             `data: ${JSON.stringify({
               id: "chatcmpl-demo",
               object: "chat.completion.chunk",
               model: reqModel,
-              choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
-              usage: { prompt_tokens: 24, completion_tokens: 16, total_tokens: 40 },
+              choices: [{ index: 0, delta: { content: pieces[i] }, finish_reason: null }],
             })}\n\n`
           );
-          res.end("data: [DONE]\n\n");
-        }, 150);
+          if (i < pieces.length - 1) {
+            await new Promise((resolve) => setTimeout(resolve, 26));
+          }
+        }
+
+        res.write(
+          `data: ${JSON.stringify({
+            id: "chatcmpl-demo",
+            object: "chat.completion.chunk",
+            model: reqModel,
+            choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+            usage: {
+              prompt_tokens: promptTokensEst,
+              completion_tokens: outputTokensEst,
+              total_tokens: promptTokensEst + outputTokensEst,
+            },
+          })}\n\n`
+        );
+        res.end("data: [DONE]\n\n");
         return;
       }
 
@@ -377,9 +475,9 @@ async function handleRequest(req, res) {
           },
         ],
         usage: {
-          prompt_tokens: 18,
-          completion_tokens: answer === "Paris" ? 1 : 12,
-          total_tokens: answer === "Paris" ? 19 : 30,
+          prompt_tokens: promptTokensEst,
+          completion_tokens: outputTokensEst,
+          total_tokens: promptTokensEst + outputTokensEst,
         },
       });
     }

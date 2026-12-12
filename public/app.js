@@ -261,10 +261,98 @@ function demoBankLabelForModel(modelId) {
   return labels[family] || "GPT";
 }
 
+function selectedProbes() {
+  const get = (name) => Boolean(form?.querySelector(`[data-probe="${name}"]`)?.checked);
+  return {
+    tools: get("tools"),
+    jsonSchema: get("jsonSchema"),
+    responsesApi: get("responsesApi"),
+  };
+}
+
 function demoResultData() {
   const activeModel = String(modelInput?.value || defaultCommonModelId || "gpt-6.2-sol").trim();
-  const bankLabel = demoBankLabelForModel(activeModel);
-  const bankLabelZh = bankLabel === "General" ? "通用" : bankLabel;
+  const probes = selectedProbes();
+  const checks = [
+    {
+      key: "knowledge",
+      label: "Dynamic control check",
+      labelZh: "动态防缓存校验",
+      status: "pass",
+      detail: "Passed 4/4 randomized probes (nonce CHK-7A9E; instruction echo, arithmetic, JSON, code trace).",
+      detailZh: "通过 4/4 项随机动态题（校验码 CHK-7A9E：指令跟随、动态算术、JSON 格式、代码推理）。",
+    },
+    {
+      key: "stream",
+      label: "SSE streaming & buffering",
+      labelZh: "流式质量与缓冲检测",
+      status: "pass",
+      detail: "Unbuffered SSE (14 chunks, TTFB 185 ms, TTFT 340 ms, ITL P95 32 ms).",
+      detailZh: "无缓冲真流式（14 个分片，TTFB 185 ms，真 TTFT 340 ms，ITL P95 32 ms）。",
+    },
+    {
+      key: "billing",
+      label: "Prompt billing & injection audit",
+      labelZh: "Token 计费与注入初筛",
+      status: "pass",
+      detail: "Prompt billing looks clean (~26 sent / 34 billed prompt_tokens). No hidden prompt injection detected.",
+      detailZh: "输入 Token 计费正常（发送约 26 / 实计 34 prompt_tokens），未发现隐藏系统提示词注入。",
+    },
+    {
+      key: "model",
+      label: "Model availability",
+      labelZh: "模型存在校验",
+      status: "pass",
+      detail: "Selected model appears in /v1/models.",
+      detailZh: "所选模型出现在 /v1/models 列表中。",
+    },
+    {
+      key: "profile",
+      label: "Response model routing",
+      labelZh: "模型路由一致性",
+      status: "pass",
+      detail: `Response model field matches requested family (${activeModel}).`,
+      detailZh: `响应回显模型与请求家族一致（${activeModel}）。`,
+    },
+    {
+      key: "protocol",
+      label: "Protocol & JSON structure",
+      labelZh: "协议与响应结构",
+      status: "pass",
+      detail: "OpenAI-compatible 2xx payload verified.",
+      detailZh: "OpenAI 兼容 2xx 协议与响应结构正常。",
+    },
+  ];
+  if (probes.tools) {
+    checks.push({
+      key: "probe_tools",
+      label: "Tool Calling (Function Calls)",
+      labelZh: "Tool Calling 工具调用",
+      status: "pass",
+      detail: 'Returned valid tool_call get_weather({"city":"Tokyo"}) in 420 ms.',
+      detailZh: '成功返回标准 tool_calls：get_weather({"city":"Tokyo"})，耗时 420 ms。',
+    });
+  }
+  if (probes.jsonSchema) {
+    checks.push({
+      key: "probe_json_schema",
+      label: "Structured Outputs (json_schema)",
+      labelZh: "Structured Outputs 严格 JSON",
+      status: "pass",
+      detail: 'Strict json_schema enforced cleanly ({"status":"ok","code":200}) in 390 ms.',
+      detailZh: '严格 json_schema 透传通过（{"status":"ok","code":200}），耗时 390 ms。',
+    });
+  }
+  if (probes.responsesApi) {
+    checks.push({
+      key: "probe_responses",
+      label: "OpenAI /v1/responses API",
+      labelZh: "OpenAI /v1/responses 协议",
+      status: "pass",
+      detail: "Streaming /responses succeeded (TTFT 260 ms, total 340 ms, 3 events).",
+      detailZh: "流式 /responses 接口兼容通过（首字 260 ms，总耗时 340 ms，收到 3 个事件）。",
+    });
+  }
   return {
     input: {
       baseUrl: "https://demo.apilatencytest.com/v1",
@@ -280,82 +368,62 @@ function demoResultData() {
       level: "excellent",
       title: "Excellent demo result",
       titleZh: "示例结果",
-      text: "This sample shows a clean endpoint with strong answers, compatibility, streaming, and speed.",
-      textZh: "这个示例展示了检测自己的 OpenAI 兼容接口后会看到的结果。",
+      text: "This sample shows a clean endpoint with randomized control verification, unbuffered SSE streaming, clean token billing, and strong decode throughput.",
+      textZh: "这个示例展示了检测自己的 OpenAI 兼容接口后会看到的新版诊断结果。",
     },
-    checks: [
-      {
-        key: "knowledge",
-        label: "Knowledge QA",
-        labelZh: "知识问答校验",
-        status: "pass",
-        detail: `Knowledge QA pass rate 100%. Matched ${bankLabel} question bank.`,
-        detailZh: `知识问答通过率 100%，已匹配 ${bankLabelZh} 题库。`,
-      },
-      {
-        key: "model",
-        label: "Model availability",
-        labelZh: "模型存在校验",
-        status: "pass",
-        detail: "Selected model appears in /v1/models.",
-        detailZh: "所选模型出现在 /v1/models 中。",
-      },
-      {
-        key: "profile",
-        label: "Model profile",
-        labelZh: "模型特征校验",
-        status: "pass",
-        detail: "Requested model matches the selected target family.",
-        detailZh: "实际发送模型与所选目标模型家族一致。",
-      },
-      {
-        key: "protocol",
-        label: "Protocol consistency",
-        labelZh: "协议一致性",
-        status: "pass",
-        detail: "Chat completion returned a 2xx JSON response.",
-        detailZh: "聊天接口返回 2xx JSON 响应。",
-      },
-      {
-        key: "shape",
-        label: "Response structure",
-        labelZh: "响应结构",
-        status: "pass",
-        detail: "Response includes an OpenAI-style choices array.",
-        detailZh: "响应包含 OpenAI 风格的 choices 数组。",
-      },
-      {
-        key: "stream",
-        label: "Streaming quality",
-        labelZh: "流式质量",
-        status: "pass",
-        detail: "Streaming returned event-style chunks.",
-        detailZh: "流式接口返回了事件格式分片。",
-      },
-    ],
+    checks,
     results: {
-      models: { ok: true, status: 200, timings: { firstByteMs: 310, totalMs: 420 } },
-      chat: { ok: true, status: 200, timings: { firstByteMs: 820, totalMs: 2400 } },
-      streaming: { ok: true, status: 200, stream: true, timings: { firstByteMs: 430, totalMs: 2800 } },
+      models: { ok: true, status: 200, timings: { firstByteMs: 190, totalMs: 240 } },
+      chat: { ok: true, status: 200, timings: { firstByteMs: 360, totalMs: 1120 } },
+      streaming: { ok: true, status: 200, stream: true, timings: { firstByteMs: 340, ttfbMs: 185, ttftMs: 340, totalMs: 1410, generationMs: 1070 } },
     },
     summary: {
+      isReasoningModel: false,
       latencyMs: {
-        models: 310,
-        chat: 820,
-        streamingFirstToken: 430,
-        streamingTotal: 2800,
+        models: 190,
+        chat: 360,
+        ttfb: 185,
+        streamingFirstToken: 340,
+        streamingTotal: 1410,
+        generationMs: 1070,
+        itlP50: 21,
+        itlP95: 32,
+        maxStall: 48,
+      },
+      streaming: {
+        ttfbMs: 185,
+        ttftMs: 340,
+        totalMs: 1410,
+        generationMs: 1070,
+        chunkCount: 14,
+        itlP50Ms: 21,
+        itlP95Ms: 32,
+        maxStallMs: 48,
+        isBuffered: false,
+        bufferingReason: null,
+        hasMidStreamStall: false,
+        hasReasoningStream: false,
+      },
+      billing: {
+        status: "pass",
+        reportedInputTokens: 34,
+        expectedInputTokens: 26,
+        extraTokens: 8,
+        cachedTokens: null,
+        suspectedInjection: false,
       },
       qa: {
-        passed: 6,
-        total: 6,
+        passed: 4,
+        total: 4,
         rate: 100,
-        bankLabel,
-        results: [{ latencyMs: 780 }, { latencyMs: 820 }, { latencyMs: 860 }],
+        bankLabel: "Dynamic",
+        nonce: "CHK-7A9E",
+        results: [{ latencyMs: 360 }],
       },
       tokens: {
-        input: 142,
-        output: 118,
-        perSecond: 42.1,
+        input: 34,
+        output: 58,
+        perSecond: 54.2,
       },
       supported: {
         modelsEndpoint: true,
@@ -486,15 +554,22 @@ function injectSpeedScoreStyles() {
   document.head.appendChild(style);
 }
 
-function speedGrade(latencyMs, tokensPerSecond, streamingOk = true) {
-  const chat = latencyMs?.chat ?? 99999;
+function speedGrade(latencyMs, tokensPerSecond, streamingOk = true, options = {}) {
   const ttft = latencyMs?.streamingFirstToken ?? 99999;
-  const total = latencyMs?.streamingTotal ?? 99999;
   const speed = Number.isFinite(tokensPerSecond) ? tokensPerSecond : null;
+  const isReasoning = Boolean(options.isReasoning);
+  const isBuffered = Boolean(options.isBuffered);
   if (!streamingOk) return "poor";
-  if (chat <= 2500 && ttft <= 1500 && total <= 5000 && (speed === null || speed >= 30)) return "excellent";
-  if (chat <= 6000 && ttft <= 3000 && total <= 12000 && (speed === null || speed >= 15)) return "good";
-  if (chat <= 10000 && ttft <= 6000 && total <= 20000 && (speed === null || speed >= 8)) return "watch";
+  if (isBuffered) return ttft <= 6000 ? "watch" : "poor";
+  if (isReasoning) {
+    if (ttft <= 3000) return "excellent";
+    if (ttft <= 8000) return "good";
+    if (ttft <= 15000) return "watch";
+    return "poor";
+  }
+  if (ttft <= 1500 && (speed === null || speed >= 25)) return "excellent";
+  if (ttft <= 3500 && (speed === null || speed >= 12)) return "good";
+  if (ttft <= 7000 && (speed === null || speed >= 6)) return "watch";
   return "poor";
 }
 
@@ -561,7 +636,10 @@ function speedGradeForData(data) {
   const latencyMs = data.summary?.latencyMs || {};
   const tokensPerSecond = data.summary?.tokens?.perSecond;
   const streamingOk = data.summary?.supported?.streaming !== false;
-  return speedGrade(latencyMs, tokensPerSecond, streamingOk);
+  return speedGrade(latencyMs, tokensPerSecond, streamingOk, {
+    isReasoning: Boolean(data.summary?.isReasoningModel),
+    isBuffered: Boolean(data.summary?.streaming?.isBuffered),
+  });
 }
 
 function speedLimitReasons(data, grade) {
@@ -569,6 +647,8 @@ function speedLimitReasons(data, grade) {
   const latencyMs = data.summary?.latencyMs || {};
   const tokensPerSecond = data.summary?.tokens?.perSecond;
   const streamingOk = data.summary?.supported?.streaming !== false;
+  const isReasoning = Boolean(data.summary?.isReasoningModel);
+  const isBuffered = Boolean(data.summary?.streaming?.isBuffered);
   const reasons = [];
   const add = (label, value, limit) => reasons.push({ label, value, limit });
 
@@ -578,26 +658,27 @@ function speedLimitReasons(data, grade) {
   if (!streamingOk) {
     add("Streaming", "not supported", "required");
   }
-  if ((latencyMs.chat ?? 99999) > 2500) {
-    add("Latency", fmtMs(latencyMs.chat), "needs 2.5s or less");
+  if (isBuffered) {
+    add("SSE Buffering", "suspected proxy buffer", "unbuffered chunks needed");
   }
-  if ((latencyMs.streamingFirstToken ?? 99999) > 1500) {
-    add("TTFT", fmtMs(latencyMs.streamingFirstToken), "needs 1.5s or less");
+  const ttftTarget = isReasoning ? 3000 : 1500;
+  if ((latencyMs.streamingFirstToken ?? 99999) > ttftTarget) {
+    add("TTFT", fmtMs(latencyMs.streamingFirstToken), `needs ${isReasoning ? "3.0s" : "1.5s"} or less`);
   }
-  if ((latencyMs.streamingTotal ?? 99999) > 5000) {
-    add("Streaming total", fmtMs(latencyMs.streamingTotal), "needs 5.0s or less");
+  if (!isReasoning && Number.isFinite(tokensPerSecond) && tokensPerSecond < 25) {
+    add("Decode speed", `${tokensPerSecond} tok/s`, "needs 25+ tok/s");
   }
-  if (Number.isFinite(tokensPerSecond) && tokensPerSecond < 30) {
-    add("Output speed", `${tokensPerSecond} tokens/sec`, "needs 30+ tokens/sec");
+  if (Number.isFinite(latencyMs.maxStall) && latencyMs.maxStall >= 2500) {
+    add("Max stall", fmtMs(latencyMs.maxStall), "mid-stream pause");
   }
   return reasons.slice(0, 3);
 }
 
 function capScoreBySpeed(score, grade) {
   if (grade === "excellent") return score;
-  if (grade === "good") return Math.min(score, 97);
-  if (grade === "watch") return Math.min(score, 74);
-  return Math.min(score, 59);
+  if (grade === "good") return Math.min(score, 96);
+  if (grade === "watch") return Math.min(score, 84);
+  return Math.min(score, 64);
 }
 
 function renderSpeedScore(data) {
@@ -1655,8 +1736,9 @@ async function runTestSubmission() {
     baseUrl: baseUrlInput.value,
     apiKey: apiKeyInput.value,
     model: modelInput.value,
-    targetModel: selectedModelMode === "fetched" ? modelInput.value : (selectedModelProfile || modelInput.value),
+    targetModel: modelInput.value,
     selectionMode: selectedModelMode,
+    probes: selectedProbes(),
   };
   trackEvent("test_start", {
     model_family: modelFamily(payload.model),
@@ -1962,8 +2044,10 @@ function refreshRecentRunsUi() {
 
 function renderStreamWaterfall(data) {
   if (!checksEl || !checksEl.parentNode) return;
-  const ttft = data.summary?.latencyMs?.streamingFirstToken;
-  const total = data.summary?.latencyMs?.streamingTotal;
+  const streamMeta = data.summary?.streaming || {};
+  const ttft = streamMeta.ttftMs ?? data.summary?.latencyMs?.streamingFirstToken;
+  const ttfb = streamMeta.ttfbMs ?? data.summary?.latencyMs?.ttfb ?? null;
+  const total = streamMeta.totalMs ?? data.summary?.latencyMs?.streamingTotal;
   if (!Number.isFinite(ttft) || !Number.isFinite(total) || total <= 0) {
     if (waterfallEl) {
       waterfallEl.remove();
@@ -1975,7 +2059,15 @@ function renderStreamWaterfall(data) {
   const streamBody = Math.max(0, total - safeTtft);
   const ttftPct = Math.round((safeTtft / total) * 100);
   const streamPct = Math.max(0, 100 - ttftPct);
-  const maybeBuffered = total >= 600 && ttftPct >= 85;
+  const chunks = streamMeta.chunkCount ?? null;
+  const itlP95 = streamMeta.itlP95Ms ?? data.summary?.latencyMs?.itlP95 ?? null;
+  const maxStall = streamMeta.maxStallMs ?? data.summary?.latencyMs?.maxStall ?? null;
+  const isBuffered =
+    typeof streamMeta.isBuffered === "boolean"
+      ? streamMeta.isBuffered
+      : total >= 600 && ttftPct >= 88 && (chunks === null || chunks <= 3);
+  const hasStall = Boolean(streamMeta.hasMidStreamStall);
+  const hasReasoning = Boolean(streamMeta.hasReasoningStream);
 
   if (!waterfallEl || !waterfallEl.isConnected) {
     waterfallEl = document.createElement("div");
@@ -1984,27 +2076,40 @@ function renderStreamWaterfall(data) {
     checksEl.parentNode.insertBefore(waterfallEl, checksEl);
   }
 
-  const badgeText = maybeBuffered
+  const badgeText = isBuffered
     ? locale === "zh"
-      ? `疑似代理缓冲 (${ttftPct}% 耗时卡在首字)`
-      : `Possible Proxy Buffering (${ttftPct}% wait)`
-    : locale === "zh"
-      ? `无缓冲真流式 (首字占 ${ttftPct}%)`
-      : `Unbuffered SSE (${ttftPct}% TTFT / ${streamPct}% stream)`;
+      ? `疑似代理缓冲 (${chunks ?? "?"} 分片 · 首字占 ${ttftPct}%)`
+      : `Possible Proxy Buffering (${chunks ?? "?"} chunks · ${ttftPct}% wait)`
+    : hasStall
+      ? locale === "zh"
+        ? `流式卡顿警告 (最大停顿 ${fmtMs(maxStall)})`
+        : `Mid-Stream Stall (${fmtMs(maxStall)} pause)`
+      : locale === "zh"
+        ? `无缓冲真流式 (${chunks ?? "-"} 分片${hasReasoning ? " · 含思考流" : ""})`
+        : `Unbuffered SSE (${chunks ?? "-"} chunks${hasReasoning ? " · Reasoning" : ""})`;
+
+  const extraItems = [
+    Number.isFinite(ttfb) ? `<span class="waterfall-legend-item">TTFB: ${fmtMs(ttfb)}</span>` : "",
+    Number.isFinite(itlP95) ? `<span class="waterfall-legend-item">ITL P95: ${fmtMs(itlP95)}</span>` : "",
+    Number.isFinite(maxStall) ? `<span class="waterfall-legend-item">${locale === "zh" ? "最大停顿" : "Max stall"}: ${fmtMs(maxStall)}</span>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
 
   waterfallEl.innerHTML = `
     <div class="waterfall-head">
-      <strong>${locale === "zh" ? "流式响应时间轴（TTFT 首字等待 vs 持续吐字）" : "SSE Streaming Waterfall (TTFT Wait vs Token Stream)"}</strong>
-      <span class="waterfall-badge ${maybeBuffered ? "is-buffered" : "is-clean"}">${badgeText}</span>
+      <strong>${locale === "zh" ? "流式响应时间轴（真 TTFT 首字等待 vs 持续解码吐字）" : "SSE Streaming Waterfall (True TTFT vs Decode Stream)"}</strong>
+      <span class="waterfall-badge ${isBuffered || hasStall ? "is-buffered" : "is-clean"}">${badgeText}</span>
     </div>
     <div class="waterfall-track" role="img" aria-label="TTFT ${ttftPct}% vs Streaming ${streamPct}%">
-      <div class="waterfall-seg-ttft ${maybeBuffered ? "is-buffered" : ""}" style="width: ${Math.max(4, ttftPct)}%"></div>
+      <div class="waterfall-seg-ttft ${isBuffered || hasStall ? "is-buffered" : ""}" style="width: ${Math.max(4, ttftPct)}%"></div>
       <div class="waterfall-seg-stream" style="width: ${Math.max(4, streamPct)}%"></div>
     </div>
     <div class="waterfall-legend">
-      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:${maybeBuffered ? "#d97706" : "#3b82f6"}"></span>TTFT: ${fmtMs(safeTtft)} (${ttftPct}%)</span>
-      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:#10b981"></span>${locale === "zh" ? "持续流式输出" : "Token stream"}: ${fmtMs(streamBody)} (${streamPct}%)</span>
+      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:${isBuffered || hasStall ? "#d97706" : "#3b82f6"}"></span>TTFT: ${fmtMs(safeTtft)} (${ttftPct}%)</span>
+      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:#10b981"></span>${locale === "zh" ? "解码吐字" : "Decode"}: ${fmtMs(streamBody)} (${streamPct}%)</span>
       <span class="waterfall-legend-item">${locale === "zh" ? "总耗时" : "Total"}: ${fmtMs(total)}</span>
+      ${extraItems}
     </div>
   `;
 }
@@ -2015,6 +2120,7 @@ function buildMarkdownReport(data) {
   const model = data.input?.model || "-";
   const lat = data.summary?.latencyMs || {};
   const tok = data.summary?.tokens || {};
+  const stream = data.summary?.streaming || {};
   const rows = [
     `### API Latency Test Report (\`${model}\`)`,
     "",
@@ -2023,11 +2129,14 @@ function buildMarkdownReport(data) {
     "",
     "| Metric | Result |",
     "| :--- | :--- |",
-    `| Chat Latency | ${fmtMs(lat.chat)} |`,
-    `| TTFT (Time to First Token) | ${fmtMs(lat.streamingFirstToken)} |`,
-    `| Streaming Total | ${fmtMs(lat.streamingTotal)} |`,
-    `| Output Throughput | ${fmtValue(tok.perSecond, " tokens/sec")} |`,
+    `| Network TTFB | ${fmtMs(lat.ttfb)} |`,
+    `| True TTFT (First Token) | ${fmtMs(lat.streamingFirstToken)} |`,
+    `| Decode Throughput | ${fmtValue(tok.perSecond, " tokens/sec")} |`,
+    `| ITL P95 / Max Stall | ${fmtMs(lat.itlP95)} / ${fmtMs(lat.maxStall)} |`,
+    `| Streaming Total / Chunks | ${fmtMs(lat.streamingTotal)} (${stream.chunkCount ?? "-"} chunks, ${stream.isBuffered ? "buffered" : "unbuffered"}) |`,
     `| Input / Output Tokens | ${fmtValue(tok.input)} / ${fmtValue(tok.output)} |`,
+    "",
+    ...(data.checks || []).map((c) => `- **${c.label}**: \`${c.status.toUpperCase()}\` — ${c.detail}`),
     "",
     `_Verified via [apilatencytest.com](https://apilatencytest.com)_`,
   ];
@@ -2167,9 +2276,31 @@ function enhanceWorkbenchChrome() {
     apiKeyInput.style.paddingLeft = "36px";
   }
 
-  // 3. Move verbose key warning into sleek emerald-shield trust badge in action row
-  const keyFieldNote = apiKeyInput?.closest(".field")?.querySelector(".field-note");
+  // 3. Optional 2026 production compatibility probes strip (Tool Calling, JSON Schema, /v1/responses)
   const actionRow = form.querySelector(".action-row");
+  if (actionRow && !form.querySelector(".pro-probes-bar")) {
+    const probesBar = document.createElement("div");
+    probesBar.className = "pro-probes-bar";
+    probesBar.innerHTML = `
+      <span class="pro-probes-label">${locale === "zh" ? "进阶兼容探针（可选）:" : "Optional 2026 probes:"}</span>
+      <label class="pro-probe-chip" title="${locale === "zh" ? "检测网关是否真实透传 tools 并返回合法 tool_calls" : "Verify gateway forwards tools and returns valid tool_calls"}">
+        <input type="checkbox" data-probe="tools" />
+        <span>Tool Calling</span>
+      </label>
+      <label class="pro-probe-chip" title="${locale === "zh" ? "检测 response_format strict json_schema 是否正常执行" : "Verify strict response_format json_schema enforcement"}">
+        <input type="checkbox" data-probe="jsonSchema" />
+        <span>JSON Schema</span>
+      </label>
+      <label class="pro-probe-chip" title="${locale === "zh" ? "检测新版 OpenAI /v1/responses 流式协议（Codex / Agents 必备）" : "Verify OpenAI /v1/responses streaming compatibility"}">
+        <input type="checkbox" data-probe="responsesApi" />
+        <span>/v1/responses</span>
+      </label>
+    `;
+    actionRow.insertAdjacentElement("beforebegin", probesBar);
+  }
+
+  // 4. Move verbose key warning into sleek emerald-shield trust badge in action row
+  const keyFieldNote = apiKeyInput?.closest(".field")?.querySelector(".field-note");
   if (actionRow && !actionRow.querySelector(".workbench-trust")) {
     if (keyFieldNote) keyFieldNote.hidden = true;
     const trust = document.createElement("div");

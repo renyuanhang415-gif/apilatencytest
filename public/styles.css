@@ -2851,3 +2851,65 @@ h1 {
     font-size: 14px;
   }
 }
+
+/* ==================== Optional 2026 Compatibility Probes ==================== */
+
+.pro-probes-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-subtle);
+}
+
+.pro-probes-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-right: 2px;
+}
+
+.pro-probe-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pro-probe-chip:hover {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+.pro-probe-chip input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  margin: 0;
+  accent-color: #09090b;
+  cursor: pointer;
+}
+
+.pro-probe-chip:has(input:checked) {
+  border-color: #09090b;
+  background: #09090b;
+  color: #fff;
+}
+
+.pro-probe-chip:has(input:checked) input[type="checkbox"] {
+  accent-color: #10b981;
+}

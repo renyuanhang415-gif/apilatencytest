@@ -55,7 +55,7 @@ function renderResult(data) {
   maxConcurrencyEl.textContent = max ?? "无";
   verdictEl.textContent = max === null ? "没有档位满足 SLO" : "压测完成";
   summaryEl.textContent = `共完成 ${data.levels.length} 个并发档位；有效输出比例阈值为 ${Math.round(data.config.minOutputRatio * 100)}%。`;
-  configEl.textContent = `模型：${data.config.model}｜目标输入：${data.config.requestedInputTokens} token（填充估算）｜输出上限：${data.config.requestedOutputTokens} token｜每档：${data.config.durationSeconds}s｜预热：${data.config.warmupSeconds}s`;
+  configEl.textContent = `模型：${data.config.model}｜目标输入：${data.config.requestedInputTokens} token（随机前缀防 KV 缓存）｜输出上限：${data.config.requestedOutputTokens} token｜每档：${data.config.durationSeconds}s｜预热：${data.config.warmupSeconds}s`;
   rowsEl.innerHTML = data.levels.map((item) => `
     <tr>
       <td>${item.concurrency}</td>
@@ -65,6 +65,7 @@ function renderResult(data) {
       <td>${formatMs(item.ttftAvgMs)} / ${formatMs(item.ttftP95Ms)}</td>
       <td>${formatNumber(item.tpsAvg)} / ${formatNumber(item.tpsP95)}</td>
       <td>${formatMs(item.tpotAvgMs)} / ${formatMs(item.tpotP95Ms)}</td>
+      <td>${formatMs(item.itlP95Ms)} / ${formatMs(item.maxStallMs)}</td>
       <td><span class="load-status ${item.sloPass ? "is-pass" : "is-fail"}">${item.sloPass ? "通过" : "未通过"}</span></td>
     </tr>
   `).join("");

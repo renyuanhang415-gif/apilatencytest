@@ -66,6 +66,10 @@
       "destination": "https://apilatencytest.onrender.com/v1/chat/completions"
     },
     {
+      "source": "/v1/responses",
+      "destination": "https://apilatencytest.onrender.com/v1/responses"
+    },
+    {
       "source": "/zh",
       "destination": "/zh/index.html"
     }
