@@ -1875,7 +1875,6 @@ const QUICK_PROVIDERS = [
   { label: "Groq", url: "https://api.groq.com/openai/v1" },
   { label: "DeepSeek", url: "https://api.deepseek.com/v1" },
   { label: "Together", url: "https://api.together.xyz/v1" },
-  { label: "Fireworks", url: "https://api.fireworks.ai/inference/v1" },
 ];
 
 function readRecentRuns() {

@@ -685,6 +685,11 @@ h1 {
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 
+.field .input-with-icon input,
+.field .secret-field input {
+  padding-left: 38px;
+}
+
 .field input::placeholder,
 .model-search::placeholder {
   color: #a1a1aa;
@@ -2217,12 +2222,18 @@ h1 {
 .price-stat strong {
   display: block;
   margin: 5px 0 2px;
-  font-family: var(--mono);
+  font-family: var(--mono), var(--sans);
   font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--text);
+}
+
+.price-stat [data-test-support] {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.3;
 }
 
 .price-table-panel {
