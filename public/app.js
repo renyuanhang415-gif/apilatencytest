@@ -1395,6 +1395,7 @@ function renderCommonModels(selectedModel = modelInput?.value) {
       if (event.key === "Enter") {
         event.preventDefault();
         commitInputValue();
+        card.focus();
       }
       if (event.key === "Escape") {
         event.preventDefault();
@@ -1402,6 +1403,13 @@ function renderCommonModels(selectedModel = modelInput?.value) {
         card.classList.remove("is-editing");
         idInput.hidden = true;
         idText.hidden = false;
+        card.focus();
+      }
+    });
+    idInput.addEventListener("keypress", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        event.stopPropagation();
       }
     });
     idInput.addEventListener("change", commitInputValue);
@@ -1725,6 +1733,15 @@ shareLinkBtn?.addEventListener("click", async () => {
   if (!shareUrl) return;
   try {
     await copyText(shareUrl);
+    const labelSpan = shareLinkBtn.querySelector("span");
+    if (labelSpan) {
+      const orig = shareLinkBtn.dataset.origLabel || labelSpan.textContent;
+      shareLinkBtn.dataset.origLabel = orig;
+      labelSpan.textContent = locale === "zh" ? "已复制" : "Copied";
+      window.setTimeout(() => {
+        labelSpan.textContent = orig;
+      }, 1600);
+    }
     showTemporaryNotice(t.shareCopied, "success");
     trackEvent("share_link_copied");
   } catch {
@@ -1860,6 +1877,7 @@ fetchModelsBtn?.addEventListener("click", async () => {
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (document.activeElement?.classList.contains("common-model-id-input")) return;
   if (isTesting) return;
   if (!requireCredentials()) return;
   ensureVerificationModal().open(() => {
