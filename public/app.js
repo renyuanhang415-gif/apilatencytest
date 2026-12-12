@@ -1,3 +1,5 @@
+import { mountUpstreamStatusStrip } from "/upstream-status.js";
+
 const form = document.querySelector("[data-test-form]");
 const baseUrlInput = document.querySelector("#baseUrl");
 const apiKeyInput = document.querySelector("#apiKey");
@@ -61,8 +63,12 @@ const commonModels = [
   { key: "kimik31pro", name: "Kimi K3.1 Pro", id: "kimi-k3.1-pro", profile: "kimi-k3.1-pro", badge: "NEW" },
   { key: "kimiK3", name: "Kimi K3", id: "kimi-k3", profile: "kimi-k3" },
 ];
-const defaultCommonModelId = "gpt-6.1-sol";
-const defaultCommonModelKey = "gpt61sol";
+const defaultCommonModelId = "gpt-6.2-sol";
+const defaultCommonModelKey = "gpt62sol";
+const FEATURED_MODEL_KEYS = ["gpt62sol", "opus55", "gemini4carbon", "deepseekv4pro"];
+let commonModelsExpanded = false;
+let lastReportData = null;
+let waterfallEl = null;
 let selectedModelProfile = defaultCommonModelId;
 let selectedModelMode = "fixed";
 let selectedCommonModelKey = defaultCommonModelKey;
@@ -391,64 +397,66 @@ function injectSpeedScoreStyles() {
     .speed-score-card {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px 16px;
+      gap: 8px 14px;
       align-items: center;
-      padding: 18px 20px;
-      margin-bottom: 16px;
-      border: 1px solid #dbeafe;
-      border-radius: 18px;
-      background: #eff6ff;
-      color: #1e3a8a;
+      padding: 14px 16px;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      background: #fafafa;
+      color: #09090b;
     }
     .speed-score-card strong {
       display: block;
-      margin-bottom: 4px;
-      font-size: 18px;
-      line-height: 1.2;
+      margin-bottom: 2px;
+      font-size: 14.5px;
+      line-height: 1.3;
     }
     .speed-score-card p {
       margin: 0;
-      color: inherit;
-      opacity: .82;
+      color: #52525b;
+      font-size: 13px;
       line-height: 1.5;
     }
     .speed-score-reasons {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .speed-score-reason {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
+      gap: 5px;
+      padding: 4px 9px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .64);
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid rgba(9, 9, 11, 0.08);
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
       line-height: 1.25;
     }
-    .speed-score-reason-label {
-      opacity: .78;
-    }
+    .speed-score-reason-label,
     .speed-score-reason-title {
-      opacity: .82;
+      opacity: .75;
     }
     .speed-score-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 86px;
-      padding: 8px 12px;
+      min-width: 76px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .72);
-      font-weight: 800;
+      border: 1px solid currentColor;
+      background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
       white-space: nowrap;
     }
     .speed-score-card[data-tone="excellent"] {
-      border-color: #bbf7d0;
-      background: #ecfdf3;
+      border-color: #a7f3d0;
+      background: #ecfdf5;
       color: #047857;
     }
     .speed-score-card[data-tone="good"] {
@@ -468,7 +476,7 @@ function injectSpeedScoreStyles() {
     }
     @media (max-width: 720px) {
       .speed-score-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .speed-score-badge {
         justify-self: start;
@@ -1054,6 +1062,12 @@ function renderTestResult(data, options = {}) {
   updateShareLink(data.input);
 
   renderChecks(data.checks || []);
+  renderStreamWaterfall(data);
+  ensureCopyMarkdownButton();
+  lastReportData = data;
+  if (data.phase !== "demo") {
+    saveRecentRun(data);
+  }
   if (showFinalScore) {
     renderModelScore(data);
   } else {
@@ -1129,6 +1143,11 @@ function resetResults() {
   if (modelScoreNoteEl) modelScoreNoteEl.textContent = "";
   if (modelScoreFactorsEl) modelScoreFactorsEl.innerHTML = "";
   if (speedScoreEl) speedScoreEl.remove();
+  if (waterfallEl) {
+    waterfallEl.remove();
+    waterfallEl = null;
+  }
+  lastReportData = null;
   if (debugPanelEl) debugPanelEl.hidden = true;
   if (debugOutputEl) debugOutputEl.textContent = "{}";
   if (scoreEl) scoreEl.textContent = "-";
@@ -1260,18 +1279,38 @@ function preferredDefaultModel(models) {
 
 function renderCommonModels(selectedModel = modelInput?.value) {
   if (!commonModelsEl) return;
-  const models = availableCommonModels();
+  const allPresets = availableCommonModels();
   commonModelsEl.innerHTML = "";
-  if (!models.length) return;
+  if (!allPresets.length) return;
+
+  let visibleModels = allPresets;
+  if (!commonModelsExpanded) {
+    const featured = FEATURED_MODEL_KEYS.map((k) => allPresets.find((m) => m.key === k)).filter(Boolean);
+    const activeItem = allPresets.find((item) =>
+      selectedModelMode === "fixed" ? item.key === selectedCommonModelKey : item.model === selectedModel
+    );
+    if (activeItem && !featured.some((item) => item.key === activeItem.key)) {
+      featured[featured.length - 1] = activeItem;
+    }
+    visibleModels = featured;
+  }
 
   const heading = document.createElement("div");
   heading.className = "common-models-heading";
-  heading.textContent = t.commonModels;
+  heading.innerHTML = `<span>${t.commonModels}</span><span>${
+    commonModelsExpanded
+      ? locale === "zh"
+        ? `全部 ${allPresets.length} 个预设`
+        : `${allPresets.length} presets`
+      : locale === "zh"
+        ? "4 个主力旗舰"
+        : "4 flagship presets"
+  }</span>`;
   commonModelsEl.appendChild(heading);
 
   const grid = document.createElement("div");
   grid.className = "common-model-grid";
-  models.forEach((item) => {
+  visibleModels.forEach((item) => {
     const card = document.createElement("div");
     card.className = "common-model-card";
     card.dataset.commonKey = item.key;
@@ -1371,6 +1410,29 @@ function renderCommonModels(selectedModel = modelInput?.value) {
   });
 
   commonModelsEl.appendChild(grid);
+
+  if (allPresets.length > 4) {
+    const expandRow = document.createElement("div");
+    expandRow.className = "model-expand-row";
+    const expandBtn = document.createElement("button");
+    expandBtn.type = "button";
+    expandBtn.className = "model-expand-btn";
+    expandBtn.dataset.toggleAllModels = "";
+    expandBtn.setAttribute("aria-expanded", commonModelsExpanded ? "true" : "false");
+    expandBtn.textContent = commonModelsExpanded
+      ? locale === "zh"
+        ? "收起模型列表 ⌃"
+        : "Collapse model list ⌃"
+      : locale === "zh"
+        ? `展开全部 ${allPresets.length} 个模型 ⌄`
+        : `Show all ${allPresets.length} models ⌄`;
+    expandBtn.addEventListener("click", () => {
+      commonModelsExpanded = !commonModelsExpanded;
+      renderCommonModels(modelInput?.value);
+    });
+    expandRow.appendChild(expandBtn);
+    commonModelsEl.appendChild(expandRow);
+  }
 }
 
 function filteredModels() {
@@ -1805,4 +1867,304 @@ form?.addEventListener("submit", async (event) => {
   });
 });
 
+const RECENT_STORAGE_KEY = "apilatency_recent_runs_v1";
+const QUICK_PROVIDERS = [
+  { label: "OpenAI", url: "https://api.openai.com/v1" },
+  { label: "OpenRouter", url: "https://openrouter.ai/api/v1" },
+  { label: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai" },
+  { label: "Groq", url: "https://api.groq.com/openai/v1" },
+  { label: "DeepSeek", url: "https://api.deepseek.com/v1" },
+  { label: "Together", url: "https://api.together.xyz/v1" },
+  { label: "Fireworks", url: "https://api.fireworks.ai/inference/v1" },
+];
+
+function readRecentRuns() {
+  try {
+    const raw = window.localStorage.getItem(RECENT_STORAGE_KEY);
+    const parsed = JSON.parse(raw || "[]");
+    return Array.isArray(parsed) ? parsed.slice(0, 5) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentRun(data) {
+  try {
+    const rawUrl = String(data?.input?.baseUrl || "").trim();
+    if (!rawUrl) return;
+    let host = rawUrl;
+    try {
+      host = new URL(rawUrl).host + new URL(rawUrl).pathname.replace(/\/+$/, "");
+    } catch {
+      host = rawUrl;
+    }
+    const entry = {
+      baseUrl: rawUrl,
+      host,
+      model: String(data?.input?.model || "-"),
+      score: Number(data?.score ?? 0),
+      ttftMs: data?.summary?.latencyMs?.streamingFirstToken ?? null,
+      tps: data?.summary?.tokens?.perSecond ?? null,
+      ts: Date.now(),
+    };
+    const next = [entry, ...readRecentRuns().filter((r) => !(r.baseUrl === entry.baseUrl && r.model === entry.model))].slice(0, 5);
+    window.localStorage.setItem(RECENT_STORAGE_KEY, JSON.stringify(next));
+    refreshRecentRunsUi();
+  } catch {
+    // Ignore localStorage quota/privacy errors
+  }
+}
+
+function refreshRecentRunsUi() {
+  const countEl = document.querySelector("[data-recent-count]");
+  const listEl = document.querySelector("[data-recent-list]");
+  const runs = readRecentRuns();
+  if (countEl) countEl.textContent = String(runs.length);
+  if (!listEl) return;
+  if (!runs.length) {
+    listEl.innerHTML = `<div class="hint" style="margin:0">${
+      locale === "zh"
+        ? "暂无本地记录。完成一次真实检测后，这里会保存最近 5 条网关的得分与 TTFT（绝不保存 Key）方便横向对比。"
+        : "No local runs yet. Complete a live test to compare up to 5 gateways side-by-side here (keys are never stored)."
+    }</div>`;
+    return;
+  }
+  listEl.innerHTML = runs
+    .map((item) => {
+      const scoreClass = item.score >= 85 ? "is-good" : item.score >= 60 ? "is-warn" : "is-bad";
+      return `<div class="recent-run-row">
+        <span class="recent-run-host" title="${item.baseUrl}">${item.host}</span>
+        <span class="recent-run-meta">${item.model}</span>
+        <span class="recent-run-meta">TTFT ${fmtMs(item.ttftMs)}</span>
+        <span class="recent-run-score ${scoreClass}">${item.score}%</span>
+        <button class="inline-action-btn" type="button" data-fill-url="${item.baseUrl}">${locale === "zh" ? "填入" : "Use"}</button>
+      </div>`;
+    })
+    .join("");
+}
+
+function renderStreamWaterfall(data) {
+  if (!checksEl || !checksEl.parentNode) return;
+  const ttft = data.summary?.latencyMs?.streamingFirstToken;
+  const total = data.summary?.latencyMs?.streamingTotal;
+  if (!Number.isFinite(ttft) || !Number.isFinite(total) || total <= 0) {
+    if (waterfallEl) {
+      waterfallEl.remove();
+      waterfallEl = null;
+    }
+    return;
+  }
+  const safeTtft = Math.max(0, Math.min(ttft, total));
+  const streamBody = Math.max(0, total - safeTtft);
+  const ttftPct = Math.round((safeTtft / total) * 100);
+  const streamPct = Math.max(0, 100 - ttftPct);
+  const maybeBuffered = total >= 600 && ttftPct >= 85;
+
+  if (!waterfallEl || !waterfallEl.isConnected) {
+    waterfallEl = document.createElement("div");
+    waterfallEl.className = "stream-waterfall";
+    waterfallEl.dataset.streamWaterfall = "";
+    checksEl.parentNode.insertBefore(waterfallEl, checksEl);
+  }
+
+  const badgeText = maybeBuffered
+    ? locale === "zh"
+      ? `疑似代理缓冲 (${ttftPct}% 耗时卡在首字)`
+      : `Possible Proxy Buffering (${ttftPct}% wait)`
+    : locale === "zh"
+      ? `无缓冲真流式 (首字占 ${ttftPct}%)`
+      : `Unbuffered SSE (${ttftPct}% TTFT / ${streamPct}% stream)`;
+
+  waterfallEl.innerHTML = `
+    <div class="waterfall-head">
+      <strong>${locale === "zh" ? "流式响应时间轴（TTFT 首字等待 vs 持续吐字）" : "SSE Streaming Waterfall (TTFT Wait vs Token Stream)"}</strong>
+      <span class="waterfall-badge ${maybeBuffered ? "is-buffered" : "is-clean"}">${badgeText}</span>
+    </div>
+    <div class="waterfall-track" role="img" aria-label="TTFT ${ttftPct}% vs Streaming ${streamPct}%">
+      <div class="waterfall-seg-ttft ${maybeBuffered ? "is-buffered" : ""}" style="width: ${Math.max(4, ttftPct)}%"></div>
+      <div class="waterfall-seg-stream" style="width: ${Math.max(4, streamPct)}%"></div>
+    </div>
+    <div class="waterfall-legend">
+      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:${maybeBuffered ? "#d97706" : "#3b82f6"}"></span>TTFT: ${fmtMs(safeTtft)} (${ttftPct}%)</span>
+      <span class="waterfall-legend-item"><span class="legend-swatch" style="background:#10b981"></span>${locale === "zh" ? "持续流式输出" : "Token stream"}: ${fmtMs(streamBody)} (${streamPct}%)</span>
+      <span class="waterfall-legend-item">${locale === "zh" ? "总耗时" : "Total"}: ${fmtMs(total)}</span>
+    </div>
+  `;
+}
+
+function buildMarkdownReport(data) {
+  if (!data) return "";
+  const host = data.input?.baseUrl || "-";
+  const model = data.input?.model || "-";
+  const lat = data.summary?.latencyMs || {};
+  const tok = data.summary?.tokens || {};
+  const rows = [
+    `### API Latency Test Report (\`${model}\`)`,
+    "",
+    `- **Endpoint**: \`${host}\``,
+    `- **Quality Score**: **${data.score}%** (${t.scoreGrades[modelGrade(Number(data.score || 0))] || "-"})`,
+    "",
+    "| Metric | Result |",
+    "| :--- | :--- |",
+    `| Chat Latency | ${fmtMs(lat.chat)} |`,
+    `| TTFT (Time to First Token) | ${fmtMs(lat.streamingFirstToken)} |`,
+    `| Streaming Total | ${fmtMs(lat.streamingTotal)} |`,
+    `| Output Throughput | ${fmtValue(tok.perSecond, " tokens/sec")} |`,
+    `| Input / Output Tokens | ${fmtValue(tok.input)} / ${fmtValue(tok.output)} |`,
+    "",
+    `_Verified via [apilatencytest.com](https://apilatencytest.com)_`,
+  ];
+  return rows.join("\n");
+}
+
+function ensureCopyMarkdownButton() {
+  const head = document.querySelector(".model-score-head");
+  if (!head || head.querySelector("[data-copy-markdown]")) return;
+  let actions = head.querySelector(".report-actions");
+  if (!actions) {
+    actions = document.createElement("div");
+    actions.className = "report-actions";
+    if (shareLinkBtn && shareLinkBtn.parentNode === head) {
+      head.appendChild(actions);
+      actions.appendChild(shareLinkBtn);
+    } else {
+      head.appendChild(actions);
+    }
+  }
+  const mdBtn = document.createElement("button");
+  mdBtn.type = "button";
+  mdBtn.className = "share-link-btn";
+  mdBtn.dataset.copyMarkdown = "";
+  mdBtn.innerHTML = `<span>${locale === "zh" ? "复制 MD" : "Copy MD"}</span>`;
+  mdBtn.addEventListener("click", async () => {
+    const md = buildMarkdownReport(lastReportData);
+    if (!md) return;
+    try {
+      await copyText(md);
+      showTemporaryNotice(locale === "zh" ? "Markdown 诊断报告已复制。" : "Markdown benchmark report copied.", "success");
+      trackEvent("markdown_report_copied");
+    } catch {
+      showTemporaryNotice(locale === "zh" ? "复制失败。" : "Could not copy Markdown.", "fail");
+    }
+  });
+  actions.prepend(mdBtn);
+}
+
+function enhanceWorkbenchChrome() {
+  mountUpstreamStatusStrip();
+  if (!form || form.dataset.workbenchEnhanced === "1") return;
+  form.dataset.workbenchEnhanced = "1";
+
+  // 1. Top Workbench Segmented Mode Bar + Local Recent Runs Drawer
+  const bar = document.createElement("div");
+  bar.className = "workbench-bar";
+  bar.innerHTML = `
+    <div class="mode-tabs" role="tablist" aria-label="${locale === "zh" ? "检测模式" : "Diagnostic mode"}">
+      <button type="button" class="mode-tab is-active" data-mode-tab="endpoint">${locale === "zh" ? "接口与流式检测" : "Endpoint & SSE"}</button>
+      <button type="button" class="mode-tab" data-mode-tab="presets">${locale === "zh" ? "主流平台预设" : "Provider Presets"}</button>
+      <a class="mode-tab" href="/load-test">${locale === "zh" ? "并发压测 ↗" : "Load Benchmark ↗"}</a>
+    </div>
+    <button type="button" class="recent-runs-btn" data-toggle-recent aria-expanded="false">
+      <span>${locale === "zh" ? "本地对比历史" : "Recent runs"}</span>
+      <span class="recent-runs-count" data-recent-count>0</span>
+    </button>
+  `;
+
+  const drawer = document.createElement("div");
+  drawer.className = "recent-runs-drawer";
+  drawer.hidden = true;
+  drawer.dataset.recentDrawer = "";
+  drawer.innerHTML = `
+    <div class="recent-runs-head">
+      <span>${locale === "zh" ? "本地检测历史（仅存域名、模型与耗时，不存 Key）" : "Local benchmark history (host & metrics only — keys never stored)"}</span>
+      <button type="button" class="recent-runs-clear" data-clear-recent>${locale === "zh" ? "清空" : "Clear"}</button>
+    </div>
+    <div class="recent-runs-list" data-recent-list></div>
+  `;
+
+  form.prepend(drawer);
+  form.prepend(bar);
+
+  const recentBtn = bar.querySelector("[data-toggle-recent]");
+  recentBtn?.addEventListener("click", () => {
+    drawer.hidden = !drawer.hidden;
+    recentBtn.setAttribute("aria-expanded", drawer.hidden ? "false" : "true");
+    if (!drawer.hidden) refreshRecentRunsUi();
+  });
+  drawer.querySelector("[data-clear-recent]")?.addEventListener("click", () => {
+    try {
+      window.localStorage.removeItem(RECENT_STORAGE_KEY);
+    } catch {}
+    refreshRecentRunsUi();
+  });
+  refreshRecentRunsUi();
+
+  // 2. Prefix SVG icons on Base URL & API Key + Quick Provider Presets bar
+  if (baseUrlInput && !baseUrlInput.parentNode.classList.contains("input-with-icon")) {
+    const wrap = document.createElement("div");
+    wrap.className = "input-with-icon";
+    baseUrlInput.parentNode.insertBefore(wrap, baseUrlInput);
+    wrap.innerHTML = `<svg class="input-prefix-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`;
+    wrap.appendChild(baseUrlInput);
+
+    const presetBar = document.createElement("div");
+    presetBar.className = "quick-presets-bar";
+    presetBar.dataset.quickPresetsBar = "";
+    presetBar.innerHTML = `<span class="quick-preset-label">${locale === "zh" ? "快填:" : "Quick fill:"}</span>` +
+      QUICK_PROVIDERS.map(
+        (p) => `<button type="button" class="quick-preset-chip" data-fill-url="${p.url}">${p.label}</button>`
+      ).join("");
+    wrap.insertAdjacentElement("afterend", presetBar);
+
+    bar.querySelectorAll("[data-mode-tab]").forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        bar.querySelectorAll("[data-mode-tab]").forEach((b) => b.classList.toggle("is-active", b === tabBtn));
+        if (tabBtn.dataset.modeTab === "presets") {
+          presetBar.style.outline = "2px solid #09090b";
+          presetBar.style.outlineOffset = "4px";
+          presetBar.style.borderRadius = "8px";
+          window.setTimeout(() => {
+            presetBar.style.outline = "";
+          }, 1200);
+          baseUrlInput.focus();
+        }
+      });
+    });
+  }
+
+  if (apiKeyInput && apiKeyInput.parentNode.classList.contains("secret-field")) {
+    const keyIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    keyIcon.setAttribute("class", "input-prefix-icon");
+    keyIcon.setAttribute("viewBox", "0 0 24 24");
+    keyIcon.setAttribute("fill", "none");
+    keyIcon.setAttribute("stroke", "currentColor");
+    keyIcon.setAttribute("stroke-width", "2");
+    keyIcon.setAttribute("stroke-linecap", "round");
+    keyIcon.setAttribute("stroke-linejoin", "round");
+    keyIcon.setAttribute("aria-hidden", "true");
+    keyIcon.style.top = "50%";
+    keyIcon.style.transform = "translateY(-50%)";
+    keyIcon.style.zIndex = "2";
+    keyIcon.innerHTML = '<path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"></path>';
+    apiKeyInput.parentNode.prepend(keyIcon);
+    apiKeyInput.style.paddingLeft = "36px";
+  }
+
+  // 3. Move verbose key warning into sleek emerald-shield trust badge in action row
+  const keyFieldNote = apiKeyInput?.closest(".field")?.querySelector(".field-note");
+  const actionRow = form.querySelector(".action-row");
+  if (actionRow && !actionRow.querySelector(".workbench-trust")) {
+    if (keyFieldNote) keyFieldNote.hidden = true;
+    const trust = document.createElement("div");
+    trust.className = "workbench-trust";
+    trust.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>${
+      locale === "zh"
+        ? "内存即测即焚 · 绝不存储或记录 API Key"
+        : "Memory-only probe · Zero key storage or logging"
+    }</span>`;
+    actionRow.prepend(trust);
+  }
+}
+
 initDefaultModelShortcuts();
+enhanceWorkbenchChrome();

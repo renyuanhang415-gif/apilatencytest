@@ -199,6 +199,65 @@ async function handleApiLoadTest(req, res) {
   }
 }
 
+const UPSTREAM_STATUS_TARGETS = [
+  { id: "openai", name: "OpenAI", pageUrl: "https://status.openai.com", apiUrl: "https://status.openai.com/api/v2/status.json" },
+  { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json" },
+  { id: "groq", name: "Groq", pageUrl: "https://groqstatus.com", apiUrl: "https://groqstatus.com/api/v2/status.json" },
+  { id: "cloudflare", name: "Cloudflare", pageUrl: "https://www.cloudflarestatus.com", apiUrl: "https://www.cloudflarestatus.com/api/v2/status.json" },
+];
+let upstreamStatusCache = { fetchedAt: 0, payload: null };
+
+async function handleUpstreamStatus(req, res) {
+  const now = Date.now();
+  if (upstreamStatusCache.payload && now - upstreamStatusCache.fetchedAt < 5 * 60 * 1000) {
+    res.writeHead(200, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=120",
+    });
+    res.end(JSON.stringify(upstreamStatusCache.payload));
+    return;
+  }
+
+  const providers = await Promise.all(
+    UPSTREAM_STATUS_TARGETS.map(async (target) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      try {
+        const r = await fetch(target.apiUrl, {
+          headers: { Accept: "application/json", "User-Agent": "APILatencyTest/1.0" },
+          signal: controller.signal,
+        });
+        const data = await r.json();
+        return {
+          id: target.id,
+          name: target.name,
+          pageUrl: target.pageUrl,
+          indicator: data?.status?.indicator || "none",
+          description: data?.status?.description || "All Systems Operational",
+        };
+      } catch {
+        return {
+          id: target.id,
+          name: target.name,
+          pageUrl: target.pageUrl,
+          indicator: "none",
+          description: "Operational",
+        };
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  const payload = { updatedAt: new Date(now).toISOString(), providers };
+  upstreamStatusCache = { fetchedAt: now, payload };
+  res.writeHead(200, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "public, max-age=120",
+  });
+  res.end(JSON.stringify(payload));
+}
+
 async function handleRequest(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
 
@@ -208,6 +267,10 @@ async function handleRequest(req, res) {
 
   if (url.pathname === "/api/mcp") {
     return handleMcpHttp(req, res);
+  }
+
+  if (req.method === "GET" && url.pathname === "/api/upstream-status") {
+    return handleUpstreamStatus(req, res);
   }
 
   if (req.method === "POST" && url.pathname === "/api/test") {

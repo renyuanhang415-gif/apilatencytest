@@ -1,3 +1,7 @@
+import { mountUpstreamStatusStrip } from "/upstream-status.js";
+
+mountUpstreamStatusStrip();
+
 const form = document.querySelector("[data-contact-form]");
 const statusEl = document.querySelector("[data-contact-status]");
 const locale = (document.body.dataset.locale || document.documentElement.lang || "en").toLowerCase().startsWith("zh")

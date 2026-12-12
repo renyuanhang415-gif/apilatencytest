@@ -50,6 +50,10 @@
       "destination": "https://apilatencytest.onrender.com/api/mcp"
     },
     {
+      "source": "/api/upstream-status",
+      "destination": "https://apilatencytest.onrender.com/api/upstream-status"
+    },
+    {
       "source": "/.well-known/mcp-registry-auth",
       "destination": "https://apilatencytest.onrender.com/.well-known/mcp-registry-auth"
     },
