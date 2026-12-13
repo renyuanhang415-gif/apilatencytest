@@ -10,7 +10,7 @@
  */
 export const AFFILIATE_IDS = {
   runpod: "https://runpod.io?ref=2vhev9ns", // Live RunPod referral ($5-$500 bonus + credit/PartnerStack path)
-  vast: "",            // e.g. "your_vast_ref_id"     -> https://cloud.vast.ai/?ref_id=CODE
+  vast: "https://cloud.vast.ai/?ref_id=913652", // Live Vast.ai lifetime 3% credit / 2.25% weekly Stripe/PayPal cash
   vultr: "https://www.vultr.com/?ref=9942065",         // Live Vultr $10-threshold link (ideal for $6/mo Agent VPS)
   vultr_gpu: "https://www.vultr.com/?ref=9942066-9J",  // Live Vultr Give $300, Get $100 link (ideal for Cloud GPUs)
   digitalocean: "",    // e.g. "c8XXXXXX"             -> https://m.do.co/c/CODE ($25-$200 CPA, $200 user credit)

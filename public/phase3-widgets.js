@@ -477,7 +477,7 @@ function initClaudeDuetCalculator() {
         ["Claude Team Standard", totalPct <= 140 ? "Fits (~1.45× Pool)" : "Tight on Bursts", totalPct <= 140 ? "pa-pill-emerald" : "pa-pill-amber", "Workspace admin toggle for Duet seats (min 5 users).", "$25/seat"],
         ["Claude Max 5x", totalPct <= 480 ? `Safe (${Math.round(totalPct / 5)}% Peak)` : "Near Cap", totalPct <= 480 ? "pa-pill-emerald" : "pa-pill-amber", "5× Pro rolling pool + $100/mo API credit & Fable access.", "$100/mo"],
         ["Claude Ultra", "Uncapped 5h Window ✓", "pa-pill-emerald", "Removes 5-hour rolling throttle + 10× weekly + $200 API credit.", "$200/mo"],
-        ["$6 VPS + Hybrid API", "Zero 5h Lockouts ✓", "pa-pill-emerald", `24/7 cron agent on DigitalOcean/Vultr + Qwen 4 / Sonnet API.`, `${fmtUsd(hybridVpsUsd)}/mo`],
+        ["$6 VPS + Hybrid API", "Zero 5h Lockouts ✓", "pa-pill-emerald", `24/7 cron agent on Vultr/Vast.ai + Qwen 4 / Sonnet API.`, `${fmtUsd(hybridVpsUsd)}/mo`],
       ]
         .map(
           ([n, f, cls, desc, c]) => `<tr>
