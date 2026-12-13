@@ -14,11 +14,37 @@ Returning `HTTP 200` does not mean an LLM gateway is ready for production. Third
 - **[OpenAI-Compatible API Checker](https://apilatencytest.com/openai-compatible-api-checker)** — Validate third-party gateway JSON schema, delta chunks, and `[DONE]` termination before switching production `base_url`.
 - **[OpenAI API Latency Test](https://apilatencytest.com/openai-api-latency-test)** — Compare non-streaming completion time against live streaming responsiveness.
 - **[Online TTFT & Streaming Speed Test](https://apilatencytest.com/ttft-test)** — Measure exact Time to First Token (ms) and output throughput (`Tokens/sec`).
+- **[Concurrent API Load & Rate-Limit Benchmark](https://apilatencytest.com/load-test)** — Measure `P50` / `P95` / `P99` TTFT, aggregate RPS, and `429` throttling thresholds under 1–20 parallel streams.
 - **[OpenAI API Key & Endpoint Validator](https://apilatencytest.com/openai-api-validator)** — Isolate `401`, `403`, `404`, and `429` failures without Postman scripts.
 - **[API Relay Quality Test](https://apilatencytest.com/api-relay-test)** — Catch empty `200 OK` replies, proxy buffering, and silent model downgrades.
+- **[How to Test Any OpenAI-Compatible API](https://apilatencytest.com/guides/test-openai-compatible-api)** — Step-by-step `/v1/models`, sync JSON, and SSE streaming verification checklist.
 - **[OpenAI Base URL Reference List](https://apilatencytest.com/guides/openai-api-base-url)** — Copy-paste `/v1` API roots for 12+ LLM providers with one-click live connectivity testing.
 - **[Fix OpenAI Streaming Not Working](https://apilatencytest.com/guides/openai-streaming-not-working)** — Nginx, Cloudflare, FastAPI, and Next.js unbuffered SSE headers (`X-Accel-Buffering: no`, `no-transform`, `proxy_read_timeout`).
 - **[AI API Relay Pricing Comparison](https://apilatencytest.com/pricing)** & **[Uptime / Latency Leaderboard](https://apilatencytest.com/leaderboard)** — Stratified input/output rates per 1M tokens across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max.
+
+---
+
+## LLM Price Radar, Live Upstream Status & Cost Calculators
+
+### Live API Status & `429` / `529` Outage Monitors
+- **[Gemini API Status & `429 RESOURCE_EXHAUSTED` Checker](https://apilatencytest.com/status/gemini)** — Live Vertex AI vs Google AI Studio reachability probe, quota diagnostics, and failover `base_url` matrix.
+- **[OpenAI API Status & Streaming Latency Monitor](https://apilatencytest.com/status/openai)** — Real-time `api.openai.com/v1` probe, SSE stall diagnostics, and Azure / compatible failover routes.
+- **[OpenRouter Status, Upstream Provider Health & `502`/`429` Checker](https://apilatencytest.com/status/openrouter)** — Live gateway latency check plus direct 0%-fee provider bypass endpoints.
+
+### Frontier & Open-Weight Model API Pricing Matrices
+- **[Qwen 4 API Pricing & Provider Latency Matrix](https://apilatencytest.com/models/qwen-4)** — Compare landed input/output & cache rates across Alibaba Model Studio, DeepInfra, Fireworks, Together AI, and OpenRouter.
+- **[GLM 6 API Pricing, Coding Benchmarks & Hosting Providers](https://apilatencytest.com/models/glm-6)** — Direct Z.ai vs zero-markup inference cloud pricing and OpenAI-compatible `base_url` setup.
+- **[Fable 5.1 API Pricing, Prompt Cache Math & Throughput](https://apilatencytest.com/models/fable-5-1)** — Effective 1M-token cost breakdown across cached vs uncached agentic coding loops.
+
+### Side-by-Side Cost Showdowns & Subscription Break-Even Calculators
+- **[AI Coding Plan vs BYOK API Cost Calculator](https://apilatencytest.com/calculators/ai-coding-plan-calculator)** — Interactive monthly cost calculator across Cursor (`$8` / `$30` / `$100` / `$200` + overage), Claude Code Pro & Max (`$20` / `$100` / `$200`), Windsurf Pro, and 0%-markup BYOK API keys.
+- **[0%-Fee OpenRouter Alternatives Comparison](https://apilatencytest.com/compare/openrouter-alternatives)** — Side-by-side fee audit eliminating the 5.5% credit top-up fee across Cloudflare AI Gateway, LiteLLM, DeepInfra, Fireworks, and Together AI.
+- **[Claude Sonnet 5 vs Opus 4.8 API Cost & Speed Comparison](https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8)** — 80/20 agent routing savings calculator and 10-step loop latency comparison.
+- **[Fable 5.1 vs Claude Opus 5.5 API Pricing & Coding ROI](https://apilatencytest.com/compare/fable-5-1-vs-opus-5-5)** — `$8/$40` vs `$15/$75` frontier tier cost math under real prompt-cache hit rates.
+
+### Machine-Readable Price Feed (JSON & Markdown)
+- **JSON Feed:** [`https://apilatencytest.com/.well-known/llm-price-radar.json`](https://apilatencytest.com/.well-known/llm-price-radar.json)
+- **LLM / Agent Reference Spec:** [`https://apilatencytest.com/llm-price-radar-api.md`](https://apilatencytest.com/llm-price-radar-api.md)
 
 ---
 
