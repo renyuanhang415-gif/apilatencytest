@@ -3283,3 +3283,100 @@ h1,
     border-right: 0;
   }
 }
+
+/* ==================== Unified Color-Accented Brand & UI Vector Icons ==================== */
+
+.inline-brand-icon,
+.inline-btn-icon,
+.upstream-brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.inline-brand-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.inline-btn-icon svg {
+  width: 13.5px;
+  height: 13.5px;
+}
+
+.upstream-brand-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.filter-chip,
+.quick-preset-chip,
+.mode-tab,
+.recent-runs-btn,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.filter-chip.is-active .inline-brand-icon svg [stroke] {
+  stroke: currentColor;
+}
+
+.tool-map-item strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.tool-map-item strong .inline-brand-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.provider-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+}
+
+.provider-avatar svg {
+  width: 17px;
+  height: 17px;
+}
+
+.common-model-card.has-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 30px 10px 11px;
+}
+
+.quick-preset-chip {
+  padding: 0 8.5px;
+  gap: 4.5px;
+  font-size: 11.8px;
+}
+
+.common-model-card .common-model-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid rgba(173, 179, 180, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.common-model-logo svg {
+  width: 18px;
+  height: 18px;
+}
+
+.common-model-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+}

@@ -1,4 +1,5 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
+import { brandSvgFor, brandThemeFor, uiIconSvg } from "/brand-icons.js";
 
 const form = document.querySelector("[data-test-form]");
 const baseUrlInput = document.querySelector("#baseUrl");
@@ -1402,7 +1403,19 @@ function renderCommonModels(selectedModel = modelInput?.value) {
     card.setAttribute("aria-pressed", isSelected ? "true" : "false");
     card.title = item.model;
     if (isSelected) card.classList.add("is-active");
+    card.classList.add("has-brand-logo");
 
+    const theme = brandThemeFor(item.model || item.name);
+    const logoWrap = document.createElement("span");
+    logoWrap.className = "common-model-logo";
+    logoWrap.setAttribute("aria-hidden", "true");
+    logoWrap.style.background = theme.bg;
+    logoWrap.style.borderColor = theme.border;
+    logoWrap.style.color = theme.fg;
+    logoWrap.innerHTML = theme.svg;
+
+    const textCol = document.createElement("div");
+    textCol.className = "common-model-copy";
     const title = document.createElement("strong");
     title.textContent = item.name;
     const idText = document.createElement("span");
@@ -1415,13 +1428,15 @@ function renderCommonModels(selectedModel = modelInput?.value) {
     idInput.autocomplete = "off";
     idInput.setAttribute("aria-label", locale === "zh" ? `${item.name} 模型 ID` : `${item.name} model id`);
     idInput.hidden = true;
+    textCol.append(title, idText, idInput);
+
     const editBtn = document.createElement("button");
     editBtn.type = "button";
     editBtn.className = "common-model-edit";
     editBtn.setAttribute("aria-label", locale === "zh" ? `编辑 ${item.name} 模型 ID` : `Edit ${item.name} model id`);
     editBtn.title = locale === "zh" ? "编辑模型 ID" : "Edit model id";
     editBtn.innerHTML = "✎";
-    card.append(title, idText, idInput, editBtn);
+    card.append(logoWrap, textCol, editBtn);
 
     if (item.badge) {
       const badge = document.createElement("small");
@@ -2186,11 +2201,12 @@ function enhanceWorkbenchChrome() {
   bar.className = "workbench-bar";
   bar.innerHTML = `
     <div class="mode-tabs" role="tablist" aria-label="${locale === "zh" ? "检测模式" : "Diagnostic mode"}">
-      <button type="button" class="mode-tab is-active" data-mode-tab="endpoint">${locale === "zh" ? "接口与流式检测" : "Endpoint & SSE"}</button>
-      <button type="button" class="mode-tab" data-mode-tab="presets">${locale === "zh" ? "主流平台预设" : "Provider Presets"}</button>
-      <a class="mode-tab" href="/load-test">${locale === "zh" ? "并发压测 ↗" : "Load Benchmark ↗"}</a>
+      <button type="button" class="mode-tab is-active" data-mode-tab="endpoint"><span class="inline-btn-icon">${uiIconSvg("pulse")}</span><span>${locale === "zh" ? "接口与流式检测" : "Endpoint & SSE"}</span></button>
+      <button type="button" class="mode-tab" data-mode-tab="presets"><span class="inline-btn-icon">${uiIconSvg("sliders")}</span><span>${locale === "zh" ? "主流平台预设" : "Provider Presets"}</span></button>
+      <a class="mode-tab" href="/load-test"><span class="inline-btn-icon">${uiIconSvg("gauge")}</span><span>${locale === "zh" ? "并发压测 ↗" : "Load Benchmark ↗"}</span></a>
     </div>
     <button type="button" class="recent-runs-btn" data-toggle-recent aria-expanded="false">
+      <span class="inline-btn-icon">${uiIconSvg("history")}</span>
       <span>${locale === "zh" ? "本地对比历史" : "Recent runs"}</span>
       <span class="recent-runs-count" data-recent-count>0</span>
     </button>
@@ -2238,7 +2254,7 @@ function enhanceWorkbenchChrome() {
     presetBar.dataset.quickPresetsBar = "";
     presetBar.innerHTML = `<span class="quick-preset-label">${locale === "zh" ? "快填:" : "Quick fill:"}</span>` +
       QUICK_PROVIDERS.map(
-        (p) => `<button type="button" class="quick-preset-chip" data-fill-url="${p.url}">${p.label}</button>`
+        (p) => `<button type="button" class="quick-preset-chip" data-fill-url="${p.url}"><span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(p.label)}</span><span>${p.label}</span></button>`
       ).join("");
     wrap.insertAdjacentElement("afterend", presetBar);
 
@@ -2285,14 +2301,17 @@ function enhanceWorkbenchChrome() {
       <span class="pro-probes-label">${locale === "zh" ? "进阶兼容探针（可选）:" : "Optional 2026 probes:"}</span>
       <label class="pro-probe-chip" title="${locale === "zh" ? "检测网关是否真实透传 tools 并返回合法 tool_calls" : "Verify gateway forwards tools and returns valid tool_calls"}">
         <input type="checkbox" data-probe="tools" />
+        <span class="inline-btn-icon">${uiIconSvg("wrench")}</span>
         <span>Tool Calling</span>
       </label>
       <label class="pro-probe-chip" title="${locale === "zh" ? "检测 response_format strict json_schema 是否正常执行" : "Verify strict response_format json_schema enforcement"}">
         <input type="checkbox" data-probe="jsonSchema" />
+        <span class="inline-btn-icon">${uiIconSvg("braces")}</span>
         <span>JSON Schema</span>
       </label>
       <label class="pro-probe-chip" title="${locale === "zh" ? "检测新版 OpenAI /v1/responses 流式协议（Codex / Agents 必备）" : "Verify OpenAI /v1/responses streaming compatibility"}">
         <input type="checkbox" data-probe="responsesApi" />
+        <span class="inline-btn-icon">${uiIconSvg("zap")}</span>
         <span>/v1/responses</span>
       </label>
     `;

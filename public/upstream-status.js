@@ -1,6 +1,8 @@
+import { brandSvgFor, decorateLegacyPageIcons } from "/brand-icons.js";
+
 const UPSTREAM_PROVIDERS = [
   { id: "openai", name: "OpenAI", pageUrl: "/status/openai", apiUrl: "https://status.openai.com/api/v2/status.json" },
-  { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json" },
+  { id: "anthropic", name: "Anthropic", pageUrl: "/models/fable-5-1", apiUrl: "https://status.anthropic.com/api/v2/status.json" },
   { id: "gemini", name: "Google Gemini", pageUrl: "/status/gemini", apiUrl: "https://aistudio.google.com/status" },
   { id: "openrouter", name: "OpenRouter", pageUrl: "/status/openrouter", apiUrl: "https://status.openrouter.ai" },
   { id: "groq", name: "Groq", pageUrl: "https://groqstatus.com", apiUrl: "https://groqstatus.com/api/v2/status.json" },
@@ -8,6 +10,7 @@ const UPSTREAM_PROVIDERS = [
 ];
 
 export function mountUpstreamStatusStrip() {
+  decorateLegacyPageIcons();
   if (document.querySelector("[data-upstream-strip]")) return;
   const topbar = document.querySelector(".topbar");
   if (!topbar) return;
@@ -41,8 +44,8 @@ export function mountUpstreamStatusStrip() {
                 ? "异常"
                 : "Outage";
         const shortName = item.id === "gemini" ? "Gemini" : item.name;
-      const msTag = item.responseMs && indicator === "none" ? `${item.responseMs}ms` : shortText;
-      return `<a class="upstream-item" href="${item.pageUrl}" target="${item.pageUrl.startsWith("/") ? "_self" : "_blank"}" rel="noopener noreferrer" title="${item.description || shortText}"><span class="${dotClass}"></span><span>${shortName}</span><small>${msTag}</small></a>`;
+        const msTag = item.responseMs && indicator === "none" ? `${item.responseMs}ms` : shortText;
+        return `<a class="upstream-item" href="${item.pageUrl}" target="${item.pageUrl.startsWith("/") ? "_self" : "_blank"}" rel="noopener noreferrer" title="${item.description || shortText}"><span class="upstream-brand-icon" aria-hidden="true">${brandSvgFor(item.id)}</span><span class="${dotClass}"></span><span>${shortName}</span><small>${msTag}</small></a>`;
       })
       .join("");
 

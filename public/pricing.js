@@ -1,4 +1,5 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
+import { brandSvgFor, providerAvatarHtml } from "/brand-icons.js";
 
 const locale = document.body.dataset.locale === "en" ? "en" : "zh";
 const FX_CNY_PER_USD = 7.0;
@@ -258,7 +259,7 @@ function renderTabs() {
   modelTabs.innerHTML = modelConfigs
     .map(
       (model) =>
-        `<button class="filter-chip ${model.key === state.model ? "is-active" : ""}" type="button" data-model="${model.key}">${model.label}</button>`
+        `<button class="filter-chip ${model.key === state.model ? "is-active" : ""}" type="button" data-model="${model.key}"><span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(model.label)}</span><span>${model.label}</span></button>`
     )
     .join("");
 
@@ -314,7 +315,7 @@ function renderTable() {
       return `<tr>
         <td>
           <div class="provider-cell">
-            <span class="provider-avatar ${row.global ? "is-global" : ""}">${initials(row.name)}</span>
+            ${providerAvatarHtml(row.name, Boolean(row.global))}
             <a href="${row.url}" target="_blank" rel="noopener noreferrer nofollow">${row.name}</a>
           </div>
         </td>

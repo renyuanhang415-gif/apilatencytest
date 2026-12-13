@@ -1,4 +1,5 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
+import { brandCircleHtml, brandSvgFor, uiIconSvg } from "/brand-icons.js";
 
 mountUpstreamStatusStrip();
 
@@ -7,43 +8,7 @@ function fmtUsd(n) {
   return n >= 100 ? `$${n.toFixed(0)}` : `$${n.toFixed(2)}`;
 }
 
-/* Crisp Geometric Vector Brand SVGs (Zero Plain Text Initials) */
-const BRAND_SVGS = {
-  openai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg>`,
-  anthropic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg>`,
-  gemini: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg>`,
-  qwen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg>`,
-  glm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg>`,
-  fireworks: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg>`,
-  together: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/><path d="M10.8 10.5l2.4 0M9.6 11.8l1.4 2.1M14.4 11.8l-1.4 2.1"/></svg>`,
-  deepinfra: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>`,
-  groq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5h-3"/></svg>`,
-  cloudflare: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 3.8 3.8 0 0 0 6.5 18.5Z"/></svg>`,
-  bedrock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>`,
-  openrouter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg>`,
-  cursor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg>`,
-  windsurf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-2 6-2 9 0s6 2 9 0"/><path d="M3 15c3-2 6-2 9 0s6 2 9 0"/></svg>`,
-  byok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7.5 9.5 10.5 12 7.5 14.5"/><line x1="12.5" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
-};
-
-export function brandSvgFor(name = "") {
-  const s = String(name).toLowerCase();
-  if (s.includes("openai") || s.includes("azure") || s.includes("gpt")) return BRAND_SVGS.openai;
-  if (s.includes("anthropic") || s.includes("claude") || s.includes("fable") || s.includes("sonnet") || s.includes("opus")) return BRAND_SVGS.anthropic;
-  if (s.includes("gemini") || s.includes("vertex") || s.includes("google")) return BRAND_SVGS.gemini;
-  if (s.includes("qwen") || s.includes("alibaba") || s.includes("model studio")) return BRAND_SVGS.qwen;
-  if (s.includes("glm") || s.includes("z.ai")) return BRAND_SVGS.glm;
-  if (s.includes("fireworks")) return BRAND_SVGS.fireworks;
-  if (s.includes("together")) return BRAND_SVGS.together;
-  if (s.includes("deepinfra")) return BRAND_SVGS.deepinfra;
-  if (s.includes("groq")) return BRAND_SVGS.groq;
-  if (s.includes("cloudflare")) return BRAND_SVGS.cloudflare;
-  if (s.includes("bedrock") || s.includes("aws") || s.includes("litellm")) return BRAND_SVGS.bedrock;
-  if (s.includes("openrouter")) return BRAND_SVGS.openrouter;
-  if (s.includes("cursor")) return BRAND_SVGS.cursor;
-  if (s.includes("windsurf") || s.includes("copilot")) return BRAND_SVGS.windsurf;
-  return BRAND_SVGS.byok;
-}
+export { brandSvgFor };
 
 function sparkHtml(healthyCount = 14, total = 14) {
   let bars = "";
@@ -79,7 +44,7 @@ function openDetailDrawer(info) {
     <aside class="pa-drawer-panel">
       <div class="pa-drawer-head">
         <div class="pa-entity">
-          <span class="pa-logo-circle is-top">${brandSvgFor(info.name)}</span>
+          ${brandCircleHtml(info.name, "is-top")}
           <div class="pa-entity-meta">
             <div class="pa-entity-title"><span>${info.name}</span></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
@@ -366,7 +331,7 @@ function initModelPricingWidget() {
         return `<tr class="is-clickable" data-drawer-json="${drawerPayload}">
           <td>
             <div class="pa-entity">
-              <span class="pa-logo-circle ${isTop ? "is-top" : ""}">${brandSvgFor(r.name)}</span>
+              ${brandCircleHtml(r.name, isTop ? "is-top" : "")}
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${r.name}</span>
@@ -526,7 +491,7 @@ function initGatewayFeeWidget() {
         return `<tr class="is-clickable" data-drawer-json="${drawerPayload}">
           <td>
             <div class="pa-entity">
-              <span class="pa-logo-circle ${isZero && idx < 3 ? "is-top" : ""}">${brandSvgFor(g.name)}</span>
+              ${brandCircleHtml(g.name, isZero && idx < 3 ? "is-top" : "")}
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${g.name}</span>
@@ -695,7 +660,7 @@ function initCodingPlanCalculator() {
           return `<tr>
             <td>
               <div class="pa-entity">
-                <span class="pa-logo-circle ${idx === 0 ? "is-top" : ""}">${brandSvgFor(o.brand)}</span>
+                ${brandCircleHtml(o.brand, idx === 0 ? "is-top" : "")}
                 <div class="pa-entity-meta">
                   <div class="pa-entity-title">
                     <span>${o.name}</span>
@@ -770,6 +735,31 @@ function initAlertCapture() {
   });
 }
 
+function decorateRadarSectionIcons() {
+  document.querySelectorAll(".pa-amber-note").forEach((note) => {
+    if (note.querySelector(".pa-note-icon")) return;
+    note.insertAdjacentHTML("afterbegin", `<span class="pa-note-icon" aria-hidden="true">${uiIconSvg("info")}</span>`);
+  });
+
+  document.querySelectorAll(".pa-dir-item").forEach((card) => {
+    const strong = card.querySelector("strong");
+    if (!strong || strong.querySelector(".pa-dir-icon")) return;
+    const href = (card.getAttribute("href") || "").toLowerCase();
+    let icon = uiIconSvg("compass");
+    if (href.includes("qwen")) icon = brandSvgFor("qwen");
+    else if (href.includes("glm")) icon = brandSvgFor("glm");
+    else if (href.includes("fable") || href.includes("sonnet") || href.includes("opus")) icon = brandSvgFor("anthropic");
+    else if (href.includes("gemini")) icon = brandSvgFor("gemini");
+    else if (href.includes("openai") && !href.includes("base-url")) icon = brandSvgFor("openai");
+    else if (href.includes("openrouter")) icon = brandSvgFor("openrouter");
+    else if (href.includes("coding")) icon = brandSvgFor("cursor");
+    else if (href.includes("base-url")) icon = uiIconSvg("braces");
+    else if (href === "/") icon = uiIconSvg("gauge");
+    strong.insertAdjacentHTML("afterbegin", `<span class="pa-dir-icon" aria-hidden="true">${icon}</span>`);
+  });
+}
+
+decorateRadarSectionIcons();
 bindStaticDrawerRows(document);
 initStatusWidget();
 initModelPricingWidget();

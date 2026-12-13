@@ -755,6 +755,19 @@ body.is-radar-page .topbar {
   color: #7a541b;
   font-size: 13.5px;
   line-height: 1.7;
+  position: relative;
+}
+
+.pa-note-icon {
+  display: inline-flex;
+  vertical-align: -3px;
+  margin-right: 7px;
+  color: #b45309;
+}
+
+.pa-note-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .pa-amber-note strong {
@@ -872,14 +885,63 @@ body.is-radar-page .topbar {
   color: #202829;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 7px;
+}
+
+.pa-dir-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pa-dir-icon svg {
+  width: 15px;
+  height: 15px;
 }
 
 .pa-dir-item strong::after {
   content: "↗";
+  margin-left: auto;
   font-family: var(--mono);
   font-size: 12px;
   color: #8c9596;
+}
+
+.pa-dim-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 600;
+  color: #202829;
+}
+
+.pa-dim-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #f2f4f4;
+  color: #5a6061;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pa-dim-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pa-th-model {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pa-th-model svg {
+  width: 14px;
+  height: 14px;
 }
 
 .pa-dir-item span {
