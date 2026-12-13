@@ -11,7 +11,8 @@
 export const AFFILIATE_IDS = {
   runpod: "https://runpod.io?ref=2vhev9ns", // Live RunPod referral ($5-$500 bonus + credit/PartnerStack path)
   vast: "",            // e.g. "your_vast_ref_id"     -> https://cloud.vast.ai/?ref_id=CODE
-  vultr: "",           // e.g. "97XXXXX"              -> https://www.vultr.com/?ref=CODE ($25-$100 CPA)
+  vultr: "https://www.vultr.com/?ref=9942065",         // Live Vultr $10-threshold link (ideal for $6/mo Agent VPS)
+  vultr_gpu: "https://www.vultr.com/?ref=9942066-9J",  // Live Vultr Give $300, Get $100 link (ideal for Cloud GPUs)
   digitalocean: "",    // e.g. "c8XXXXXX"             -> https://m.do.co/c/CODE ($25-$200 CPA, $200 user credit)
   hostinger: "",       // e.g. "your_hostinger_ref"   -> VPS for 24/7 self-hosted agents
   deepinfra: "",       // optional partner param
@@ -31,9 +32,14 @@ const PROVIDER_TARGETS = {
     build: (id) => (id ? `https://cloud.vast.ai/?ref_id=${encodeURIComponent(id)}` : ""),
   },
   vultr: {
-    name: "Vultr Cloud GPU & VPS",
+    name: "Vultr Cloud VPS",
+    base: "https://www.vultr.com/products/cloud-compute/",
+    build: (id) => (id ? `https://www.vultr.com/?ref=${encodeURIComponent(id)}` : ""),
+  },
+  vultr_gpu: {
+    name: "Vultr Cloud GPU ($300 Free Credit)",
     base: "https://www.vultr.com/products/cloud-gpu/",
-    build: (id) => (id ? `https://www.vultr.com/products/cloud-gpu/?ref=${encodeURIComponent(id)}` : ""),
+    build: (id) => (id ? `https://www.vultr.com/?ref=${encodeURIComponent(id)}` : ""),
   },
   digitalocean: {
     name: "DigitalOcean GPU Droplets",
