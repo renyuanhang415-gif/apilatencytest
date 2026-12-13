@@ -7,6 +7,14 @@
 - [LLM Price & Latency Radar JSON Feed](https://apilatencytest.com/.well-known/llm-price-radar.json): Structured pricing, top-up fee surcharges, Zero Data Retention (ZDR) flags, observed median TTFT, and AI coding plan tiers.
 - [LLM Price Radar Open API & Citation Spec](https://apilatencytest.com/llm-price-radar-api.md): Field definitions and endpoint contracts.
 
+## Verified API Directories & Agent Protocol Tools (No Login, Zero Key Storage)
+
+- [Free LLM API Providers & OpenRouter Free Models Directory](https://apilatencytest.com/free-llm-api): Compare 12 no-credit-card free LLM API tiers (Google AI Studio, Groq, Cerebras, NVIDIA NIM, Cloudflare Workers AI, GitHub Models, Mistral, Z.ai, OpenRouter `:free`) by RPM/RPD limits, commercial license, and data training rules, with a live HTTP 429 checker.
+- [Online MCP Inspector & Remote MCP Servers Directory](https://apilatencytest.com/mcp-inspector): Browser-based JSON-RPC 2.0 `initialize` + `tools/list` inspector for remote Streamable-HTTP and SSE MCP servers (no `npx` CLI or login required), plus 12 verified public remote MCP endpoints.
+- [Claude Code Router Config Generator & Anthropic /v1/messages Tester](https://apilatencytest.com/tools/claude-code-router): Generate conflict-free `.zshrc`, `.claude/settings.local.json` (`ANTHROPIC_API_KEY=""`), PowerShell, and `claude-code-router` configs for OpenRouter, LiteLLM, Z.ai, DeepSeek, Qwen 4, and Ollama, and probe live Anthropic `/v1/messages` SSE streaming TTFT.
+- [Claude Code Pricing Calculator (Pro vs Max 5x/20x vs Anthropic API)](https://apilatencytest.com/calculators/claude-code-pricing): Interactive 5-hour rolling window, parallel subagent burn, and 90% prompt-cache cost calculator.
+- [LiteLLM Alternatives & Verified LLM Gateway Directory](https://apilatencytest.com/directory/llm-gateways): Filter 12 compiled Go/Rust (`<1.5 ms` P99), Python, and managed edge AI gateways (Cloudflare AI Gateway, Bifrost, Portkey, Helicone, TensorZero, Kong, 9RouterX, LiteLLM) by proxy overhead, 0% markup, and SOC2/ZDR.
+
 ## Live API Status & Real-Time TTFT Monitors
 
 - [Gemini API Status & Live Latency Check](https://apilatencytest.com/status/gemini): Real HTTP discovery RTT, streaming SSE probe for Gemini 4 Carbon/Neon, and 429 vs 503 failover routes.

@@ -183,5 +183,20 @@
     { "id": "claude-max-20x", "tool": "Claude Code", "tier": "Max 20x ($200)", "monthlyUsd": 200, "includedPoolNote": "20x Pro usage ceiling; highest flat-rate frontier token value for heavy coding" },
     { "id": "windsurf-pro", "tool": "Windsurf", "tier": "Pro ($15)", "monthlyUsd": 15, "includedPoolNote": "Predictable Cascade credit bundle for daily IDE editing" },
     { "id": "copilot-pro", "tool": "GitHub Copilot", "tier": "Pro / Pro+ ($10–$39)", "monthlyUsd": 10, "includedPoolNote": "Unlimited base completions + monthly premium request allowance; supports BYOK" }
+  ],
+  "freeApiDirectory": [
+    { "provider": "Google AI Studio", "noCreditCard": true, "quota": "15 RPM · 1,500 RPD", "zeroTraining": false, "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai" },
+    { "provider": "GroqCloud", "noCreditCard": true, "quota": "30 RPM · up to 14,400 RPD", "zeroTraining": true, "baseUrl": "https://api.groq.com/openai/v1" },
+    { "provider": "Cerebras", "noCreditCard": true, "quota": "30 RPM · 1M tokens/day", "zeroTraining": true, "baseUrl": "https://api.cerebras.ai/v1" },
+    { "provider": "NVIDIA NIM", "noCreditCard": true, "quota": "40 RPM · Free Dev Credits", "zeroTraining": true, "baseUrl": "https://integrate.api.nvidia.com/v1" },
+    { "provider": "Cloudflare Workers AI", "noCreditCard": true, "quota": "10,000 Neurons/day", "zeroTraining": true, "baseUrl": "https://api.cloudflare.com/client/v4/accounts/{id}/ai/v1" },
+    { "provider": "OpenRouter (:free)", "noCreditCard": true, "quota": "20 RPM · 50 RPD (1,000 RPD w/ $10 balance)", "zeroTraining": false, "baseUrl": "https://openrouter.ai/api/v1" }
+  ],
+  "interactiveTools": [
+    { "name": "Free LLM API Directory & Live 429 Checker", "url": "https://apilatencytest.com/free-llm-api" },
+    { "name": "Online Remote MCP Inspector (No CLI)", "url": "https://apilatencytest.com/mcp-inspector" },
+    { "name": "Claude Code Router Configurator & Anthropic /v1/messages Tester", "url": "https://apilatencytest.com/tools/claude-code-router" },
+    { "name": "Claude Code Pricing & 5-Hour Window Calculator", "url": "https://apilatencytest.com/calculators/claude-code-pricing" },
+    { "name": "LiteLLM Alternatives & Verified LLM Gateway Directory", "url": "https://apilatencytest.com/directory/llm-gateways" }
   ]
 }

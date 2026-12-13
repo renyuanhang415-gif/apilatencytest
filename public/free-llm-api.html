@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Free LLM API Providers &amp; OpenRouter Free Models (2026)</title>
+    <meta name="description" content="Compare 12 verified free LLM API providers and OpenRouter free models without a credit card. Filter RPM/RPD limits, data privacy, and test HTTP 429 live." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/free-llm-api" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/free-llm-api" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/free-llm-api" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free LLM API Providers & OpenRouter Free Models Directory + Live 429 Checker",
+  "url": "https://apilatencytest.com/free-llm-api",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Filter 12+ verified free LLM API providers and OpenRouter free models by no-credit-card signup, RPM/RPD rate limits, data training rules, and live HTTP 429 availability."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which free LLM API offers the highest daily quota without a credit card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GroqCloud (up to 14,400 requests/day on lightweight open models at 30 RPM), Cerebras (up to 1 million free tokens per day at 2,100+ tok/s), Google AI Studio (1,500 requests/day on Gemini Flash with 1M context), and Mistral's Experiment tier (up to 1B tokens/month after phone verification) provide the largest recurring no-credit-card quotas in December 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the exact OpenRouter free models rate limits in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unfunded OpenRouter accounts calling :free model IDs are capped at 20 requests per minute (RPM) and 50 requests per day (RPD). Adding a one-time $10 credit balance unlocks 1,000 :free requests per day, though failed upstream 429 or 502 attempts still count against daily free quotas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to send proprietary code or customer data to a free LLM API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if the free tier enforces Zero Data Retention or explicitly disables model training. Google AI Studio's unpaid tier, Mistral's free Experiment plan, and many OpenRouter :free community endpoints log prompts for model improvement. Use GroqCloud, Cloudflare Workers AI, GitHub Models, or Vertex AI's $300 trial when code privacy is mandatory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I connect these free LLM API providers directly to Cursor, Cline, or Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every provider in this directory exposes an OpenAI-compatible /v1/chat/completions root (and Z.ai plus OpenRouter also expose Anthropic /v1/messages). Copy the provider's /v1 Base URL, test it in the live HTTP 429 verifier above, and paste it into Cline, OpenCode, or a local LiteLLM router with automatic failover."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/claude-code-router">Claude Code</a>
+            <a class="active" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>OpenAI Status</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-free-api-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Free LLM API Providers &amp; OpenRouter Free Models Directory</h1>
+            <p class="pa-subtitle">Compare 12 verified free LLM API tiers and OpenRouter free models side by side—filter by no credit card required, exact RPM/RPD limits, commercial rights, zero data training, and test live endpoints for HTTP 429 congestion.</p>
+            <div class="pa-sync-meta">
+              <span>Verified: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span data-free-visible-count>12 Verified Free Tiers</span>
+              <span class="pa-meta-dot"></span>
+              <span>OpenAI /v1 SDK Compatible</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/tools/claude-code-router">Route in Claude Code ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Fastest No-Card API</span><span class="pa-pill pa-pill-emerald">0 Card</span></div>
+            <div class="pa-kpi-num">Groq &amp; Cerebras</div>
+            <span class="pa-kpi-sub">30 RPM · 390–2,100 tok/s</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Largest Free Context</span><span class="pa-pill pa-pill-emerald">1M Ctx</span></div>
+            <div class="pa-kpi-num">AI Studio</div>
+            <span class="pa-kpi-sub">1,500 RPD on Gemini Flash</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>OpenRouter :free Cap</span><span class="pa-pill pa-pill-amber">$0 vs $10</span></div>
+            <div class="pa-kpi-num">50 → 1,000/d</div>
+            <span class="pa-kpi-sub">20 RPM · $10 balance unlocks 1k RPD</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Zero-Training Free</span><span class="pa-pill pa-pill-slate">Private</span></div>
+            <div class="pa-kpi-num">7 Providers</div>
+            <span class="pa-kpi-sub">Safe for internal repo prototyping</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-filter-toolbar">
+            <input type="search" class="pa-search-inline" placeholder="Search model or cloud (Qwen 4, Gemini, Groq, Llama...)" data-free-search aria-label="Filter free LLM API providers" />
+            <div class="pa-filter-chips">
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="nocard" /> No Credit Card</label>
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="notrain" /> Zero Data Training</label>
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="commercial" /> Commercial Allowed</label>
+            </div>
+          </div>
+
+          <form data-free-probe-form>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeBase">Free Tier /v1 Base URL</label><span class="pa-pill pa-pill-neutral">OpenAI SDK</span></div>
+                <input id="freeBase" type="url" value="https://openrouter.ai/api/v1" placeholder="https://api.groq.com/openai/v1" data-free-base />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeModel">Free Model ID</label><span class="pa-pill pa-pill-neutral">:free / flash</span></div>
+                <input id="freeModel" type="text" value="qwen/qwen3-32b:free" placeholder="llama-3.3-70b-versatile" data-free-model />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeKey">Free API Key (In-Memory Only)</label><span class="pa-pill pa-pill-emerald">Zero Storage</span></div>
+                <input id="freeKey" type="password" placeholder="Paste free key or click Try Sandbox" data-free-key autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">Verify Free Endpoint &amp; TTFT ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-free-demo>Try Live Sandbox Demo</button>
+            </div>
+          </form>
+          <div data-free-probe-out hidden></div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Free LLM API Provider &amp; Models</th>
+                  <th><span class="th-dashed">RPM · Daily Quota</span></th>
+                  <th><span class="th-dashed">Prompt Privacy</span></th>
+                  <th><span class="th-dashed">License Scope</span></th>
+                  <th class="is-num">Live Check</th>
+                </tr>
+              </thead>
+              <tbody data-free-tbody>
+                <tr data-provider-row data-flags="nocard,openai" data-search-text="Google AI Studio (Gemini API) Gemini 4 Flash · 1M Context 15 RPM · 1,500 RPD Trains on free tier">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Google AI Studio (Gemini API)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Gemini 4 Flash · 1M Context</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">15 RPM · 1,500 RPD</td>
+                  <td><span class="pa-pill pa-pill-amber">Trains on free tier</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">Prototyping</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://generativelanguage.googleapis.com/v1beta/openai" data-model="gemini-2.5-flash">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="GroqCloud Developer Free Tier Llama 4 Scout · Qwen 4 32B 30 RPM · 14,400 RPD Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff0ed;border-color:rgba(245, 80, 54, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GroqCloud Developer Free Tier</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 Scout · Qwen 4 32B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">30 RPM · 14,400 RPD</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.groq.com/openai/v1" data-model="llama-3.3-70b-versatile">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Cerebras Wafer-Scale Free Tier Llama 4 · Qwen 4 (2,100 t/s) 30 RPM · 1M Tok/Day Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff1ec;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cerebras.svg" alt="Cerebras icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cerebras Wafer-Scale Free Tier</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 · Qwen 4 (2,100 t/s)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">30 RPM · 1M Tok/Day</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cerebras.ai/v1" data-model="llama3.1-8b">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,notrain,openai" data-search-text="NVIDIA NIM (build.nvidia.com) DeepSeek V4 · Nemotron · Qwen 4 40 RPM · Dev Credits Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef8e8;border-color:rgba(118, 185, 0, 0.28)" aria-hidden="true"><img class="brand-icon-img" src="/icons/nvidia.svg" alt="NVIDIA NIM icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>NVIDIA NIM (build.nvidia.com)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">DeepSeek V4 · Nemotron · Qwen 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">40 RPM · Dev Credits</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">Prototyping</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://integrate.api.nvidia.com/v1" data-model="deepseek-ai/deepseek-r1">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Cloudflare Workers AI Free Llama 4 · Qwen · BGE Embed 10,000 Neurons / Day Default Edge ZDR">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare Workers AI Free</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 · Qwen · BGE Embed</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">10,000 Neurons / Day</td>
+                  <td><span class="pa-pill pa-pill-slate">Default Edge ZDR</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cloudflare.com/client/v4/accounts/YOUR_ID/ai/v1" data-model="@cf/meta/llama-3.1-8b-instruct">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="OpenRouter (:free Models Catalog) 25+ :free Models (Qwen, Gemma) 20 RPM · 50 RPD (1k w/ $10) Logs :free prompts">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>OpenRouter (:free Models Catalog)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">25+ :free Models (Qwen, Gemma)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">20 RPM · 50 RPD (1k w/ $10)</td>
+                  <td><span class="pa-pill pa-pill-amber">Logs :free prompts</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://openrouter.ai/api/v1" data-model="qwen/qwen3-32b:free">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,notrain,openai" data-search-text="GitHub Models (Azure Inference) GPT-6.2 Sol · DeepSeek · Mistral 15 RPM · 150 RPD Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GitHub Models (Azure Inference)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">GPT-6.2 Sol · DeepSeek · Mistral</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">15 RPM · 150 RPD</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">Prototyping</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://models.inference.ai.azure.com" data-model="gpt-4o-mini">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="Mistral La Plateforme Experiment Codestral · Mistral Large · Pixtral 60 RPM · 1B Tok/Mo Trains on free tier">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff3e8;border-color:rgba(249, 115, 22, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Mistral La Plateforme Experiment</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Codestral · Mistral Large · Pixtral</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">60 RPM · 1B Tok/Mo</td>
+                  <td><span class="pa-pill pa-pill-amber">Trains on free tier</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.mistral.ai/v1" data-model="codestral-latest">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="Z.ai Open Platform (GLM Flash) GLM-6 Flash · GLM-4.7V Flash 5 Concurrent · Uncapped RPD Opt-Out Available">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Z.ai Open Platform (GLM Flash)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">GLM-6 Flash · GLM-4.7V Flash</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">5 Concurrent · Uncapped RPD</td>
+                  <td><span class="pa-pill pa-pill-amber">Opt-Out Available</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.z.ai/api/paas/v4" data-model="glm-4-flash">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,openai" data-search-text="Cohere Developer Trial Key Command A · Rerank 3.5 · Embed 4 20 RPM · 1,000 Calls/Mo Evaluation Terms">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef6f3;border-color:rgba(57, 89, 77, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cohere.svg" alt="Cohere icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cohere Developer Trial Key</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Command A · Rerank 3.5 · Embed 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">20 RPM · 1,000 Calls/Mo</td>
+                  <td><span class="pa-pill pa-pill-amber">Evaluation Terms</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Non-Commercial</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cohere.ai/compatibility/v1" data-model="command-r-plus">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="commercial,notrain,openai" data-search-text="Google Vertex AI ($300 Cloud Trial) Claude Sonnet 5.5 · Gemini 4 Tier-1 Cloud Quota Enterprise VPC ZDR">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Google Vertex AI ($300 Cloud Trial)</span>
+                          <span class='pa-pill pa-pill-slate'>$300 Credit</span>
+                        </div>
+                        <span class="pa-entity-sub">Claude Sonnet 5.5 · Gemini 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">Tier-1 Cloud Quota</td>
+                  <td><span class="pa-pill pa-pill-slate">Enterprise VPC ZDR</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial ($300)</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://us-east5-aiplatform.googleapis.com/v1" data-model="gemini-2.5-pro">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Fireworks AI ($1 Starter Credit) Qwen 4 · DeepSeek V4 · GLM 6 60 RPM · Low Latency Default ZDR · SOC2">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Fireworks AI ($1 Starter Credit)</span>
+                          <span class='pa-pill pa-pill-emerald'>No Card</span>
+                        </div>
+                        <span class="pa-entity-sub">Qwen 4 · DeepSeek V4 · GLM 6</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">60 RPM · Low Latency</td>
+                  <td><span class="pa-pill pa-pill-slate">Default ZDR · SOC2</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial OK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.fireworks.ai/inference/v1" data-model="accounts/fireworks/models/deepseek-v3">Test 429 ↗</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>Failover Tip:</strong> Single free tiers hit HTTP 429 spikes during US peak hours (14:00–21:00 UTC). Chain Google AI Studio + GroqCloud + Cerebras inside a local LiteLLM or Cloudflare AI Gateway config so 429 responses fail over in under 150 ms with zero monthly spend.
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">OpenRouter :free Matrix</span>
+          <h2>Best OpenRouter Free Models &amp; Direct Upstream Equivalents</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Model Family</th>
+                  <th>OpenRouter :free ID</th>
+                  <th>OpenRouter Cap ($0 Acct)</th>
+                  <th>Direct No-Card Alternative</th>
+                  <th>Direct Free Quota</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Qwen 4 / Qwen 3 32B</span></div></div></div></td>
+                  <td class="mono">qwen/qwen3-32b:free</td>
+                  <td><span class="pa-pill pa-pill-amber">20 RPM · 50 RPD</span></td>
+                  <td style="font-weight:600">GroqCloud / Cerebras</td>
+                  <td><span class="pa-pill pa-pill-emerald">30 RPM · 1,000+ RPD</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>DeepSeek V4 / R1</span></div></div></div></td>
+                  <td class="mono">deepseek/deepseek-r1:free</td>
+                  <td><span class="pa-pill pa-pill-amber">20 RPM · High 429 Rate</span></td>
+                  <td style="font-weight:600">NVIDIA NIM / GitHub Models</td>
+                  <td><span class="pa-pill pa-pill-emerald">40 RPM · Clean FP8</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Gemini Flash / Gemma</span></div></div></div></td>
+                  <td class="mono">google/gemma-3-27b-it:free</td>
+                  <td><span class="pa-pill pa-pill-amber">20 RPM · 50 RPD</span></td>
+                  <td style="font-weight:600">Google AI Studio Direct</td>
+                  <td><span class="pa-pill pa-pill-emerald">15 RPM · 1,500 RPD</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>GLM-6 / GLM-4 Flash</span></div></div></div></td>
+                  <td class="mono">thudm/glm-4-32b:free</td>
+                  <td><span class="pa-pill pa-pill-amber">20 RPM · 50 RPD</span></td>
+                  <td style="font-weight:600">Z.ai Official Open Platform</td>
+                  <td><span class="pa-pill pa-pill-emerald">5 Concurrent · Unlimited RPD</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Engineering Guide</span>
+          <h2>How to Use a Free LLM API Without Hitting Hidden Trial Traps</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Permanent Free Tiers vs Expiring Trial Credits</h2>
+            <div class="pa-qa-a">
+              <p>Many generic roundups mix permanent free LLM API tiers with 14-day or 30-day credit trials that require credit card pre-authorization and start billing automatically once credits expire. Every row tagged <strong>No Card</strong> in our directory above (Google AI Studio, GroqCloud, Cerebras, NVIDIA NIM, Cloudflare Workers AI, OpenRouter <code>:free</code>, Mistral Experiment, GitHub Models, and Z.ai Flash) issues a working API key with zero payment method on file—meaning an accidental infinite loop in your agent can only return <code>HTTP 429</code>, never a surprise invoice.</p>
+              <p>Pay attention to the privacy trade-off before pasting production repositories. Providers subsidize free inference either by capping daily tokens on custom silicon (Groq LPU and Cerebras WSE-3, which keep Zero Data Training enabled) or by reserving the right to review and train on unpaid API traffic (Google AI Studio unpaid projects, Mistral Experiment tier, and community-subsidized OpenRouter <code>:free</code> endpoints).</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Chain 3 Free APIs for Zero-Downtime Agent Coding</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Pick three orthogonal hardware backends:</strong> Combine Google AI Studio (1M-token Gemini Flash for full-repo reading), GroqCloud or Cerebras (sub-150ms Llama 4 / Qwen 4 32B for rapid edits), and Mistral Codestral (fill-in-the-middle autocomplete).</li>
+                <li><strong>Verify each key against silent 429 saturation:</strong> Click <code>Test 429 ↗</code> in the directory table above to measure real first-token latency (TTFT) and confirm your regional IP is not blocked.</li>
+                <li><strong>Configure automatic HTTP 429 fallback:</strong> Point Cline, OpenCode, or <a href="/tools/claude-code-router">Claude Code Router</a> at a local router or <a href="/directory/llm-gateways">0%-fee LLM gateway</a> so rate-limited calls roll over to the next free key automatically.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row"><h3 class="pa-qa-q">Which free LLM API offers the highest daily quota without a credit card?</h3><div class="pa-qa-a"><p>GroqCloud (up to 14,400 requests/day on lightweight open models at 30 RPM), Cerebras (up to 1 million free tokens per day at 2,100+ tok/s), Google AI Studio (1,500 requests/day on Gemini Flash with 1M context), and Mistral&#x27;s Experiment tier (up to 1B tokens/month after phone verification) provide the largest recurring no-credit-card quotas in December 2026.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">What are the exact OpenRouter free models rate limits in 2026?</h3><div class="pa-qa-a"><p>Unfunded OpenRouter accounts calling :free model IDs are capped at 20 requests per minute (RPM) and 50 requests per day (RPD). Adding a one-time $10 credit balance unlocks 1,000 :free requests per day, though failed upstream 429 or 502 attempts still count against daily free quotas.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Is it safe to send proprietary code or customer data to a free LLM API?</h3><div class="pa-qa-a"><p>Only if the free tier enforces Zero Data Retention or explicitly disables model training. Google AI Studio&#x27;s unpaid tier, Mistral&#x27;s free Experiment plan, and many OpenRouter :free community endpoints log prompts for model improvement. Use GroqCloud, Cloudflare Workers AI, GitHub Models, or Vertex AI&#x27;s $300 trial when code privacy is mandatory.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I connect these free LLM API providers directly to Cursor, Cline, or Claude Code?</h3><div class="pa-qa-a"><p>Yes. Every provider in this directory exposes an OpenAI-compatible /v1/chat/completions root (and Z.ai plus OpenRouter also expose Anthropic /v1/messages). Copy the provider&#x27;s /v1 Base URL, test it in the live HTTP 429 verifier above, and paste it into Cline, OpenCode, or a local LiteLLM router with automatic failover.</p></div></article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Tools &amp; Directories</span>
+          <h2>Related API Testers, Routers &amp; Pricing Matrices</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Generator</strong><span>Route Claude Code CLI to OpenRouter, Z.ai, DeepSeek, or Ollama.</span></a>
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>0%-Fee OpenRouter Alternatives</strong><span>Compare direct postpaid inference clouds when you outgrow free caps.</span></a>
+          <a class="pa-dir-item" href="/models/qwen-4"><strong>Qwen 4 API Pricing Matrix</strong><span>Compare Qwen 4 35B &amp; Max rates from $0.18/1M tokens.</span></a>
+          <a class="pa-dir-item" href="/mcp-inspector"><strong>Online MCP Inspector</strong><span>Test remote Streamable-HTTP MCP servers in your browser with zero CLI.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

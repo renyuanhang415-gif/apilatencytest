@@ -24,6 +24,12 @@
   - `https://apilatencytest.com/compare/openrouter-alternatives`
 - Interactive Calculators:
   - `https://apilatencytest.com/calculators/ai-coding-plan-calculator`
+  - `https://apilatencytest.com/calculators/claude-code-pricing`
+- Developer Protocol Tools & Verified API Directories:
+  - `https://apilatencytest.com/free-llm-api`
+  - `https://apilatencytest.com/mcp-inspector`
+  - `https://apilatencytest.com/tools/claude-code-router`
+  - `https://apilatencytest.com/directory/llm-gateways`
 
 ## Attribution & Usage
 

@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { buildModelsResult, buildQuickTestResult, buildSupplementTestResult, buildTestResult } from "./lib/api-core.js";
 import { buildLoadTestResult } from "./lib/load-test.js";
 import { handleMcpHttp, MCP_REGISTRY_AUTH_RECORD } from "./lib/mcp-handler.js";
+import { inspectRemoteMcp, testAnthropicMessages } from "./lib/protocol-probes.js";
 import contactHandler from "./api/contact.js";
 import adminHandler from "./api/admin.js";
 
@@ -40,6 +41,11 @@ const pages = {
   "/ttft-test": "ttft-test.html",
   "/load-test": "load-test.html",
   "/zh/load-test": "zh/load-test.html",
+  "/free-llm-api": "free-llm-api.html",
+  "/mcp-inspector": "mcp-inspector.html",
+  "/tools/claude-code-router": "tools/claude-code-router.html",
+  "/calculators/claude-code-pricing": "calculators/claude-code-pricing.html",
+  "/directory/llm-gateways": "directory/llm-gateways.html",
   "/admin": "admin.html",
 };
 
@@ -216,6 +222,44 @@ async function handleApiLoadTest(req, res) {
   }
 }
 
+async function handleApiMcpInspect(req, res) {
+  let body = "";
+  for await (const chunk of req) body += chunk;
+
+  let payload;
+  try {
+    payload = JSON.parse(body || "{}");
+  } catch {
+    return sendJson(res, 400, { ok: false, error: "Invalid JSON body." });
+  }
+
+  try {
+    const result = await inspectRemoteMcp(payload, req.headers.host);
+    return sendJson(res, 200, result);
+  } catch (error) {
+    return sendJson(res, 400, { ok: false, error: error.message || "MCP inspection failed." });
+  }
+}
+
+async function handleApiTestAnthropic(req, res) {
+  let body = "";
+  for await (const chunk of req) body += chunk;
+
+  let payload;
+  try {
+    payload = JSON.parse(body || "{}");
+  } catch {
+    return sendJson(res, 400, { ok: false, error: "Invalid JSON body." });
+  }
+
+  try {
+    const result = await testAnthropicMessages(payload, req.headers.host);
+    return sendJson(res, 200, result);
+  } catch (error) {
+    return sendJson(res, 400, { ok: false, error: error.message || "Anthropic endpoint probe failed." });
+  }
+}
+
 const UPSTREAM_STATUS_TARGETS = [
   { id: "openai", name: "OpenAI", pageUrl: "https://status.openai.com", apiUrl: "https://status.openai.com/api/v2/status.json", kind: "statuspage" },
   { id: "anthropic", name: "Anthropic", pageUrl: "https://status.anthropic.com", apiUrl: "https://status.anthropic.com/api/v2/status.json", kind: "statuspage" },
@@ -339,12 +383,86 @@ async function handleRequest(req, res) {
     return handleApiLoadTest(req, res);
   }
 
+  if (req.method === "POST" && url.pathname === "/api/mcp-inspect") {
+    return handleApiMcpInspect(req, res);
+  }
+
+  if (req.method === "POST" && url.pathname === "/api/test-anthropic") {
+    return handleApiTestAnthropic(req, res);
+  }
+
   if ((req.method === "POST" || req.method === "OPTIONS") && url.pathname === "/api/contact") {
     return contactHandler(req, res);
   }
 
   if (url.pathname.startsWith("/api/admin/")) {
     return adminHandler(req, res, url.pathname);
+  }
+
+  if (url.pathname === "/v1/messages" && req.method === "POST") {
+    let body = "";
+    for await (const chunk of req) body += chunk;
+    let parsed = {};
+    try {
+      parsed = JSON.parse(body || "{}");
+    } catch {
+      parsed = {};
+    }
+    await new Promise((resolve) => setTimeout(resolve, 145));
+    const reqModel = parsed.model || "claude-sonnet-5-5";
+    const demoText = "ANTHROPIC_OK Native Anthropic Messages SSE stream verified across unbuffered content_block_delta frames.";
+    if (parsed.stream) {
+      res.writeHead(200, {
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Cache-Control": "no-cache, no-transform",
+        Connection: "keep-alive",
+      });
+      res.write(
+        `event: message_start\ndata: ${JSON.stringify({
+          type: "message_start",
+          message: {
+            id: "msg_demo_01",
+            type: "message",
+            role: "assistant",
+            model: reqModel,
+            content: [],
+            stop_reason: null,
+            usage: { input_tokens: 24, cache_read_input_tokens: 0, output_tokens: 1 },
+          },
+        })}\n\n`
+      );
+      res.write(`event: content_block_start\ndata: ${JSON.stringify({ type: "content_block_start", index: 0, content_block: { type: "text", text: "" } })}\n\n`);
+      const chunks = demoText.match(/[\s\S]{1,18}/g) || [demoText];
+      for (let i = 0; i < chunks.length; i += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 24));
+        res.write(
+          `event: content_block_delta\ndata: ${JSON.stringify({
+            type: "content_block_delta",
+            index: 0,
+            delta: { type: "text_delta", text: chunks[i] },
+          })}\n\n`
+        );
+      }
+      res.write(`event: content_block_stop\ndata: ${JSON.stringify({ type: "content_block_stop", index: 0 })}\n\n`);
+      res.write(
+        `event: message_delta\ndata: ${JSON.stringify({
+          type: "message_delta",
+          delta: { stop_reason: "end_turn", stop_sequence: null },
+          usage: { output_tokens: 18 },
+        })}\n\n`
+      );
+      res.end(`event: message_stop\ndata: ${JSON.stringify({ type: "message_stop" })}\n\n`);
+      return;
+    }
+    return sendJson(res, 200, {
+      id: "msg_demo_01",
+      type: "message",
+      role: "assistant",
+      model: reqModel,
+      content: [{ type: "text", text: demoText }],
+      stop_reason: "end_turn",
+      usage: { input_tokens: 24, output_tokens: 18 },
+    });
   }
 
   if (url.pathname === "/v1/models" || url.pathname === "/v1/chat/completions" || url.pathname === "/v1/responses") {

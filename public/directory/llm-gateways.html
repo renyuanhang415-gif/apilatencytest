@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>12 Best LiteLLM Alternatives &amp; LLM Gateways (2026 Matrix)</title>
+    <meta name="description" content="Compare 12 open-source and managed LiteLLM alternatives and LLM gateways by Go/Rust vs Python P99 latency overhead, 0% markup, /v1/messages support, and SOC2." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/directory/llm-gateways" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/directory/llm-gateways" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/directory/llm-gateways" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LiteLLM Alternatives & Verified LLM Gateway Directory",
+  "url": "https://apilatencytest.com/directory/llm-gateways",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive directory comparing 12 open-source and managed LLM gateways and LiteLLM alternatives by Go/Rust vs Python P99 latency overhead, token markup, Anthropic /v1/messages support, and SOC2 governance."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do engineering teams look for LiteLLM alternatives at high RPS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "LiteLLM is the most popular Python/FastAPI LLM proxy for unifying 100+ providers, but Python event-loop serialization and database virtual-key checks can add 20–45 ms of P99 proxy latency and high memory usage above 200–500 concurrent streaming requests per second. Compiled Rust and Go gateways like Bifrost, TensorZero, Helicone Rust Gateway, and Kong AI Gateway keep proxy overhead under 1–2 ms."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the best zero-ops cloud alternative to self-hosting LiteLLM?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare AI Gateway (free tier with 0% token markup, BYOK multi-provider fallback, and edge caching) and Portkey AI Gateway (managed SOC2 enterprise routing, guardrails, and budget virtual keys) provide instant multi-provider failover without maintaining Docker + Postgres proxy clusters."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do modern LLM gateways support Anthropic /v1/messages for Claude Code and MCP?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Bifrost, Cloudflare AI Gateway, Portkey, Helicone, Kong AI Gateway, 9RouterX, and LiteLLM all support native Anthropic /v1/messages pass-through alongside OpenAI /v1/chat/completions so teams can issue scoped virtual keys to developers running Claude Code CLI."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I measure how much latency an LLM gateway adds to streaming TTFT?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Run two back-to-back probes in our OpenAI-Compatible Latency & Load Tester: first against your upstream provider's direct /v1 endpoint, then through your LLM gateway URL at 10–20 concurrent streams. Subtracting median and P95 TTFT reveals exact proxy serialization and logging overhead."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/claude-code-router">Claude Code</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="active" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip is-current" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>OpenAI Status</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-gw-dir-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>LiteLLM Alternatives &amp; Verified LLM Gateway Directory</h1>
+            <p class="pa-subtitle">Filter 12 production LiteLLM alternatives and enterprise LLM gateway stacks by P99 proxy latency overhead (Rust/Go &lt;2 ms vs Python), open-source self-hosting, 0% token markup, native Anthropic <code>/v1/messages</code> support, and SOC2 governance.</p>
+            <div class="pa-sync-meta">
+              <span>Benchmark Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span data-gw-count>12 Gateways Matched</span>
+              <span class="pa-meta-dot"></span>
+              <span>Click Any Row for Specs &amp; Base URL</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/load-test">Benchmark Gateway P95 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Fastest OSS Core</span><span class="pa-pill pa-pill-emerald">Go / Rust</span></div>
+            <div class="pa-kpi-num">&lt; 1.5 ms</div>
+            <span class="pa-kpi-sub">Bifrost · TensorZero · Helicone</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Best $0 Edge Router</span><span class="pa-pill pa-pill-emerald">0% Fee</span></div>
+            <div class="pa-kpi-num">Cloudflare AI</div>
+            <span class="pa-kpi-sub">Managed BYOK failover &amp; cache</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Python Proxy Tax</span><span class="pa-pill pa-pill-amber">200+ RPS</span></div>
+            <div class="pa-kpi-num">+18–45 ms</div>
+            <span class="pa-kpi-sub">Typical FastAPI P99 under load</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Claude Code Ready</span><span class="pa-pill pa-pill-slate">/v1/messages</span></div>
+            <div class="pa-kpi-num">11 of 12</div>
+            <span class="pa-kpi-sub">Native Anthropic SSE pass-through</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-filter-toolbar" style="margin-bottom:0">
+            <div class="pa-segmented" role="tablist" aria-label="Filter LLM gateways">
+              <button type="button" class="pa-seg-btn is-active" data-gw-filter="all">All Gateways (12)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="oss">Open-Source Self-Hosted (7)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="cloud">Managed Cloud (8)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="fast">&lt; 4ms Rust/Go/Edge (9)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="zero">0% Token Fee (11)</button>
+            </div>
+            <input type="search" class="pa-search-inline" placeholder="Search Rust, Go, SOC2, MCP, virtual keys..." data-gw-search aria-label="Search LLM gateways" />
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>LLM Gateway / Architecture</th>
+                  <th class="is-num"><span class="th-dashed">P99 Proxy Overhead</span></th>
+                  <th class="is-num"><span class="th-dashed">Platform Fee</span></th>
+                  <th class="is-num">Specs</th>
+                </tr>
+              </thead>
+              <tbody data-gw-dir-tbody>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss_no,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Cloudflare AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Fee (Free Tier)&quot;, &quot;badgeText&quot;: &quot;Managed Edge Workers&quot;, &quot;baseUrl&quot;: &quot;https://gateway.ai.cloudflare.com/v1&quot;, &quot;note&quot;: &quot;Global edge caching, rate limiting, and BYOK fallback across 300+ cities with zero token markup.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Managed Edge Workers · OpenAI · Anthropic · Workers AI</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 2 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Fee (Free Tier)</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Bifrost (by Maxim AI)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Self-Hosted&quot;, &quot;badgeText&quot;: &quot;Open-Source Go (Apache-2.0)&quot;, &quot;baseUrl&quot;: &quot;http://localhost:8080/v1&quot;, &quot;note&quot;: &quot;High-throughput Go replacement for Python proxies; 11\u201340\u00d7 lower P99 overhead than LiteLLM under load.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Bifrost (by Maxim AI)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go (Apache-2.0) · OpenAI · Anthropic · MCP</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1 ms @ 5k RPS</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Self-Hosted</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Portkey AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / SaaS Tiers&quot;, &quot;badgeText&quot;: &quot;OSS Node/Edge + Enterprise Cloud&quot;, &quot;baseUrl&quot;: &quot;https://api.portkey.ai/v1&quot;, &quot;note&quot;: &quot;SOC2 Type II governance, virtual keys, guardrails, and conditional multi-region failover.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Portkey AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">OSS Node/Edge + Enterprise Cloud · OpenAI · Anthropic · Bedrock</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 3 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / SaaS Tiers</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Helicone AI Gateway (Rust)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Proxy Markup&quot;, &quot;badgeText&quot;: &quot;Open-Source Rust + Cloud&quot;, &quot;baseUrl&quot;: &quot;https://ai-gateway.helicone.ai/v1&quot;, &quot;note&quot;: &quot;Rust-powered LLM router built for prompt observability, cost attribution by tenant, and caching.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Helicone AI Gateway (Rust)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Rust + Cloud · OpenAI · Anthropic · Gemini</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1.5 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Proxy Markup</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;TensorZero Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Self-Hosted&quot;, &quot;badgeText&quot;: &quot;Open-Source Rust (Apache-2.0)&quot;, &quot;baseUrl&quot;: &quot;http://localhost:3000/openai/v1&quot;, &quot;note&quot;: &quot;Unifies sub-millisecond Rust model routing with built-in evaluation loops and fine-tuning recipes.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>TensorZero Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Rust (Apache-2.0) · OpenAI · Anthropic · vLLM</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Self-Hosted</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Kong AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / Enterprise&quot;, &quot;badgeText&quot;: &quot;Open-Source Go/Lua + Konnect&quot;, &quot;baseUrl&quot;: &quot;http://localhost:8000/v1&quot;, &quot;note&quot;: &quot;Extends existing Kong API clusters with semantic caching, PII redaction, and centralized RBAC.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Kong AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go/Lua + Konnect · OpenAI · Anthropic · MCP Proxy</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 2 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / Enterprise</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;9RouterX (Single Go Binary)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Self-Hosted&quot;, &quot;badgeText&quot;: &quot;Open-Source Go Binary&quot;, &quot;baseUrl&quot;: &quot;http://localhost:9000/v1&quot;, &quot;note&quot;: &quot;Lightweight single-binary router built for Claude Code, Cursor, and free-tier API rotation.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>9RouterX (Single Go Binary)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go Binary · OpenAI · Anthropic · Claude Code</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1.5 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Self-Hosted</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Vercel AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Markup on BYOK&quot;, &quot;badgeText&quot;: &quot;Managed Edge Network&quot;, &quot;baseUrl&quot;: &quot;https://ai-gateway.vercel.sh/v1&quot;, &quot;note&quot;: &quot;Zero-config provider failover and spend budgets tightly integrated with TypeScript AI SDK.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Vercel AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Managed Edge Network · AI SDK · OpenAI · Anthropic</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 4 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Markup on BYOK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;LiteLLM Proxy (Python Baseline)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / Enterprise&quot;, &quot;badgeText&quot;: &quot;Open-Source Python / FastAPI&quot;, &quot;baseUrl&quot;: &quot;http://localhost:4000/v1&quot;, &quot;note&quot;: &quot;Broadest 100+ provider adapter ecosystem, though Python GIL adds tail latency above 200 RPS.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>LiteLLM Proxy (Python Baseline)</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Python / FastAPI · 100+ Providers · /v1/messages</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-amber">18–45 ms @ High RPS</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / Enterprise</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,anthropic" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter Managed Meta-Proxy&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;+5.5% Credit Top-Up&quot;, &quot;badgeText&quot;: &quot;Managed SaaS Meta-Router&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;Single prepaid balance across 300+ models; ideal for rapid prototyping without managing vendor keys.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>OpenRouter Managed Meta-Proxy</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Managed SaaS Meta-Router · OpenAI · Anthropic Skin</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-amber">25–65 ms (+1 Hop)</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-amber">+5.5% Credit Top-Up</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,fast,zero" data-drawer-json="{&quot;name&quot;: &quot;Fireworks AI Direct Endpoint&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Platform Fee&quot;, &quot;badgeText&quot;: &quot;Direct GPU Inference Cloud&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;, &quot;note&quot;: &quot;Skip middleman gateways completely on open-weight Qwen 4, DeepSeek V4, and GLM 6 (~190 ms TTFT).&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Fireworks AI Direct Endpoint</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Direct GPU Inference Cloud · OpenAI /v1 · Function Calling</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0 ms Proxy Hop</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Platform Fee</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;AWS Bedrock / Vertex AI Router&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Cloud Invoice&quot;, &quot;badgeText&quot;: &quot;Hyperscaler VPC Managed&quot;, &quot;baseUrl&quot;: &quot;https://us-east5-aiplatform.googleapis.com/v1&quot;, &quot;note&quot;: &quot;Private VPC IAM routing for Claude 5.5 and Gemini 4 using existing enterprise cloud commitments.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>AWS Bedrock / Vertex AI Router</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Hyperscaler VPC Managed · Bedrock Converse · Anthropic</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0 ms External Hop</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Cloud Invoice</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">Inspect ›</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>Benchmarking Rule:</strong> Never judge an LLM gateway on single-request ping alone. Use our <a href="/load-test">Concurrent SSE Load Benchmark</a> at 15–20 parallel streams to expose Python event-loop queuing, Postgres virtual-key bottlenecks, and buffered SSE chunking.
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Selection Matrix</span>
+          <h2>Self-Hosted Rust/Go vs Python LiteLLM vs Managed Cloud AI Gateways</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Gateway Tier</th>
+                  <th>Top Picks</th>
+                  <th>Ops Footprint</th>
+                  <th>Ideal Engineering Stage</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Compiled Rust / Go OSS</span></div></div></div></td>
+                  <td style="font-weight:600">Bifrost · TensorZero · Helicone · 9RouterX</td>
+                  <td><span class="pa-pill pa-pill-emerald">Single Binary / Stateless Docker</span></td>
+                  <td>High-concurrency SSE agents (&gt;200 RPS) needing &lt;1.5 ms overhead inside private VPC</td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>0%-Markup Managed Edge</span></div></div></div></td>
+                  <td style="font-weight:600">Cloudflare AI Gateway · Portkey · Vercel</td>
+                  <td><span class="pa-pill pa-pill-emerald">Zero Servers to Patch</span></td>
+                  <td>Teams wanting instant failover, spend alerts, and SOC2 logs without running Postgres</td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Python Adapter Proxy</span></div></div></div></td>
+                  <td style="font-weight:600">LiteLLM Proxy</td>
+                  <td><span class="pa-pill pa-pill-amber">Multi-Worker + Redis + Postgres</span></td>
+                  <td>Internal platform teams requiring niche long-tail provider adapters (100+ APIs)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Architecture Decision Guide</span>
+          <h2>When to Replace LiteLLM (and When to Keep It)</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why High-Concurrency AI Apps Outgrow Python LLM Gateways</h2>
+            <div class="pa-qa-a">
+              <p>LiteLLM earned wide adoption because its Python SDK normalizes over a hundred model APIs behind a familiar OpenAI interface. However, once an engineering organization routes all developer IDEs (Claude Code, Cursor, Cline) plus customer-facing streaming chat through a centralized LiteLLM proxy, three operational bottlenecks routinely surface: Python CPU saturation parsing thousands of Server-Sent Event delta chunks per second, Postgres connection spikes validating virtual API keys, and memory growth across Uvicorn workers.</p>
+              <p>Modern compiled LiteLLM alternatives solve the data-plane bottleneck directly. Go and Rust gateways such as Bifrost, TensorZero, Helicone's Rust router, and Kong AI Gateway keep memory flat and add less than 1.5 milliseconds at P99 even at thousands of concurrent streams, while managed edge gateways like Cloudflare AI Gateway remove container maintenance altogether at 0% token markup.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">4 Must-Check Capabilities Before Switching Your LLM Gateway</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Lossless Anthropic <code>/v1/messages</code> &amp; OpenAI <code>/v1/responses</code> pass-through:</strong> Avoid gateways that forcefully downgrade native Claude Code or GPT-6.2 Responses calls into legacy <code>chat.completions</code> schemas.</li>
+                <li><strong>Prompt-cache header &amp; prefix preservation:</strong> Ensure your router does not shuffle system-prompt tool order across retries, which silently destroys 90% Anthropic and OpenAI prompt-cache discounts.</li>
+                <li><strong>Unbuffered SSE streaming (`X-Accel-Buffering: no`):</strong> Test your gateway URL in our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> to confirm tokens arrive incrementally rather than in buffered bursts.</li>
+                <li><strong>Scoped virtual keys with hard USD caps:</strong> Issue per-developer or per-tenant virtual keys so a runaway agent loop hits a $10 daily ceiling instead of draining your master AWS or OpenAI organization account.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row"><h3 class="pa-qa-q">Why do engineering teams look for LiteLLM alternatives at high RPS?</h3><div class="pa-qa-a"><p>LiteLLM is the most popular Python/FastAPI LLM proxy for unifying 100+ providers, but Python event-loop serialization and database virtual-key checks can add 20–45 ms of P99 proxy latency and high memory usage above 200–500 concurrent streaming requests per second. Compiled Rust and Go gateways like Bifrost, TensorZero, Helicone Rust Gateway, and Kong AI Gateway keep proxy overhead under 1–2 ms.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">What is the best zero-ops cloud alternative to self-hosting LiteLLM?</h3><div class="pa-qa-a"><p>Cloudflare AI Gateway (free tier with 0% token markup, BYOK multi-provider fallback, and edge caching) and Portkey AI Gateway (managed SOC2 enterprise routing, guardrails, and budget virtual keys) provide instant multi-provider failover without maintaining Docker + Postgres proxy clusters.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Do modern LLM gateways support Anthropic /v1/messages for Claude Code and MCP?</h3><div class="pa-qa-a"><p>Yes. Bifrost, Cloudflare AI Gateway, Portkey, Helicone, Kong AI Gateway, 9RouterX, and LiteLLM all support native Anthropic /v1/messages pass-through alongside OpenAI /v1/chat/completions so teams can issue scoped virtual keys to developers running Claude Code CLI.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How do I measure how much latency an LLM gateway adds to streaming TTFT?</h3><div class="pa-qa-a"><p>Run two back-to-back probes in our OpenAI-Compatible Latency &amp; Load Tester: first against your upstream provider&#x27;s direct /v1 endpoint, then through your LLM gateway URL at 10–20 concurrent streams. Subtracting median and P95 TTFT reveals exact proxy serialization and logging overhead.</p></div></article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Benchmarks &amp; Directories</span>
+          <h2>Test Gateway Latency, Free Tiers &amp; Coding Costs</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>0%-Fee OpenRouter Alternatives</strong><span>Calculate annual savings from removing 5.5% credit top-up fees.</span></a>
+          <a class="pa-dir-item" href="/load-test"><strong>Concurrent API Load Benchmark</strong><span>Stress-test gateway P50/P95/P99 TTFT under 1–20 parallel streams.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Configurator</strong><span>Generate .zshrc &amp; settings.local.json for any Anthropic gateway.</span></a>
+          <a class="pa-dir-item" href="/free-llm-api"><strong>Free LLM API Directory</strong><span>12 verified no-credit-card LLM API tiers for fallback routing.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

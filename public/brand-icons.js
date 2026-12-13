@@ -38,6 +38,12 @@ export const BRAND_THEMES = {
   cometapi: { label: "CometAPI", bg: "#edf4ff", border: "rgba(59, 130, 246, 0.22)" },
   ollama: { label: "Ollama", bg: "#f3f4f6", border: "rgba(24, 24, 27, 0.16)" },
   vllm: { label: "vLLM", bg: "#eef6ff", border: "rgba(59, 130, 246, 0.22)" },
+  mcp: { label: "MCP", bg: "#f2f4f5", border: "rgba(24, 24, 27, 0.18)" },
+  nvidia: { label: "NVIDIA NIM", bg: "#eef8e8", border: "rgba(118, 185, 0, 0.28)" },
+  mistral: { label: "Mistral AI", bg: "#fff3e8", border: "rgba(249, 115, 22, 0.25)" },
+  cohere: { label: "Cohere", bg: "#eef6f3", border: "rgba(57, 89, 77, 0.24)" },
+  github: { label: "GitHub", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  cerebras: { label: "Cerebras", bg: "#fff1ec", border: "rgba(234, 88, 12, 0.24)" },
   byok: { label: "BYOK Direct API", bg: "#e8f5ed", border: "rgba(47, 122, 75, 0.24)" },
   relay: { label: "API Gateway", bg: "#eef2f6", border: "rgba(71, 85, 105, 0.2)" },
 };
@@ -61,6 +67,12 @@ export function resolveBrandKey(name = "") {
   if (s.includes("comet")) return "cometapi";
   if (s.includes("ollama")) return "ollama";
   if (s.includes("vllm") || s.includes("sglang")) return "vllm";
+  if (s.includes("nvidia") || s.includes("nim")) return "nvidia";
+  if (s.includes("cerebras")) return "cerebras";
+  if (s.includes("mistral") || s.includes("codestral")) return "mistral";
+  if (s.includes("cohere")) return "cohere";
+  if (s.includes("github") && !s.includes("copilot")) return "github";
+  if (s.includes("mcp")) return "mcp";
   if (s.includes("cursor")) return "cursor";
   if (s.includes("windsurf") || s.includes("codeium")) return "windsurf";
   if (s.includes("copilot")) return "copilot";

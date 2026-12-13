@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online MCP Inspector &amp; Remote MCP Server Tester (No CLI)</title>
+    <meta name="description" content="Test remote Streamable-HTTP and SSE MCP servers online with zero CLI or login. Check handshake latency, OAuth 2.1 headers, tools/list schemas, and 12 public MCPs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/mcp-inspector" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/mcp-inspector" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/mcp-inspector" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Online MCP Inspector & Remote MCP Server Handshake Tester",
+  "url": "https://apilatencytest.com/mcp-inspector",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Browser-based MCP Inspector for remote Streamable-HTTP and SSE MCP servers. Verify JSON-RPC initialize latency, OAuth 2.1 headers, and tools/list schemas with zero login or CLI."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I test a remote MCP server without installing Node.js or running npx?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Paste the server's HTTPS endpoint into our browser-based MCP Inspector above and click Inspect MCP Server. Our backend executes a read-only JSON-RPC 2.0 initialize and tools/list handshake over Streamable HTTP (protocol 2025-03-26 / 2025-06-18), returning handshake latency in milliseconds, server capabilities, OAuth 2.1 status, and full tool input schemas with zero login or local CLI setup."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Streamable HTTP MCP and legacy SSE MCP servers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Legacy 2024-11-05 MCP servers required opening a persistent GET /sse stream first to receive a separate POST message endpoint, which frequently broke behind serverless timeouts and CDN proxies. Streamable HTTP (introduced in MCP 2025-03-26) unifies everything onto a single stateless POST endpoint (typically /mcp) that can respond with either application/json or text/event-stream."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a remote MCP server return HTTP 401 in the MCP Inspector?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enterprise remote MCP servers such as GitHub, Linear, Stripe, and Sentry protect user workspaces with OAuth 2.1 or Bearer API tokens. Receiving HTTP 401 with a WWW-Authenticate header confirms the MCP endpoint is online and healthy; expand the optional Bearer Token field in the inspector to authenticate and list its tools."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I inspect localhost stdio MCP servers from a browser tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Browser web apps cannot spawn local stdio processes or reach private 127.0.0.1 ports directly for security reasons. To debug a local stdio server, either run npx @modelcontextprotocol/inspector locally in your terminal or expose a development HTTP MCP route through an HTTPS tunnel."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="active" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/claude-code-router">Claude Code</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip is-current" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>OpenAI Status</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-mcp-inspector-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Online MCP Inspector &amp; Remote MCP Servers Directory</h1>
+            <p class="pa-subtitle">Test any Streamable-HTTP or SSE endpoint in our browser-based MCP Inspector—no <code>npx</code> install and no sign-in wall. Verify JSON-RPC 2.0 handshake latency, OAuth 2.1 headers, and <code>tools/list</code> schemas, or one-click test 12 official remote MCP servers.</p>
+            <div class="pa-sync-meta">
+              <span>Protocol: 2025-06-18 / 2025-03-26 / 2024-11-05</span>
+              <span class="pa-meta-dot"></span>
+              <span>Zero Login · Read-Only Handshake</span>
+              <span class="pa-meta-dot"></span>
+              <span>12 Verified Remote MCPs</span>
+            </div>
+          </div>
+          <button type="button" class="pa-btn-dark" data-mcp-demo>Run Live MCP Demo ↗</button>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Handshake Latency</span><span class="pa-pill pa-pill-emerald">JSON-RPC</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-ms>Ready</div>
+            <span class="pa-kpi-sub">POST initialize round-trip</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Negotiated Protocol</span><span class="pa-pill pa-pill-slate">Spec</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-proto>2025-03-26</div>
+            <span class="pa-kpi-sub">Streamable HTTP + SSE</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Endpoint Verdict</span><span class="pa-pill pa-pill-emerald">Live</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-status>Click Inspect</div>
+            <span class="pa-kpi-sub">200 Open vs 401 OAuth Gate</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Discovered Catalog</span><span class="pa-pill pa-pill-slate">tools/list</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-tools>4 Demo Tools</div>
+            <span class="pa-kpi-sub">Input JSON Schema inspector</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-filter-chips">
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp">Demo: API Latency MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp">DeepWiki Docs MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp">Cloudflare Docs MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/">GitHub MCP (401 OAuth Check)</button>
+            </div>
+          </div>
+
+          <form data-mcp-form>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2">
+                <div class="pa-input-head"><label for="mcpUrlInput">Remote MCP Server URL (Streamable HTTP or SSE)</label><span class="pa-pill pa-pill-emerald">HTTPS /mcp</span></div>
+                <input id="mcpUrlInput" type="url" value="https://apilatencytest.com/api/mcp" placeholder="https://mcp.deepwiki.com/mcp" data-mcp-url required />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="mcpTokenInput">Bearer Token (Optional)</label><span class="pa-pill pa-pill-neutral">Never Stored</span></div>
+                <input id="mcpTokenInput" type="password" placeholder="Optional for 401 OAuth servers" data-mcp-token autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">Inspect MCP Server ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-mcp-demo>Test Built-In MCP Server</button>
+            </div>
+          </form>
+
+          <div data-mcp-out hidden></div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Ready-to-Paste <code>mcp.json</code> / <code>.cursor/mcp.json</code> / Claude Code Config</span>
+              <button type="button" class="pa-code-copy-btn" data-mcp-copy-cfg>Copy mcp.json</button>
+            </div>
+            <pre class="pa-code-pre" data-mcp-config-pre></pre>
+          </div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:26px">
+          <span class="pa-ledger-eyebrow">Verified Remote MCP Directory</span>
+          <h2>12 Official Remote MCP Servers You Can Inspect &amp; Connect Today</h2>
+        </div>
+
+        <div class="pa-filter-toolbar">
+          <div class="pa-segmented" role="tablist" aria-label="Filter remote MCP directory">
+            <button type="button" class="pa-seg-btn is-active" data-mcp-cat="all">All Servers (12)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="open">Open · No Auth (6)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="oauth">OAuth 2.1 / Key (6)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="docs">Docs &amp; Search</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="devops">DevOps &amp; Cloud</button>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Remote MCP Server</th>
+                  <th><span class="th-dashed">Endpoint URL</span></th>
+                  <th><span class="th-dashed">Transport</span></th>
+                  <th class="is-num">Live Probe</th>
+                </tr>
+              </thead>
+              <tbody data-mcp-dir-tbody>
+                <tr data-mcp-row data-mcp-tags="devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>API Latency Test Official MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open (No Auth)</span>
+                        </div>
+                        <span class="pa-entity-sub">4 Tools: Base URL lookup, live /models probe, SSE error fixer, gateway pricing</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://apilatencytest.com/api/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>DeepWiki Repository Docs MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open (No Auth)</span>
+                        </div>
+                        <span class="pa-entity-sub">Read structured architecture docs &amp; ask questions across public GitHub repos</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.deepwiki.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Context7 Up-to-Date SDK Docs MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Optional Key</span>
+                        </div>
+                        <span class="pa-entity-sub">Inject version-accurate library &amp; framework documentation into coding agents</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.context7.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.context7.com/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare Docs &amp; Workers MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open (No Auth)</span>
+                        </div>
+                        <span class="pa-entity-sub">Search official Cloudflare Workers, AI Gateway, R2, and D1 reference docs</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://docs.mcp.cloudflare.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GitHub Copilot Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 / PAT</span>
+                        </div>
+                        <span class="pa-entity-sub">Issues, pull requests, actions workflows, code search, and security alerts</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://api.githubcopilot.com/mcp/</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,devops,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Linear Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Query, create, and triage Linear issues, cycles, and engineering projects</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.linear.app/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.linear.app/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Stripe Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">Bearer Secret Key</span>
+                        </div>
+                        <span class="pa-entity-sub">Inspect Stripe customers, subscriptions, invoices, payment links, and refunds</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.stripe.com</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.stripe.com">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="devops,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Sentry Issue Diagnostics MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Pull live stack traces, release regressions, and production error frequency</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.sentry.dev/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.sentry.dev/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fef6e7;border-color:rgba(217, 119, 6, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/aws.svg" alt="AWS icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>AWS Knowledge Remote MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open (No Auth)</span>
+                        </div>
+                        <span class="pa-entity-sub">Search official AWS architecture docs, Bedrock API specs, and CLI references</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://knowledge-mcp.global.api.aws</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://knowledge-mcp.global.api.aws">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Hugging Face Hub Official MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Optional HF Token</span>
+                        </div>
+                        <span class="pa-entity-sub">Search trending models, datasets, Spaces, and paper metadata on HF Hub</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://huggingface.co/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://huggingface.co/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>PayPal Commerce Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Manage invoices, disputes, order tracking, and catalog items via MCP</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.paypal.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.paypal.com/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Semgrep Code Security MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Token</span>
+                        </div>
+                        <span class="pa-entity-sub">Scan agent-generated code snippets for OWASP vulnerabilities &amp; secrets</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.semgrep.ai/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.semgrep.ai/mcp">Inspect ↑</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Protocol Comparison</span>
+          <h2>Browser MCP Inspector vs Local CLI Inspector vs Agent Host Logs</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Inspection Workflow</th>
+                  <th>Install &amp; Login</th>
+                  <th>Best Transport Target</th>
+                  <th>Latency &amp; OAuth Header Audit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>API Latency Test Online MCP Inspector</span></div></div></div></td>
+                  <td><span class="pa-pill pa-pill-emerald">0 Install · 0 Login</span></td>
+                  <td style="font-weight:600">Remote Streamable HTTP &amp; Public SSE</td>
+                  <td><span class="pa-pill pa-pill-emerald">Exact ms + WWW-Authenticate</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>npx @modelcontextprotocol/inspector</span></div></div></div></td>
+                  <td><span class="pa-pill pa-pill-slate">Node.js 18+ Local CLI</span></td>
+                  <td style="font-weight:600">Local stdio binaries &amp; localhost ports</td>
+                  <td><span class="pa-pill pa-pill-slate">Local interactive tool execution</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Claude Code / Cursor Built-In Host</span></div></div></div></td>
+                  <td><span class="pa-pill pa-pill-amber">Full IDE / CLI Config</span></td>
+                  <td style="font-weight:600">End-to-end OAuth browser callback flow</td>
+                  <td><span class="pa-pill pa-pill-amber">Opaque timeout on broken schemas</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Troubleshooting Playbook</span>
+          <h2>How to Debug Remote MCP Handshake Failures in Under 60 Seconds</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why Remote MCP Servers Fail Silently Inside Cursor and Claude Desktop</h2>
+            <div class="pa-qa-a">
+              <p>When an agent client refuses to load a remote MCP server, 80% of failures happen during the first two HTTP requests before a single tool runs: either the server still expects the deprecated 2024-11-05 <code>GET /sse</code> handshake while your config declares <code>streamable-http</code>, a reverse proxy strips the <code>Mcp-Session-Id</code> header, or an edge firewall blocks requests whose <code>Accept</code> header does not list both <code>application/json</code> and <code>text/event-stream</code>.</p>
+              <p>Running the URL through our online MCP Inspector isolates transport bugs immediately. Our probe sends a spec-compliant JSON-RPC 2.0 <code>initialize</code> payload with dual content negotiation, records exact round-trip handshake latency, checks for <code>401 WWW-Authenticate</code> OAuth resource metadata, and validates every parameter inside <code>tools/list</code> so malformed JSON schemas never crash your coding agent.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">3-Step Checklist Before Publishing a Streamable-HTTP MCP Server</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Keep cold-start handshake latency below 800 ms:</strong> Coding agents abort MCP initialization aggressively if serverless cold starts exceed 3–5 seconds; deploy stateless JSON-RPC handlers on warm edge workers or keepalive containers.</li>
+                <li><strong>Support stateless <code>tools/list</code> without mandatory session cookies:</strong> Returning clean <code>application/json</code> on single-turn POST requests makes your server compatible with every MCP registry crawler and online inspector.</li>
+                <li><strong>Annotate read-only tools accurately:</strong> Set <code>annotations.readOnlyHint: true</code> on lookup and search tools so Claude Code and IDE hosts can run them without interrupting users with destructive-action prompts.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row"><h3 class="pa-qa-q">How do I test a remote MCP server without installing Node.js or running npx?</h3><div class="pa-qa-a"><p>Paste the server&#x27;s HTTPS endpoint into our browser-based MCP Inspector above and click Inspect MCP Server. Our backend executes a read-only JSON-RPC 2.0 initialize and tools/list handshake over Streamable HTTP (protocol 2025-03-26 / 2025-06-18), returning handshake latency in milliseconds, server capabilities, OAuth 2.1 status, and full tool input schemas with zero login or local CLI setup.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">What is the difference between Streamable HTTP MCP and legacy SSE MCP servers?</h3><div class="pa-qa-a"><p>Legacy 2024-11-05 MCP servers required opening a persistent GET /sse stream first to receive a separate POST message endpoint, which frequently broke behind serverless timeouts and CDN proxies. Streamable HTTP (introduced in MCP 2025-03-26) unifies everything onto a single stateless POST endpoint (typically /mcp) that can respond with either application/json or text/event-stream.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Why does a remote MCP server return HTTP 401 in the MCP Inspector?</h3><div class="pa-qa-a"><p>Enterprise remote MCP servers such as GitHub, Linear, Stripe, and Sentry protect user workspaces with OAuth 2.1 or Bearer API tokens. Receiving HTTP 401 with a WWW-Authenticate header confirms the MCP endpoint is online and healthy; expand the optional Bearer Token field in the inspector to authenticate and list its tools.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I inspect localhost stdio MCP servers from a browser tool?</h3><div class="pa-qa-a"><p>Browser web apps cannot spawn local stdio processes or reach private 127.0.0.1 ports directly for security reasons. To debug a local stdio server, either run npx @modelcontextprotocol/inspector locally in your terminal or expose a development HTTP MCP route through an HTTPS tunnel.</p></div></article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Developer Tools</span>
+          <h2>Test LLM Endpoints, Claude Code Routers &amp; Free APIs</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router &amp; Tester</strong><span>Generate .claude/settings.local.json &amp; test Anthropic /v1/messages SSE.</span></a>
+          <a class="pa-dir-item" href="/openai-compatible-api-checker"><strong>OpenAI Compatible API Checker</strong><span>Verify /v1/models, tool calling, and unbuffered SSE streaming.</span></a>
+          <a class="pa-dir-item" href="/free-llm-api"><strong>Free LLM API Directory</strong><span>12 no-credit-card LLM API providers with live HTTP 429 checks.</span></a>
+          <a class="pa-dir-item" href="/directory/llm-gateways"><strong>LLM Gateways Directory</strong><span>Compare Cloudflare AI Gateway, Bifrost, Portkey, Helicone, and LiteLLM.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code Pricing Calculator (2026): Pro, Max &amp; API Cost</title>
+    <meta name="description" content="Calculate monthly Claude Code pricing across Pro ($20), Max 5x ($100), Max 20x ($200), and Anthropic API prompt caching with parallel subagent burn math." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/claude-code-pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/claude-code-pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/claude-code-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Code Pricing & 5-Hour Quota vs Anthropic API Cost Calculator",
+  "url": "https://apilatencytest.com/calculators/claude-code-pricing",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate real monthly Claude Code pricing across Pro ($20), Max 5x ($100), Max 20x ($200), Direct Anthropic API prompt caching, and hybrid open-weight subagent routing."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Claude Code cost per month in 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code can be used through four billing paths: Claude Pro ($20/month with a tight 5-hour rolling quota suited for light terminal edits), Claude Max 5x ($100/month with 5x Pro quota for daily full-time Sonnet coding), Claude Max 20x ($200/month with 20x Pro quota for heavy Opus 5.5 and parallel subagents), or pay-as-you-go via an Anthropic API key ($3/$15 per 1M tokens on Sonnet 5.5 and $15/$75 on Opus 5.5, with 90% discounts on cached prompt reads)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Claude Max ($100 or $200) cheaper than Anthropic API pricing for Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For full-time developers running 70+ turns per day across 50K+ token repositories, yes. Even with an 88% prompt cache hit rate, 80 daily coding turns with 1.5x subagent fan-out burns $145 to $290/month on raw Anthropic API billing—making Claude Max 5x ($100) or Max 20x ($200) 35% to 65% cheaper with zero surprise overage risk."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is Direct Anthropic API cheaper than a Claude Max subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Direct Anthropic API billing beats Claude Max in two cases: intermittent usage (fewer than 30 prompts/day with high 90% prompt-cache reuse, typically $18–$48/month without hitting Pro's 5-hour lockout) or CI/CD headless automation where flat-rate consumer subscriptions are prohibited by terms of service."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do parallel subagents burn Claude Code quota so fast?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each parallel subagent spawned by Claude Code initializes its own isolated context window and tool loop. Spawning 3 subagents on a 60K-token codebase multiplies uncached prefix writes and 5-hour rolling quota consumption by roughly 2.5x to 3.4x per user prompt."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/claude-code-router">Claude Code</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="active" href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>OpenAI Status</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cc-pricing-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Claude Code Pricing Calculator: 5-Hour Limits vs Anthropic API</h1>
+            <p class="pa-subtitle">Model real monthly Claude Code pricing across Claude Pro ($20), Max 5x ($100), Max 20x ($200), and direct Anthropic API pricing—accounting for 5-hour rolling caps, parallel subagent fan-out, and 90% prompt cache reads.</p>
+            <div class="pa-sync-meta">
+              <span>Updated: Dec 2026 Anthropic Tiers</span>
+              <span class="pa-meta-dot"></span>
+              <span>Includes 5-Min / 1-Hr Cache Math</span>
+              <span class="pa-meta-dot"></span>
+              <span>Parallel Subagent Multiplier</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/tools/claude-code-router">Generate Router Config ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Lowest Valid Monthly Cost</span><span class="pa-pill pa-pill-emerald">Best Fit</span></div>
+            <div class="pa-kpi-num" data-ccp-winner>$100/mo</div>
+            <span class="pa-kpi-sub" data-ccp-winner-sub>Claude Max 5x ($100/mo)</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>5-Hour Rolling Quota</span><span class="pa-pill pa-pill-slate">Throttle Check</span></div>
+            <div class="pa-kpi-num" data-ccp-window-status>Needs Max 5x</div>
+            <span class="pa-kpi-sub">Peak 5h coding burst check</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Direct Anthropic API</span><span class="pa-pill pa-pill-amber">Pay-Per-Token</span></div>
+            <div class="pa-kpi-num" data-ccp-api-bill>$142/mo</div>
+            <span class="pa-kpi-sub">With Anthropic prompt caching</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Hybrid Subagent Router</span><span class="pa-pill pa-pill-emerald">BYOK Split</span></div>
+            <div class="pa-kpi-num" data-ccp-hybrid-bill>$68/mo</div>
+            <span class="pa-kpi-sub">Claude main + Qwen 4 / GLM 6 search</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="Claude Code developer workload presets">
+              <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="28" data-ctx="35" data-sub="1" data-mix="sonnet_cache90">Light CLI · 28/day</button>
+              <button type="button" class="pa-seg-btn is-active" data-ccp-preset data-prompts="80" data-ctx="55" data-sub="1.5" data-mix="blended_80_20">Full-Time Dev · 80/day</button>
+              <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="160" data-ctx="85" data-sub="2.5" data-mix="opus_heavy">Opus Swarm · 160/day (2.5× Subagents)</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpPrompts">Daily User Prompts</label><span class="pa-pill pa-pill-neutral">22 Days/Mo</span></div>
+                <input id="ccpPrompts" type="number" min="5" max="500" step="5" value="80" data-ccp-prompts />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpCtx">Avg Repo Context / Turn</label><span class="pa-pill pa-pill-neutral">K Tokens</span></div>
+                <input id="ccpCtx" type="number" min="10" max="200" step="5" value="55" data-ccp-ctx />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpSub">Parallel Subagent Fan-Out</label><span class="pa-pill pa-pill-neutral">Multiplier</span></div>
+                <select id="ccpSub" data-ccp-subagents>
+                  <option value="1">1.0× (Single Main Thread Only)</option>
+                  <option value="1.5" selected>1.5× (Occasional Task Subagents)</option>
+                  <option value="2.5">2.5× (Frequent 2–3 Parallel Subagents)</option>
+                  <option value="4">4.0× (Heavy Multi-Agent Refactoring)</option>
+                </select>
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpMix">Model &amp; Cache Profile</label><span class="pa-pill pa-pill-neutral">/v1/messages</span></div>
+                <select id="ccpMix" data-ccp-mix>
+                  <option value="sonnet_cache90">100% Sonnet 5.5 ($3/$15) · 90% Cache</option>
+                  <option value="blended_80_20" selected>80% Sonnet + 20% Opus 5.5 · 88% Cache</option>
+                  <option value="opus_heavy">100% Opus 5.5 ($15/$75) · 85% Cache</option>
+                  <option value="uncached_low">Sonnet 5.5 · 45% Cache (Short Idle Breaks)</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Claude Code Plan / API Billing Mode</th>
+                  <th><span class="th-dashed">5-Hour Window Fit</span></th>
+                  <th><span class="th-dashed">Cost Efficiency Verdict</span></th>
+                  <th class="is-num">Monthly Spend</th>
+                </tr>
+              </thead>
+              <tbody data-ccp-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>5-Minute Cache Expiry Trap:</strong> On direct Anthropic API keys, prompt caches expire after 5 minutes of inactivity (rewriting a 90K-token repo prefix costs 12.5× more than a cached read!). Keep bursts contiguous or stay on flat-rate Claude Max if you pause 10+ minutes between terminal reviews.
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Anthropic API Rate Card</span>
+          <h2>Anthropic API Pricing &amp; Prompt Cache Rates Used by Claude Code</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Anthropic Model</th>
+                  <th class="is-num">Base Input / 1M</th>
+                  <th class="is-num">5m Cache Write</th>
+                  <th class="is-num">Cache Read (90% Off)</th>
+                  <th class="is-num">Output / 1M</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Claude Sonnet 5.5</span><span class="pa-pill pa-pill-emerald">Default CLI</span></div></div></div></td>
+                  <td class="is-num mono">$3.00</td>
+                  <td class="is-num mono">$3.75</td>
+                  <td class="is-num mono" style="color:#16884e;font-weight:700">$0.30</td>
+                  <td class="is-num mono">$15.00</td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Claude Opus 5.5</span><span class="pa-pill pa-pill-slate">Deep Architecture</span></div></div></div></td>
+                  <td class="is-num mono">$15.00</td>
+                  <td class="is-num mono">$18.75</td>
+                  <td class="is-num mono" style="color:#16884e;font-weight:700">$1.50</td>
+                  <td class="is-num mono">$75.00</td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Claude Haiku 5.5</span><span class="pa-pill pa-pill-neutral">Fast Subagent</span></div></div></div></td>
+                  <td class="is-num mono">$0.80</td>
+                  <td class="is-num mono">$1.00</td>
+                  <td class="is-num mono" style="color:#16884e;font-weight:700">$0.08</td>
+                  <td class="is-num mono">$4.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Cost Control Playbook</span>
+          <h2>Claude Code Subscription Tiers Explained vs Pay-Per-Token API</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Claude Code's 5-Hour Rolling Window &amp; Weekly Caps Work</h2>
+            <div class="pa-qa-a">
+              <p>Unlike IDE wrappers that meter fixed monthly request credits, consumer and Team Claude Code subscriptions enforce a <strong>5-hour rolling token budget</strong> paired with a weekly ceiling across Sonnet and Opus. Every time you run a multi-file refactor, the budget deducts weighted compute units based on uncached context size, generated output tokens, and model weight (Opus 5.5 consumes roughly 5× the quota per turn of Sonnet 5.5).</p>
+              <p>On the $20/month Claude Pro plan, a single intensive refactor across a 60K-token repository can exhaust the 5-hour window in 30 to 45 turns, locking terminal sessions until the window resets. Upgrading to Claude Max 5x ($100/month) expands that rolling buffer fivefold—comfortably covering a standard 6-to-8 hour solo engineering day on Sonnet 5.5—while Max 20x ($200/month) is built specifically for developers keeping Opus 5.5 active with parallel task subagents.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">4 Ways to Cut Claude Code API &amp; Quota Burn by 50%+</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Run <code>/compact</code> before context crosses 80K tokens:</strong> Long tool-output histories inflate every subsequent turn; compacting at natural task boundaries halves token draw immediately.</li>
+                <li><strong>Assign a cheap <code>ANTHROPIC_SMALL_FAST_MODEL</code>:</strong> Offload file discovery, git log summaries, and syntax checks to Haiku 5.5 or open-weight Qwen 4 / GLM 6 via our <a href="/tools/claude-code-router">Claude Code Router Generator</a>.</li>
+                <li><strong>Keep active coding bursts inside the 5-minute cache TTL:</strong> On direct API keys, batching 15 turns inside one 25-minute sprint pays the <code>1.25×</code> cache write once and enjoys <code>0.10×</code> reads on the remaining 14 turns.</li>
+                <li><strong>Trim noisy MCP servers from <code>.claude/settings.local.json</code>:</strong> Attaching 8 unused MCP servers injects 12,000+ tool-schema tokens into the system prompt of every single request.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row"><h3 class="pa-qa-q">How much does Claude Code cost per month in 2026?</h3><div class="pa-qa-a"><p>Claude Code can be used through four billing paths: Claude Pro ($20/month with a tight 5-hour rolling quota suited for light terminal edits), Claude Max 5x ($100/month with 5x Pro quota for daily full-time Sonnet coding), Claude Max 20x ($200/month with 20x Pro quota for heavy Opus 5.5 and parallel subagents), or pay-as-you-go via an Anthropic API key ($3/$15 per 1M tokens on Sonnet 5.5 and $15/$75 on Opus 5.5, with 90% discounts on cached prompt reads).</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Is Claude Max ($100 or $200) cheaper than Anthropic API pricing for Claude Code?</h3><div class="pa-qa-a"><p>For full-time developers running 70+ turns per day across 50K+ token repositories, yes. Even with an 88% prompt cache hit rate, 80 daily coding turns with 1.5x subagent fan-out burns $145 to $290/month on raw Anthropic API billing—making Claude Max 5x ($100) or Max 20x ($200) 35% to 65% cheaper with zero surprise overage risk.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">When is Direct Anthropic API cheaper than a Claude Max subscription?</h3><div class="pa-qa-a"><p>Direct Anthropic API billing beats Claude Max in two cases: intermittent usage (fewer than 30 prompts/day with high 90% prompt-cache reuse, typically $18–$48/month without hitting Pro&#x27;s 5-hour lockout) or CI/CD headless automation where flat-rate consumer subscriptions are prohibited by terms of service.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Why do parallel subagents burn Claude Code quota so fast?</h3><div class="pa-qa-a"><p>Each parallel subagent spawned by Claude Code initializes its own isolated context window and tool loop. Spawning 3 subagents on a 60K-token codebase multiplies uncached prefix writes and 5-hour rolling quota consumption by roughly 2.5x to 3.4x per user prompt.</p></div></article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Calculators &amp; Comparisons</span>
+          <h2>Compare IDE Subscriptions, Frontier Models &amp; Routers</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>Cursor vs Claude Code vs Windsurf</strong><span>Multi-IDE seat calculator across Cursor ($8–$200) and Windsurf.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Config &amp; Tester</strong><span>Connect OpenRouter, Z.ai, DeepSeek, or Ollama to Claude Code.</span></a>
+          <a class="pa-dir-item" href="/compare/sonnet-5-vs-opus-4-8"><strong>Claude Sonnet vs Opus Showdown</strong><span>80/20 routing math and 10-step agent latency comparison.</span></a>
+          <a class="pa-dir-item" href="/free-llm-api"><strong>Free LLM API Directory</strong><span>12 no-card free API providers for zero-cost background agents.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

@@ -54,6 +54,14 @@
       "destination": "https://apilatencytest.onrender.com/api/mcp"
     },
     {
+      "source": "/api/mcp-inspect",
+      "destination": "https://apilatencytest.onrender.com/api/mcp-inspect"
+    },
+    {
+      "source": "/api/test-anthropic",
+      "destination": "https://apilatencytest.onrender.com/api/test-anthropic"
+    },
+    {
       "source": "/api/upstream-status",
       "destination": "https://apilatencytest.onrender.com/api/upstream-status"
     },
@@ -72,6 +80,10 @@
     {
       "source": "/v1/responses",
       "destination": "https://apilatencytest.onrender.com/v1/responses"
+    },
+    {
+      "source": "/v1/messages",
+      "destination": "https://apilatencytest.onrender.com/v1/messages"
     },
     {
       "source": "/zh",

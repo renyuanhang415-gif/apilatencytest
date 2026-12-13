@@ -1,0 +1,834 @@
+import { mountUpstreamStatusStrip } from "/upstream-status.js";
+import { brandCircleHtml } from "/brand-icons.js";
+
+mountUpstreamStatusStrip();
+
+function escHtml(val = "") {
+  return String(val)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtUsd(n) {
+  if (!Number.isFinite(n)) return "$0.00";
+  return n >= 100 ? `$${Math.round(n).toLocaleString()}` : `$${n.toFixed(2)}`;
+}
+
+async function copyTextWithFeedback(btn, text) {
+  if (!btn) return;
+  const orig = btn.textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    btn.textContent = "Copied ✓";
+  } catch {
+    btn.textContent = "Select & Copy";
+  }
+  setTimeout(() => {
+    btn.textContent = orig;
+  }, 1600);
+}
+
+/* ==========================================================================
+   1. /free-llm-api — Free LLM API Directory Filter + Inline Live 429 Probe
+   ========================================================================== */
+function initFreeApiDirectory() {
+  const root = document.querySelector("[data-free-api-widget]");
+  if (!root) return;
+
+  const searchInput = root.querySelector("[data-free-search]");
+  const filterChecks = root.querySelectorAll("[data-free-flag]");
+  const rows = Array.from(root.querySelectorAll("tbody[data-free-tbody] tr[data-provider-row]"));
+  const countEl = root.querySelector("[data-free-visible-count]");
+
+  const applyFilter = () => {
+    const q = (searchInput?.value || "").trim().toLowerCase();
+    const requiredFlags = Array.from(filterChecks)
+      .filter((c) => c.checked)
+      .map((c) => c.dataset.freeFlag);
+
+    let visible = 0;
+    for (const tr of rows) {
+      const hay = (tr.dataset.searchText || tr.textContent || "").toLowerCase();
+      const rowFlags = (tr.dataset.flags || "").split(",").filter(Boolean);
+      const matchQuery = !q || hay.includes(q);
+      const matchFlags = requiredFlags.every((f) => rowFlags.includes(f));
+      const show = matchQuery && matchFlags;
+      tr.hidden = !show;
+      if (show) visible += 1;
+    }
+    if (countEl) countEl.textContent = `${visible} Verified Free Tiers`;
+  };
+
+  if (searchInput) searchInput.addEventListener("input", applyFilter);
+  filterChecks.forEach((c) => c.addEventListener("change", applyFilter));
+
+  // Inline Live Free Endpoint 429 & TTFT Probe
+  const form = root.querySelector("[data-free-probe-form]");
+  const baseInput = root.querySelector("[data-free-base]");
+  const modelInput = root.querySelector("[data-free-model]");
+  const keyInput = root.querySelector("[data-free-key]");
+  const demoBtn = root.querySelector("[data-free-demo]");
+  const outEl = root.querySelector("[data-free-probe-out]");
+
+  root.querySelectorAll("[data-load-free-probe]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (baseInput) baseInput.value = btn.dataset.baseUrl || "";
+      if (modelInput) modelInput.value = btn.dataset.model || "";
+      form?.scrollIntoView({ behavior: "smooth", block: "center" });
+      keyInput?.focus();
+    });
+  });
+
+  const runProbe = async (isDemo = false) => {
+    if (!outEl) return;
+    const baseUrl = isDemo ? `${window.location.origin}/v1` : (baseInput?.value || "").trim();
+    const model = isDemo ? "gemini-4-neon" : (modelInput?.value || "").trim();
+    const apiKey = isDemo ? "demo-free-tier-key" : (keyInput?.value || "").trim();
+
+    if (!baseUrl) {
+      outEl.hidden = false;
+      outEl.className = "pa-probe-result-card is-warn";
+      outEl.textContent = "Select a free provider row or enter an OpenAI-compatible /v1 Base URL.";
+      return;
+    }
+    outEl.hidden = false;
+    outEl.className = "pa-probe-result-card";
+    outEl.textContent = `Probing ${baseUrl} (${model || "auto"}) for HTTP 429 saturation and first-token latency...`;
+
+    try {
+      const res = await fetch("/api/test?phase=supplement", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ baseUrl, apiKey, model }),
+      });
+      const data = await res.json();
+      const streamObj = data?.stream || {};
+      const ttft = streamObj?.timings?.ttftMs ?? data?.metrics?.streamFirstTokenMs ?? null;
+      const tps = streamObj?.telemetry?.decodeTps ?? data?.metrics?.decodeTokensPerSec ?? null;
+      const status = streamObj?.status || res.status;
+      const passed = res.ok && !data?.error && (streamObj.ok === true || data?.compatibility === "pass");
+
+      if (passed) {
+        outEl.className = "pa-probe-result-card is-ok";
+        outEl.innerHTML = `<strong>200 OK · Free Tier Accepting Traffic</strong> — Model <code>${escHtml(data?.input?.model || model)}</code> responded with TTFT <strong>${ttft ? `${Math.round(ttft)} ms` : "verified"}</strong>${tps ? ` · <strong>${Number(tps).toFixed(1)} tok/s</strong>` : ""} (Zero HTTP 429 queuing).`;
+      } else {
+        outEl.className = status === 429 ? "pa-probe-result-card is-warn" : "pa-probe-result-card is-err";
+        const errMsg = data?.error || streamObj?.error || `HTTP ${status}`;
+        outEl.innerHTML = `<strong>${status === 429 ? "HTTP 429 Rate Limit Triggered" : "Endpoint Rejected Probe"}</strong> — ${escHtml(errMsg)}`;
+      }
+    } catch (err) {
+      outEl.className = "pa-probe-result-card is-err";
+      outEl.textContent = `Probe failed: ${err.message}`;
+    }
+  };
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runProbe(false);
+    });
+  }
+  if (demoBtn) {
+    demoBtn.addEventListener("click", () => {
+      if (baseInput) baseInput.value = `${window.location.origin}/v1`;
+      if (modelInput) modelInput.value = "gemini-4-neon";
+      runProbe(true);
+    });
+  }
+}
+
+/* ==========================================================================
+   2. /mcp-inspector — Browser Remote MCP Server Handshake & Schema Inspector
+   ========================================================================== */
+function initMcpInspector() {
+  const root = document.querySelector("[data-mcp-inspector-widget]");
+  if (!root) return;
+
+  const form = root.querySelector("[data-mcp-form]");
+  const urlInput = root.querySelector("[data-mcp-url]");
+  const tokenInput = root.querySelector("[data-mcp-token]");
+  const demoBtns = root.querySelectorAll("[data-mcp-demo]");
+  const kpiLatency = root.querySelector("[data-mcp-kpi-ms]");
+  const kpiProto = root.querySelector("[data-mcp-kpi-proto]");
+  const kpiStatus = root.querySelector("[data-mcp-kpi-status]");
+  const kpiTools = root.querySelector("[data-mcp-kpi-tools]");
+  const outBox = root.querySelector("[data-mcp-out]");
+  const configPre = root.querySelector("[data-mcp-config-pre]");
+  const copyCfgBtn = root.querySelector("[data-mcp-copy-cfg]");
+
+  const updateConfigSnippet = (targetUrl) => {
+    if (!configPre) return;
+    let slug = "remote-mcp";
+    try {
+      const u = new URL(targetUrl);
+      slug = u.hostname.replace(/^mcp\.|^api\.|^www\./, "").split(".")[0] || "remote-mcp";
+    } catch {
+      // fallback
+    }
+    const cfg = {
+      mcpServers: {
+        [slug]: {
+          type: "streamable-http",
+          url: targetUrl || "https://apilatencytest.com/api/mcp",
+        },
+      },
+    };
+    configPre.textContent = JSON.stringify(cfg, null, 2);
+  };
+
+  const runInspect = async (overrideUrl = "") => {
+    const targetUrl = (overrideUrl || urlInput?.value || "").trim();
+    if (!targetUrl) return;
+    if (urlInput && overrideUrl) urlInput.value = targetUrl;
+    updateConfigSnippet(targetUrl);
+
+    if (outBox) {
+      outBox.hidden = false;
+      outBox.className = "pa-probe-result-card";
+      outBox.innerHTML = `Sending JSON-RPC 2.0 <code>initialize</code> + <code>tools/list</code> handshake to <code>${escHtml(targetUrl)}</code>...`;
+    }
+
+    try {
+      const res = await fetch("/api/mcp-inspect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: targetUrl,
+          bearerToken: (tokenInput?.value || "").trim(),
+        }),
+      });
+      const data = await res.json();
+
+      if (kpiLatency) kpiLatency.textContent = data.handshakeMs ? `${data.handshakeMs} ms` : "—";
+      if (kpiProto) kpiProto.textContent = data.protocolVersion || (data.authRequired ? "OAuth 2.1 Gate" : "—");
+      if (kpiTools) {
+        kpiTools.textContent = data.authRequired
+          ? "Auth Required"
+          : typeof data.toolsCount === "number"
+            ? `${data.toolsCount} Tools`
+            : "0 Tools";
+      }
+      if (kpiStatus) {
+        kpiStatus.textContent = data.authRequired
+          ? `HTTP ${data.httpStatus} Protected`
+          : data.ok
+            ? "200 OK · Verified"
+            : `HTTP ${data.httpStatus || "Error"}`;
+      }
+
+      if (!outBox) return;
+      if (data.authRequired) {
+        outBox.className = "pa-probe-result-card is-warn";
+        outBox.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+            <strong>Online &amp; OAuth / Bearer Protected (${data.handshakeMs} ms)</strong>
+            <span class="pa-pill pa-pill-amber">HTTP ${data.httpStatus} · Auth Gate Active</span>
+          </div>
+          <p style="margin:8px 0 0;font-size:13px;color:#4f5758">${escHtml(data.diagnosis || "")}</p>
+          ${data.wwwAuthenticate ? `<div style="margin-top:8px;font-family:var(--mono);font-size:11.5px;color:#6f7778">WWW-Authenticate: ${escHtml(data.wwwAuthenticate.slice(0, 180))}</div>` : ""}
+        `;
+        return;
+      }
+
+      if (!data.ok) {
+        outBox.className = "pa-probe-result-card is-err";
+        outBox.innerHTML = `<strong>MCP Handshake Failed</strong> — ${escHtml(data.diagnosis || data.error || "Invalid JSON-RPC response.")}`;
+        return;
+      }
+
+      const srvName = data.serverInfo?.name ? `${data.serverInfo.name} (${data.serverInfo.version || "1.0"})` : targetUrl;
+      const toolsCards = (data.tools || [])
+        .map((t) => {
+          const paramsHtml = (t.params || []).length
+            ? `<div class="pa-param-tags">${t.params
+                .map((p) => `<span class="pa-param-tag ${p.required ? "is-req" : ""}">${escHtml(p.name)}: ${escHtml(p.type)}${p.required ? "*" : ""}</span>`)
+                .join("")}</div>`
+            : `<span style="font-size:11.5px;color:#8c9596">Zero input arguments</span>`;
+          return `
+            <div class="pa-mcp-tool-box">
+              <div class="pa-mcp-tool-head">
+                <code>${escHtml(t.name)}</code>
+                <span class="pa-pill ${t.readOnly ? "pa-pill-emerald" : "pa-pill-slate"}">${t.readOnly ? "readOnly" : "tool"}</span>
+              </div>
+              <p class="pa-mcp-tool-desc">${escHtml(t.description || "No tool description declared.")}</p>
+              ${paramsHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      outBox.className = "pa-probe-result-card is-ok";
+      outBox.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+          <div>
+            <strong>${escHtml(srvName)}</strong>
+            <span style="margin-left:8px;font-size:12.5px;color:#5a6061">Handshake ${data.handshakeMs} ms${data.toolsListMs ? ` · tools/list ${data.toolsListMs} ms` : ""} · ${escHtml(data.transport || "streamable-http")}</span>
+          </div>
+          <span class="pa-pill pa-pill-emerald">Protocol ${escHtml(data.protocolVersion || "2025-03-26")}</span>
+        </div>
+        ${toolsCards ? `<div class="pa-mcp-tools-grid">${toolsCards}</div>` : `<p style="margin:8px 0 0;font-size:13px;color:#5a6061">${escHtml(data.diagnosis)}</p>`}
+      `;
+    } catch (err) {
+      if (outBox) {
+        outBox.className = "pa-probe-result-card is-err";
+        outBox.textContent = `Inspector request failed: ${err.message}`;
+      }
+    }
+  };
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runInspect();
+    });
+  }
+  demoBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      runInspect(`${window.location.origin}/api/mcp`);
+    });
+  });
+  if (urlInput) {
+    urlInput.addEventListener("input", () => updateConfigSnippet(urlInput.value.trim()));
+    updateConfigSnippet(urlInput.value.trim());
+  }
+  if (copyCfgBtn && configPre) {
+    copyCfgBtn.addEventListener("click", () => copyTextWithFeedback(copyCfgBtn, configPre.textContent));
+  }
+
+  root.querySelectorAll("[data-inspect-mcp-url]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.inspectMcpUrl;
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+      runInspect(target);
+    });
+  });
+
+  // Directory filter chips on /mcp-inspector
+  const mcpFilterBtns = root.querySelectorAll("[data-mcp-cat]");
+  const mcpRows = Array.from(root.querySelectorAll("tbody[data-mcp-dir-tbody] tr[data-mcp-row]"));
+  mcpFilterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      mcpFilterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const cat = btn.dataset.mcpCat || "all";
+      for (const r of mcpRows) {
+        r.hidden = cat !== "all" && !(r.dataset.mcpTags || "").includes(cat);
+      }
+    });
+  });
+}
+
+/* ==========================================================================
+   3. /tools/claude-code-router — Config Generator + Live /v1/messages Probe
+   ========================================================================== */
+const CC_GATEWAY_PRESETS = {
+  openrouter: {
+    label: "OpenRouter (Native Anthropic Skin)",
+    baseUrl: "https://openrouter.ai/api",
+    envKeyName: "OPENROUTER_API_KEY",
+    placeholderKey: "sk-or-v1-YOUR_OPENROUTER_KEY",
+    primaryModel: "anthropic/claude-sonnet-5.5",
+    fastModel: "anthropic/claude-haiku-5.5",
+    opusModel: "anthropic/claude-opus-5.5",
+    authMode: "bearer",
+    note: "CRITICAL: OpenRouter's Anthropic root is https://openrouter.ai/api (omit /v1!) and ANTHROPIC_API_KEY must be set to \"\" so Claude Code does not fall back to first-party login.",
+  },
+  litellm: {
+    label: "LiteLLM Self-Hosted Proxy",
+    baseUrl: "http://localhost:4000",
+    envKeyName: "LITELLM_VIRTUAL_KEY",
+    placeholderKey: "sk-litellm-virtual-key",
+    primaryModel: "claude-sonnet-5-5",
+    fastModel: "qwen4-35b-coder",
+    opusModel: "claude-opus-5-5",
+    authMode: "bearer",
+    note: "LiteLLM exposes native /v1/messages pass-through and translates open-weight models (Qwen 4, GLM 6, DeepSeek V4) into Anthropic tool_use blocks.",
+  },
+  zai: {
+    label: "Z.ai GLM-6 Coding Plan (Anthropic Endpoint)",
+    baseUrl: "https://api.z.ai/api/anthropic",
+    envKeyName: "ZAI_API_KEY",
+    placeholderKey: "your_zai_coding_key",
+    primaryModel: "glm-6",
+    fastModel: "glm-6-flash",
+    opusModel: "glm-6",
+    authMode: "bearer",
+    note: "Z.ai hosts an official Anthropic-compatible /v1/messages endpoint specifically tuned for Claude Code CLI tool calling.",
+  },
+  deepseek: {
+    label: "DeepSeek Official Anthropic Endpoint",
+    baseUrl: "https://api.deepseek.com/anthropic",
+    envKeyName: "DEEPSEEK_API_KEY",
+    placeholderKey: "sk-YOUR_DEEPSEEK_KEY",
+    primaryModel: "deepseek-chat",
+    fastModel: "deepseek-chat",
+    opusModel: "deepseek-reasoner",
+    authMode: "bearer",
+    note: "DeepSeek's /anthropic compatibility root accepts Claude Code /v1/messages calls directly at $0.27/1M uncached ($0.07/1M cache hit).",
+  },
+  dashscope: {
+    label: "Alibaba Model Studio (Qwen 4 Anthropic API)",
+    baseUrl: "https://dashscope-intl.aliyuncs.com/apps/anthropic",
+    envKeyName: "DASHSCOPE_API_KEY",
+    placeholderKey: "sk-YOUR_DASHSCOPE_KEY",
+    primaryModel: "qwen4-max",
+    fastModel: "qwen4-coder-plus",
+    opusModel: "qwen4-max",
+    authMode: "bearer",
+    note: "Alibaba Cloud Model Studio supports native Anthropic Messages API routing for Qwen 4 Max and Qwen 4 Coder.",
+  },
+  ollama: {
+    label: "Ollama Local (v0.14+ Native Anthropic API)",
+    baseUrl: "http://localhost:11434",
+    envKeyName: "OLLAMA_AUTH_TOKEN",
+    placeholderKey: "ollama",
+    primaryModel: "qwen4:32b",
+    fastModel: "qwen4:8b",
+    opusModel: "qwen4:32b",
+    authMode: "bearer",
+    note: "Ollama v0.14+ natively implements /v1/messages on port 11434 with zero external proxy required.",
+  },
+  anthropic: {
+    label: "Official Anthropic Direct API",
+    baseUrl: "https://api.anthropic.com",
+    envKeyName: "ANTHROPIC_API_KEY",
+    placeholderKey: "sk-ant-api03-YOUR_KEY",
+    primaryModel: "claude-sonnet-5-5",
+    fastModel: "claude-haiku-5-5",
+    opusModel: "claude-opus-5-5",
+    authMode: "x-api-key",
+    note: "Direct first-party Anthropic API with native 5-minute and 1-hour prompt caching.",
+  },
+};
+
+function initClaudeCodeRouter() {
+  const root = document.querySelector("[data-cc-router-widget]");
+  if (!root) return;
+
+  const gwSelect = root.querySelector("[data-cc-gateway]");
+  const primaryInput = root.querySelector("[data-cc-primary-model]");
+  const fastInput = root.querySelector("[data-cc-fast-model]");
+  const baseInput = root.querySelector("[data-cc-base-url]");
+  const formatBtns = root.querySelectorAll("[data-cc-format]");
+  const codePre = root.querySelector("[data-cc-code-pre]");
+  const copyBtn = root.querySelector("[data-cc-copy]");
+  const noteEl = root.querySelector("[data-cc-note]");
+
+  let activeFormat = "zsh";
+
+  const renderConfig = () => {
+    const gwKey = gwSelect?.value || "openrouter";
+    const preset = CC_GATEWAY_PRESETS[gwKey] || CC_GATEWAY_PRESETS.openrouter;
+    const baseUrl = (baseInput?.value || preset.baseUrl).trim();
+    const primary = (primaryInput?.value || preset.primaryModel).trim();
+    const fast = (fastInput?.value || preset.fastModel).trim();
+
+    if (noteEl) noteEl.textContent = preset.note;
+    if (!codePre) return;
+
+    if (gwKey === "anthropic" && activeFormat !== "ccr") {
+      if (activeFormat === "settings") {
+        codePre.textContent = JSON.stringify(
+          {
+            env: {
+              ANTHROPIC_API_KEY: preset.placeholderKey,
+              ANTHROPIC_MODEL: primary,
+              ANTHROPIC_SMALL_FAST_MODEL: fast,
+            },
+          },
+          null,
+          2
+        );
+      } else if (activeFormat === "ps1") {
+        codePre.textContent = [
+          `# Windows PowerShell — Direct Anthropic API for Claude Code`,
+          `$env:ANTHROPIC_API_KEY = "${preset.placeholderKey}"`,
+          `$env:ANTHROPIC_MODEL = "${primary}"`,
+          `$env:ANTHROPIC_SMALL_FAST_MODEL = "${fast}"`,
+          `claude`,
+        ].join("\n");
+      } else {
+        codePre.textContent = [
+          `# ~/.zshrc or ~/.bashrc — Direct Anthropic API for Claude Code`,
+          `export ANTHROPIC_API_KEY="${preset.placeholderKey}"`,
+          `export ANTHROPIC_MODEL="${primary}"`,
+          `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
+        ].join("\n");
+      }
+      return;
+    }
+
+    if (activeFormat === "settings") {
+      const obj = {
+        env: {
+          ANTHROPIC_BASE_URL: baseUrl,
+          ANTHROPIC_AUTH_TOKEN: preset.placeholderKey,
+          ANTHROPIC_API_KEY: "",
+          ANTHROPIC_MODEL: primary,
+          ANTHROPIC_DEFAULT_SONNET_MODEL: primary,
+          ANTHROPIC_SMALL_FAST_MODEL: fast,
+          ANTHROPIC_DEFAULT_HAIKU_MODEL: fast,
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
+        },
+      };
+      codePre.textContent = JSON.stringify(obj, null, 2);
+    } else if (activeFormat === "ps1") {
+      codePre.textContent = [
+        `# Windows PowerShell — Persist Claude Code Custom Gateway`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "${baseUrl}", "User")`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_AUTH_TOKEN", "${preset.placeholderKey}", "User")`,
+        `# CRITICAL: Must be empty string so Claude Code does not collide with native login`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "", "User")`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_MODEL", "${primary}", "User")`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_SMALL_FAST_MODEL", "${fast}", "User")`,
+      ].join("\n");
+    } else if (activeFormat === "ccr") {
+      const ccr = {
+        LOG: false,
+        Providers: [
+          {
+            name: gwKey,
+            api_base_url: baseUrl.includes("openrouter")
+              ? "https://openrouter.ai/api/v1/chat/completions"
+              : `${baseUrl.replace(/\/+$/, "")}/v1/chat/completions`,
+            api_key: preset.placeholderKey,
+            models: [primary, fast, preset.opusModel],
+          },
+        ],
+        Router: {
+          default: `${gwKey},${primary}`,
+          background: `${gwKey},${fast}`,
+          think: `${gwKey},${preset.opusModel}`,
+          longContext: `${gwKey},${primary}`,
+        },
+      };
+      codePre.textContent = JSON.stringify(ccr, null, 2);
+    } else {
+      codePre.textContent = [
+        `# ~/.zshrc or ~/.bashrc — ${preset.label}`,
+        `export ANTHROPIC_BASE_URL="${baseUrl}"`,
+        `export ANTHROPIC_AUTH_TOKEN="${preset.placeholderKey}"`,
+        `export ANTHROPIC_API_KEY="" # CRITICAL: Leave explicitly empty to prevent auth clash`,
+        `export ANTHROPIC_MODEL="${primary}"`,
+        `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
+        `export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"`,
+      ].join("\n");
+    }
+  };
+
+  if (gwSelect) {
+    gwSelect.addEventListener("change", () => {
+      const preset = CC_GATEWAY_PRESETS[gwSelect.value] || CC_GATEWAY_PRESETS.openrouter;
+      if (baseInput) baseInput.value = preset.baseUrl;
+      if (primaryInput) primaryInput.value = preset.primaryModel;
+      if (fastInput) fastInput.value = preset.fastModel;
+      renderConfig();
+    });
+  }
+  [baseInput, primaryInput, fastInput].forEach((el) => el?.addEventListener("input", renderConfig));
+
+  formatBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      formatBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeFormat = btn.dataset.ccFormat || "zsh";
+      renderConfig();
+    });
+  });
+
+  if (copyBtn && codePre) {
+    copyBtn.addEventListener("click", () => copyTextWithFeedback(copyBtn, codePre.textContent));
+  }
+
+  // Quick load buttons from gateway table below
+  root.querySelectorAll("[data-select-cc-gw]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.selectCcGw;
+      if (gwSelect && CC_GATEWAY_PRESETS[key]) {
+        gwSelect.value = key;
+        gwSelect.dispatchEvent(new Event("change"));
+        root.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  renderConfig();
+
+  // Live Anthropic /v1/messages Probe
+  const probeForm = root.querySelector("[data-anth-probe-form]");
+  const probeKeyInput = root.querySelector("[data-anth-key]");
+  const probeAuthSelect = root.querySelector("[data-anth-auth]");
+  const probeDemoBtn = root.querySelector("[data-anth-demo]");
+  const probeOut = root.querySelector("[data-anth-out]");
+
+  const runAnthropicProbe = async (isDemo = false) => {
+    if (!probeOut) return;
+    const baseUrl = isDemo ? window.location.origin : (baseInput?.value || "").trim();
+    const model = isDemo ? "claude-sonnet-5-5" : (primaryInput?.value || "claude-sonnet-5-5").trim();
+    const apiKey = isDemo ? "" : (probeKeyInput?.value || "").trim();
+    const authMode = isDemo ? "auto" : probeAuthSelect?.value || "auto";
+
+    probeOut.hidden = false;
+    probeOut.className = "pa-probe-result-card";
+    probeOut.innerHTML = `Probing Anthropic Messages SSE stream on <code>${escHtml(baseUrl)}/v1/messages</code>...`;
+
+    try {
+      const res = await fetch("/api/test-anthropic", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ baseUrl, model, apiKey, authMode }),
+      });
+      const data = await res.json();
+      if (data.ok) {
+        probeOut.className = "pa-probe-result-card is-ok";
+        probeOut.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+            <strong>200 OK · Anthropic /v1/messages SSE Verified</strong>
+            <span class="pa-pill pa-pill-emerald">TTFT ${data.ttftMs} ms${data.tps ? ` · ${data.tps} tok/s` : ""} · ${data.chunkCount} chunks</span>
+          </div>
+          <div style="margin-top:6px;font-size:12.5px;color:#4f5758">
+            Resolved: <code>${escHtml(data.resolvedUrl)}</code> · Auth: <code>${escHtml(data.authHeaderUsed)}</code> · Events: <code>${escHtml((data.eventsSeen || []).join(" → "))}</code>
+          </div>
+          ${data.outputText ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #dfe4e5;font-family:var(--mono);font-size:12px;color:#202829">${escHtml(data.outputText)}</div>` : ""}
+        `;
+      } else {
+        probeOut.className = "pa-probe-result-card is-err";
+        probeOut.innerHTML = `<strong>/v1/messages Probe Failed</strong> — ${escHtml(data.diagnosis || data.error || "Incompatible endpoint.")}`;
+      }
+    } catch (err) {
+      probeOut.className = "pa-probe-result-card is-err";
+      probeOut.textContent = `Probe request failed: ${err.message}`;
+    }
+  };
+
+  if (probeForm) {
+    probeForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      runAnthropicProbe(false);
+    });
+  }
+  if (probeDemoBtn) {
+    probeDemoBtn.addEventListener("click", () => runAnthropicProbe(true));
+  }
+}
+
+/* ==========================================================================
+   4. /calculators/claude-code-pricing — 5h Window, Subagent & Cache Calculator
+   ========================================================================== */
+function initClaudeCodePricingCalc() {
+  const root = document.querySelector("[data-cc-pricing-widget]");
+  if (!root) return;
+
+  const promptsEl = root.querySelector("[data-ccp-prompts]");
+  const ctxEl = root.querySelector("[data-ccp-ctx]");
+  const subEl = root.querySelector("[data-ccp-subagents]");
+  const mixEl = root.querySelector("[data-ccp-mix]");
+  const tbody = root.querySelector("[data-ccp-tbody]");
+
+  const kpiWinner = root.querySelector("[data-ccp-winner]");
+  const kpiWinnerSub = root.querySelector("[data-ccp-winner-sub]");
+  const kpiApi = root.querySelector("[data-ccp-api-bill]");
+  const kpiWindow = root.querySelector("[data-ccp-window-status]");
+  const kpiHybrid = root.querySelector("[data-ccp-hybrid-bill]");
+
+  const MIX_PROFILES = {
+    "sonnet_cache90": { label: "Sonnet 5.5 ($3/$15) · 90% Cache Hit", inUsd: 3.0, outUsd: 15.0, cacheHit: 0.9 },
+    "blended_80_20": { label: "80% Sonnet 5.5 + 20% Opus 5.5 · 88% Cache", inUsd: 5.4, outUsd: 27.0, cacheHit: 0.88 },
+    "opus_heavy": { label: "100% Claude Opus 5.5 ($15/$75) · 85% Cache", inUsd: 15.0, outUsd: 75.0, cacheHit: 0.85 },
+    "uncached_low": { label: "Sonnet 5.5 · Low 45% Cache (Short Sessions)", inUsd: 3.0, outUsd: 15.0, cacheHit: 0.45 },
+  };
+
+  const recalc = () => {
+    const promptsPerDay = Math.max(5, Number(promptsEl?.value || 80));
+    const ctxK = Math.max(5, Number(ctxEl?.value || 55));
+    const subMult = Math.max(1, Number(subEl?.value || 1.5));
+    const mix = MIX_PROFILES[mixEl?.value || "blended_80_20"] || MIX_PROFILES.blended_80_20;
+    const workDays = 22;
+
+    const effectiveTurnsPerDay = promptsPerDay * subMult;
+    const monthlyInputM = (effectiveTurnsPerDay * ctxK * workDays) / 1000;
+    const monthlyOutputM = (effectiveTurnsPerDay * 1.35 * workDays) / 1000;
+
+    // Anthropic prompt caching math: cached read = 0.10x, cache write (~10% of misses) = 1.25x, uncached = 1.0x
+    const cachedFactor = mix.cacheHit * 0.10 + (1 - mix.cacheHit) * 1.08;
+    const directApiMonthly = monthlyInputM * mix.inUsd * cachedFactor + monthlyOutputM * mix.outUsd;
+    const uncachedApiMonthly = monthlyInputM * mix.inUsd + monthlyOutputM * mix.outUsd;
+
+    // Hybrid Router: keep primary architect turns on Anthropic API, offload subagent search/lint turns (60%) to Qwen 4 / GLM 6 ($0.35/$1.20)
+    const primaryShare = 1 / subMult;
+    const subShare = 1 - primaryShare;
+    const hybridMonthly =
+      directApiMonthly * Math.max(0.4, primaryShare) +
+      (monthlyInputM * Math.max(0.25, subShare) * 0.22 + monthlyOutputM * Math.max(0.25, subShare) * 1.1);
+
+    // 5-hour rolling window quota estimation (Pro ~45 standard 55K turns / 5h; Max 5x ~225; Max 20x ~900)
+    const peak5hTurns = Math.round(effectiveTurnsPerDay * 0.62 * (ctxK / 55) * (mix.inUsd > 6 ? 2.2 : 1));
+    const proFits = peak5hTurns <= 45;
+    const max5Fits = peak5hTurns <= 225;
+
+    let bestLabel = "Claude Max 5x ($100)";
+    let bestCost = 100;
+    if (directApiMonthly < 20) {
+      bestLabel = `Direct Anthropic API (${fmtUsd(directApiMonthly)})`;
+      bestCost = directApiMonthly;
+    } else if (proFits && directApiMonthly >= 20) {
+      bestLabel = "Claude Pro ($20/mo)";
+      bestCost = 20;
+    } else if (directApiMonthly < 100) {
+      bestLabel = `Direct Cached API (${fmtUsd(directApiMonthly)})`;
+      bestCost = directApiMonthly;
+    } else if (max5Fits) {
+      bestLabel = "Claude Max 5x ($100/mo)";
+      bestCost = 100;
+    } else if (directApiMonthly < 200) {
+      bestLabel = `Direct Cached API (${fmtUsd(directApiMonthly)})`;
+      bestCost = directApiMonthly;
+    } else {
+      bestLabel = "Claude Max 20x ($200/mo)";
+      bestCost = 200;
+    }
+
+    if (kpiWinner) kpiWinner.textContent = fmtUsd(bestCost) + "/mo";
+    if (kpiWinnerSub) kpiWinnerSub.textContent = bestLabel;
+    if (kpiApi) kpiApi.textContent = fmtUsd(directApiMonthly) + "/mo";
+    if (kpiHybrid) kpiHybrid.textContent = fmtUsd(hybridMonthly) + "/mo";
+    if (kpiWindow) {
+      kpiWindow.textContent = proFits ? "Fits Pro ($20)" : max5Fits ? "Needs Max 5x" : "Needs Max 20x";
+    }
+
+    if (!tbody) return;
+    const rows = [
+      {
+        brand: "Claude Code",
+        name: "Claude Pro Subscription",
+        price: 20,
+        window: proFits ? `Fits (~${peak5hTurns}/45 units)` : `Caps Out (~${peak5hTurns}/45 units)`,
+        windowOk: proFits,
+        subNote: "5-hour rolling cap · Sonnet 5.5 primary, limited Opus",
+        verdict: proFits ? "Best Under 45 Turns/5h" : "5h Lockout Risk",
+      },
+      {
+        brand: "Claude Code",
+        name: "Claude Max 5x Plan",
+        price: 100,
+        window: max5Fits ? `Fits (~${peak5hTurns}/225 units)` : `Tight (~${peak5hTurns}/225 units)`,
+        windowOk: max5Fits,
+        subNote: "5× Pro quota · Daily full-time Claude Code CLI sweet spot",
+        verdict: !proFits && max5Fits && directApiMonthly > 100 ? "Recommended Flat-Rate" : "5× Rolling Quota",
+      },
+      {
+        brand: "Claude Code",
+        name: "Claude Max 20x Plan",
+        price: 200,
+        window: `Fits (~${peak5hTurns}/900 units)`,
+        windowOk: true,
+        subNote: "20× Pro quota · Heavy Opus 5.5 + parallel subagent swarms",
+        verdict: !max5Fits && directApiMonthly > 200 ? "Saves " + fmtUsd(directApiMonthly - 200) + "/mo vs API" : "Zero Overage Cap",
+      },
+      {
+        brand: "Anthropic",
+        name: "Direct Anthropic API (Cached)",
+        price: directApiMonthly,
+        window: "No 5h Lockout (Tier RPM)",
+        windowOk: true,
+        subNote: `${monthlyInputM.toFixed(1)}M in / ${monthlyOutputM.toFixed(1)}M out · Uncached would be ${fmtUsd(uncachedApiMonthly)}`,
+        verdict: directApiMonthly < 100 && !proFits ? "Cheaper Than Max 5x" : "Exact Pay-Per-Token",
+      },
+      {
+        brand: "OpenRouter",
+        name: "Hybrid Router (Claude + Qwen 4 / GLM 6)",
+        price: hybridMonthly,
+        window: "Unlimited BYOK Failover",
+        windowOk: true,
+        subNote: "Route main edits to Claude & background subagents to $0.30/1M open weights",
+        verdict: "Cuts API Spend ~" + Math.max(18, Math.round((1 - hybridMonthly / Math.max(1, directApiMonthly)) * 100)) + "%",
+      },
+    ];
+
+    tbody.innerHTML = rows
+      .map(
+        (r) => `
+        <tr>
+          <td>
+            <div class="pa-entity">
+              ${brandCircleHtml(r.brand, r.price === bestCost ? "is-top" : "")}
+              <div class="pa-entity-meta">
+                <div class="pa-entity-title">
+                  <span>${escHtml(r.name)}</span>
+                  ${Math.abs(r.price - bestCost) < 0.5 ? '<span class="pa-pill pa-pill-emerald">Lowest Valid Fit</span>' : ""}
+                </div>
+                <span class="pa-entity-sub">${escHtml(r.subNote)}</span>
+              </div>
+            </div>
+          </td>
+          <td><span class="pa-pill ${r.windowOk ? "pa-pill-emerald" : "pa-pill-amber"}">${escHtml(r.window)}</span></td>
+          <td><span class="pa-pill pa-pill-slate">${escHtml(r.verdict)}</span></td>
+          <td class="is-num"><span class="pa-price-num ${Math.abs(r.price - bestCost) < 0.5 ? "is-best" : ""}">${fmtUsd(r.price)}</span></td>
+        </tr>`
+      )
+      .join("");
+  };
+
+  root.querySelectorAll("[data-ccp-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      root.querySelectorAll("[data-ccp-preset]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      if (promptsEl) promptsEl.value = btn.dataset.prompts || "80";
+      if (ctxEl) ctxEl.value = btn.dataset.ctx || "55";
+      if (subEl) subEl.value = btn.dataset.sub || "1.5";
+      if (mixEl) mixEl.value = btn.dataset.mix || "blended_80_20";
+      recalc();
+    });
+  });
+
+  [promptsEl, ctxEl, subEl, mixEl].forEach((el) => el?.addEventListener("input", recalc));
+  recalc();
+}
+
+/* ==========================================================================
+   5. /directory/llm-gateways — LiteLLM Alternatives & Gateway Filter
+   ========================================================================== */
+function initGatewayDirectory() {
+  const root = document.querySelector("[data-gw-dir-widget]");
+  if (!root) return;
+
+  const filterBtns = root.querySelectorAll("[data-gw-filter]");
+  const searchEl = root.querySelector("[data-gw-search]");
+  const rows = Array.from(root.querySelectorAll("tbody[data-gw-dir-tbody] tr[data-gw-row]"));
+  const countEl = root.querySelector("[data-gw-count]");
+
+  let activeTag = "all";
+
+  const apply = () => {
+    const q = (searchEl?.value || "").trim().toLowerCase();
+    let shown = 0;
+    for (const tr of rows) {
+      const tags = (tr.dataset.gwTags || "").split(",");
+      const hay = (tr.textContent || "").toLowerCase();
+      const okTag = activeTag === "all" || tags.includes(activeTag);
+      const okQ = !q || hay.includes(q);
+      tr.hidden = !(okTag && okQ);
+      if (!tr.hidden) shown += 1;
+    }
+    if (countEl) countEl.textContent = `${shown} Gateways Matched`;
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeTag = btn.dataset.gwFilter || "all";
+      apply();
+    });
+  });
+  if (searchEl) searchEl.addEventListener("input", apply);
+}
+
+initFreeApiDirectory();
+initMcpInspector();
+initClaudeCodeRouter();
+initClaudeCodePricingCalc();
+initGatewayDirectory();

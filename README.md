@@ -24,6 +24,16 @@ Returning `HTTP 200` does not mean an LLM gateway is ready for production. Third
 
 ---
 
+## Verified API Directories & Agent Protocol Tools
+
+- **[Free LLM API Providers & OpenRouter `:free` Models Directory](https://apilatencytest.com/free-llm-api)** — Filter 12 verified no-credit-card LLM API tiers (Google AI Studio, Groq, Cerebras, NVIDIA NIM, Cloudflare Workers AI, GitHub Models, Mistral, Z.ai, OpenRouter `:free`) by RPM/RPD limits, commercial rights, and zero data training, plus a live `429` probe.
+- **[Online Remote MCP Inspector & Server Directory](https://apilatencytest.com/mcp-inspector)** — Test Streamable-HTTP and SSE remote MCP servers directly in your browser (zero `npx` CLI, zero login) to verify handshake latency, OAuth 2.1 headers, and `tools/list` schemas.
+- **[Claude Code Router Config Generator & Anthropic `/v1/messages` Tester](https://apilatencytest.com/tools/claude-code-router)** — Generate conflict-free `.zshrc`, `.claude/settings.local.json` (`ANTHROPIC_API_KEY=""`), PowerShell, and `claude-code-router` configs, and test Anthropic `/v1/messages` SSE streaming live.
+- **[Claude Code Pricing & 5-Hour Quota Calculator](https://apilatencytest.com/calculators/claude-code-pricing)** — Compare Claude Pro (`$20`), Max 5x (`$100`), Max 20x (`$200`), Direct Anthropic cached API, and hybrid open-weight subagent routing.
+- **[LiteLLM Alternatives & Verified LLM Gateway Directory](https://apilatencytest.com/directory/llm-gateways)** — Filter 12 Go/Rust (`<1.5 ms` P99), Python, and managed edge AI gateways (Cloudflare AI Gateway, Bifrost, Portkey, Helicone, TensorZero, Kong, 9RouterX, LiteLLM) by proxy overhead and 0% markup.
+
+---
+
 ## LLM Price Radar, Live Upstream Status & Cost Calculators
 
 ### Live API Status & `429` / `529` Outage Monitors

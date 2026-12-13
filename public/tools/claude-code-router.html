@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code Router Config Generator &amp; Anthropic API Tester</title>
+    <meta name="description" content="Generate conflict-free Claude Code router &amp; OpenRouter configs (.zshrc, .claude/settings.local.json, PowerShell) and test Anthropic /v1/messages streaming live." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/tools/claude-code-router" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/tools/claude-code-router" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/tools/claude-code-router" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Code Router Config Generator & Live Anthropic /v1/messages API Tester",
+  "url": "https://apilatencytest.com/tools/claude-code-router",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Generate verified Claude Code router configs (.zshrc, .claude/settings.local.json, PowerShell, claude-code-router JSON) for OpenRouter, LiteLLM, Z.ai, DeepSeek, Qwen 4, and Ollama, and test Anthropic /v1/messages streaming TTFT live."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I connect Claude Code to OpenRouter without login conflicts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set ANTHROPIC_BASE_URL to https://openrouter.ai/api (important: omit /v1), set ANTHROPIC_AUTH_TOKEN to your sk-or-v1 OpenRouter key, and explicitly export ANTHROPIC_API_KEY=\"\" as an empty string. If ANTHROPIC_API_KEY is omitted or still holds an old sk-ant token, Claude Code bypasses OpenRouter and attempts first-party authentication."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do I need claude-code-router or LiteLLM instead of native ANTHROPIC_BASE_URL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If your provider already speaks the native Anthropic /v1/messages protocol (OpenRouter, Z.ai GLM-6, DeepSeek /anthropic, Alibaba DashScope /apps/anthropic, or Ollama v0.14+), you need zero local proxy—just set ANTHROPIC_BASE_URL. Use claude-code-router or LiteLLM only when connecting pure OpenAI-only /v1/chat/completions endpoints such as Groq, Cerebras, or DeepInfra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Claude Code return 404 Not Found when using a custom API gateway?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Code automatically appends /v1/messages to ANTHROPIC_BASE_URL. If you paste https://openrouter.ai/api/v1 instead of https://openrouter.ai/api, Claude Code requests /api/v1/v1/messages and triggers an immediate HTTP 404. Use our live /v1/messages verifier above to inspect the exact resolved URL before launching your terminal."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I route Claude Code background subagents to a cheaper model?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Set ANTHROPIC_SMALL_FAST_MODEL (and ANTHROPIC_DEFAULT_HAIKU_MODEL) in .claude/settings.local.json to a fast low-cost model such as anthropic/claude-haiku-5.5, qwen4-coder-plus, or glm-6-flash while keeping Claude Sonnet 5.5 or Opus 5.5 as your primary coding model."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="active" href="/tools/claude-code-router">Claude Code</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip is-current" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>OpenAI Status</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cc-router-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Claude Code Router &amp; OpenRouter Config Generator + Live Tester</h1>
+            <p class="pa-subtitle">Generate conflict-free Claude Code router and Claude Code OpenRouter configs (<code>~/.zshrc</code>, <code>.claude/settings.local.json</code>, PowerShell, and <code>claude-code-router</code> JSON), then verify your Anthropic <code>/v1/messages</code> SSE streaming endpoint live.</p>
+            <div class="pa-sync-meta">
+              <span>Verified for Claude Code CLI 2026</span>
+              <span class="pa-meta-dot"></span>
+              <span>Auto-Injects ANTHROPIC_API_KEY="" Fix</span>
+              <span class="pa-meta-dot"></span>
+              <span>Live /v1/messages SSE Probe</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/calculators/claude-code-pricing">Compare Max vs API Cost ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" role="tablist" aria-label="Output config format">
+              <button type="button" class="pa-seg-btn is-active" data-cc-format="zsh">macOS / Linux (.zshrc)</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="settings">.claude/settings.local.json</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="ps1">Windows PowerShell</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="ccr">claude-code-router JSON</button>
+            </div>
+          </div>
+
+          <div class="pa-inputs-grid">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccGwSelect">Target Gateway / Provider</label><span class="pa-pill pa-pill-emerald">7 Presets</span></div>
+              <select id="ccGwSelect" data-cc-gateway>
+                <option value="openrouter">OpenRouter (Native Anthropic Skin)</option>
+                <option value="zai">Z.ai GLM-6 Coding Plan (/api/anthropic)</option>
+                <option value="deepseek">DeepSeek Official (/anthropic)</option>
+                <option value="dashscope">Alibaba Model Studio (Qwen 4 Anthropic)</option>
+                <option value="litellm">LiteLLM Self-Hosted Proxy (:4000)</option>
+                <option value="ollama">Ollama Local v0.14+ (:11434)</option>
+                <option value="anthropic">Official Anthropic Direct API</option>
+              </select>
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccBaseInput">ANTHROPIC_BASE_URL</label><span class="pa-pill pa-pill-neutral">No /v1 Suffix</span></div>
+              <input id="ccBaseInput" type="text" value="https://openrouter.ai/api" data-cc-base-url />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccPrimaryInput">Primary Coding Model</label><span class="pa-pill pa-pill-neutral">ANTHROPIC_MODEL</span></div>
+              <input id="ccPrimaryInput" type="text" value="anthropic/claude-sonnet-5.5" data-cc-primary-model />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccFastInput">Fast Subagent / Haiku Slot</label><span class="pa-pill pa-pill-neutral">SMALL_FAST_MODEL</span></div>
+              <input id="ccFastInput" type="text" value="anthropic/claude-haiku-5.5" data-cc-fast-model />
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin-top:12px" data-cc-note>
+            CRITICAL: OpenRouter's Anthropic root is https://openrouter.ai/api (omit /v1!) and ANTHROPIC_API_KEY must be set to "" so Claude Code does not fall back to first-party login.
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Generated Claude Code Configuration (Zero Auth Clash)</span>
+              <button type="button" class="pa-code-copy-btn" data-cc-copy>Copy Config</button>
+            </div>
+            <pre class="pa-code-pre" data-cc-code-pre></pre>
+          </div>
+
+          <form data-anth-probe-form style="margin-top:16px;padding-top:14px;border-top:1px solid #dfe4e5">
+            <div style="font-size:13px;font-weight:700;color:#202829;margin-bottom:8px">Live Anthropic <code>POST /v1/messages</code> SSE Streaming &amp; TTFT Verifier</div>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2">
+                <div class="pa-input-head"><label for="anthKeyInput">Gateway / Anthropic Token (In-Memory Only)</label><span class="pa-pill pa-pill-emerald">Never Logged</span></div>
+                <input id="anthKeyInput" type="password" placeholder="Paste sk-or-v1-... / sk-ant-... or click Try Live Demo" data-anth-key autocomplete="off" />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="anthAuthMode">Auth Header Mode</label><span class="pa-pill pa-pill-neutral">Header</span></div>
+                <select id="anthAuthMode" data-anth-auth>
+                  <option value="auto">Auto-Detect (Bearer / x-api-key)</option>
+                  <option value="bearer">Authorization: Bearer (ANTHROPIC_AUTH_TOKEN)</option>
+                  <option value="x-api-key">x-api-key (Native ANTHROPIC_API_KEY)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">Test /v1/messages Stream ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-anth-demo>Try Live Demo (/v1/messages Sandbox)</button>
+            </div>
+          </form>
+          <div data-anth-out hidden></div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:26px">
+          <span class="pa-ledger-eyebrow">Native /v1/messages Compatibility</span>
+          <h2>Verified Anthropic-Compatible Endpoints for Claude Code (No Local Proxy Needed)</h2>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Provider / Router</th>
+                  <th>Exact <code>ANTHROPIC_BASE_URL</code></th>
+                  <th>Auth Env Var</th>
+                  <th>Prompt Cache</th>
+                  <th class="is-num">Load Preset</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>OpenRouter Anthropic Skin</span></div><span class="pa-entity-sub">300+ models · Claude, Qwen 4, GLM 6, DeepSeek</span></div></div></td>
+                  <td class="mono">https://openrouter.ai/api</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Pass-Through</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="openrouter">Load ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Z.ai GLM-6 Anthropic API</span></div><span class="pa-entity-sub">Official GLM Coding Plan endpoint</span></div></div></td>
+                  <td class="mono">https://api.z.ai/api/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Supported</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="zai">Load ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>DeepSeek Official Anthropic Root</span></div><span class="pa-entity-sub">$0.27/1M input ($0.07 cached)</span></div></div></td>
+                  <td class="mono">https://api.deepseek.com/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Auto Prefix Cache</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="deepseek">Load ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Alibaba Model Studio (Qwen 4)</span></div><span class="pa-entity-sub">Qwen 4 Max &amp; Qwen 4 Coder Plus</span></div></div></td>
+                  <td class="mono">https://dashscope-intl.aliyuncs.com/apps/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Supported</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="dashscope">Load ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#f3f4f6;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/ollama.svg" alt="Ollama icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Ollama v0.14+ Local Server</span></div><span class="pa-entity-sub">100% offline local GPU inference</span></div></div></td>
+                  <td class="mono">http://localhost:11434</td>
+                  <td><span class="pa-pill pa-pill-neutral">ANTHROPIC_AUTH_TOKEN="ollama"</span></td>
+                  <td><span class="pa-pill pa-pill-slate">Local KV Cache</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="ollama">Load ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>LiteLLM Self-Hosted Router</span></div><span class="pa-entity-sub">Bridges Groq, Fireworks, Together &amp; Bedrock</span></div></div></td>
+                  <td class="mono">http://localhost:4000</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Pass-Through</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="litellm">Load ↑</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Architecture Guide</span>
+          <h2>Native ANTHROPIC_BASE_URL vs Local Claude Code Router Proxy</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why Direct Anthropic-Compatible Endpoints Beat Translation Proxies</h2>
+            <div class="pa-qa-a">
+              <p>Early in 2025, using third-party models inside Claude Code required running a local Node.js or Python translation daemon (such as <code>claude-code-router</code> or LiteLLM) to convert Anthropic <code>/v1/messages</code> <code>tool_use</code> blocks into OpenAI <code>/v1/chat/completions</code> function calls. In late 2026, OpenRouter, Z.ai, DeepSeek, Alibaba DashScope, and Ollama all ship native <code>/v1/messages</code> endpoints directly on their edge servers.</p>
+              <p>Pointing <code>ANTHROPIC_BASE_URL</code> directly at a native Anthropic-skin gateway eliminates local daemon crashes, preserves streaming <code>thinking</code> blocks and <code>cache_control</code> breakpoints without lossy schema conversion, and cuts 15–40 ms of local proxy serialization overhead per tool loop. Reserve <code>claude-code-router</code> JSON configs strictly for multi-provider split routing (for example, sending architectural planning turns to Claude Opus 5.5 while offloading grep/lint subagents to local Ollama or Groq).</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">3 Configuration Mistakes That Break Claude Code OpenRouter Setups</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Leaving <code>/v1</code> on the end of <code>ANTHROPIC_BASE_URL</code>:</strong> Claude Code appends <code>/v1/messages</code> automatically. Always use <code>https://openrouter.ai/api</code>—never <code>https://openrouter.ai/api/v1</code>.</li>
+                <li><strong>Forgetting <code>export ANTHROPIC_API_KEY=""</code>:</strong> If a previous session stored an Anthropic login token or environment variable, Claude Code ignores <code>ANTHROPIC_AUTH_TOKEN</code> unless <code>ANTHROPIC_API_KEY</code> is explicitly set to an empty string.</li>
+                <li><strong>Putting variables in a project <code>.env</code> file:</strong> Unlike Python web apps, the Claude Code CLI does not auto-source <code>.env</code> for its own authentication. Scope per-repo overrides inside <code>.claude/settings.local.json</code> (and add it to <code>.gitignore</code>).</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row"><h3 class="pa-qa-q">How do I connect Claude Code to OpenRouter without login conflicts?</h3><div class="pa-qa-a"><p>Set ANTHROPIC_BASE_URL to https://openrouter.ai/api (important: omit /v1), set ANTHROPIC_AUTH_TOKEN to your sk-or-v1 OpenRouter key, and explicitly export ANTHROPIC_API_KEY=&quot;&quot; as an empty string. If ANTHROPIC_API_KEY is omitted or still holds an old sk-ant token, Claude Code bypasses OpenRouter and attempts first-party authentication.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">When do I need claude-code-router or LiteLLM instead of native ANTHROPIC_BASE_URL?</h3><div class="pa-qa-a"><p>If your provider already speaks the native Anthropic /v1/messages protocol (OpenRouter, Z.ai GLM-6, DeepSeek /anthropic, Alibaba DashScope /apps/anthropic, or Ollama v0.14+), you need zero local proxy—just set ANTHROPIC_BASE_URL. Use claude-code-router or LiteLLM only when connecting pure OpenAI-only /v1/chat/completions endpoints such as Groq, Cerebras, or DeepInfra.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Why does Claude Code return 404 Not Found when using a custom API gateway?</h3><div class="pa-qa-a"><p>Claude Code automatically appends /v1/messages to ANTHROPIC_BASE_URL. If you paste https://openrouter.ai/api/v1 instead of https://openrouter.ai/api, Claude Code requests /api/v1/v1/messages and triggers an immediate HTTP 404. Use our live /v1/messages verifier above to inspect the exact resolved URL before launching your terminal.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I route Claude Code background subagents to a cheaper model?</h3><div class="pa-qa-a"><p>Yes. Set ANTHROPIC_SMALL_FAST_MODEL (and ANTHROPIC_DEFAULT_HAIKU_MODEL) in .claude/settings.local.json to a fast low-cost model such as anthropic/claude-haiku-5.5, qwen4-coder-plus, or glm-6-flash while keeping Claude Sonnet 5.5 or Opus 5.5 as your primary coding model.</p></div></article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Tools</span>
+          <h2>Claude Code Pricing, Gateways &amp; MCP Debugging</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/claude-code-pricing"><strong>Claude Code Pricing Calculator</strong><span>Compare Pro ($20) vs Max 5x ($100) vs Max 20x ($200) vs Cached API.</span></a>
+          <a class="pa-dir-item" href="/directory/llm-gateways"><strong>LLM Gateways &amp; LiteLLM Alternatives</strong><span>Compare Bifrost, Cloudflare AI Gateway, Portkey, Helicone &amp; 9RouterX.</span></a>
+          <a class="pa-dir-item" href="/mcp-inspector"><strong>Online MCP Inspector</strong><span>Verify remote MCP servers before adding them to Claude Code.</span></a>
+          <a class="pa-dir-item" href="/models/glm-6"><strong>GLM 6 API Pricing &amp; Benchmarks</strong><span>Audit Z.ai GLM-6 vs open-weight coding inference clouds.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/status/openai">OpenAI Status</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/models/qwen-4">Qwen 4 Pricing</a>
+          <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
+          <a href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>
