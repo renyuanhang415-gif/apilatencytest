@@ -8,6 +8,23 @@ const locale = (document.body.dataset.locale || document.documentElement.lang ||
   ? "zh"
   : "en";
 
+// Pre-select partnership / sponsor topic when arriving from ?category=partnership&slot=...
+try {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get("category");
+  const slot = params.get("slot");
+  const catSelect = form?.querySelector('select[name="category"]');
+  const noteArea = form?.querySelector('textarea[name="note"]');
+  if (cat && catSelect && Array.from(catSelect.options).some((o) => o.value === cat)) {
+    catSelect.value = cat;
+  }
+  if (slot && noteArea && !noteArea.value) {
+    noteArea.value = locale === "zh"
+      ? `合作/赞助位咨询（来源页面：${slot}）：`
+      : `Sponsor / Gateway listing inquiry (Placement: ${slot}): `;
+  }
+} catch {}
+
 const copy = {
   zh: {
     missing: "请把称呼、联系方式和备注内容填写完整。",

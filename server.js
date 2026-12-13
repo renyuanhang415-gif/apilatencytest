@@ -45,6 +45,10 @@ const pages = {
   "/mcp-inspector": "mcp-inspector.html",
   "/tools/claude-code-router": "tools/claude-code-router.html",
   "/calculators/claude-code-pricing": "calculators/claude-code-pricing.html",
+  "/calculators/qwen-4-vram-calculator": "calculators/qwen-4-vram-calculator.html",
+  "/calculators/claude-duet-pricing": "calculators/claude-duet-pricing.html",
+  "/tools/mcp-token-calculator": "tools/mcp-token-calculator.html",
+  "/models/gpt-6-3-astra": "models/gpt-6-3-astra.html",
   "/directory/llm-gateways": "directory/llm-gateways.html",
   "/admin": "admin.html",
 };

@@ -23,6 +23,10 @@
 
 ## Multi-Gateway Model Pricing, Free Tiers & Calculators
 
+- [Qwen 4 VRAM & GGUF N-Gram Offload Calculator](https://apilatencytest.com/calculators/qwen-4-vram-calculator): Size GPU VRAM and DDR4/5 host RAM for Qwen4-35B-A3B across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree GGUF, and vLLM FP8.
+- [Claude Duet Pricing & 5-Hour Shared Quota Calculator](https://apilatencytest.com/calculators/claude-duet-pricing): Model background email/calendar/cloud-VM agent quota burn across Claude Pro ($20), Max 5x ($100), Ultra ($200 uncapped 5h), and self-hosted VPS APIs.
+- [MCP Token Calculator & Schema Bloat Minifier](https://apilatencytest.com/tools/mcp-token-calculator): Inspect live remote `tools/list` JSON schemas, audit per-turn context tax across GPT-6.3 Astra and Claude Opus 5.5, and compare 1-click minification vs `openai/mcpfs`.
+- [GPT-6.3 Astra API Pricing & 95% Cache Calculator](https://apilatencytest.com/models/gpt-6-3-astra): Calculate landed `gpt-6.3-astra` bills ($8.00/1M input, $0.40/1M cached input, $40.00/1M output, 50% Batch discount) and test live `/v1` TTFT.
 - [Qwen 4 API Pricing, Free Tiers & Cheapest Providers](https://apilatencytest.com/models/qwen-4): Compare Qwen 4 Max vs 35B/27B across DeepInfra ($0.35/1M), Fireworks (185 ms TTFT), Together AI, Alibaba Model Studio, and OpenRouter.
 - [GLM 6 API Pricing, Free Flash Tier & US ZDR Hosts](https://apilatencytest.com/models/glm-6): Compare free GLM-6 Flash API quota against US/EU Zero-Retention GPU clouds ($0.28–$1.00/1M).
 - [Claude Fable 5.1 Free Tiers, Cloud Credits & API Pricing](https://apilatencytest.com/models/fable-5-1): Legitimate $300 Google Vertex AI / AWS Bedrock credits and 90% prompt-cache billing ($0.80/1M cached input).

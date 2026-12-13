@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Duet Pricing Calculator: Pro, Max vs Ultra Caps (2026)</title>
+    <meta name="description" content="Calculate real monthly Claude Duet pricing and 5-hour rolling quota burn across Claude Pro ($20), Max 5x ($100), Ultra ($200), Team, and self-hosted APIs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/claude-duet-pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/claude-duet-pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/claude-duet-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Duet Pricing & 5-Hour Background Agent Quota Calculator",
+  "url": "https://apilatencytest.com/calculators/claude-duet-pricing",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate real monthly Claude Duet pricing and 5-hour rolling quota burn across Claude Pro ($20), Max 5x ($100), Ultra ($200), Team, and self-hosted APIs."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much is Claude Duet pricing per month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Duet does not carry a separate standalone fee. Instead, Anthropic bundles Duet into paid subscriptions—Claude Pro ($20/month, or ~$17/month billed annually), Claude Team ($25/seat/month), Claude Max 5x ($100/month), and Claude Ultra ($200/month). Free-tier Claude accounts cannot run Claude Duet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Claude Duet share the same 5-hour usage limit as Claude Chat and Claude Code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every proactive email check, calendar coordination loop, and cloud browser VM action executed by Claude Duet draws from your overarching 5-hour rolling and weekly subscription quota. Heavy Duet schedules running alongside Claude Code can exhaust a $20 Pro 5-hour window in under 90 minutes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Claude Max ($100) and Claude Ultra ($200) for Duet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Claude Max ($100/month) provides 5x the 5-hour and weekly quota of Pro plus $100 in monthly API credits and Fable model access. Claude Ultra ($200/month, formerly Max 20x) removes the 5-hour rolling lockout entirely for verified accounts, expands weekly allowance to 10x Pro, and bundles $200/month in API credits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is a self-hosted background agent cheaper than upgrading to Claude Max or Ultra?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If most of your background runs are scheduled inbox triage, webhook digests, or CRM monitoring, running an open-source agent framework (such as Open Factory Spec or n8n) on a $6/month cloud VPS paired with Qwen 4 ($0.06/1M) or cached Claude Sonnet API ($0.30/1M cached reads) typically costs $14 to $35/month with zero 5-hour lockouts."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="active" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-duet-calc-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Claude Duet Pricing Calculator: 5-Hour Limits, Max vs Ultra Fit</h1>
+            <p class="pa-subtitle">Estimate your true monthly Claude Duet pricing tier before background inbox checks, calendar automations, and cloud browser VM runs collide with your Claude Code or Chat 5-hour rolling limit across Pro ($20), Max ($100), and Ultra ($200).</p>
+            <div class="pa-sync-meta">
+              <span>$0 Add-On · Bundled in Paid Tiers</span>
+              <span class="pa-meta-dot"></span>
+              <span>Shared 5-Hour &amp; Weekly Quota Math</span>
+              <span class="pa-meta-dot"></span>
+              <span>Includes Ultra ($200) Uncapped 5h Tier</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/calculators/claude-code-pricing">Claude Code Cost Calc ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Recommended Claude Tier</span><span class="pa-pill pa-pill-emerald">No Lockout</span></div>
+            <div class="pa-kpi-num" data-duet-kpi-winner>$100/mo</div>
+            <span class="pa-kpi-sub" data-duet-kpi-winner-sub>Claude Max 5x ($100/mo)</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Peak 5h Load on Pro ($20)</span><span class="pa-pill pa-pill-amber">Shared Pool</span></div>
+            <div class="pa-kpi-num" data-duet-kpi-pro5h>138% of Pro</div>
+            <span class="pa-kpi-sub" data-duet-kpi-pro5h-sub>Locks out after ~3.6h of overlap</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>24/7 VPS + Hybrid API</span><span class="pa-pill pa-pill-emerald">Zero 5h Cap</span></div>
+            <div class="pa-kpi-num" data-duet-kpi-byok>$26.40/mo</div>
+            <span class="pa-kpi-sub" data-duet-kpi-byok-sub>$6 Cloud VPS + Qwen 4 / Claude API</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Claude Ultra ($200) Need</span><span class="pa-pill pa-pill-slate">10× Weekly</span></div>
+            <div class="pa-kpi-num" data-duet-kpi-ultra>Optional ($200 API inc.)</div>
+            <span class="pa-kpi-sub">Removes 5-hour rolling throttle</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="Claude Duet daily automation presets">
+              <button type="button" class="pa-seg-btn" data-duet-preset data-inbox="12" data-vm="2" data-code="15" data-tier="sonnet">Light Inbox &amp; Cal · Fits Pro ($20)</button>
+              <button type="button" class="pa-seg-btn is-active" data-duet-preset data-inbox="24" data-vm="6" data-code="45" data-tier="blended">Founder / PM · Duet + Daily Chat</button>
+              <button type="button" class="pa-seg-btn" data-duet-preset data-inbox="48" data-vm="14" data-code="110" data-tier="opus">Power Dev · Duet VM + Opus Claude Code</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="duetInbox">Duet Email / Slack Checks</label><span class="pa-pill pa-pill-neutral">Runs / Day</span></div>
+                <input id="duetInbox" type="number" min="0" max="200" step="2" value="24" data-duet-inbox />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="duetVm">Cloud Browser VM Workflows</label><span class="pa-pill pa-pill-neutral">Multi-Step / Day</span></div>
+                <input id="duetVm" type="number" min="0" max="60" step="1" value="6" data-duet-vm />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="duetCode">Concurrent Chat / Claude Code</label><span class="pa-pill pa-pill-neutral">Turns / Day</span></div>
+                <input id="duetCode" type="number" min="0" max="300" step="5" value="45" data-duet-code />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="duetTier">Reasoning Model Weight</label><span class="pa-pill pa-pill-neutral">Quota Burn</span></div>
+                <select id="duetTier" data-duet-tier>
+                  <option value="sonnet">Sonnet 5.5 Only (1.0× Base Burn)</option>
+                  <option value="blended" selected>80% Sonnet + 20% Opus/Fable (1.85×)</option>
+                  <option value="opus">Opus 5.5 / Fable Heavy (4.6× Burn)</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Anthropic Plan / Self-Hosted Alternative</th>
+                  <th>5-Hour Shared Quota Fit</th>
+                  <th>Background Agent Capability &amp; Included Credits</th>
+                  <th class="is-num">Monthly Price</th>
+                </tr>
+              </thead>
+              <tbody data-duet-tbody>
+                <tr>
+                  <td><strong>Claude Pro ($20/mo)</strong></td>
+                  <td><span class="pa-pill pa-pill-amber">Throttles Above ~20 Runs</span></td>
+                  <td>Includes Duet app, but shares 1× rolling pool with chat &amp; CLI.</td>
+                  <td class="is-num mono">$20/mo</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Max 5x ($100/mo)</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">Fits Daily Duet + Coding ✓</span></td>
+                  <td>5× Pro quota + $100/mo API credit + Fable model access.</td>
+                  <td class="is-num mono">$100/mo</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Ultra ($200/mo)</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">No 5-Hour Rolling Cap ✓</span></td>
+                  <td>Removes 5h throttle + 10× weekly pool + $200/mo API credit.</td>
+                  <td class="is-num mono">$200/mo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>Silent Background Drain Warning:</strong> Unlike reactive chat, Claude Duet wakes its cloud VM on timers and incoming webhooks even while your laptop lid is closed. Pause high-frequency polling schedules before starting a deep <a href="/calculators/claude-code-pricing">Claude Code</a> refactor on a $20 Pro seat.
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Self-hosted 24/7 AI agent VPS and zero-markup API alternatives">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">DigitalOcean Agent VPS</span><span class="pa-pill pa-pill-emerald">$200 Free Credit</span></div>
+              <div class="pa-aff-price">$6/mo Droplet</div>
+              <p class="pa-aff-desc">Host 24/7 cron &amp; inbox agents (n8n, Open Factory Spec, or MCP workers) with zero 5-hour lockouts. New users get $200 in 60-day trial credit.</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="digitalocean" data-aff-placement="duet_card_do" href="https://www.digitalocean.com/products/gpu-droplets" rel="sponsored noopener" target="_blank">Launch $6 Agent VPS ($200 Credit) ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr High-Frequency Cloud</span><span class="pa-pill pa-pill-slate">32 Locations</span></div>
+              <div class="pa-aff-price">$6/mo NVMe</div>
+              <p class="pa-aff-desc">Deploy always-on headless browser &amp; webhook agents close to US-East API endpoints for sub-15ms handshake latency.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vultr" data-aff-placement="duet_card_vultr" href="https://www.vultr.com/products/cloud-gpu/" rel="sponsored noopener" target="_blank">Deploy on Vultr Cloud ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">0%-Markup ZDR Gateways</span><span class="pa-pill pa-pill-slate">Save 70%</span></div>
+              <div class="pa-aff-price">$0.06–$0.35/1M</div>
+              <p class="pa-aff-desc">Offload routine email classification to Qwen 4 or Cloudflare Clef-2 and save Anthropic quota strictly for final drafting.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" href="/directory/llm-gateways">Browse 12 Verified Gateways →</a>
+          </div>
+        </div>
+        <p class="pa-disclosure-note">Disclosure: Some infrastructure links carry partner credits/commissions at no extra cost to you.</p>
+        <div class="pa-sponsor-bar">
+          <div><strong>Verified Cloud &amp; Gateway Partners:</strong> Building an autonomous agent runtime or ZDR gateway? Feature your benchmarked tier to high-intent developers.</div>
+          <a class="pa-sponsor-link" data-sponsor-cta="claude-duet-pricing" href="/contact?category=partnership&amp;slot=claude-duet-pricing">Sponsor / List Your Cloud ↗</a>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">2026 Tier Breakdown</span>
+          <h2>How Claude Duet Pricing &amp; Shared Subscription Limits Actually Work</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Is Claude Duet Included in Claude Pro ($20/Month)?</h2>
+            <div class="pa-qa-a">
+              <p>Yes—Claude Duet is included at no extra charge inside <strong>Claude Pro ($20/month)</strong>, Team ($25/seat), Max ($100/month), and Ultra ($200/month) in supported regions (live in the US and expanding globally, with staged enterprise rollouts in EEA/UK/Switzerland). However, Anthropic gives Pro subscribers zero separate background token allowance.</p>
+              <p>Each time Duet spins up its cloud virtual machine to read multi-thread emails, inspect DOM elements in a headless browser, or reconcile calendar invites, those tokens deduct from the exact same 5-hour rolling meter used by claude.ai and Claude Code.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Claude Duet vs Claude Code: Why Cloud Browser Tasks Cost 5× More Quota</h2>
+            <div class="pa-qa-a">
+              <p>A plain text prompt costs a few thousand tokens. By contrast, a single multi-step Claude Duet cloud browser task captures accessibility trees, screenshots, and tool schemas across 6 to 12 autonomous turns—consuming <strong>65,000 to 110,000 input tokens per workflow</strong>. Trimming attached MCP tool schemas with our <a href="/tools/mcp-token-calculator">MCP Token Calculator</a> cuts per-step context bloat by 40% to 90%.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Side-by-Side Plan Matrix</span>
+          <h2>Claude Pro vs Team vs Max ($100) vs Ultra ($200) Feature Matrix</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Plan Tier</th>
+                  <th class="is-num">Monthly Cost</th>
+                  <th>Duet Access</th>
+                  <th>5-Hour Rolling Cap</th>
+                  <th>Included API Credits</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Free</strong></td>
+                  <td class="is-num mono">$0</td>
+                  <td>Excluded</td>
+                  <td> strict 1× baseline</td>
+                  <td class="mono">$0</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Pro</strong></td>
+                  <td class="is-num mono">$20 ($17 annual)</td>
+                  <td>Included ✓</td>
+                  <td>1× shared rolling cap</td>
+                  <td class="mono">$0</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Team Standard</strong></td>
+                  <td class="is-num mono">$25/seat ($20 ann.)</td>
+                  <td>Admin Toggle ✓</td>
+                  <td>~1.45× Pro workspace cap</td>
+                  <td class="mono">Pay-as-you-go org</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Max 5x</strong></td>
+                  <td class="is-num mono">$100/mo</td>
+                  <td>Full + Fable ✓</td>
+                  <td>5× Pro rolling &amp; weekly</td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$100/mo API credit</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Ultra</strong></td>
+                  <td class="is-num mono">$200/mo</td>
+                  <td>Priority VM ✓</td>
+                  <td><strong>Uncapped 5h window</strong> (10× wk)</td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$200/mo API credit</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">How much is Claude Duet pricing per month?</h3><div class="pa-qa-a"><p>Claude Duet does not carry a separate standalone fee. Instead, Anthropic bundles Duet into paid subscriptions—Claude Pro ($20/month, or ~$17/month billed annually), Claude Team ($25/seat/month), Claude Max 5x ($100/month), and Claude Ultra ($200/month). Free-tier Claude accounts cannot run Claude Duet.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Does Claude Duet share the same 5-hour usage limit as Claude Chat and Claude Code?</h3><div class="pa-qa-a"><p>Yes. Every proactive email check, calendar coordination loop, and cloud browser VM action executed by Claude Duet draws from your overarching 5-hour rolling and weekly subscription quota. Heavy Duet schedules running alongside Claude Code can exhaust a $20 Pro 5-hour window in under 90 minutes.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">What is the difference between Claude Max ($100) and Claude Ultra ($200) for Duet?</h3><div class="pa-qa-a"><p>Claude Max ($100/month) provides 5x the 5-hour and weekly quota of Pro plus $100 in monthly API credits and Fable model access. Claude Ultra ($200/month, formerly Max 20x) removes the 5-hour rolling lockout entirely for verified accounts, expands weekly allowance to 10x Pro, and bundles $200/month in API credits.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Is a self-hosted background agent cheaper than upgrading to Claude Max or Ultra?</h3><div class="pa-qa-a"><p>If most of your background runs are scheduled inbox triage, webhook digests, or CRM monitoring, running an open-source agent framework (such as Open Factory Spec or n8n) on a $6/month cloud VPS paired with Qwen 4 ($0.06/1M) or cached Claude Sonnet API ($0.30/1M cached reads) typically costs $14 to $35/month with zero 5-hour lockouts.</p></div></article></div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Agent Cost Tools</span>
+          <h2>Optimize Your Anthropic, MCP &amp; Multi-Model Spend</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/claude-code-pricing"><strong>Claude Code Pricing Calculator</strong><span>5-hour quota &amp; 90% prompt-cache math for terminal coding.</span></a>
+          <a class="pa-dir-item" href="/tools/mcp-token-calculator"><strong>MCP Token Bloat Calculator</strong><span>Measure &amp; minify JSON tool schemas draining agent quota.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Generator</strong><span>Route background tasks to OpenRouter, Qwen 4, or Z.ai.</span></a>
+          <a class="pa-dir-item" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free Credits</strong><span>Claim $300 Vertex AI &amp; AWS Bedrock enterprise credits.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

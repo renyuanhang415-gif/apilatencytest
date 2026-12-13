@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCP Token Calculator: Schema Context Bloat &amp; MCPFS Cost (2026)</title>
+    <meta name="description" content="Free MCP token calculator to inspect live tools/list JSON schemas, audit per-turn context window bloat across GPT-6.3 Astra and Claude, and minify schemas." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/tools/mcp-token-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/tools/mcp-token-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/tools/mcp-token-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "MCP Token Calculator & Schema Bloat Minifier",
+  "url": "https://apilatencytest.com/tools/mcp-token-calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free MCP token calculator to inspect live tools/list JSON schemas, audit per-turn context window bloat across GPT-6.3 Astra and Claude, and minify schemas."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do MCP servers consume so many tokens before I even ask a question?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Standard Model Context Protocol clients inject the complete JSON Schema and prose description of every connected tool (`tools/list`) into the system prompt on every single turn. Connecting 4 to 6 popular servers (GitHub, Playwright, Linear, Supabase, Slack) easily injects 18,000 to 45,000 tokens upfront—even in conversations that never call a tool."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much money does MCP schema bloat add to a 100-turn coding session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Without prompt caching (or whenever 5-minute cache TTLs expire between turns), 25,000 tokens of MCP schemas across 100 turns bills 2.5M input tokens—costing $20.00 on GPT-6.3 Astra ($8/1M) or $37.50 on Claude Opus 5.5 ($15/1M) purely for idle tool definitions. Even with an 80% cache hit rate, unpruned schemas add $5 to $11 per day per developer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does OpenAI mcpfs reduce MCP token usage by over 90%?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI's open-source `mcpfs` mounts MCP servers over FUSE as a read-only Unix filesystem (`/mcp/<server>/tools/<tool>`). Instead of stuffing 30,000 tokens of JSON-RPC schemas into every prompt, the coding agent sees a ~150-token directory listing (`ls`) and only runs `--help` on the single tool it actually needs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to minify MCP tool descriptions in production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, provided you keep exact parameter names, required arrays, enum values, and a concise first-sentence imperative summary. Stripping multi-paragraph tutorial examples and redundant `$schema` metadata from `tools/list` typically shrinks schema token count by 38% to 55% with zero drop in tool-calling accuracy."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="active" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip is-current" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-mcp-token-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>MCP Token Calculator: Audit Tool Schema Bloat &amp; MCPFS Savings</h1>
+            <p class="pa-subtitle">Paste any <code>tools/list</code> JSON payload or fetch a live remote MCP URL with this MCP token calculator to measure exact per-turn system-prompt bloat, session API tax across GPT-6.3 Astra and Claude Opus 5.5, and 1-click schema minification vs <code>openai/mcpfs</code>.</p>
+            <div class="pa-sync-meta">
+              <span>Live Remote <code>tools/list</code> Fetch</span>
+              <span class="pa-meta-dot"></span>
+              <span>1-Click Schema Minifier</span>
+              <span class="pa-meta-dot"></span>
+              <span>Includes OpenAI <code>mcpfs</code> FUSE Math</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/mcp-inspector">Open Full MCP Inspector ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Upfront Schema Overhead</span><span class="pa-pill pa-pill-amber">Every Turn</span></div>
+            <div class="pa-kpi-num" data-mcpt-kpi-tokens>11,420 tok</div>
+            <span class="pa-kpi-sub" data-mcpt-kpi-tokens-sub>38 tools injected every turn</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>80-Turn GPT-6.3 Astra Tax</span><span class="pa-pill pa-pill-slate">$8 / $0.40</span></div>
+            <div class="pa-kpi-num" data-mcpt-kpi-astra>$2.26</div>
+            <span class="pa-kpi-sub">Pure schema overhead per session</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>80-Turn Claude Opus 5.5 Tax</span><span class="pa-pill pa-pill-slate">$15 / $1.50</span></div>
+            <div class="pa-kpi-num" data-mcpt-kpi-opus>$4.57</div>
+            <span class="pa-kpi-sub">Pure schema overhead per session</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Minifier / MCPFS Savings</span><span class="pa-pill pa-pill-emerald">Instant Cut</span></div>
+            <div class="pa-kpi-num" data-mcpt-kpi-saved>-54% / -96%</div>
+            <span class="pa-kpi-sub" data-mcpt-kpi-saved-sub>Minified JSON vs MCPFS FUSE tree</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="MCP schema bloat presets">
+              <button type="button" class="pa-seg-btn" data-mcpt-preset="lean4">Lean Server · 4 Tools</button>
+              <button type="button" class="pa-seg-btn is-active" data-mcpt-preset="dev38">Dev Stack (GitHub + Linear + DB) · 38 Tools</button>
+              <button type="button" class="pa-seg-btn" data-mcpt-preset="bloat88">6-Server IDE Bloat Stack · 88 Tools</button>
+            </div>
+          </div>
+
+          <div class="pa-filter-toolbar" style="margin-top:10px">
+            <input type="url" class="pa-search-inline" style="max-width:520px;flex:1" value="https://apilatencytest.com/api/mcp" placeholder="https://your-remote-mcp-server.com/mcp" aria-label="Remote MCP Server URL" data-mcpt-url />
+            <button type="button" class="pa-btn-dark" style="height:36px;padding:0 14px;border:0;cursor:pointer" data-mcpt-fetch>Fetch Live tools/list</button>
+          </div>
+          <div data-mcpt-status hidden></div>
+
+          <form onsubmit="return false;">
+            <div style="margin:10px 0">
+              <label for="mcptJson" style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3d4647">Paste Raw <code>tools/list</code> JSON Array or Object (Processed 100% in Browser)</label>
+              <textarea id="mcptJson" class="pa-textarea-code" data-mcpt-json spellcheck="false"></textarea>
+            </div>
+            <div class="pa-inputs-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="mcptTurns">Turns per Coding / Agent Session</label><span class="pa-pill pa-pill-neutral">Messages</span></div>
+                <input id="mcptTurns" type="number" min="1" max="500" step="10" value="80" data-mcpt-turns />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="mcptCache">Prompt Cache Hit Rate</label><span class="pa-pill pa-pill-neutral">Prefix Reuse</span></div>
+                <select id="mcptCache" data-mcpt-cache>
+                  <option value="0">0% Uncached (Idle >5m Between Prompts / Multi-Provider)</option>
+                  <option value="0.5">50% Cache Hit (Intermittent Review Pauses)</option>
+                  <option value="0.75" selected>75% Cache Hit (Typical Interactive IDE Day)</option>
+                  <option value="0.9">90% Cache Hit (Continuous Autonomous Loop)</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Auto-Minified <code>tools/list</code> Schema Preview (Strips Verbose Docstrings &amp; Redundant Defaults)</span>
+              <button type="button" class="pa-code-copy-btn" data-mcpt-copy-min>Copy Full Minified JSON</button>
+            </div>
+            <pre class="pa-code-pre" data-mcpt-min-pre></pre>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Frontier / Open-Weight Model</th>
+                  <th class="is-num">Raw Schema Session Tax</th>
+                  <th class="is-num">After 1-Click Minifier</th>
+                  <th class="is-num">With OpenAI <code>mcpfs</code> FUSE</th>
+                </tr>
+              </thead>
+              <tbody data-mcpt-cost-tbody>
+                <tr>
+                  <td><strong>GPT-6.3 Astra ($8.00 / $0.40 cache)</strong></td>
+                  <td class="is-num mono">$2.26</td>
+                  <td class="is-num mono">$1.04 (-54%)</td>
+                  <td class="is-num mono">$0.09 (-96%)</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Opus 5.5 ($15.00 / $1.50 cache)</strong></td>
+                  <td class="is-num mono">$4.57</td>
+                  <td class="is-num mono">$2.10 (-54%)</td>
+                  <td class="is-num mono">$0.18 (-96%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="pa-sponsor-bar">
+          <div><strong>Verified Cloud &amp; Gateway Partners:</strong> Building an MCP gateway, context firewall, or low-overhead proxy? List your solution in our Verified Gateway Directory.</div>
+          <a class="pa-sponsor-link" data-sponsor-cta="mcp-token-calc" href="/contact?category=partnership&amp;slot=mcp-token-calc">Sponsor / List Your Cloud ↗</a>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Context Engineering Guide</span>
+          <h2>How to Cut MCP Context Window Bloat Without Breaking Tool Calls</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Does OpenAI MCPFS Compare to Standard JSON-RPC MCP?</h2>
+            <div class="pa-qa-a">
+              <p>Standard MCP clients serialize every server's <code>tools/list</code> schema into the LLM system prompt at session startup—burning 10,000 to 45,000 tokens before your first line of code is read. OpenAI's Rust-based <strong><code>mcpfs</code></strong> mounts MCP servers via FUSE as a local read-only filesystem where tools appear as executable scripts and resources appear as files.</p>
+              <p>With <code>mcpfs</code>, an agent like Claude Code or Codex inspects <code>ls /mcp</code> for roughly 120 tokens and invokes <code>/mcp/github/create_pr --help</code> lazily only when needed—slashing idle schema cost by 90% to 97%.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">3 Immediate Fixes When MCPFS Is Not Available (Windows / Remote Web Agents)</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Scope MCP servers per repository:</strong> Move database and browser-automation servers out of global user config into project-level <code>.claude/settings.local.json</code> so unrelated repos stay lean.</li>
+                <li><strong>Minify verbose tool docstrings:</strong> Copy the auto-minified JSON above into your gateway or proxy filter to strip multi-paragraph prose examples while keeping strict JSON types intact.</li>
+                <li><strong>Route tool-discovery subagents to low-cost models:</strong> Use <a href="/directory/llm-gateways">Go/Rust AI Gateways</a> (Bifrost, TensorZero, Cloudflare AI Gateway) or <a href="/models/qwen-4">Qwen 4 ($0.06/1M)</a> for high-tool-count triage loops.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Real Server Benchmarks</span>
+          <h2>Typical Schema Token Footprint of Popular MCP Servers (Dec 2026)</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>MCP Server / Bundle</th>
+                  <th class="is-num">Exposed Tools</th>
+                  <th class="is-num">Raw Schema Tokens</th>
+                  <th class="is-num">Minified Tokens</th>
+                  <th class="is-num">100-Turn Uncached Opus Tax</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>API Latency Test Remote MCP</strong> (<code>/api/mcp</code>)</td>
+                  <td class="is-num mono">4</td>
+                  <td class="is-num mono">490 tok</td>
+                  <td class="is-num mono">310 tok</td>
+                  <td class="is-num mono">$0.74</td>
+                </tr>
+                <tr>
+                  <td><strong>Playwright Browser Automation MCP</strong></td>
+                  <td class="is-num mono">22</td>
+                  <td class="is-num mono">5,840 tok</td>
+                  <td class="is-num mono">2,790 tok</td>
+                  <td class="is-num mono">$8.76</td>
+                </tr>
+                <tr>
+                  <td><strong>GitHub Official MCP Server (Full Repo + Actions)</strong></td>
+                  <td class="is-num mono">34</td>
+                  <td class="is-num mono">11,200 tok</td>
+                  <td class="is-num mono">5,150 tok</td>
+                  <td class="is-num mono">$16.80</td>
+                </tr>
+                <tr>
+                  <td><strong>Supabase + Linear + Slack + GitHub Combined</strong></td>
+                  <td class="is-num mono">76</td>
+                  <td class="is-num mono">26,400 tok</td>
+                  <td class="is-num mono">11,900 tok</td>
+                  <td class="is-num mono" style="color:#c43838;font-weight:700">$39.60</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">Why do MCP servers consume so many tokens before I even ask a question?</h3><div class="pa-qa-a"><p>Standard Model Context Protocol clients inject the complete JSON Schema and prose description of every connected tool (`tools/list`) into the system prompt on every single turn. Connecting 4 to 6 popular servers (GitHub, Playwright, Linear, Supabase, Slack) easily injects 18,000 to 45,000 tokens upfront—even in conversations that never call a tool.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How much money does MCP schema bloat add to a 100-turn coding session?</h3><div class="pa-qa-a"><p>Without prompt caching (or whenever 5-minute cache TTLs expire between turns), 25,000 tokens of MCP schemas across 100 turns bills 2.5M input tokens—costing $20.00 on GPT-6.3 Astra ($8/1M) or $37.50 on Claude Opus 5.5 ($15/1M) purely for idle tool definitions. Even with an 80% cache hit rate, unpruned schemas add $5 to $11 per day per developer.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How does OpenAI mcpfs reduce MCP token usage by over 90%?</h3><div class="pa-qa-a"><p>OpenAI&#x27;s open-source `mcpfs` mounts MCP servers over FUSE as a read-only Unix filesystem (`/mcp/&lt;server&gt;/tools/&lt;tool&gt;`). Instead of stuffing 30,000 tokens of JSON-RPC schemas into every prompt, the coding agent sees a ~150-token directory listing (`ls`) and only runs `--help` on the single tool it actually needs.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Is it safe to minify MCP tool descriptions in production?</h3><div class="pa-qa-a"><p>Yes, provided you keep exact parameter names, required arrays, enum values, and a concise first-sentence imperative summary. Stripping multi-paragraph tutorial examples and redundant `$schema` metadata from `tools/list` typically shrinks schema token count by 38% to 55% with zero drop in tool-calling accuracy.</p></div></article></div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Protocol &amp; Pricing Tools</span>
+          <h2>Inspect Endpoints, Gateways &amp; Agent Subscriptions</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/mcp-inspector"><strong>Live Remote MCP Inspector</strong><span>Test JSON-RPC handshake latency, OAuth 2.1, and SSE streams.</span></a>
+          <a class="pa-dir-item" href="/calculators/claude-duet-pricing"><strong>Claude Duet Quota Calculator</strong><span>See how MCP bloat impacts shared 5-hour Pro &amp; Max limits.</span></a>
+          <a class="pa-dir-item" href="/directory/llm-gateways"><strong>LiteLLM Alternatives &amp; Gateways</strong><span>12 sub-1.5ms Rust/Go AI gateways with schema filtering.</span></a>
+          <a class="pa-dir-item" href="/models/gpt-6-3-astra"><strong>GPT-6.3 Astra Cache Calculator</strong><span>Calculate 95%-off cached prefix savings ($0.40/1M) on OpenAI.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

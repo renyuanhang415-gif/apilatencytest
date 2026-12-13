@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qwen 4 VRAM Calculator: 35B-A3B GGUF, Unsloth &amp; Mac (2026)</title>
+    <meta name="description" content="Calculate exact GPU VRAM and system RAM for Qwen4-35B-A3B across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree GGUF, and 20.5B N-gram CPU offload." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/qwen-4-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/qwen-4-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/qwen-4-vram-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Qwen 4 VRAM Calculator (Qwen4-35B-A3B GGUF & N-Gram Offload)",
+  "url": "https://apilatencytest.com/calculators/qwen-4-vram-calculator",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Calculate exact GPU VRAM and system RAM for Qwen4-35B-A3B across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree GGUF, and 20.5B N-gram CPU offload."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much VRAM does Qwen4-35B-A3B need to run locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With 4-bit dynamic quantizations such as Unsloth UD-IQ4_XS (20.4 GB core MoE weights) and the 20.5B N-gram lookup table offloaded to system RAM via mmap, Qwen4-35B-A3B runs comfortably on a single 24 GB GPU (RTX 3090 or RTX 4090) paired with 32 GB to 64 GB of host RAM. For 16 GB GPUs, GSQ-RCO IQ3_XXS (14.8 GB core) fits at 8K–16K context."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do generic LLM VRAM calculators miscalculate Qwen 4 35B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Generic calculators assume a 35B model weighs roughly 20 GB in 4-bit total. In reality, Qwen4-35B-A3B ships a 35B MoE backbone (~3.8B active parameters), a 2B Multi-Token Prediction head, and a separate 20.5B N-gram embedding lookup table (~56.8B total checkpoint, 114 GB in BF16). Loading the N-gram table onto VRAM overflows 24 GB cards unless you pass -ot \"ngram.*=CPU\" in llama.cpp or use a Tablefree GGUF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a 16 GB or 36 GB Apple Silicon Mac run Qwen 4 35B-A3B?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 36 GB or 64 GB Apple M3/M4 Pro or Max runs Unsloth UD-IQ4_XS (~31 GB total unified footprint including N-gram weights) at 55 to 92 tokens/sec. On a 16 GB MacBook Air, only the pruned Tablefree IQ3_XXS quantization or cloud API endpoints ($0.06–$0.35/1M tokens) avoid swap thrashing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between Unsloth UD-IQ4_XS, GSQ-RCO, and Tablefree Qwen 4?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unsloth UD-IQ4_XS keeps sensitive attention and router layers at higher precision while quantizing routed experts to ~4.25 bits per weight, retaining 99.4% of BF16 benchmark scores. GSQ-RCO IQ3_XXS compresses core weights to 14.8 GB so 16 GB cards stay on-GPU. Tablefree builds strip the 20.5B N-gram table entirely to save 10+ GB of system RAM with minor rare-entity recall trade-offs."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="active" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-qwen4-vram-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Qwen 4 VRAM Calculator: 35B-A3B GGUF, N-Gram Offload &amp; GPU Fit</h1>
+            <p class="pa-subtitle">Use this Qwen 4 VRAM calculator to size exact GPU memory, 20.5B N-gram host RAM offload, decode tok/s, and ready-to-run <code>llama.cpp</code> or <code>vLLM</code> flags across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree builds, and Apple Silicon unified memory.</p>
+            <div class="pa-sync-meta">
+              <span>Architecture: 35B MoE (3.8B Active) + 20.5B N-Gram</span>
+              <span class="pa-meta-dot"></span>
+              <span>Native 1M Context (Gated DeltaNet)</span>
+              <span class="pa-meta-dot"></span>
+              <span>Apache 2.0 Open Weights</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/models/qwen-4">Compare Qwen 4 Cloud APIs ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Hardware Fit Verdict</span><span class="pa-pill pa-pill-emerald">Live Check</span></div>
+            <div class="pa-kpi-num" data-q4-kpi-fit>Fits via RAM Offload ✓</div>
+            <span class="pa-kpi-sub" data-q4-kpi-fit-sub>1.3 GB VRAM headroom on 24 GB GPU</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>GPU VRAM Footprint</span><span class="pa-pill pa-pill-slate">MoE + KV</span></div>
+            <div class="pa-kpi-num" data-q4-kpi-vram>22.7 GB</div>
+            <span class="pa-kpi-sub" data-q4-kpi-vram-sub>20.4G MoE + 1.5G KV (+10.4G RAM N-gram)</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Est. Decode Speed</span><span class="pa-pill pa-pill-slate">3.8B Active</span></div>
+            <div class="pa-kpi-num" data-q4-kpi-tps>~228 tok/s</div>
+            <span class="pa-kpi-sub" data-q4-kpi-tps-sub>99.4% BF16 Parity · 32K ctx</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>On-Demand Cloud GPU</span><span class="pa-pill pa-pill-amber">Zero OOM</span></div>
+            <div class="pa-kpi-num" data-q4-kpi-cloud>$0.59/hr</div>
+            <span class="pa-kpi-sub" data-q4-kpi-cloud-sub>RunPod RTX 4090 (24GB) · or $0.06/1M API</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="Qwen 4 local hardware presets">
+              <button type="button" class="pa-seg-btn" data-q4-preset data-gpu="rtx4070ti_16" data-ram="32" data-quant="gsq_iq3_xxs" data-ctx="8" data-offload="ram">16GB GPU · GSQ IQ3_XXS</button>
+              <button type="button" class="pa-seg-btn is-active" data-q4-preset data-gpu="rtx4090_24" data-ram="64" data-quant="ud_iq4_xs" data-ctx="32" data-offload="ram">RTX 3090/4090 24GB · Unsloth IQ4_XS</button>
+              <button type="button" class="pa-seg-btn" data-q4-preset data-gpu="mac_36" data-ram="36" data-quant="tablefree_q4" data-ctx="32" data-offload="ram">Mac 36GB Unified · Tablefree</button>
+              <button type="button" class="pa-seg-btn" data-q4-preset data-gpu="a100_80" data-ram="128" data-quant="fp8" data-ctx="128" data-offload="gpu">80GB A100 · vLLM FP8 128K</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="q4Gpu">Local GPU / Apple Silicon</label><span class="pa-pill pa-pill-neutral">VRAM</span></div>
+                <select id="q4Gpu" data-q4-gpu>
+                  <option value="rtx3060_12">RTX 3060 / 4070 (12 GB VRAM)</option>
+                  <option value="rtx4070ti_16">RTX 4070 Ti / 5070 Ti (16 GB VRAM)</option>
+                  <option value="rtx3090_24">RTX 3090 (24 GB VRAM)</option>
+                  <option value="rtx4090_24" selected>RTX 4090 (24 GB VRAM)</option>
+                  <option value="rtx5090_32">RTX 5090 (32 GB VRAM)</option>
+                  <option value="mac_16">Apple M2/M3/M4 (16 GB Unified)</option>
+                  <option value="mac_36">Apple M3/M4 Pro/Max (36 GB Unified)</option>
+                  <option value="mac_64">Apple M2/M3/M4 Max (64 GB Unified)</option>
+                  <option value="dual3090_48">Dual RTX 3090 / L40S (48 GB)</option>
+                  <option value="a100_80">Cloud A100 / H100 (80 GB)</option>
+                </select>
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="q4Ram">Host System RAM</label><span class="pa-pill pa-pill-neutral">GB DDR4/5</span></div>
+                <input id="q4Ram" type="number" min="8" max="512" step="8" value="64" data-q4-ram />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="q4Quant">Quantization Checkpoint</label><span class="pa-pill pa-pill-neutral">GGUF / FP8</span></div>
+                <select id="q4Quant" data-q4-quant>
+                  <option value="ud_iq4_xs" selected>Unsloth UD-IQ4_XS (20.4G Core)</option>
+                  <option value="gsq_iq3_xxs">GSQ-RCO IQ3_XXS (14.8G Core)</option>
+                  <option value="tablefree_q4">Tablefree Pruned Q4_K_M (No N-Gram)</option>
+                  <option value="q4_k_m">Standard GGUF Q4_K_M (22.3G Core)</option>
+                  <option value="fp8">vLLM FP8 / Q8_0 (37.8G Core)</option>
+                  <option value="bf16">Full BF16 (114 GB Total)</option>
+                </select>
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="q4Ctx">Context &amp; N-Gram Placement</label><span class="pa-pill pa-pill-neutral">DeltaNet KV</span></div>
+                <div style="display:flex;gap:6px">
+                  <select id="q4Ctx" data-q4-ctx style="flex:1">
+                    <option value="8">8K Ctx (+0.7G)</option>
+                    <option value="32" selected>32K Ctx (+1.5G)</option>
+                    <option value="128">128K Ctx (+4.1G)</option>
+                    <option value="256">256K Ctx (+7.3G)</option>
+                    <option value="1000">1M Ctx (+21.2G)</option>
+                  </select>
+                  <select aria-label="N-Gram Table Placement" data-q4-offload style="flex:1">
+                    <option value="ram" selected>N-Gram → CPU RAM</option>
+                    <option value="gpu">N-Gram → GPU VRAM</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Zero-OOM Launch Command (llama.cpp / vLLM)</span>
+              <button type="button" class="pa-code-copy-btn" data-q4-copy-cmd>Copy Command</button>
+            </div>
+            <pre class="pa-code-pre" data-q4-cmd-pre>llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:Qwen4-35B-A3B-UD-IQ4_XS.gguf -ngl 99 -ot "ngram.*=CPU" --mmap -c 32768 -fa -ctk q8_0 -ctv q8_0 --port 8080</pre>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Qwen4-35B-A3B Quantization Build</th>
+                  <th class="is-num">GPU VRAM Needed</th>
+                  <th class="is-num">N-Gram RAM Table</th>
+                  <th>Fit on Selected Hardware</th>
+                  <th class="is-num">Speed / Cloud Fallback</th>
+                </tr>
+              </thead>
+              <tbody data-q4-matrix-tbody>
+                <tr>
+                  <td><strong>Unsloth UD-IQ4_XS (4.25 bpw)</strong></td>
+                  <td class="is-num mono">22.7 GB</td>
+                  <td class="is-num mono">10.4 GB</td>
+                  <td><span class="pa-pill pa-pill-emerald">Fits 24GB GPU + RAM Offload ✓</span></td>
+                  <td class="is-num mono">~228 tok/s</td>
+                </tr>
+                <tr>
+                  <td><strong>GSQ-RCO IQ3_XXS (3.15 bpw)</strong></td>
+                  <td class="is-num mono">17.1 GB</td>
+                  <td class="is-num mono">8.1 GB</td>
+                  <td><span class="pa-pill pa-pill-emerald">Fits 16GB–24GB GPUs ✓</span></td>
+                  <td class="is-num mono">~285 tok/s</td>
+                </tr>
+                <tr>
+                  <td><strong>vLLM FP8 Server Checkpoint</strong></td>
+                  <td class="is-num mono">40.1 GB</td>
+                  <td class="is-num mono">21.2 GB</td>
+                  <td><span class="pa-pill pa-pill-slate">Requires 48GB–80GB Cloud GPU</span></td>
+                  <td class="is-num mono">$0.89/hr L40S</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="On-demand Cloud GPU rental options for Qwen 4">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Serverless &amp; Pods</span><span class="pa-pill pa-pill-emerald">1-Click vLLM</span></div>
+              <div class="pa-aff-price">$0.59–$1.39/hr</div>
+              <p class="pa-aff-desc">Spin up an RTX 4090 (24GB), L40S (48GB), or A100 (80GB) with pre-built vLLM FP8 templates in 30 seconds. Billed per second with zero idle lock-in.</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="runpod" data-aff-placement="qwen4_card_runpod" href="https://www.runpod.io/gpu-instance/pricing" rel="sponsored noopener" target="_blank">Deploy Qwen 4 on RunPod ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">DigitalOcean GPU Droplets</span><span class="pa-pill pa-pill-amber">$200 Free Credit</span></div>
+              <div class="pa-aff-price">H100 / L40S</div>
+              <p class="pa-aff-desc">New developer accounts receive $200 in 60-day cloud credit—ideal for benchmarking Qwen4-35B-A3B FP8 at 128K–1M context with dedicated VPC privacy.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="digitalocean" data-aff-placement="qwen4_card_do" href="https://www.digitalocean.com/products/gpu-droplets" rel="sponsored noopener" target="_blank">Claim $200 Cloud Credit ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU (NVIDIA)</span><span class="pa-pill pa-pill-slate">32 Global Regions</span></div>
+              <div class="pa-aff-price">A100 / A40 / L40S</div>
+              <p class="pa-aff-desc">Low-latency bare-metal and fractional NVIDIA GPUs across US, EU, Tokyo, and Singapore for production OpenAI-compatible <code>/v1</code> endpoints.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vultr" data-aff-placement="qwen4_card_vultr" href="https://www.vultr.com/products/cloud-gpu/" rel="sponsored noopener" target="_blank">Check Vultr GPU Availability ↗</a>
+          </div>
+        </div>
+        <p class="pa-disclosure-note">Transparency note: Cloud deployment links above may earn a partner referral commission at zero added cost to you. Prefer serverless per-token billing? Check our <a href="/models/qwen-4">0%-markup Qwen 4 API Pricing table ($0.06–$0.35/1M)</a>.</p>
+        <div class="pa-sponsor-bar">
+          <div><strong>Verified Cloud &amp; Gateway Partners:</strong> Hosting Qwen 4 FP8 or NVFP4 with verified sub-200ms TTFT? Get benchmarked in our live directory.</div>
+          <a class="pa-sponsor-link" data-sponsor-cta="qwen4-vram-calc" href="/contact?category=partnership&amp;slot=qwen4-vram-calc">Sponsor / List Your Cloud ↗</a>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Architecture Breakdown</span>
+          <h2>How to Use the Qwen 4 VRAM Calculator Without Hitting Hidden OOM Crashes</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why Does Qwen4-35B-A3B Weigh 56.8B Parameters on Disk?</h2>
+            <div class="pa-qa-a">
+              <p>Qwen4-35B-A3B pairs a <strong>35B Mixture-of-Experts (MoE) core (~3.8B active parameters per token)</strong> with a <strong>20.5B N-gram / Engram lookup table</strong> and a 2B Multi-Token Prediction (MTP) head, bringing the unquantized BF16 checkpoint to roughly 114 GB. Fortunately, the 20.5B N-gram table performs sparse O(1) token lookups rather than dense matrix multiplications.</p>
+              <p>By passing <code>-ot "ngram.*=CPU" --mmap</code> in recent builds of <code>llama.cpp</code>, you pin the 20.4 GB Unsloth <code>UD-IQ4_XS</code> MoE layers inside a 24 GB RTX 3090 or RTX 4090 while streaming N-gram lookups from standard DDR4/DDR5 system RAM—retaining over 85% of pure-VRAM decode speed without buying a second GPU.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Gated DeltaNet Cuts 1M-Token KV Cache Memory by 70%</h2>
+            <div class="pa-qa-a">
+              <p>Traditional dense 32B transformers consume 32 GB to 64 GB of KV cache alone at 128K tokens. Qwen 4 replaces three-quarters of full quadratic attention layers with <strong>hybrid Gated DeltaNet linear-attention blocks</strong> plus Qwen Sparse Attention, shrinking 32K context overhead to ~1.5 GB (with Q8_0 KV quantization) and making 128K–256K repository sessions practical on single-card workstations.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Local Hardware vs Cloud Breakeven</span>
+          <h2>Local GPU vs Cloud GPU Rental vs Qwen 4 Serverless API Cost</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Deployment Route</th>
+                  <th>Best Quantization</th>
+                  <th class="is-num">Observed Speed</th>
+                  <th class="is-num">Max Context</th>
+                  <th class="is-num">Effective Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Local RTX 4090 (24GB + 64GB RAM)</strong></td>
+                  <td class="mono">Unsloth UD-IQ4_XS</td>
+                  <td class="is-num mono">210–260 tok/s</td>
+                  <td class="is-num mono">32K–64K</td>
+                  <td class="is-num mono">~$0.14/hr power</td>
+                </tr>
+                <tr>
+                  <td><strong>Local RTX 4070 Ti / 5070 (16GB)</strong></td>
+                  <td class="mono">GSQ-RCO IQ3_XXS</td>
+                  <td class="is-num mono">135–175 tok/s</td>
+                  <td class="is-num mono">8K–16K</td>
+                  <td class="is-num mono">~$0.09/hr power</td>
+                </tr>
+                <tr>
+                  <td><strong>Apple M3/M4 Max (64GB Unified)</strong></td>
+                  <td class="mono">UD-IQ4_XS / Q5_K_M</td>
+                  <td class="is-num mono">78–105 tok/s</td>
+                  <td class="is-num mono">128K–256K</td>
+                  <td class="is-num mono">$0 marginal</td>
+                </tr>
+                <tr>
+                  <td><strong>RunPod L40S / A100 Pod</strong></td>
+                  <td class="mono">vLLM FP8 Lossless</td>
+                  <td class="is-num mono">310–460 tok/s</td>
+                  <td class="is-num mono">128K–1M</td>
+                  <td class="is-num mono">$0.89–$1.39/hr</td>
+                </tr>
+                <tr>
+                  <td><strong>Alibaba / DeepInfra Serverless API</strong></td>
+                  <td class="mono">FP8 / NVFP4 Cloud</td>
+                  <td class="is-num mono">125–185 tok/s</td>
+                  <td class="is-num mono">1M Native</td>
+                  <td class="is-num mono">$0.06–$0.35 / 1M in</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">How much VRAM does Qwen4-35B-A3B need to run locally?</h3><div class="pa-qa-a"><p>With 4-bit dynamic quantizations such as Unsloth UD-IQ4_XS (20.4 GB core MoE weights) and the 20.5B N-gram lookup table offloaded to system RAM via mmap, Qwen4-35B-A3B runs comfortably on a single 24 GB GPU (RTX 3090 or RTX 4090) paired with 32 GB to 64 GB of host RAM. For 16 GB GPUs, GSQ-RCO IQ3_XXS (14.8 GB core) fits at 8K–16K context.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Why do generic LLM VRAM calculators miscalculate Qwen 4 35B?</h3><div class="pa-qa-a"><p>Generic calculators assume a 35B model weighs roughly 20 GB in 4-bit total. In reality, Qwen4-35B-A3B ships a 35B MoE backbone (~3.8B active parameters), a 2B Multi-Token Prediction head, and a separate 20.5B N-gram embedding lookup table (~56.8B total checkpoint, 114 GB in BF16). Loading the N-gram table onto VRAM overflows 24 GB cards unless you pass -ot &quot;ngram.*=CPU&quot; in llama.cpp or use a Tablefree GGUF.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can a 16 GB or 36 GB Apple Silicon Mac run Qwen 4 35B-A3B?</h3><div class="pa-qa-a"><p>A 36 GB or 64 GB Apple M3/M4 Pro or Max runs Unsloth UD-IQ4_XS (~31 GB total unified footprint including N-gram weights) at 55 to 92 tokens/sec. On a 16 GB MacBook Air, only the pruned Tablefree IQ3_XXS quantization or cloud API endpoints ($0.06–$0.35/1M tokens) avoid swap thrashing.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">What is the difference between Unsloth UD-IQ4_XS, GSQ-RCO, and Tablefree Qwen 4?</h3><div class="pa-qa-a"><p>Unsloth UD-IQ4_XS keeps sensitive attention and router layers at higher precision while quantizing routed experts to ~4.25 bits per weight, retaining 99.4% of BF16 benchmark scores. GSQ-RCO IQ3_XXS compresses core weights to 14.8 GB so 16 GB cards stay on-GPU. Tablefree builds strip the 20.5B N-gram table entirely to save 10+ GB of system RAM with minor rare-entity recall trade-offs.</p></div></article></div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Developer Calculators</span>
+          <h2>Test Qwen 4 Gateways, Coding Routers &amp; API Latency</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/models/qwen-4"><strong>Qwen 4 API Pricing Radar</strong><span>Compare $0.06–$0.35/1M serverless providers and free tiers.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Config</strong><span>Route Claude Code subagents to local Qwen 4 llama-server.</span></a>
+          <a class="pa-dir-item" href="/calculators/claude-duet-pricing"><strong>Claude Duet Quota Calculator</strong><span>Model background agent 5-hour cap burn across Pro &amp; Max.</span></a>
+          <a class="pa-dir-item" href="/models/gpt-6-3-astra"><strong>GPT-6.3 Astra Cost Calculator</strong><span>95% prompt-cache math ($0.40/1M) and live /v1 TTFT probe.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

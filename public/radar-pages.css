@@ -1507,3 +1507,157 @@ body.is-radar-page .footer-links {
     padding: 12px;
   }
 }
+
+/* ---------- Phase-3 Cloud GPU Affiliate & B2B Sponsor Ledger Components ---------- */
+.pa-aff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.pa-aff-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.28);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pa-aff-card.is-recommended {
+  border-color: rgba(22, 136, 78, 0.42);
+  background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 60%);
+}
+
+.pa-aff-card:hover {
+  border-color: #202829;
+  box-shadow: 0 10px 26px rgba(32, 40, 41, 0.06);
+}
+
+.pa-aff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pa-aff-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #202829;
+}
+
+.pa-aff-price {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 700;
+  color: #202829;
+  margin: 4px 0 2px;
+}
+
+.pa-aff-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #555e5f;
+}
+
+.pa-aff-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #202829;
+  color: #ffffff !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.14s ease;
+}
+
+.pa-aff-cta:hover {
+  opacity: 0.88;
+}
+
+.pa-aff-cta.is-outline {
+  background: #f4f6f7;
+  color: #202829 !important;
+  border: 1px solid #d4dbdc;
+}
+
+.pa-sponsor-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 8px;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background: #f3f6f5;
+  border: 1px dashed #c5d1ce;
+  font-size: 13px;
+  color: #3f4849;
+}
+
+.pa-sponsor-bar strong {
+  color: #202829;
+}
+
+.pa-sponsor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid #cfd8d6;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #202829 !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pa-sponsor-link:hover {
+  border-color: #202829;
+}
+
+.pa-textarea-code {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #d4dbdc;
+  background: #ffffff;
+  color: #202829;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.pa-textarea-code:focus {
+  outline: none;
+  border-color: #202829;
+}
+
+.pa-disclosure-note {
+  font-size: 11.5px;
+  color: #747d7e;
+  margin-top: 6px;
+}
+
+@media (max-width: 860px) {
+  .pa-aff-grid {
+    grid-template-columns: 1fr;
+  }
+}

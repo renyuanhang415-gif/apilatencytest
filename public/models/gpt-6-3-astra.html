@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT-6.3 Astra API Pricing: 95% Cache Calculator &amp; Benchmarks</title>
+    <meta name="description" content="Compare GPT-6.3 Astra API pricing ($8/$40 per 1M, $0.40 cached input, 50% Batch discount) across OpenAI, Azure, OpenRouter, and live /v1 TTFT benchmarks." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/models/gpt-6-3-astra" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/gpt-6-3-astra" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/gpt-6-3-astra" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GPT-6.3 Astra API Pricing, 95% Cache Calculator & Live TTFT Tester",
+  "url": "https://apilatencytest.com/models/gpt-6-3-astra",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Compare GPT-6.3 Astra API pricing ($8/$40 per 1M, $0.40 cached input, 50% Batch discount) across OpenAI, Azure, OpenRouter, and live /v1 TTFT benchmarks."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the official GPT-6.3 Astra API pricing per 1M tokens?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "OpenAI bills `gpt-6.3-astra` at $8.00 per 1M uncached input tokens, $0.40 per 1M cached input tokens (a 95% prompt-cache discount), and $40.00 per 1M output tokens across its 1.05M-token context window. Asynchronous `gpt-6.3-astra:batch` jobs receive a 50% discount ($4.00/1M input and $20.00/1M output)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does GPT-6.3 Astra pricing compare to Claude Opus 5.5?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GPT-6.3 Astra is roughly 47% cheaper on base rates ($8/$40 vs Claude Opus 5.5 at $15/$75 per 1M tokens) and 73% cheaper on cached prefix reads ($0.40/1M vs Anthropic's $1.50/1M). That 95% cache discount makes GPT-6.3 Astra significantly cheaper for multi-hour autonomous coding and single-HTML 3D game generation loops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test GPT-6.3 Astra API for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for low-volume prototyping. GitHub Models (backed by Azure AI Inference) offers a rate-limited free prototyping tier (15 RPM / 150 requests per day) with a standard GitHub Personal Access Token, while new Azure AI Foundry accounts provide $200 to $300 in trial cloud credits applicable to enterprise ZDR deployments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is ChatGPT Pro ($200/month) cheaper than the GPT-6.3 Astra API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you frequently run multi-hour continuous agent sessions generating over 4.5M output tokens per month ($180+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $35 to $125/month."
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="active" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip is-current" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-astra-calc-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>GPT-6.3 Astra API Pricing, 95% Cache Calculator &amp; Live TTFT</h1>
+            <p class="pa-subtitle">Calculate landed GPT-6.3 Astra API pricing across OpenAI Direct ($8.00 in / $0.40 cached / $40.00 out), Batch API (50% off), Azure AI Foundry ($200+ credits), and OpenRouter (+5.5% fee)—and verify live <code>/v1</code> first-token latency in your browser.</p>
+            <div class="pa-sync-meta">
+              <span>Model ID: <code>gpt-6.3-astra</code></span>
+              <span class="pa-meta-dot"></span>
+              <span>1.05M Context Window</span>
+              <span class="pa-meta-dot"></span>
+              <span>95% Cached Input Discount ($0.40/1M)</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/status/openai">Live OpenAI Status ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>OpenAI Direct API Bill</span><span class="pa-pill pa-pill-emerald">0% Markup</span></div>
+            <div class="pa-kpi-num" data-astra-kpi-direct>$236/mo</div>
+            <span class="pa-kpi-sub">With 80% automatic prompt cache</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Uncached List Cost</span><span class="pa-pill pa-pill-slate">No Reuse</span></div>
+            <div class="pa-kpi-num" data-astra-kpi-uncached>$480/mo</div>
+            <span class="pa-kpi-sub">At full $8.00 / $40.00 list rate</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>25% Astra + 75% Qwen 4</span><span class="pa-pill pa-pill-emerald">Hybrid CLI</span></div>
+            <div class="pa-kpi-num" data-astra-kpi-hybrid>$95.80/mo</div>
+            <span class="pa-kpi-sub">Offload search/tests to $0.35 Qwen 4</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>API vs ChatGPT Pro ($200)</span><span class="pa-pill pa-pill-amber">Breakeven</span></div>
+            <div class="pa-kpi-num" data-astra-kpi-verdict>ChatGPT Pro ($200) Cheaper</div>
+            <span class="pa-kpi-sub">Crosses $200 above ~4.2M output tok</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="GPT-6.3 Astra workload presets">
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="15" data-out="1.4" data-cache="82" data-batch="0">Solo IDE / Codex CLI · 15M In</button>
+              <button type="button" class="pa-seg-btn is-active" data-astra-preset data-in="40" data-out="4.0" data-cache="80" data-batch="0">6-Hr Continuous Agent / 3D Builder · 40M In</button>
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="100" data-out="10" data-cache="50" data-batch="60">60% Async Batch Pipeline · 100M In</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="astraIn">Monthly Input Volume</label><span class="pa-pill pa-pill-neutral">M Tokens</span></div>
+                <input id="astraIn" type="number" min="1" max="2000" step="5" value="40" data-astra-in />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="astraOut">Monthly Output (incl. Reasoning)</label><span class="pa-pill pa-pill-neutral">M Tokens</span></div>
+                <input id="astraOut" type="number" min="0.2" max="500" step="0.5" value="4" data-astra-out />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="astraCache">Prompt Cache Hit Rate</label><span class="pa-pill pa-pill-neutral">95% Off ($0.40)</span></div>
+                <input id="astraCache" type="number" min="0" max="98" step="5" value="80" data-astra-cache />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="astraBatch">Async Batch API Share</label><span class="pa-pill pa-pill-neutral">50% Off</span></div>
+                <input id="astraBatch" type="number" min="0" max="100" step="10" value="0" data-astra-batch />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>GPT-6.3 Astra Gateway / Comparison Route</th>
+                  <th>Token Rate Card (per 1M)</th>
+                  <th>Markup &amp; Credits</th>
+                  <th class="is-num">Median TTFT</th>
+                  <th class="is-num">Est. Monthly Bill</th>
+                </tr>
+              </thead>
+              <tbody data-astra-tbody>
+                <tr>
+                  <td><strong>OpenAI Direct API (api.openai.com/v1)</strong></td>
+                  <td class="mono">$8.00 in · $0.40 cache · $40.00 out</td>
+                  <td><span class="pa-pill pa-pill-emerald">0% Markup · 1.05M Ctx</span></td>
+                  <td class="is-num mono">290 ms</td>
+                  <td class="is-num mono">$236.00</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenRouter (openai/gpt-6.3-astra)</strong></td>
+                  <td class="mono">$8.00 in · $0.40 cache · $40.00 out</td>
+                  <td><span class="pa-pill pa-pill-slate">+5.5% Top-Up Fee</span></td>
+                  <td class="is-num mono">345 ms</td>
+                  <td class="is-num mono">$248.98</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-control-dock" style="margin-top:16px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#202829">Live <code>gpt-6.3-astra</code> Endpoint &amp; Streaming TTFT Probe (Zero API Key Storage)</div>
+          <form data-astra-probe-form class="pa-filter-toolbar" style="margin-bottom:0">
+            <input type="url" class="pa-search-inline" style="max-width:340px" value="https://api.openai.com/v1" aria-label="OpenAI Compatible Base URL" data-astra-base />
+            <input type="password" class="pa-search-inline" style="max-width:260px" placeholder="sk-... (optional, or run Demo)" aria-label="API Key for live probe" data-astra-key />
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="pa-btn-dark" style="height:36px;padding:0 14px;border:0;cursor:pointer">Test Live Endpoint</button>
+              <button type="button" class="pa-aff-cta is-outline" style="height:36px;cursor:pointer" data-astra-demo>Run No-Key Demo</button>
+            </div>
+          </form>
+          <div data-astra-probe-out hidden></div>
+        </div>
+
+        <div class="pa-sponsor-bar">
+          <div><strong>Verified Cloud &amp; Gateway Partners:</strong> Operating a 0%-markup enterprise gateway or GPU cloud for hybrid Astra + open-weight routing? Request a verified listing.</div>
+          <a class="pa-sponsor-link" data-sponsor-cta="gpt-6-3-astra" href="/contact?category=partnership&amp;slot=gpt-6-3-astra">Sponsor / List Your Cloud ↗</a>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Token Economics &amp; Engineering Notes</span>
+          <h2>Why GPT-6.3 Astra's 95% Prompt Cache Changes Multi-Hour Agent Math</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Automatic $0.40/1M Caching Works on 1.05M Context Windows</h2>
+            <div class="pa-qa-a">
+              <p>In GPT-6.3 Astra, OpenAI applies an automatic <strong>95% discount ($0.40/1M vs $8.00/1M)</strong> on repeated prompt prefixes of 1,024 tokens or longer with zero extra cache-write surcharge. During a 6-hour autonomous coding or browser-game build session where a 120K-token repository stays pinned in context across 150 tool calls, cached reads trim input spend from $144.00 down to <strong>$14.88</strong>.</p>
+              <p>The primary cost driver shifts almost entirely to <strong>$40.00/1M output &amp; reasoning tokens</strong>. Pairing GPT-6.3 Astra as the high-level architect with local or serverless <a href="/calculators/qwen-4-vram-calculator">Qwen4-35B-A3B</a> for repetitive file edits cuts total monthly spend by 65% to 72%.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Avoiding Third-Party Relay Downgrades on GPT-6.3 Astra</h2>
+            <div class="pa-qa-a">
+              <p>Because <code>gpt-6.3-astra</code> output tokens cost $40/1M, unverified discount relays frequently substitute <code>gpt-6.2-sol</code> or strip high-effort reasoning steps while returning HTTP 200. Always run our <a href="/api-relay-test">API Relay Integrity Test</a> to inspect <code>reasoning_content</code> telemetry and decode ITL P95 before routing production traffic.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Frontier Model Rate Comparison</span>
+          <h2>GPT-6.3 Astra vs GPT-6.2 Sol vs Claude Opus 5.5 vs Qwen 4 Max</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Frontier Model</th>
+                  <th class="is-num">Context Window</th>
+                  <th class="is-num">Input / 1M</th>
+                  <th class="is-num">Cached Input / 1M</th>
+                  <th class="is-num">Output / 1M</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OpenAI GPT-6.3 Astra</strong> (<code>gpt-6.3-astra</code>)</td>
+                  <td class="is-num mono">1,050,000</td>
+                  <td class="is-num mono">$8.00</td>
+                  <td class="is-num mono" style="color:#16884e;font-weight:700">$0.40 (95% off)</td>
+                  <td class="is-num mono">$40.00</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI GPT-6.2 Sol</strong> (<code>gpt-6.2-sol</code>)</td>
+                  <td class="is-num mono">400,000</td>
+                  <td class="is-num mono">$2.00</td>
+                  <td class="is-num mono">$0.20 (90% off)</td>
+                  <td class="is-num mono">$10.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Anthropic Claude Opus 5.5</strong></td>
+                  <td class="is-num mono">1,000,000</td>
+                  <td class="is-num mono">$15.00</td>
+                  <td class="is-num mono">$1.50 (90% off)</td>
+                  <td class="is-num mono">$75.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Anthropic Claude Sonnet 5.5</strong></td>
+                  <td class="is-num mono">1,000,000</td>
+                  <td class="is-num mono">$3.00</td>
+                  <td class="is-num mono">$0.30 (90% off)</td>
+                  <td class="is-num mono">$15.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Qwen 4 35B-A3B (Open Weights)</strong></td>
+                  <td class="is-num mono">1,000,000</td>
+                  <td class="is-num mono">$0.06–$0.35</td>
+                  <td class="is-num mono">$0.03–$0.06</td>
+                  <td class="is-num mono">$0.36–$1.10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">What is the official GPT-6.3 Astra API pricing per 1M tokens?</h3><div class="pa-qa-a"><p>OpenAI bills `gpt-6.3-astra` at $8.00 per 1M uncached input tokens, $0.40 per 1M cached input tokens (a 95% prompt-cache discount), and $40.00 per 1M output tokens across its 1.05M-token context window. Asynchronous `gpt-6.3-astra:batch` jobs receive a 50% discount ($4.00/1M input and $20.00/1M output).</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How does GPT-6.3 Astra pricing compare to Claude Opus 5.5?</h3><div class="pa-qa-a"><p>GPT-6.3 Astra is roughly 47% cheaper on base rates ($8/$40 vs Claude Opus 5.5 at $15/$75 per 1M tokens) and 73% cheaper on cached prefix reads ($0.40/1M vs Anthropic&#x27;s $1.50/1M). That 95% cache discount makes GPT-6.3 Astra significantly cheaper for multi-hour autonomous coding and single-HTML 3D game generation loops.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I test GPT-6.3 Astra API for free?</h3><div class="pa-qa-a"><p>Yes, for low-volume prototyping. GitHub Models (backed by Azure AI Inference) offers a rate-limited free prototyping tier (15 RPM / 150 requests per day) with a standard GitHub Personal Access Token, while new Azure AI Foundry accounts provide $200 to $300 in trial cloud credits applicable to enterprise ZDR deployments.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">When is ChatGPT Pro ($200/month) cheaper than the GPT-6.3 Astra API?</h3><div class="pa-qa-a"><p>If you frequently run multi-hour continuous agent sessions generating over 4.5M output tokens per month ($180+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $35 to $125/month.</p></div></article></div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Benchmarks &amp; Calculators</span>
+          <h2>Compare Gateways, Coding Subscriptions &amp; MCP Overhead</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/qwen-4-vram-calculator"><strong>Qwen 4 VRAM Calculator</strong><span>Run Qwen4-35B-A3B locally as a $0 subagent alongside Astra.</span></a>
+          <a class="pa-dir-item" href="/tools/mcp-token-calculator"><strong>MCP Token Bloat Calculator</strong><span>Audit how much connected MCP tools cost on $8/1M Astra turns.</span></a>
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>0%-Markup OpenRouter Alternatives</strong><span>Avoid 5.5% credit top-up fees on high-volume API bills.</span></a>
+          <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>Cursor vs Claude Code vs BYOK</strong><span>Compare $20–$200 IDE plans against direct Astra &amp; Sonnet keys.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>
