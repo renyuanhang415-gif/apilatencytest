@@ -9,7 +9,7 @@ const FX_CNY_PER_USD = 7.0;
 // - Chinese (/zh/leaderboard): preserves full Chinese relay benchmark lineup.
 const globalBoards = [
   {
-    name: "GPT 6.2 Astra", modelId: "gpt-6.2-astra", kind: "chat",
+    name: "GPT 6.3 Astra", modelId: "gpt-6.3-astra", kind: "chat",
     rows: [
       ["OpenAI Direct", "api.openai.com/v1", "100%", "2.1", 56.0, true],
       ["OpenRouter", "openrouter.ai/api/v1", "100%", "2.4", 56.0, true],
@@ -111,7 +111,7 @@ const globalBoards = [
 
 const zhBoards = [
   {
-    name: "GPT 6.2 Astra", modelId: "gpt-6.2-astra", kind: "chat",
+    name: "GPT 6.3 Astra", modelId: "gpt-6.3-astra", kind: "chat",
     rows: [
       ["HubCore", "hubcore.cn", "100%", "3.8", 2.88, false],
       ["Sidrune AI", "cn.sidrune.ai", "100%", "4.1", 5.6, false],

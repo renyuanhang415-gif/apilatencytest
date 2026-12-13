@@ -473,11 +473,11 @@ async function handleRequest(req, res) {
       return sendJson(res, 200, {
         object: "list",
         data: [
-          { id: "gpt-6.2-astra", object: "model", owned_by: "openai" },
+          { id: "gpt-6.3-astra", object: "model", owned_by: "openai" },
           { id: "gpt-6.2-sol", object: "model", owned_by: "openai" },
-          { id: "gpt-6.1-sol", object: "model", owned_by: "openai" },
-          { id: "gpt-6-astra", object: "model", owned_by: "openai" },
-          { id: "gpt-6-sol", object: "model", owned_by: "openai" },
+          { id: "gpt-6.2-astra", object: "model", owned_by: "openai" },
+          { id: "gpt-6.1-terra", object: "model", owned_by: "openai" },
+          { id: "gpt-6-luna", object: "model", owned_by: "openai" },
           { id: "claude-fable-5-2", object: "model", owned_by: "anthropic" },
           { id: "claude-opus-5-5", object: "model", owned_by: "anthropic" },
           { id: "claude-sonnet-5-5", object: "model", owned_by: "anthropic" },
@@ -490,6 +490,7 @@ async function handleRequest(req, res) {
           { id: "qwen3.8-max", object: "model", owned_by: "alibaba" },
           { id: "qwen3.8-flash", object: "model", owned_by: "alibaba" },
           { id: "grok-4.7", object: "model", owned_by: "xai" },
+          { id: "glm-6", object: "model", owned_by: "zhipu" },
           { id: "glm-5.3", object: "model", owned_by: "zhipu" },
           { id: "kimi-k3.1-pro", object: "model", owned_by: "moonshot" },
         ],

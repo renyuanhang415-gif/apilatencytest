@@ -47,7 +47,7 @@ export default async function handler(req, res) {
   }
 
   await new Promise((resolve) => setTimeout(resolve, 180));
-  const reqModel = payload.model || "gpt-6.1-sol";
+  const reqModel = payload.model || "gpt-6.3-astra";
   const answer = demoAnswer(payload);
 
   if (payload.stream) {

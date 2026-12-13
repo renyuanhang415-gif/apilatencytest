@@ -60,9 +60,9 @@ const demoButton = document.querySelector("[data-demo-load]");
 const presetsEl = document.querySelector("[data-load-presets]");
 
 const QUICK_PROVIDERS = [
-  { label: "OpenAI", url: "https://api.openai.com/v1", model: "gpt-6.2-sol" },
+  { label: "OpenAI", url: "https://api.openai.com/v1", model: "gpt-6.3-astra" },
   { label: "OpenRouter", url: "https://openrouter.ai/api/v1", model: "qwen4-max" },
-  { label: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-3.8-flash" },
+  { label: "Gemini", url: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-4-neon" },
   { label: "Groq", url: "https://api.groq.com/openai/v1", model: "deepseek-v4.1-flash" },
   { label: "DeepSeek", url: "https://api.deepseek.com/v1", model: "deepseek-v4-pro" },
   { label: "Together", url: "https://api.together.xyz/v1", model: "qwen4-max" },
@@ -79,7 +79,7 @@ if (presetsEl) {
     const btn = e.target.closest("[data-fill-url]");
     if (!btn) return;
     if (form.elements.baseUrl) form.elements.baseUrl.value = btn.dataset.fillUrl;
-    if (form.elements.model && !form.elements.model.value) form.elements.model.value = btn.dataset.fillModel || "gpt-6.2-sol";
+    if (form.elements.model) form.elements.model.value = btn.dataset.fillModel || "gpt-6.3-astra";
   });
 }
 
@@ -189,7 +189,7 @@ form.addEventListener("submit", (event) => {
 demoButton?.addEventListener("click", () => {
   form.elements.baseUrl.value = window.location.origin;
   form.elements.apiKey.value = "";
-  form.elements.model.value = "gpt-6.2-sol";
+  form.elements.model.value = "gpt-6.3-astra";
   form.elements.inputTokens.value = "1024";
   form.elements.outputTokens.value = "16";
   form.elements.minOutputRatio.value = "0";

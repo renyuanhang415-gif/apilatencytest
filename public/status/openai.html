@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>OpenAI API Status &amp; Live TTFT - Is OpenAI API Down Today?</title>
-    <meta name="description" content="Monitor live OpenAI API status, real-time /v1 streaming TTFT, and SSE throughput for GPT-6.2 Sol and Astra, with instant Azure and gateway failover checks." />
+    <meta name="description" content="Monitor live OpenAI API status, real-time /v1 streaming TTFT, and SSE throughput for GPT-6.3 Astra and GPT-6.2 Sol, with instant Azure and gateway failover checks." />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -27,7 +27,7 @@
     "price": "0",
     "priceCurrency": "USD"
   },
-  "description": "Monitor live OpenAI API status, real-time /v1 streaming TTFT, and SSE throughput for GPT-6.2 Sol and Astra, with instant Azure and gateway failover checks."
+  "description": "Monitor live OpenAI API status, real-time /v1 streaming TTFT, and SSE throughput for GPT-6.3 Astra and GPT-6.2 Sol, with instant Azure and gateway failover checks."
 }
     </script>
     <script type="application/ld+json">
@@ -40,7 +40,7 @@
       "name": "Why does status.openai.com say Operational when my API requests time out?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.2 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation."
+        "text": "Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.3 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation."
       }
     },
     {
@@ -61,10 +61,10 @@
     },
     {
       "@type": "Question",
-      "name": "What is a healthy TTFT for GPT-6.2 Sol vs deep reasoning endpoints?",
+      "name": "What is a healthy TTFT for GPT-6.2 Sol vs GPT-6.3 Astra reasoning endpoints?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.2 Astra or /v1/responses thinking modes legitimately take 1.5 to 8+ seconds before visible text streams."
+        "text": "Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.3 Astra or /v1/responses persistent thinking modes legitimately take 1.5 to 8+ seconds before visible text streams."
       }
     }
   ]
@@ -126,7 +126,7 @@
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
             <h1>OpenAI API Status and Real-Time TTFT Monitor</h1>
-            <p class="pa-subtitle">Active OpenAI API status and streaming Time to First Token (TTFT) monitor for GPT-6.2 Sol, GPT-6.2 Astra, and /v1/responses. Catch prefill queue spikes 15 minutes before official incident banners update.</p>
+            <p class="pa-subtitle">Active OpenAI API status and streaming Time to First Token (TTFT) monitor for GPT-6.3 Astra, GPT-6.2 Sol, and /v1/responses. Catch prefill queue spikes 15 minutes before official incident banners update.</p>
             <div class="pa-sync-meta">
               <span>Database Synced: 2026-12-13</span>
               <span class="pa-meta-dot"></span>
@@ -164,9 +164,9 @@
         <div class="pa-control-dock">
           <div class="pa-dock-top">
             <div class="pa-segmented" aria-label="Quick endpoint presets">
-              <button type="button" class="pa-seg-btn is-active" data-fill-gateway="https://api.openai.com/v1" data-fill-model="gpt-6.2-sol">OpenAI Direct (/v1)</button>
+              <button type="button" class="pa-seg-btn is-active" data-fill-gateway="https://api.openai.com/v1" data-fill-model="gpt-6.3-astra">OpenAI Direct (/v1)</button>
 <button type="button" class="pa-seg-btn" data-fill-gateway="https://gateway.ai.cloudflare.com/v1" data-fill-model="gpt-6.2-sol">Cloudflare Gateway</button>
-<button type="button" class="pa-seg-btn" data-fill-gateway="https://openrouter.ai/api/v1" data-fill-model="gpt-6.2-astra">OpenRouter Pool</button>
+<button type="button" class="pa-seg-btn" data-fill-gateway="https://openrouter.ai/api/v1" data-fill-model="gpt-6.3-astra">OpenRouter Pool</button>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <a class="pa-btn-soft" href="/openai-api-latency-test">Full 4-Check Inspector ↗</a>
@@ -182,9 +182,9 @@
               </div>
               <div class="pa-input-box">
                 <div class="pa-input-head"><label for="probeModel">Target Model</label><span class="pa-pill pa-pill-slate">SSE</span></div>
-                <select id="probeModel"><option value="gpt-6.2-sol">gpt-6.2-sol</option>
-<option value="gpt-6.2-astra">gpt-6.2-astra</option>
-<option value="gpt-6.1-sol">gpt-6.1-sol</option></select>
+                <select id="probeModel"><option value="gpt-6.3-astra">gpt-6.3-astra</option>
+<option value="gpt-6.2-sol">gpt-6.2-sol</option>
+<option value="gpt-6.1-terra">gpt-6.1-terra</option></select>
               </div>
               <div class="pa-input-box">
                 <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Demo</span></div>
@@ -355,7 +355,7 @@
             <div class="pa-qa-a">
               <ol><li>Check the live OpenAI status pill and round-trip millisecond reading fetched from our 10-minute automated probe.</li>
 <li>Click Run Live Stream Probe to test chunked SSE delivery instantly, or enter https://api.openai.com/v1 with a low-limit test key.</li>
-<li>Choose gpt-6.2-sol or gpt-6.2-astra to measure exact first-token delay and sustained decode TPS.</li>
+<li>Choose gpt-6.3-astra or gpt-6.2-sol to measure exact first-token delay and sustained decode TPS.</li>
 <li>Click any verified failover row below to inspect Azure OpenAI or Cloudflare Gateway backup parameters.</li></ol>
             </div>
           </article>
@@ -370,7 +370,7 @@
         <div class="pa-qa-ledger">
           <article class="pa-qa-row">
             <h3 class="pa-qa-q">Why does status.openai.com say Operational when my API requests time out?</h3>
-            <div class="pa-qa-a"><p>Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.2 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation.</p></div>
+            <div class="pa-qa-a"><p>Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.3 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation.</p></div>
           </article>
           <article class="pa-qa-row">
             <h3 class="pa-qa-q">What do OpenAI HTTP 429 insufficient_quota vs rate_limit_exceeded mean?</h3>
@@ -381,8 +381,8 @@
             <div class="pa-qa-a"><p>No. Your API key is sent over HTTPS strictly to execute the single on-demand test request and is never written to any database, log file, or browser local storage.</p></div>
           </article>
           <article class="pa-qa-row">
-            <h3 class="pa-qa-q">What is a healthy TTFT for GPT-6.2 Sol vs deep reasoning endpoints?</h3>
-            <div class="pa-qa-a"><p>Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.2 Astra or /v1/responses thinking modes legitimately take 1.5 to 8+ seconds before visible text streams.</p></div>
+            <h3 class="pa-qa-q">What is a healthy TTFT for GPT-6.2 Sol vs GPT-6.3 Astra reasoning endpoints?</h3>
+            <div class="pa-qa-a"><p>Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.3 Astra or /v1/responses persistent thinking modes legitimately take 1.5 to 8+ seconds before visible text streams.</p></div>
           </article>
         </div>
       </section>

@@ -9,11 +9,11 @@ export default async function handler(req, res) {
   return sendJson(res, 200, {
     object: "list",
     data: [
-      { id: "gpt-6.2-astra", object: "model", owned_by: "openai" },
+      { id: "gpt-6.3-astra", object: "model", owned_by: "openai" },
       { id: "gpt-6.2-sol", object: "model", owned_by: "openai" },
-      { id: "gpt-6.1-sol", object: "model", owned_by: "openai" },
-      { id: "gpt-6-astra", object: "model", owned_by: "openai" },
-      { id: "gpt-6-sol", object: "model", owned_by: "openai" },
+      { id: "gpt-6.2-astra", object: "model", owned_by: "openai" },
+      { id: "gpt-6.1-terra", object: "model", owned_by: "openai" },
+      { id: "gpt-6-luna", object: "model", owned_by: "openai" },
       { id: "claude-fable-5-2", object: "model", owned_by: "anthropic" },
       { id: "claude-opus-5-5", object: "model", owned_by: "anthropic" },
       { id: "claude-sonnet-5-5", object: "model", owned_by: "anthropic" },

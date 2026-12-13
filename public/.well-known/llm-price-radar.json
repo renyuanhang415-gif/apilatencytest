@@ -111,6 +111,27 @@
   ],
   "models": [
     {
+      "slug": "gpt-6-3-astra",
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "maker": "OpenAI",
+      "contextWindow": "1,050,000 tokens (128K max output)",
+      "lowestInputUsdPer1M": 0.40,
+      "lowestOutputUsdPer1M": 20.00,
+      "officialInputUsdPer1M": 8.00,
+      "officialOutputUsdPer1M": 40.00,
+      "cachedInputUsdPer1M": 0.40,
+      "batchInputOutputUsdPer1M": "4.00 / 20.00",
+      "hasFreeTier": false,
+      "url": "https://apilatencytest.com/status/openai",
+      "providers": [
+        { "provider": "OpenAI Direct API (95% Cached Input)", "inputUsd": 0.40, "outputUsd": 40.00, "feePct": 0, "ttftMs": 310, "tps": 84, "freeTier": "None", "zdr": true, "baseUrl": "https://api.openai.com/v1" },
+        { "provider": "OpenAI Direct API (Standard Uncached)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 0, "ttftMs": 340, "tps": 82, "freeTier": "Pay-as-you-go", "zdr": true, "baseUrl": "https://api.openai.com/v1" },
+        { "provider": "Azure OpenAI Service", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 0, "ttftMs": 355, "tps": 80, "freeTier": "Azure startup / enterprise credits", "zdr": true, "baseUrl": "https://eastus2.api.cognitive.microsoft.com/openai/v1" },
+        { "provider": "OpenRouter (GPT-6.3 Astra)", "inputUsd": 8.00, "outputUsd": 40.00, "feePct": 5.5, "ttftMs": 445, "tps": 74, "freeTier": "None (+5.5% credit top-up fee)", "zdr": false, "baseUrl": "https://openrouter.ai/api/v1" }
+      ]
+    },
+    {
       "slug": "qwen-4",
       "id": "qwen4-max",
       "name": "Qwen 4 (Max / 35B / 27B)",

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API 中转站价格对比 (2026.12) - GPT-6.2 与 Claude 5.5 比价</title>
+    <title>AI API 中转站价格对比 (2026.12) - GPT-6.3 与 Claude 5.5 比价</title>
     <meta
       name="description"
-      content="2026 年 12 月 AI API 中转站分层比价表：对比 GPT-6.2 Astra/Sol、Claude Opus 5.5、Sonnet 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 在特惠号池、均衡组与官转直连渠道的真实百万 Token 单价。"
+      content="2026 年 12 月 AI API 中转站分层比价表：对比 GPT-6.3 Astra/Sol、Claude Opus 5.5、Sonnet 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 在特惠号池、均衡组与官转直连渠道的真实百万 Token 单价。"
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -25,7 +25,7 @@
             "name": "AI API 中转站价格对比 (2026.12)",
             "url": "https://apilatencytest.com/zh/pricing",
             "dateModified": "2026-12-08",
-            "description": "2026 年 12 月 AI API 中转站分层价格对比：涵盖 GPT-6.2、Claude 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的特惠号池、常规均衡、高稳主力与官转直连百万 Token 实付单价。"
+            "description": "2026 年 12 月 AI API 中转站分层价格对比：涵盖 GPT-6.3、Claude 5.5、Gemini 4 Carbon、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的特惠号池、常规均衡、高稳主力与官转直连百万 Token 实付单价。"
           },
           {
             "@type": "FAQPage",
@@ -48,7 +48,7 @@
               },
               {
                 "@type": "Question",
-                "name": "低价中转 API 会不会偷偷把 Claude Opus 5.5 或 GPT-6.2 降级成小模型？",
+                "name": "低价中转 API 会不会偷偷把 Claude Opus 5.5 或 GPT-6.3 降级成小模型？",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "部分超低价特惠池在号池枯竭时确实存在静默回退风险。建议大额充值前先开 1 至 5 元测试额度，用本站在线 API 质量检测工具跑一遍模型家族对照题、流式 TTFT 首字延迟与 SSE 协议完整性校验。"
@@ -105,7 +105,7 @@
       <section class="pricing-hero">
         <p class="eyebrow">2026 年 12 月公开渠道分层比价</p>
         <h1>AI API 中转站价格对比</h1>
-        <p class="lede">按“特惠号池 / 常规均衡 / 高稳主力 / 官转与云直连”四档抽样对比 GPT-6.2、Claude 5.5、Gemini 4、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的折算百万 Token 实付单价；选好渠道后可直接跳转一键实测首字延迟与模型真伪。</p>
+        <p class="lede">按“特惠号池 / 常规均衡 / 高稳主力 / 官转与云直连”四档抽样对比 GPT-6.3、Claude 5.5、Gemini 4、DeepSeek V4 Pro、Grok 4.7 与 Qwen 4 Max 的折算百万 Token 实付单价；选好渠道后可直接跳转一键实测首字延迟与模型真伪。</p>
       </section>
 
       <section class="pricing-toolbar" aria-label="价格筛选">
@@ -137,7 +137,7 @@
         </div>
         <div class="price-stat">
           <span>采样日期</span>
-          <strong data-updated-at>2026-12-08</strong>
+          <strong data-updated-at>2026-12-13</strong>
           <small data-sample-count>分层公开样本</small>
         </div>
       </section>
@@ -150,7 +150,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="btn btn-secondary btn-small" href="/zh/leaderboard">在线率与延迟榜单</a>
-            <a class="btn btn-primary btn-small" data-test-active-model href="/zh?model=gpt-6.2-astra#test-tool">实测 gpt-6.2-astra 延迟与真伪</a>
+            <a class="btn btn-primary btn-small" data-test-active-model href="/zh?model=gpt-6.3-astra#test-tool">实测 gpt-6.3-astra 延迟与真伪</a>
           </div>
         </div>
         <div class="price-table-wrap">
@@ -171,7 +171,7 @@
       <section class="content-section" aria-label="中转站四档渠道选型指南">
         <h2>为什么同一个模型在 AI 中转站比价时差价超过 20 倍？</h2>
         <p>
-          做 AI 中转站比价时，同一个 <code>gpt-6.2-astra</code> 或 <code>claude-opus-5-5</code> 模型 ID，不同平台与分组报出的每百万输入 Token 单价可以从两三毛钱跨到四五十元。这不是标错小数点，而是因为各家 New API / One API 网关背后的上游供货架构分为四个截然不同的档位。看懂档位差异，既能避免花官转高价买到逆向号池，也能防止把不抗并发的特惠渠道直接接进线上业务。
+          做 AI 中转站比价时，同一个 <code>gpt-6.3-astra</code> 或 <code>claude-opus-5-5</code> 模型 ID，不同平台与分组报出的每百万输入 Token 单价可以从两三毛钱跨到四五十元。这不是标错小数点，而是因为各家 New API / One API 网关背后的上游供货架构分为四个截然不同的档位。看懂档位差异，既能避免花官转高价买到逆向号池，也能防止把不抗并发的特惠渠道直接接进线上业务。
         </p>
 
         <div class="price-table-wrap" style="margin:20px 0">
@@ -218,7 +218,7 @@
           不少低价中转 API 会把“模型分组倍率”（如 <code>0.05x</code>、<code>0.3x</code>）和“充值兑换比例”（例如 1 元人民币兑 1 刀平台额度，还是 7 元人民币兑 1 刀官方额度）拆开宣传。单看分组倍率很容易误判：在充值比例 <code>7:1</code> 的平台上选 <code>0.05x</code> 分组，实际每百万 Token 花费的人民币，与充值 <code>1:1</code> 平台上 <code>0.35x</code> 分组完全一样。
         </p>
         <p>
-          上方比价表已将两项参数统一换算为<strong>每百万输入 / 输出 Token 的人民币实际到手价</strong>，并附上官方美元价按 1:7 折算的基准线（如 <code>gpt-6.2-astra</code> 官方基准为 <code>¥56 / ¥280</code>，<code>gpt-6.2-sol</code> 与 <code>claude-sonnet-5-5</code> 为 <code>¥14 / ¥70</code>，<code>claude-opus-5-5</code> 与 <code>gemini-4-carbon</code> 为 <code>¥28 / ¥140</code>，<code>deepseek-v4-pro</code> 为 <code>¥4.5 / ¥13.5</code>）。如果你主要跑多轮编程 Agent，除了盯输出单价外，还要重点关注该分组是否支持<strong>提示词缓存读取计费（Cache Read）</strong>，因为多轮改代码时重复读取的上下文 Token 往往是新生成 Token 的 10 到 30 倍。
+          上方比价表已将两项参数统一换算为<strong>每百万输入 / 输出 Token 的人民币实际到手价</strong>，并附上官方美元价按 1:7 折算的基准线（如 <code>gpt-6.3-astra</code> 官方基准为 <code>¥56 / ¥280</code>，<code>gpt-6.2-sol</code> 与 <code>claude-sonnet-5-5</code> 为 <code>¥14 / ¥70</code>，<code>claude-opus-5-5</code> 与 <code>gemini-4-carbon</code> 为 <code>¥28 / ¥140</code>，<code>deepseek-v4-pro</code> 为 <code>¥4.5 / ¥13.5</code>）。如果你主要跑多轮编程 Agent，除了盯输出单价外，还要重点关注该分组是否支持<strong>提示词缓存读取计费（Cache Read）</strong>，因为多轮改代码时重复读取的上下文 Token 往往是新生成 Token 的 10 到 30 倍。
         </p>
 
         <h2>大额充值前的 3 步在线验真清单</h2>

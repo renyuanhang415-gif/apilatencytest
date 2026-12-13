@@ -20,7 +20,7 @@ Returning `HTTP 200` does not mean an LLM gateway is ready for production. Third
 - **[How to Test Any OpenAI-Compatible API](https://apilatencytest.com/guides/test-openai-compatible-api)** — Step-by-step `/v1/models`, sync JSON, and SSE streaming verification checklist.
 - **[OpenAI Base URL Reference List](https://apilatencytest.com/guides/openai-api-base-url)** — Copy-paste `/v1` API roots for 12+ LLM providers with one-click live connectivity testing.
 - **[Fix OpenAI Streaming Not Working](https://apilatencytest.com/guides/openai-streaming-not-working)** — Nginx, Cloudflare, FastAPI, and Next.js unbuffered SSE headers (`X-Accel-Buffering: no`, `no-transform`, `proxy_read_timeout`).
-- **[AI API Relay Pricing Comparison](https://apilatencytest.com/pricing)** & **[Uptime / Latency Leaderboard](https://apilatencytest.com/leaderboard)** — Stratified input/output rates per 1M tokens across GPT-6.2, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max.
+- **[AI API Relay Pricing Comparison](https://apilatencytest.com/pricing)** & **[Uptime / Latency Leaderboard](https://apilatencytest.com/leaderboard)** — Stratified input/output rates per 1M tokens across GPT-6.3 Astra, GPT-6.2 Sol, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max.
 
 ---
 

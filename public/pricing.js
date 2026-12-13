@@ -54,7 +54,7 @@ const copy = {
 };
 
 const modelConfigs = [
-  { key: "gpt62astra", label: "gpt-6.2-astra", officialIn: 56, officialOut: 280 },
+  { key: "gpt63astra", label: "gpt-6.3-astra", officialIn: 56, officialOut: 280 },
   { key: "gpt62sol", label: "gpt-6.2-sol", officialIn: 14, officialOut: 70 },
   { key: "opus55", label: "claude-opus-5-5", officialIn: 28, officialOut: 140 },
   { key: "sonnet55", label: "claude-sonnet-5-5", officialIn: 14, officialOut: 70 },
@@ -65,7 +65,7 @@ const modelConfigs = [
 ];
 
 const providerSets = {
-  gpt62astra: [
+  gpt63astra: [
     { name: "OpenAI Direct", url: "https://platform.openai.com", group: "official-api", tier: "official", input: 56.0, output: 280.0, global: true },
     { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 56.0, output: 280.0, global: true },
     { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", input: 40.0, output: 200.0 },
@@ -176,7 +176,7 @@ const providerSets = {
 };
 
 const state = {
-  model: "gpt62astra",
+  model: "gpt63astra",
   sort: "price",
   currency: locale === "en" ? "USD" : "CNY",
 };
@@ -298,7 +298,7 @@ function renderTable() {
     sampleCount.textContent = `${rows.length} ${copy[locale].countSuffix}`;
   }
   if (updatedAt) {
-    updatedAt.textContent = "2026-12-08";
+    updatedAt.textContent = "2026-12-13";
   }
   if (testModelLink) {
     testModelLink.textContent = copy[locale].testBtn(activeModel.label);

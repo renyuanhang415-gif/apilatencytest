@@ -44,11 +44,11 @@ const debugOutputEl = document.querySelector("[data-debug-output]");
 let speedScoreEl = null;
 const allModels = [];
 const commonModels = [
-  { key: "gpt62astra", name: "GPT 6.2 Astra", id: "gpt-6.2-astra", profile: "gpt-6.2-astra", badge: "NEW" },
-  { key: "gpt62sol", name: "GPT 6.2 Sol", id: "gpt-6.2-sol", profile: "gpt-6.2-sol", badge: "NEW" },
-  { key: "gpt61sol", name: "GPT 6.1 Sol", id: "gpt-6.1-sol", profile: "gpt-6.1-sol" },
-  { key: "gpt6astra", name: "GPT 6 Astra", id: "gpt-6-astra", profile: "gpt-6-astra" },
-  { key: "gpt6sol", name: "GPT 6 Sol", id: "gpt-6-sol", profile: "gpt-6-sol" },
+  { key: "gpt63astra", name: "GPT 6.3 Astra", id: "gpt-6.3-astra", profile: "gpt-6.3-astra", badge: "NEW" },
+  { key: "gpt62sol", name: "GPT 6.2 Sol", id: "gpt-6.2-sol", profile: "gpt-6.2-sol" },
+  { key: "gpt62astra", name: "GPT 6.2 Astra", id: "gpt-6.2-astra", profile: "gpt-6.2-astra" },
+  { key: "gpt61terra", name: "GPT 6.1 Terra", id: "gpt-6.1-terra", profile: "gpt-6.1-terra" },
+  { key: "gpt6luna", name: "GPT 6 Luna", id: "gpt-6-luna", profile: "gpt-6-luna" },
   { key: "fable52", name: "Claude Fable 5.2", id: "claude-fable-5-2", profile: "claude-fable-5-2", badge: "NEW" },
   { key: "opus55", name: "Claude Opus 5.5", id: "claude-opus-5-5", profile: "claude-opus-5-5" },
   { key: "sonnet55", name: "Claude Sonnet 5.5", id: "claude-sonnet-5-5", profile: "claude-sonnet-5-5" },
@@ -60,13 +60,14 @@ const commonModels = [
   { key: "qwen4max", name: "Qwen 4 Max", id: "qwen4-max", profile: "qwen4-max", badge: "NEW" },
   { key: "qwen38max", name: "Qwen 3.8 Max", id: "qwen3.8-max", profile: "qwen3.8-max" },
   { key: "grok47", name: "Grok 4.7", id: "grok-4.7", profile: "grok-4.7" },
+  { key: "glm6", name: "GLM 6", id: "glm-6", profile: "glm-6", badge: "NEW" },
   { key: "glm53", name: "GLM 5.3", id: "glm-5.3", profile: "glm-5.3" },
   { key: "kimik31pro", name: "Kimi K3.1 Pro", id: "kimi-k3.1-pro", profile: "kimi-k3.1-pro", badge: "NEW" },
   { key: "kimiK3", name: "Kimi K3", id: "kimi-k3", profile: "kimi-k3" },
 ];
-const defaultCommonModelId = "gpt-6.2-sol";
-const defaultCommonModelKey = "gpt62sol";
-const FEATURED_MODEL_KEYS = ["gpt62sol", "opus55", "gemini4carbon", "deepseekv4pro"];
+const defaultCommonModelId = "gpt-6.3-astra";
+const defaultCommonModelKey = "gpt63astra";
+const FEATURED_MODEL_KEYS = ["gpt63astra", "opus55", "gemini4carbon", "deepseekv4pro"];
 let commonModelsExpanded = false;
 let lastReportData = null;
 let waterfallEl = null;

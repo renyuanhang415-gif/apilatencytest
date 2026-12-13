@@ -18,7 +18,7 @@
 ## Live API Status & Real-Time TTFT Monitors
 
 - [Gemini API Status & Live Latency Check](https://apilatencytest.com/status/gemini): Real HTTP discovery RTT, streaming SSE probe for Gemini 4 Carbon/Neon, and 429 vs 503 failover routes.
-- [OpenAI API Status & Real-Time TTFT Monitor](https://apilatencytest.com/status/openai): Live api.openai.com heartbeat, GPT-6.2 Sol/Astra streaming TTFT check, and Azure failover comparison.
+- [OpenAI API Status & Real-Time TTFT Monitor](https://apilatencytest.com/status/openai): Live api.openai.com heartbeat, GPT-6.3 Astra & GPT-6.2 Sol streaming TTFT check, and Azure failover comparison.
 - [OpenRouter Status & Provider Error Checker](https://apilatencytest.com/status/openrouter): Independent check for sub-provider 502/429 rates and silent reasoning-token drops.
 
 ## Multi-Gateway Model Pricing, Free Tiers & Calculators

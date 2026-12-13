@@ -482,7 +482,7 @@
             <h2 class="pa-qa-q">4 Must-Check Capabilities Before Switching Your LLM Gateway</h2>
             <div class="pa-qa-a">
               <ol>
-                <li><strong>Lossless Anthropic <code>/v1/messages</code> &amp; OpenAI <code>/v1/responses</code> pass-through:</strong> Avoid gateways that forcefully downgrade native Claude Code or GPT-6.2 Responses calls into legacy <code>chat.completions</code> schemas.</li>
+                <li><strong>Lossless Anthropic <code>/v1/messages</code> &amp; OpenAI <code>/v1/responses</code> pass-through:</strong> Avoid gateways that forcefully downgrade native Claude Code or GPT-6.3 Astra Responses calls into legacy <code>chat.completions</code> schemas.</li>
                 <li><strong>Prompt-cache header &amp; prefix preservation:</strong> Ensure your router does not shuffle system-prompt tool order across retries, which silently destroys 90% Anthropic and OpenAI prompt-cache discounts.</li>
                 <li><strong>Unbuffered SSE streaming (`X-Accel-Buffering: no`):</strong> Test your gateway URL in our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> to confirm tokens arrive incrementally rather than in buffered bursts.</li>
                 <li><strong>Scoped virtual keys with hard USD caps:</strong> Issue per-developer or per-tenant virtual keys so a runaway agent loop hits a $10 daily ceiling instead of draining your master AWS or OpenAI organization account.</li>
