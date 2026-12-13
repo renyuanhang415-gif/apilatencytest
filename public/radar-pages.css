@@ -1989,8 +1989,8 @@ body.is-radar-page .footer-links {
 .p3-speed-ticker {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 18px;
   margin-top: 12px;
   padding: 10px 14px;
   border-radius: 10px;
@@ -2000,11 +2000,16 @@ body.is-radar-page .footer-links {
   font-size: 12px;
 }
 
+.p3-speed-ticker > span:first-child {
+  flex-shrink: 0;
+}
+
 .p3-speed-stream {
   color: #6ee7b7;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
 }
 
 /* --- 2. Claude Duet 5-Hour Battery & Workday Clock Timeline --- */
@@ -2198,6 +2203,12 @@ body.is-radar-page .footer-links {
   color: #a7f3d0;
 }
 
+.p3-diff-box .pa-code-pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+}
+
 /* --- 4. GPT-6.3 Astra Visual Bar Race vs $200 Pro & Live Typewriter --- */
 .p3-bar-race {
   display: flex;
@@ -2212,7 +2223,7 @@ body.is-radar-page .footer-links {
 
 .p3-race-row {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 92px;
+  grid-template-columns: 244px minmax(0, 1fr) 92px;
   align-items: center;
   gap: 12px;
 }

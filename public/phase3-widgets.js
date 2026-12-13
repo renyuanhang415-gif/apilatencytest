@@ -138,23 +138,35 @@ function initQwen4VramCalculator() {
   const copyCmdBtn = root.querySelector("[data-q4-copy-cmd]");
   const tbody = root.querySelector("[data-q4-matrix-tbody]");
 
-  const SAMPLE_WORDS = [
-    "def", "route_experts(x,", "ngram_cache):", "return", "delta_net_attn(x)",
-    "//", "Qwen4-35B-A3B", "active=3.8B", "streaming", "cleanly", "with", "zero", "memory", "bottlenecks...",
-  ];
+  let lastTickerSig = "";
+  let tickerDebounce = null;
 
-  const startTicker = (tps, isOom) => {
+  const startTicker = (tps, isOom, sig) => {
+    if (sig === lastTickerSig) return;
+    lastTickerSig = sig;
     if (tickerTimer) clearInterval(tickerTimer);
+    if (tickerDebounce) clearTimeout(tickerDebounce);
     if (!tickerStream) return;
-    let idx = 0;
-    let buf = [];
-    const intervalMs = isOom ? 420 : Math.max(28, Math.round(1000 / Math.min(35, tps / 5)));
-    tickerTimer = setInterval(() => {
-      buf.push(SAMPLE_WORDS[idx % SAMPLE_WORDS.length]);
-      if (buf.length > 11) buf.shift();
-      tickerStream.textContent = (isOom ? "[PCIe Swap Bottleneck] " : ">>> ") + buf.join(" ") + " ▋";
-      idx += 1;
-    }, intervalMs);
+
+    const tokens = isOom
+      ? ["[PCIe Swap]", "thrashing", "across", "system", "bus...", "latency", "spiking", `(~${tps} tok/s)`]
+      : [">>>", "def", "route_experts(x):", "return", "qwen4_moe(x,", 'active="3.8B")', "//", "ready ✓"];
+
+    tickerStream.textContent = tokens[0] + " ▋";
+    tickerDebounce = setTimeout(() => {
+      let idx = 1;
+      const stepMs = isOom ? 260 : Math.max(45, Math.min(130, Math.round(11000 / Math.max(20, tps))));
+      tickerTimer = setInterval(() => {
+        if (idx >= tokens.length) {
+          clearInterval(tickerTimer);
+          tickerTimer = null;
+          tickerStream.textContent = tokens.join(" ");
+          return;
+        }
+        idx += 1;
+        tickerStream.textContent = tokens.slice(0, idx).join(" ") + (idx < tokens.length ? " ▋" : "");
+      }, stepMs);
+    }, 80);
   };
 
   const render = () => {
@@ -217,6 +229,8 @@ function initQwen4VramCalculator() {
       gaugeTitle.textContent = `${g.label}: ${gpuNeed.toFixed(1)} GB needed of ${g.vram} GB VRAM`;
     }
     if (gaugeBadge) {
+      gaugeBadge.style.background = "";
+      gaugeBadge.style.color = "";
       if (fits) {
         gaugeBadge.className = "pa-pill pa-pill-emerald";
         gaugeBadge.textContent = `✓ Fits Cleanly (${(g.vram - gpuNeed).toFixed(1)} GB Free)`;
@@ -250,7 +264,7 @@ function initQwen4VramCalculator() {
         ? `<strong style="color:#34d399">⚡ ~${estTps} tok/s</strong> (${esc(q.quality)})`
         : `<strong style="color:#f87171">🐢 ~${estTps} tok/s</strong> (VRAM Overflow / Swap)`;
     }
-    startTicker(estTps, !fits);
+    startTicker(estTps, !fits, `${curGpuKey}:${curQuantKey}:${fits}:${estTps}`);
 
     if (rescueBox) {
       if (!fits) {
@@ -565,10 +579,13 @@ function initMcpTokenCalculator() {
 
   const minifyTools = (tools) =>
     tools.map((t) => {
-      const firstSentence = String(t.description || "")
+      const rawFirst = String(t.description || "")
         .trim()
-        .split(/(?<=[.!?])\s+/)[0]
-        .slice(0, 88);
+        .split(/(?<=[.!?])\s+/)[0];
+      const firstSentence = rawFirst
+        .replace(/^Comprehensive\s+/i, "")
+        .replace(/\s+MCP integration tool injected into every turn\.?$/i, " tool.")
+        .slice(0, 72);
       const cleanProps = {};
       const rawProps = (t.inputSchema && t.inputSchema.properties) || {};
       for (const [pk, pv] of Object.entries(rawProps)) {
