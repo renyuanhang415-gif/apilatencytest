@@ -64,7 +64,7 @@
       "name": "When is ChatGPT Pro ($200/month) cheaper than the GPT-6.3 Astra API?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "If you frequently run multi-hour continuous agent sessions generating over 4.5M output tokens per month ($180+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $35 to $125/month."
+        "text": "If you frequently run multi-hour continuous agent sessions generating over 4.2M output tokens per month ($168+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $45 to $155/month."
       }
     }
   ]
@@ -124,70 +124,73 @@
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
             <h1>GPT-6.3 Astra API Pricing, 95% Cache Calculator &amp; Live TTFT</h1>
-            <p class="pa-subtitle">Calculate landed GPT-6.3 Astra API pricing across OpenAI Direct ($8.00 in / $0.40 cached / $40.00 out), Batch API (50% off), Azure AI Foundry ($200+ credits), and OpenRouter (+5.5% fee)—and verify live <code>/v1</code> first-token latency in your browser.</p>
-            <div class="pa-sync-meta">
-              <span>Model ID: <code>gpt-6.3-astra</code></span>
-              <span class="pa-meta-dot"></span>
-              <span>1.05M Context Window</span>
-              <span class="pa-meta-dot"></span>
-              <span>95% Cached Input Discount ($0.40/1M)</span>
-            </div>
+            <p class="pa-subtitle">Drag the volume and 95%-discount cache sliders below to compare real GPT-6.3 Astra API pricing against the $200/month ChatGPT Pro subscription—then test live <code>/v1</code> streaming speed in 1 click.</p>
           </div>
           <a class="pa-btn-dark" href="/status/openai">Live OpenAI Status ↗</a>
         </div>
 
-        <div class="pa-kpi-ledger">
-          <div class="pa-kpi-cell is-highlight">
-            <div class="pa-kpi-top"><span>OpenAI Direct API Bill</span><span class="pa-pill pa-pill-emerald">0% Markup</span></div>
-            <div class="pa-kpi-num" data-astra-kpi-direct>$236/mo</div>
-            <span class="pa-kpi-sub">With 80% automatic prompt cache</span>
-          </div>
-          <div class="pa-kpi-cell">
-            <div class="pa-kpi-top"><span>Uncached List Cost</span><span class="pa-pill pa-pill-slate">No Reuse</span></div>
-            <div class="pa-kpi-num" data-astra-kpi-uncached>$480/mo</div>
-            <span class="pa-kpi-sub">At full $8.00 / $40.00 list rate</span>
-          </div>
-          <div class="pa-kpi-cell is-highlight">
-            <div class="pa-kpi-top"><span>25% Astra + 75% Qwen 4</span><span class="pa-pill pa-pill-emerald">Hybrid CLI</span></div>
-            <div class="pa-kpi-num" data-astra-kpi-hybrid>$95.80/mo</div>
-            <span class="pa-kpi-sub">Offload search/tests to $0.35 Qwen 4</span>
-          </div>
-          <div class="pa-kpi-cell">
-            <div class="pa-kpi-top"><span>API vs ChatGPT Pro ($200)</span><span class="pa-pill pa-pill-amber">Breakeven</span></div>
-            <div class="pa-kpi-num" data-astra-kpi-verdict>ChatGPT Pro ($200) Cheaper</div>
-            <span class="pa-kpi-sub">Crosses $200 above ~4.2M output tok</span>
-          </div>
-        </div>
-
-        <div class="pa-control-dock">
-          <div class="pa-dock-top">
+        <div class="p3-workbench">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> Pay-Per-Token API vs $200/mo ChatGPT Pro Breakeven Slider</span>
             <div class="pa-segmented" aria-label="GPT-6.3 Astra workload presets">
-              <button type="button" class="pa-seg-btn" data-astra-preset data-in="15" data-out="1.4" data-cache="82" data-batch="0">Solo IDE / Codex CLI · 15M In</button>
-              <button type="button" class="pa-seg-btn is-active" data-astra-preset data-in="40" data-out="4.0" data-cache="80" data-batch="0">6-Hr Continuous Agent / 3D Builder · 40M In</button>
-              <button type="button" class="pa-seg-btn" data-astra-preset data-in="100" data-out="10" data-cache="50" data-batch="60">60% Async Batch Pipeline · 100M In</button>
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="15" data-out="1.2" data-cache="85">Solo IDE Coding (API Wins)</button>
+              <button type="button" class="pa-seg-btn is-active" data-astra-preset data-in="40" data-out="3.0" data-cache="80">Daily Agent Builder · 40M In</button>
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="90" data-out="6.5" data-cache="75">6-Hr Heavy Loops ($200 Pro Wins)</button>
             </div>
           </div>
 
-          <form onsubmit="return false;">
-            <div class="pa-inputs-grid">
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="astraIn">Monthly Input Volume</label><span class="pa-pill pa-pill-neutral">M Tokens</span></div>
-                <input id="astraIn" type="number" min="1" max="2000" step="5" value="40" data-astra-in />
-              </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="astraOut">Monthly Output (incl. Reasoning)</label><span class="pa-pill pa-pill-neutral">M Tokens</span></div>
-                <input id="astraOut" type="number" min="0.2" max="500" step="0.5" value="4" data-astra-out />
-              </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="astraCache">Prompt Cache Hit Rate</label><span class="pa-pill pa-pill-neutral">95% Off ($0.40)</span></div>
-                <input id="astraCache" type="number" min="0" max="98" step="5" value="80" data-astra-cache />
-              </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="astraBatch">Async Batch API Share</label><span class="pa-pill pa-pill-neutral">50% Off</span></div>
-                <input id="astraBatch" type="number" min="0" max="100" step="10" value="0" data-astra-batch />
-              </div>
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraIn">Monthly Input Tokens ($8/1M)</label><span class="p3-slider-val" data-astra-in-val>40M tok/mo</span></div>
+              <input id="astraIn" class="p3-range" type="range" min="5" max="160" step="5" value="40" data-astra-in />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraOut">Monthly Output &amp; Thinking ($40/1M)</label><span class="p3-slider-val" data-astra-out-val>3.0M tok/mo</span></div>
+              <input id="astraOut" class="p3-range" type="range" min="0.5" max="12" step="0.5" value="3.0" data-astra-out />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraCache">95%-Off Cache Hit Rate ($0.40/1M)</label><span class="p3-slider-val" data-astra-cache-val>80% Hit ($0.40/1M)</span></div>
+              <input id="astraCache" class="p3-range" type="range" min="0" max="95" step="5" value="80" data-astra-cache />
             </div>
           </form>
+
+          <div class="p3-bar-race" aria-label="Visual monthly cost bar comparison">
+            <div class="p3-race-row">
+              <span class="p3-race-label">Uncached List Rate (0% Cache)</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-uncached style="width:92%;background:#94a3b8"></div></div>
+              <span class="p3-race-price" data-astra-price-uncached>$440</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label">OpenAI Direct API (With Cache)</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-direct style="width:41%;background:#2563eb"></div></div>
+              <span class="p3-race-price" data-astra-price-direct>$196.80</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label">ChatGPT Pro Flat Plan (Cap)</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-pro style="width:45%;background:#d97706"></div></div>
+              <span class="p3-race-price">$200.00</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label" style="color:#16884e">★ Hybrid (25% Astra + 75% Qwen 4)</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-hybrid style="width:17%;background:#16884e"></div></div>
+              <span class="p3-race-price" style="color:#16884e" data-astra-price-hybrid>$78.10</span>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin:12px 0 18px" data-astra-verdict-banner>
+            <strong style="color:#16884e">✓ Pay-As-You-Go API Wins:</strong> With 80% prompt caching, Direct API beats the $200/mo ChatGPT Pro plan.
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> Live <code>gpt-6.3-astra</code> Streaming Speed &amp; Anti-Downgrade Verifier</div>
+          <form data-astra-probe-form class="pa-filter-toolbar" style="margin-bottom:0">
+            <input type="url" class="pa-search-inline" style="max-width:330px" value="https://api.openai.com/v1" aria-label="OpenAI Compatible Base URL" data-astra-base />
+            <input type="password" class="pa-search-inline" style="max-width:240px" placeholder="sk-... (optional for custom relay)" aria-label="API Key for live probe" data-astra-key />
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="pa-aff-cta" style="height:36px;background:#16884e;border:0;cursor:pointer" data-astra-demo>▶ Run Instant Streaming Demo (No Key)</button>
+              <button type="submit" class="pa-aff-cta is-outline" style="height:36px;cursor:pointer">Verify My Key</button>
+            </div>
+          </form>
+          <div class="p3-stream-console" data-astra-console hidden></div>
         </div>
 
         <div class="pa-board-card">
@@ -208,31 +211,11 @@
                   <td class="mono">$8.00 in · $0.40 cache · $40.00 out</td>
                   <td><span class="pa-pill pa-pill-emerald">0% Markup · 1.05M Ctx</span></td>
                   <td class="is-num mono">290 ms</td>
-                  <td class="is-num mono">$236.00</td>
-                </tr>
-                <tr>
-                  <td><strong>OpenRouter (openai/gpt-6.3-astra)</strong></td>
-                  <td class="mono">$8.00 in · $0.40 cache · $40.00 out</td>
-                  <td><span class="pa-pill pa-pill-slate">+5.5% Top-Up Fee</span></td>
-                  <td class="is-num mono">345 ms</td>
-                  <td class="is-num mono">$248.98</td>
+                  <td class="is-num mono">$196.80</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </div>
-
-        <div class="pa-control-dock" style="margin-top:16px">
-          <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#202829">Live <code>gpt-6.3-astra</code> Endpoint &amp; Streaming TTFT Probe (Zero API Key Storage)</div>
-          <form data-astra-probe-form class="pa-filter-toolbar" style="margin-bottom:0">
-            <input type="url" class="pa-search-inline" style="max-width:340px" value="https://api.openai.com/v1" aria-label="OpenAI Compatible Base URL" data-astra-base />
-            <input type="password" class="pa-search-inline" style="max-width:260px" placeholder="sk-... (optional, or run Demo)" aria-label="API Key for live probe" data-astra-key />
-            <div style="display:flex;gap:8px">
-              <button type="submit" class="pa-btn-dark" style="height:36px;padding:0 14px;border:0;cursor:pointer">Test Live Endpoint</button>
-              <button type="button" class="pa-aff-cta is-outline" style="height:36px;cursor:pointer" data-astra-demo>Run No-Key Demo</button>
-            </div>
-          </form>
-          <div data-astra-probe-out hidden></div>
         </div>
 
         <div class="pa-sponsor-bar">
@@ -327,7 +310,7 @@
           <span class="pa-ledger-eyebrow">FAQ</span>
           <h2>Frequently Asked Questions</h2>
         </div>
-        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">What is the official GPT-6.3 Astra API pricing per 1M tokens?</h3><div class="pa-qa-a"><p>OpenAI bills `gpt-6.3-astra` at $8.00 per 1M uncached input tokens, $0.40 per 1M cached input tokens (a 95% prompt-cache discount), and $40.00 per 1M output tokens across its 1.05M-token context window. Asynchronous `gpt-6.3-astra:batch` jobs receive a 50% discount ($4.00/1M input and $20.00/1M output).</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How does GPT-6.3 Astra pricing compare to Claude Opus 5.5?</h3><div class="pa-qa-a"><p>GPT-6.3 Astra is roughly 47% cheaper on base rates ($8/$40 vs Claude Opus 5.5 at $15/$75 per 1M tokens) and 73% cheaper on cached prefix reads ($0.40/1M vs Anthropic&#x27;s $1.50/1M). That 95% cache discount makes GPT-6.3 Astra significantly cheaper for multi-hour autonomous coding and single-HTML 3D game generation loops.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I test GPT-6.3 Astra API for free?</h3><div class="pa-qa-a"><p>Yes, for low-volume prototyping. GitHub Models (backed by Azure AI Inference) offers a rate-limited free prototyping tier (15 RPM / 150 requests per day) with a standard GitHub Personal Access Token, while new Azure AI Foundry accounts provide $200 to $300 in trial cloud credits applicable to enterprise ZDR deployments.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">When is ChatGPT Pro ($200/month) cheaper than the GPT-6.3 Astra API?</h3><div class="pa-qa-a"><p>If you frequently run multi-hour continuous agent sessions generating over 4.5M output tokens per month ($180+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $35 to $125/month.</p></div></article></div>
+        <div class="pa-qa-ledger"><article class="pa-qa-row"><h3 class="pa-qa-q">What is the official GPT-6.3 Astra API pricing per 1M tokens?</h3><div class="pa-qa-a"><p>OpenAI bills `gpt-6.3-astra` at $8.00 per 1M uncached input tokens, $0.40 per 1M cached input tokens (a 95% prompt-cache discount), and $40.00 per 1M output tokens across its 1.05M-token context window. Asynchronous `gpt-6.3-astra:batch` jobs receive a 50% discount ($4.00/1M input and $20.00/1M output).</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">How does GPT-6.3 Astra pricing compare to Claude Opus 5.5?</h3><div class="pa-qa-a"><p>GPT-6.3 Astra is roughly 47% cheaper on base rates ($8/$40 vs Claude Opus 5.5 at $15/$75 per 1M tokens) and 73% cheaper on cached prefix reads ($0.40/1M vs Anthropic&#x27;s $1.50/1M). That 95% cache discount makes GPT-6.3 Astra significantly cheaper for multi-hour autonomous coding and single-HTML 3D game generation loops.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">Can I test GPT-6.3 Astra API for free?</h3><div class="pa-qa-a"><p>Yes, for low-volume prototyping. GitHub Models (backed by Azure AI Inference) offers a rate-limited free prototyping tier (15 RPM / 150 requests per day) with a standard GitHub Personal Access Token, while new Azure AI Foundry accounts provide $200 to $300 in trial cloud credits applicable to enterprise ZDR deployments.</p></div></article><article class="pa-qa-row"><h3 class="pa-qa-q">When is ChatGPT Pro ($200/month) cheaper than the GPT-6.3 Astra API?</h3><div class="pa-qa-a"><p>If you frequently run multi-hour continuous agent sessions generating over 4.2M output tokens per month ($168+ in output charges alone), the flat $200/month ChatGPT Pro subscription caps your downside. For intermittent IDE coding (under 3M output tokens/month with 80%+ cache hits), direct API billing typically costs $45 to $155/month.</p></div></article></div>
       </section>
 
       <section class="pa-ledger-block">
