@@ -1,12 +1,15 @@
-# LLM Price & Latency Radar Open Spec (`v1.0.0`)
+# LLM Price & Latency Radar Free Public API (`v1.0.0`)
 
-`apilatencytest.com` exposes a public, machine-readable JSON feed of verified LLM gateway pricing, hidden credit top-up surcharges, zero-data-retention (ZDR) policies, observed Time to First Token (TTFT), and AI coding subscription tiers.
+**100% Free Public JSON API — No API key, no authentication, and no sign-up required.**
 
-## Endpoints
+`apilatencytest.com` exposes free, open `HTTP GET` JSON endpoints for verified LLM gateway pricing (including OpenAI `gpt-6.3-astra`, Claude, Gemini, DeepSeek, Qwen, and GLM), hidden credit top-up surcharges, zero-data-retention (ZDR) policies, live upstream provider latency/status, and open demo model catalogs. All endpoints work immediately without an API key and include permissive CORS headers.
 
-1. **Static Radar Feed (JSON)**: `https://apilatencytest.com/.well-known/llm-price-radar.json`
-2. **Live Upstream Status Probe (JSON)**: `https://apilatencytest.com/api/upstream-status`
-3. **Remote MCP Server (Streamable HTTP)**: `https://apilatencytest.com/api/mcp` (`com.apilatencytest/checker`)
+## Open `GET` Endpoints (No Key, No Signup)
+
+1. **LLM Price & Gateway Radar Feed (`GET` JSON)**: `https://apilatencytest.com/.well-known/llm-price-radar.json`
+2. **Live Upstream LLM Provider Status & Latency (`GET` JSON)**: `https://apilatencytest.com/api/upstream-status`
+3. **Public OpenAI-Compatible Demo Model Catalog (`GET` JSON)**: `https://apilatencytest.com/v1/models`
+4. **Remote MCP Server Manifest (`GET` / `POST` JSON)**: `https://apilatencytest.com/api/mcp` (`com.apilatencytest/checker`)
 
 ## Canonical Human & Agent Pages
 
