@@ -9,7 +9,7 @@
  * with Google-compliant `rel="sponsored noopener"` and GA4 `affiliate_click` events.
  */
 export const AFFILIATE_IDS = {
-  runpod: "",          // e.g. "your_runpod_ref_code" -> https://www.runpod.io/console/gpu-cloud?ref=CODE
+  runpod: "https://runpod.io?ref=2vhev9ns", // Live RunPod referral ($5-$500 bonus + credit/PartnerStack path)
   vast: "",            // e.g. "your_vast_ref_id"     -> https://cloud.vast.ai/?ref_id=CODE
   vultr: "",           // e.g. "97XXXXX"              -> https://www.vultr.com/?ref=CODE ($25-$100 CPA)
   digitalocean: "",    // e.g. "c8XXXXXX"             -> https://m.do.co/c/CODE ($25-$200 CPA, $200 user credit)
@@ -23,7 +23,7 @@ const PROVIDER_TARGETS = {
   runpod: {
     name: "RunPod GPU Cloud",
     base: "https://www.runpod.io/gpu-instance/pricing",
-    build: (id) => (id ? `https://www.runpod.io/console/gpu-cloud?ref=${encodeURIComponent(id)}` : ""),
+    build: (id) => (id ? `https://runpod.io?ref=${encodeURIComponent(id)}` : ""),
   },
   vast: {
     name: "Vast.ai On-Demand GPUs",
