@@ -85,18 +85,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="" href="/status/openai">API Status</a>
-          <a class="" href="/models/qwen-4">Model Pricing</a>
-          <a class="active" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="active" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -104,32 +106,57 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-model-compare-widget data-compare-config="{&quot;shortA&quot;: &quot;Fable 5.1&quot;, &quot;shortB&quot;: &quot;Opus 5.5&quot;, &quot;inA&quot;: 8.0, &quot;outA&quot;: 40.0, &quot;cacheA&quot;: &quot;0.80&quot;, &quot;ttftA&quot;: 350, &quot;tpsA&quot;: 66, &quot;loopA&quot;: &quot;72s&quot;, &quot;inB&quot;: 15.0, &quot;outB&quot;: 75.0, &quot;cacheB&quot;: &quot;1.50&quot;, &quot;ttftB&quot;: 580, &quot;tpsB&quot;: 44, &quot;loopB&quot;: &quot;108s&quot;}">
-        <div class="pa-meta-line">
-          <a href="/compare/openrouter-alternatives">← Model &amp; Gateway Comparisons</a>
-          <span class="pa-meta-dot"></span>
-          <span>Anthropic Frontier vs High-Velocity Agent Tier</span>
-          <span class="pa-meta-dot"></span>
-          <span>0% Cloud Markup Rates</span>
-          <span class="pa-meta-dot"></span>
-          <span>Synced 2026-12-13</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip is-current" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-model-compare-widget data-compare-config="{&quot;shortA&quot;: &quot;Fable 5.1&quot;, &quot;shortB&quot;: &quot;Opus 5.5&quot;, &quot;inA&quot;: 8.0, &quot;outA&quot;: 40.0, &quot;cacheA&quot;: &quot;0.80&quot;, &quot;ttftA&quot;: 350, &quot;tpsA&quot;: 66, &quot;loopA&quot;: &quot;72s&quot;, &quot;inB&quot;: 15.0, &quot;outB&quot;: 75.0, &quot;cacheB&quot;: &quot;1.50&quot;, &quot;ttftB&quot;: 580, &quot;tpsB&quot;: 44, &quot;loopB&quot;: &quot;108s&quot;}">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>Fable 5.1 vs Opus 5.5 Benchmark, Latency, and API Cost</h1>
             <p class="pa-subtitle">Interactive token cost, 90% prompt-cache math, streaming TTFT, and 10-step coding loop comparison between Claude Fable 5.1 ($8/$40) and Opus 5.5 ($15/$75).</p>
-          </div>
-        </div>
-
-        <div class="pa-anchor-strip">
-          <div class="pa-anchor-items">
-            <span class="pa-anchor-item">Fable 5.1: <strong>$8 / $40</strong> <span class="pa-pill pa-pill-emerald">-46.7% Cheaper</span></span>
-            <span class="pa-anchor-item">Opus 5.5: <strong>$15 / $75</strong></span>
-            <span class="pa-anchor-item">90% Cache Read: <strong>$0.80 vs $1.50</strong></span>
-            <span class="pa-anchor-item">Decode: <strong>66 vs 44 TPS</strong> <span class="pa-pill pa-pill-slate">1.5× Higher TPS</span></span>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>Anthropic Frontier vs High-Velocity Agent Tier</span>
+              <span class="pa-meta-dot"></span>
+              <span>0% First-Party Cloud Rates</span>
+            </div>
           </div>
           <a class="pa-btn-dark" href="/?model=claude-opus-5-5#test-tool">Test Live TTFT ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>100% Fable 5.1</span><span class="pa-pill pa-pill-neutral">Workhorse</span></div>
+            <div class="pa-kpi-num" data-cost-a>$412/mo</div>
+            <span class="pa-kpi-sub">$8/$40 per 1M · 350ms TTFT</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>100% Opus 5.5</span><span class="pa-pill pa-pill-neutral">Frontier</span></div>
+            <div class="pa-kpi-num" data-cost-b>$772/mo</div>
+            <span class="pa-kpi-sub">$15/$75 per 1M · 580ms TTFT</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Hybrid Task-Split Bill</span><span class="pa-pill pa-pill-emerald">Recommended</span></div>
+            <div class="pa-kpi-num" data-cost-mix>$484/mo</div>
+            <span class="pa-kpi-sub" data-save-note>Saves $288/mo vs 100% Opus 5.5</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>10-Step Agent Loop</span><span class="pa-pill pa-pill-slate">1.5× Higher TPS</span></div>
+            <div class="pa-kpi-num" data-loop-time>72s vs 108s</div>
+            <span class="pa-kpi-sub">450 output tokens per step</span>
+          </div>
         </div>
 
         <div class="pa-control-dock">
@@ -164,200 +191,160 @@
           </form>
         </div>
 
-        <div class="pa-formula-strip">
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label"><span>100% Fable 5.1</span><span class="pa-pill pa-pill-neutral">Workhorse</span></span>
-            <span class="pa-stat-value" data-cost-a>$412/mo</span>
-            <span class="pa-stat-note">$8/$40 per 1M · 350ms TTFT</span>
-          </div>
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label"><span>100% Opus 5.5</span><span class="pa-pill pa-pill-neutral">Escalation</span></span>
-            <span class="pa-stat-value" data-cost-b>$772/mo</span>
-            <span class="pa-stat-note">$15/$75 per 1M · 580ms TTFT</span>
-          </div>
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>Hybrid Task-Split Bill</span><span class="pa-pill pa-pill-emerald">Recommended</span></span>
-            <span class="pa-stat-value" data-cost-mix>$484/mo</span>
-            <span class="pa-stat-note" data-save-note>Save $288/mo vs 100% Opus 5.5</span>
-          </div>
-          <div class="pa-stat-tile is-slate">
-            <span class="pa-stat-label"><span>10-Step Agent Wait</span><span class="pa-pill pa-pill-slate">450 tok/step</span></span>
-            <span class="pa-stat-value" data-loop-time>72s vs 108s</span>
-            <span class="pa-stat-note">Fable 5.1 vs Opus 5.5 completion time</span>
-          </div>
-        </div>
-
         <div class="pa-board-card">
-          <div class="pa-board-caption">
-            <strong>Side-by-Side Pricing, Prompt Cache &amp; Streaming Telemetry Matrix</strong>
-            <span>First-party rates verified across Anthropic Direct, AWS Bedrock &amp; Google Vertex AI (0% markup).</span>
-          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
                 <tr>
                   <th>Benchmark Dimension</th>
-                  <th>
-                    <span class="pa-entity" style="gap:8px">
-                      <span class="pa-avatar is-top" style="width:24px;height:24px;font-size:10px">F5</span>
-                      <span>Fable 5.1</span>
-                    </span>
-                  </th>
-                  <th>
-                    <span class="pa-entity" style="gap:8px">
-                      <span class="pa-avatar" style="width:24px;height:24px;font-size:10px">O5</span>
-                      <span>Opus 5.5</span>
-                    </span>
-                  </th>
-                  <th>Production Engineering Impact</th>
+                  <th class="is-num">Fable 5.1</th>
+                  <th>Fable 5.1 Delta</th>
+                  <th class="is-num">Opus 5.5</th>
+                  <th>Opus 5.5 Baseline</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td style="font-weight:600;color:#202829">Simulated Monthly Bill (Your Workload)</td>
-                  <td><span class="pa-price-num is-best" data-matrix-bill-a>$412/mo</span> <span class="pa-pill pa-pill-emerald">-46.7% Cheaper</span></td>
-                  <td><span class="pa-price-num" data-matrix-bill-b>$772/mo</span></td>
-                  <td style="font-size:12.5px;color:#5a6061">Updates live as you drag token &amp; cache sliders above</td>
+                <tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Claude Fable 5.1 (First-Party / Vertex / Bedrock)&quot;, &quot;inputUsd&quot;: 8.0, &quot;outputUsd&quot;: 40.0, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 350, &quot;tps&quot;: 66, &quot;headlinePrice&quot;: &quot;$8.00 / $40.00&quot;, &quot;badgeText&quot;: &quot;-46.7% Token Rate&quot;, &quot;baseUrl&quot;: &quot;https://api.anthropic.com/v1&quot;, &quot;note&quot;: &quot;90% prompt-cache input drops to $0.80/1M tokens.&quot;, &quot;testUrl&quot;: &quot;/?model=claude-opus-5-5#test-tool&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><span>Simulated Monthly Bill</span></div>
+                        <span class="pa-entity-sub">Click row to open token &amp; cache formula</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num"><span class="pa-price-num is-best" data-matrix-bill-a>$412</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">-46.7% Token Rate</span></td>
+                  <td class="is-num"><span class="pa-price-num" data-matrix-bill-b>$772</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">100% Frontier</span></td>
                 </tr>
                 <tr>
               <td style="font-weight:600;color:#202829">Uncached Input / Output (1M)</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">$8.00 / $40.00</span>
-                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">0.53x cost</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">$15.00 / $75.00</span>
-                <span class="pa-pill pa-pill-neutral" style="margin-left:6px">1.00x base</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Fable 5.1 saves 46.7% on every token</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">$8.00 / $40.00</td>
+              <td><span class="pa-pill pa-pill-emerald">0.53x Cost</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">$15.00 / $75.00</td>
+              <td><span class="pa-pill pa-pill-neutral">1.00x Base</span></td>
             </tr>
 <tr>
               <td style="font-weight:600;color:#202829">90% Cached Input Read (1M)</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">$0.80 / 1M tok</span>
-                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">Sub-$1 repo ctx</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">$1.50 / 1M tok</span>
-                <span class="pa-pill pa-pill-slate" style="margin-left:6px">90% off</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Cuts 60K-token multi-turn context costs</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">$0.80</td>
+              <td><span class="pa-pill pa-pill-emerald">-90% Cache</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">$1.50</td>
+              <td><span class="pa-pill pa-pill-slate">-90% Cache</span></td>
             </tr>
 <tr>
-              <td style="font-weight:600;color:#202829">Streaming First Token (TTFT)</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">350 ms median</span>
-                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">-230 ms faster</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">580 ms median</span>
-                <span class="pa-pill pa-pill-amber" style="margin-left:6px">Deeper prefill</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">40% snappier first response chunk</td>
+              <td style="font-weight:600;color:#202829">Median Streaming TTFT</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">350 ms</td>
+              <td><span class="pa-pill pa-pill-emerald">-230 ms</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">580 ms</td>
+              <td><span class="pa-pill pa-pill-amber">Deep Prefill</span></td>
             </tr>
 <tr>
               <td style="font-weight:600;color:#202829">Sustained Decode Throughput</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">66 tokens/sec</span>
-                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">1.5× TPS</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">44 tokens/sec</span>
-                <span class="pa-pill pa-pill-neutral" style="margin-left:6px">44 TPS</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Finishes 500-line file diffs faster</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">66 t/s</td>
+              <td><span class="pa-pill pa-pill-emerald">1.50× TPS</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">44 t/s</td>
+              <td><span class="pa-pill pa-pill-neutral">44 t/s</span></td>
             </tr>
 <tr>
-              <td style="font-weight:600;color:#202829">10-Step Agent Loop Wait</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">~72 seconds</span>
-                <span class="pa-pill pa-pill-emerald" style="margin-left:6px">Save 36s/task</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">~108 seconds</span>
-                <span class="pa-pill pa-pill-amber" style="margin-left:6px">1m 48s wait</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Higher daily developer flow velocity</td>
+              <td style="font-weight:600;color:#202829">10-Step Agent Loop Time</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">72.0 s</td>
+              <td><span class="pa-pill pa-pill-emerald">-36s Saved</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">108.0 s</td>
+              <td><span class="pa-pill pa-pill-amber">1m 48s</span></td>
             </tr>
 <tr>
-              <td style="font-weight:600;color:#202829">Enterprise 0%-Markup Clouds</td>
-              <td>
-                <span class="mono" style="font-weight:700;color:#202829">Direct · Vertex · Bedrock</span>
-                <span class="pa-pill pa-pill-slate" style="margin-left:6px">$300 GCP trial</span>
-              </td>
-              <td>
-                <span class="mono" style="font-weight:600;color:#5a6061">Direct · Vertex · Bedrock</span>
-                <span class="pa-pill pa-pill-slate" style="margin-left:6px">SOC2 ZDR</span>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Identical 0% markup across all 3 clouds</td>
+              <td style="font-weight:600;color:#202829">0%-Fee Enterprise Clouds</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">Direct · Vertex · Bedrock</td>
+              <td><span class="pa-pill pa-pill-slate">$300 GCP Trial</span></td>
+              <td class="is-num mono" style="font-weight:600;color:#5a6061">Direct · Vertex · Bedrock</td>
+              <td><span class="pa-pill pa-pill-slate">SOC2 ZDR</span></td>
             </tr>
                 <tr>
-                  <td style="font-weight:600;color:#202829">7-Day Direct / Cloud Telemetry</td>
-                  <td><div class="pa-telemetry"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small style="color:#6f7778">99.9% · Verified 20/20</small></div></td>
-                  <td><div class="pa-telemetry"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><small style="color:#6f7778">99.8% · Verified 20/20</small></div></td>
-                  <td><a class="pa-btn-soft" href="/?model=claude-opus-5-5#test-tool">Run Live Endpoint Test ↗</a></td>
+                  <td style="font-weight:600;color:#202829">7-Day Cloud Continuity</td>
+                  <td class="is-num"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td><span class="pa-pill pa-pill-emerald">99.9% · 20/20</span></td>
+                  <td class="is-num"><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+                  <td><a class="pa-btn-soft" href="/?model=claude-opus-5-5#test-tool">Probe Live ↗</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
+
+        <div class="pa-amber-note">
+          <strong>Routing Verdict:</strong> At $8.00 input and $40.00 output per 1M tokens, Fable 5.1 cuts uncached inference spend by 46.7% compared to Opus 5.5 ($15.00 / $75.00) while streaming 50% faster (66 TPS vs 44 TPS, 350 ms vs 580 ms TTFT). Teams running autonomous terminal agents get higher cost-adjusted velocity using Fable 5.1 for 80% of execution and escalating only stuck bugs to Opus 5.5.
+        </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>How Good Is Fable 5.1 Compared to Opus 5.5 in Real Coding Loops?</h2>
-            <p>On multi-file coding and agentic tool-use benchmarks, Fable 5.1 closes within single-digit percentage points of Opus 5.5 while costing nearly half as much ($8/$40 vs $15/$75 per 1M tokens). Because Fable 5.1 emits tokens at ~66 tokens/sec with sub-400ms prefill TTFT on direct and Vertex AI endpoints, iterative edit-compile-test cycles feel noticeably snappier than Opus 5.5.</p>
-            <p>Developers on Reddit comparing Fable vs Opus consistently highlight one practical rule: when an agent has shell execution and test feedback available, faster iteration beats slightly deeper single-turn deliberation. Save Opus 5.5 for one-shot design reviews, security threat modeling, or root-cause analysis when Fable fails twice on the same stack trace.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>Cloud Availability: Direct API vs AWS Bedrock vs Google Vertex AI</h2>
-            <p>Both Fable 5.1/5.2 and Opus 5.5 share identical first-party list pricing across Anthropic Console, AWS Bedrock, and Google Cloud Vertex AI, with 0% cloud markup and full Zero Data Retention (ZDR). Beware of third-party meta-proxies that tack on a 5.5% credit purchase surcharge, which quietly adds $110/month in dead fees on a $2,000 team API bill.</p>
-            <p>If you are evaluating either model for a new startup, check our Fable 5.1 free &amp; cloud credit guide—applying $300 in GCP Vertex AI trial credits or AWS Activate grants lets you benchmark both models side-by-side on your real repository at zero out-of-pocket cost.</p>
-          </article>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Engineering Analysis</span>
+          <h2>Agent Velocity, Prompt Caching &amp; Cloud Routing</h2>
         </div>
-
-        <article class="pa-doc-card" style="margin-top:16px">
-          <h2>How to Compare Fable 5.1 vs Opus 5.5 Costs for Your Workload</h2>
-          <p>At $8.00 input and $40.00 output per 1M tokens, Fable 5.1 cuts uncached inference spend by 46.7% compared to Opus 5.5 ($15.00 / $75.00) while streaming 50% faster (66 TPS vs 44 TPS, 350 ms vs 580 ms TTFT). Teams running autonomous terminal agents get higher cost-adjusted velocity using Fable 5.1 for 80% of execution and escalating only stuck bugs to Opus 5.5.</p>
-          <ol class="pa-steps-list">
-            <li>Click Solo Dev (15M), Startup Team (45M), or Heavy Agent (100M) in the preset bar, or enter custom monthly tokens.</li>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Good Is Fable 5.1 Compared to Opus 5.5 in Real Coding Loops?</h2>
+            <div class="pa-qa-a">
+              <p>On multi-file coding and agentic tool-use benchmarks, Fable 5.1 closes within single-digit percentage points of Opus 5.5 while costing nearly half as much ($8/$40 vs $15/$75 per 1M tokens). Because Fable 5.1 emits tokens at ~66 tokens/sec with sub-400ms prefill TTFT on direct and Vertex AI endpoints, iterative edit-compile-test cycles feel noticeably snappier than Opus 5.5.</p>
+              <p>Developers on Reddit comparing Fable vs Opus consistently highlight one practical rule: when an agent has shell execution and test feedback available, faster iteration beats slightly deeper single-turn deliberation. Save Opus 5.5 for one-shot design reviews, security threat modeling, or root-cause analysis when Fable fails twice on the same stack trace.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Cloud Availability: Direct API vs AWS Bedrock vs Google Vertex AI</h2>
+            <div class="pa-qa-a">
+              <p>Both Fable 5.1/5.2 and Opus 5.5 share identical first-party list pricing across Anthropic Console, AWS Bedrock, and Google Cloud Vertex AI, with 0% cloud markup and full Zero Data Retention (ZDR). Beware of third-party meta-proxies that tack on a 5.5% credit purchase surcharge, which quietly adds $110/month in dead fees on a $2,000 team API bill.</p>
+              <p>If you are evaluating either model for a new startup, check our Fable 5.1 free &amp; cloud credit guide—applying $300 in GCP Vertex AI trial credits or AWS Activate grants lets you benchmark both models side-by-side on your real repository at zero out-of-pocket cost.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Compare Fable 5.1 vs Opus 5.5 Costs for Your Workload</h2>
+            <div class="pa-qa-a">
+              <ol><li>Click Solo Dev (12M), Product Team (25M), or Heavy Repo (80M) in the preset bar, or enter custom monthly tokens.</li>
 <li>Slide Task-Split Routing to model Fable 5.1 as your primary coding workhorse with Opus 5.5 escalation.</li>
 <li>Set your realistic Prompt Cache Hit Rate (60%–80% for sustained repository editing sessions).</li>
-<li>Review the live side-by-side matrix right below and test your Vertex, Bedrock, or Direct endpoint live.</li>
-          </ol>
-        </article>
-      </section>
-
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>Which is cheaper: Fable 5.1 or Opus 5.5?</summary>
-            <p>Fable 5.1 is 46.7% cheaper than Opus 5.5 across both input ($8 vs $15 per 1M tokens) and output ($40 vs $75 per 1M tokens), while also supporting 90% prompt-cache read discounts.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Is Fable 5.1 faster than Opus 5.5 for IDE coding?</summary>
-            <p>Yes. On direct, Bedrock, and Vertex AI endpoints, Fable 5.1 typically achieves 330–390 ms TTFT and ~66 tokens/sec output speed, compared to 520–740 ms TTFT and ~44 tokens/sec on Opus 5.5.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Can I combine Fable 5.1 and Opus 5.5 in Claude Code or Cline?</summary>
-            <p>Yes. Many engineering teams configure Fable 5.1 (or Sonnet 5.5) as the default execution model and switch to Opus 5.5 only for initial plan generation or stuck debugging turns.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Where should I host Fable 5.1 vs Opus 5.5 to avoid gateway markups?</summary>
-            <p>Use Anthropic Direct, AWS Bedrock, or Google Vertex AI behind a zero-fee router like Cloudflare AI Gateway or LiteLLM to pay 0% token markup while keeping automatic regional failover.</p>
-          </details>
+<li>Review the live side-by-side matrix right below and test your Vertex, Bedrock, or Direct endpoint live.</li></ol>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>More Model Showdowns &amp; Cost Calculators</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>80% token savings &amp; 10-step agent speed simulation.</span></a>
-          <a class="pa-arrow-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>46.7% savings vs frontier escalation benchmark.</span></a>
-          <a class="pa-arrow-card" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; Credits</strong><span>Claim $300 Vertex AI / Bedrock credits legally.</span></a>
-          <a class="pa-arrow-card" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% credit top-up fees with 0%-markup ZDR clouds.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Which is cheaper: Fable 5.1 or Opus 5.5?</h3>
+            <div class="pa-qa-a"><p>Fable 5.1 is 46.7% cheaper than Opus 5.5 across both input ($8 vs $15 per 1M tokens) and output ($40 vs $75 per 1M tokens), while also supporting 90% prompt-cache read discounts.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Is Fable 5.1 faster than Opus 5.5 for IDE coding?</h3>
+            <div class="pa-qa-a"><p>Yes. On direct, Bedrock, and Vertex AI endpoints, Fable 5.1 typically achieves 330–390 ms TTFT and ~66 tokens/sec output speed, compared to 520–740 ms TTFT and ~44 tokens/sec on Opus 5.5.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Can I combine Fable 5.1 and Opus 5.5 in Claude Code or Cline?</h3>
+            <div class="pa-qa-a"><p>Yes. Many engineering teams configure Fable 5.1 (or Sonnet 5.5) as the default execution model and switch to Opus 5.5 only for initial plan generation or stuck debugging turns.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Where should I host Fable 5.1 vs Opus 5.5 to avoid gateway markups?</h3>
+            <div class="pa-qa-a"><p>Use Anthropic Direct, AWS Bedrock, or Google Vertex AI behind a zero-fee router like Cloudflare AI Gateway or LiteLLM to pay 0% token markup while keeping automatic regional failover.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>More Model Showdowns &amp; Cost Calculators</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>80% token savings &amp; 10-step agent speed simulation.</span></a>
+          <a class="pa-dir-item" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>46.7% savings vs frontier escalation benchmark.</span></a>
+          <a class="pa-dir-item" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; Credits</strong><span>Claim $300 Vertex AI / Bedrock credits legally.</span></a>
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% credit top-up fees with 0%-markup ZDR clouds.</span></a>
         </div>
       </section>
 

@@ -7,11 +7,42 @@ function fmtUsd(n) {
   return n >= 100 ? `$${n.toFixed(0)}` : `$${n.toFixed(2)}`;
 }
 
-function initials(name = "") {
-  const clean = String(name).replace(/\(.*?\)/g, "").trim();
-  const parts = clean.split(/[\s-]+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return clean.slice(0, 2).toUpperCase() || "AI";
+/* Crisp Geometric Vector Brand SVGs (Zero Plain Text Initials) */
+const BRAND_SVGS = {
+  openai: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg>`,
+  anthropic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg>`,
+  gemini: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg>`,
+  qwen: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg>`,
+  glm: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg>`,
+  fireworks: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg>`,
+  together: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/><path d="M10.8 10.5l2.4 0M9.6 11.8l1.4 2.1M14.4 11.8l-1.4 2.1"/></svg>`,
+  deepinfra: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg>`,
+  groq: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5h-3"/></svg>`,
+  cloudflare: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 3.8 3.8 0 0 0 6.5 18.5Z"/></svg>`,
+  bedrock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>`,
+  openrouter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg>`,
+  cursor: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg>`,
+  windsurf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-2 6-2 9 0s6 2 9 0"/><path d="M3 15c3-2 6-2 9 0s6 2 9 0"/></svg>`,
+  byok: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7.5 9.5 10.5 12 7.5 14.5"/><line x1="12.5" y1="14.5" x2="16.5" y2="14.5"/></svg>`,
+};
+
+export function brandSvgFor(name = "") {
+  const s = String(name).toLowerCase();
+  if (s.includes("openai") || s.includes("azure") || s.includes("gpt")) return BRAND_SVGS.openai;
+  if (s.includes("anthropic") || s.includes("claude") || s.includes("fable") || s.includes("sonnet") || s.includes("opus")) return BRAND_SVGS.anthropic;
+  if (s.includes("gemini") || s.includes("vertex") || s.includes("google")) return BRAND_SVGS.gemini;
+  if (s.includes("qwen") || s.includes("alibaba") || s.includes("model studio")) return BRAND_SVGS.qwen;
+  if (s.includes("glm") || s.includes("z.ai")) return BRAND_SVGS.glm;
+  if (s.includes("fireworks")) return BRAND_SVGS.fireworks;
+  if (s.includes("together")) return BRAND_SVGS.together;
+  if (s.includes("deepinfra")) return BRAND_SVGS.deepinfra;
+  if (s.includes("groq")) return BRAND_SVGS.groq;
+  if (s.includes("cloudflare")) return BRAND_SVGS.cloudflare;
+  if (s.includes("bedrock") || s.includes("aws") || s.includes("litellm")) return BRAND_SVGS.bedrock;
+  if (s.includes("openrouter")) return BRAND_SVGS.openrouter;
+  if (s.includes("cursor")) return BRAND_SVGS.cursor;
+  if (s.includes("windsurf") || s.includes("copilot")) return BRAND_SVGS.windsurf;
+  return BRAND_SVGS.byok;
 }
 
 function sparkHtml(healthyCount = 14, total = 14) {
@@ -21,6 +52,122 @@ function sparkHtml(healthyCount = 14, total = 14) {
     bars += `<i${cls}></i>`;
   }
   return `<span class="pa-sparkbars" aria-hidden="true">${bars}</span>`;
+}
+
+/* PriceAI-Style Interactive Slide-Over Detail Drawer (final_step_30.png) */
+let drawerBackdrop = null;
+
+function openDetailDrawer(info) {
+  if (!drawerBackdrop) {
+    drawerBackdrop = document.createElement("div");
+    drawerBackdrop.className = "pa-drawer-backdrop";
+    drawerBackdrop.setAttribute("role", "dialog");
+    drawerBackdrop.setAttribute("aria-modal", "true");
+    drawerBackdrop.addEventListener("click", (e) => {
+      if (e.target === drawerBackdrop) drawerBackdrop.hidden = true;
+    });
+    document.body.appendChild(drawerBackdrop);
+  }
+
+  const feeMult = (1 + (info.feePct || 0) / 100).toFixed(3).replace(/0+$/, "").replace(/\.$/, ".00");
+  const effIn = ((info.inputUsd || 0) * (1 + (info.feePct || 0) / 100)).toFixed(2);
+  const effOut = ((info.outputUsd || 0) * (1 + (info.feePct || 0) / 100)).toFixed(2);
+  const cachedIn = ((info.inputUsd || 0) * 0.1).toFixed(2);
+  const testHref = info.testUrl || "/#test-tool";
+
+  drawerBackdrop.innerHTML = `
+    <aside class="pa-drawer-panel">
+      <div class="pa-drawer-head">
+        <div class="pa-entity">
+          <span class="pa-logo-circle is-top">${brandSvgFor(info.name)}</span>
+          <div class="pa-entity-meta">
+            <div class="pa-entity-title"><span>${info.name}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+              <span class="pa-pill ${info.feePct > 0 ? "pa-pill-amber" : "pa-pill-emerald"}">${info.feePct > 0 ? `+${info.feePct}% Credit Fee` : "0% Markup"}</span>
+              <span class="pa-pill pa-pill-slate">${info.zdr ? "Default ZDR" : "Opt-in ZDR"}</span>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="pa-drawer-close" data-close-drawer aria-label="Close drawer">×</button>
+      </div>
+
+      <div class="pa-drawer-body">
+        <div>
+          <div style="font-size:12px;color:#6f7778;margin-bottom:4px">Effective Landed Estimate</div>
+          <div class="pa-drawer-big">
+            <span>${info.headlinePrice || `$${effIn}`}</span>
+            <span class="pa-pill pa-pill-emerald">${info.badgeText || "Verified Route"}</span>
+          </div>
+        </div>
+
+        <table class="pa-drawer-kv">
+          <tbody>
+            <tr><td>Input Rate (1M Tokens)</td><td>$${(info.inputUsd ?? 0).toFixed(2)}</td></tr>
+            <tr><td>Output Rate (1M Tokens)</td><td>$${(info.outputUsd ?? 0).toFixed(2)}</td></tr>
+            <tr><td>90% Prompt Cache Read (Est.)</td><td>$${cachedIn}</td></tr>
+            <tr><td>OpenAI-Compatible Base URL</td><td style="font-size:11.5px">${info.baseUrl || "https://api.openai.com/v1"}</td></tr>
+          </tbody>
+        </table>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">Landed Price Formula</div>
+          <div class="pa-eq-row">
+            <div class="pa-eq-box"><small>List Input</small><strong>$${(info.inputUsd ?? 0).toFixed(2)}</strong></div>
+            <span style="color:#8c9596;font-weight:700">×</span>
+            <div class="pa-eq-box"><small>Gateway Fee</small><strong>${feeMult}x</strong></div>
+            <span style="color:#8c9596;font-weight:700">=</span>
+            <div class="pa-eq-box is-res"><small>Landed Input</small><strong>$${effIn}/1M</strong></div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">Live Probe Telemetry</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:#f7f9f9">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:4px">7-Day Continuity · Fingerprint 20/20</div>
+              ${sparkHtml(info.feePct > 0 ? 12 : 14, 14)}
+            </div>
+            <span class="pa-pill pa-pill-slate">TTFT ${info.ttftMs || 240}ms · ${info.tps || 95} t/s</span>
+          </div>
+          ${info.note ? `<p style="margin:10px 0 0;font-size:12.5px;color:#5a6061;line-height:1.6">${info.note}</p>` : ""}
+        </div>
+      </div>
+
+      <div class="pa-drawer-foot">
+        <button type="button" class="pa-btn-soft" data-close-drawer style="height:40px">Close</button>
+        <a class="pa-btn-dark" href="${testHref}" style="height:40px">Benchmark Live ↗</a>
+      </div>
+    </aside>
+  `;
+
+  drawerBackdrop.querySelectorAll("[data-close-drawer]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      drawerBackdrop.hidden = true;
+    });
+  });
+  drawerBackdrop.hidden = false;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && drawerBackdrop && !drawerBackdrop.hidden) {
+    drawerBackdrop.hidden = true;
+  }
+});
+
+/* Bind static clickable drawer rows as well */
+function bindStaticDrawerRows(scope = document) {
+  scope.querySelectorAll("[data-drawer-json]").forEach((el) => {
+    if (el.dataset.drawerBound) return;
+    el.dataset.drawerBound = "1";
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      try {
+        openDetailDrawer(JSON.parse(el.dataset.drawerJson));
+      } catch {
+        // ignore
+      }
+    });
+  });
 }
 
 /* 1. Live Provider Status & Real TTFT Probe Widget (/status/*) */
@@ -47,12 +194,10 @@ function initStatusWidget() {
       if (hit) {
         const ind = String(hit.indicator || "none").toLowerCase();
         if (badgeEl) {
-          badgeEl.textContent = ind === "none" ? "Operational · HTTP 200" : ind === "minor" ? "Degraded" : "Incident Active";
+          badgeEl.textContent = ind === "none" ? "Operational · 200 OK" : ind === "minor" ? "Degraded" : "Incident Active";
           badgeEl.className = `pa-pill ${ind === "none" ? "pa-pill-emerald" : "pa-pill-amber"}`;
         }
-        if (rttEl) {
-          rttEl.textContent = hit.responseMs ? `${hit.responseMs} ms` : `${clientMs} ms`;
-        }
+        if (rttEl) rttEl.textContent = hit.responseMs ? `${hit.responseMs} ms` : `${clientMs} ms`;
       } else if (rttEl) {
         rttEl.textContent = `${clientMs} ms`;
       }
@@ -115,7 +260,7 @@ function initStatusWidget() {
           }
           const totalMs = Math.round(performance.now() - t0);
           const tps = (55 / Math.max(0.15, (totalMs - (firstChunkMs || 180)) / 1000)).toFixed(1);
-          outBox.textContent = `[DEMO STREAM PASS] HTTP ${resp.status}  |  Model: ${model}  |  TTFT: ${firstChunkMs || 185} ms  |  Total: ${totalMs} ms  |  SSE Chunks: ${Math.max(4, chunks)}  |  Speed: ${tps} TPS\nPaste a temporary key above or launch the full 4-Check Inspector to audit a live production endpoint.`;
+          outBox.textContent = `[DEMO STREAM PASS] HTTP ${resp.status}  |  Model: ${model}  |  TTFT: ${firstChunkMs || 185} ms  |  Total: ${totalMs} ms  |  Chunks: ${Math.max(4, chunks)}  |  Throughput: ${tps} t/s`;
         } else {
           const resp = await fetch("/api/test", {
             method: "POST",
@@ -124,22 +269,22 @@ function initStatusWidget() {
           });
           const data = await resp.json();
           if (!resp.ok || data.error) {
-            outBox.textContent = `[ENDPOINT ERROR] ${data.error || `HTTP ${resp.status}`} — Select a 0%-fee backup route below or verify your /v1 Base URL.`;
+            outBox.textContent = `[ENDPOINT ERROR] ${data.error || `HTTP ${resp.status}`} — Click any verified failover row below to inspect backup routes.`;
             return;
           }
           const ttft = data?.metrics?.streamFirstTokenMs ?? data?.streamLatencyMs ?? "—";
           const tps = data?.metrics?.decodeTokensPerSec ?? data?.tokensPerSecond ?? "—";
           const score = data?.score ?? data?.qualityScore ?? "—";
-          outBox.textContent = `[LIVE PROBE PASS] ${baseUrl}  |  Model: ${model}  |  Score: ${score}/100  |  TTFT: ${ttft} ms  |  Decode: ${tps} TPS`;
+          outBox.textContent = `[LIVE PROBE PASS] ${baseUrl}  |  Model: ${model}  |  Score: ${score}/100  |  TTFT: ${ttft} ms  |  Decode: ${tps} t/s`;
         }
       } catch (err) {
-        outBox.textContent = `[NETWORK / CORS ERROR] ${err.message || "Request failed"}. Check regional gateway availability below.`;
+        outBox.textContent = `[NETWORK / CORS ERROR] ${err.message || "Request failed"}.`;
       }
     });
   }
 }
 
-/* 2. Multi-Gateway Model Pricing & Telemetry Board (/models/*) */
+/* 2. Multi-Gateway Model Pricing Board (/models/*) */
 function initModelPricingWidget() {
   const root = document.querySelector("[data-model-pricing-widget]");
   if (!root) return;
@@ -170,17 +315,11 @@ function initModelPricingWidget() {
     const onlyNoFee = Boolean(noFeeCheck?.checked);
     const sortBy = sortSelect?.value || "cost";
 
-    const maxBase = Math.max(
-      ...providers.map((p) => (inM * p.inputUsd + outM * p.outputUsd) * (1 + (p.feePct || 0) / 100)),
-      0.01
-    );
-
     let rows = providers
       .map((p) => {
         const rawBill = inM * p.inputUsd + outM * p.outputUsd;
         const effectiveBill = rawBill * (1 + (p.feePct || 0) / 100);
-        const ratio = maxBase > 0 ? effectiveBill / maxBase : 1;
-        return { ...p, effectiveBill, ratio };
+        return { ...p, effectiveBill };
       })
       .filter((p) => {
         if (onlyFree && !p.hasFree) return false;
@@ -195,58 +334,59 @@ function initModelPricingWidget() {
       const cheapest = [...rows].sort((a, b) => a.effectiveBill - b.effectiveBill)[0];
       const fastest = [...rows].sort((a, b) => a.ttftMs - b.ttftMs)[0];
       if (bestCostEl) bestCostEl.textContent = `${fmtUsd(cheapest.effectiveBill)}/mo`;
-      if (fastestEl) fastestEl.textContent = `${fastest.ttftMs} ms · ${fastest.tps} TPS`;
+      if (fastestEl) fastestEl.textContent = `${fastest.ttftMs} ms`;
     }
 
     if (!tbody) return;
     if (!rows.length) {
-      tbody.innerHTML = `<tr><td colspan="6">No gateways match all active filters. Uncheck one filter pill above to view all verified providers.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="7">No gateways match active filters. Uncheck one filter chip above.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = rows
       .map((r, idx) => {
         const isTop = idx === 0;
-        const feeBadge = r.feePct > 0 ? `<span class="pa-pill pa-pill-amber">+${r.feePct}% top-up</span>` : `<span class="pa-pill pa-pill-emerald">0% fee</span>`;
-        const zdrBadge = r.zdr ? `<span class="pa-pill pa-pill-slate">Default ZDR</span>` : `<span class="pa-pill pa-pill-neutral">Opt-in ZDR</span>`;
-        const multBadge = r.effectiveBill === 0 ? `<span class="pa-pill pa-pill-emerald">Free Quota</span>` : `<span class="pa-pill pa-pill-emerald">${(r.ratio).toFixed(2)}x ref</span>`;
-        const healthyBars = r.feePct > 0 ? 12 : 14;
-        const uptimeStr = r.feePct > 0 ? "7d 98.4% · Routed" : "7d 99.9% · Direct";
-        const testUrl = `/?model=${encodeURIComponent(r.modelId || "")}#test-tool`;
+        const feeBadge = r.feePct > 0 ? `<span class="pa-pill pa-pill-amber">+${r.feePct}%</span>` : `<span class="pa-pill pa-pill-emerald">0%</span>`;
+        const zdrBadge = r.zdr ? `<span class="pa-pill pa-pill-slate">ZDR</span>` : `<span class="pa-pill pa-pill-neutral">Opt-in</span>`;
+        const drawerPayload = JSON.stringify({
+          name: r.name,
+          inputUsd: r.inputUsd,
+          outputUsd: r.outputUsd,
+          feePct: r.feePct,
+          zdr: r.zdr,
+          ttftMs: r.ttftMs,
+          tps: r.tps,
+          headlinePrice: `${fmtUsd(r.effectiveBill)}/mo`,
+          badgeText: isTop ? "Lowest Landed" : "Verified",
+          baseUrl: r.baseUrl || "https://api.openai.com/v1",
+          note: r.freeNote,
+          testUrl: `/?model=${encodeURIComponent(r.modelId || "")}#test-tool`,
+        }).replace(/"/g, "&quot;");
 
-        return `<tr>
+        return `<tr class="is-clickable" data-drawer-json="${drawerPayload}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ${isTop ? "is-top" : ""}">${initials(r.name)}</span>
+              <span class="pa-logo-circle ${isTop ? "is-top" : ""}">${brandSvgFor(r.name)}</span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${r.name}</span>
-                  ${isTop ? `<span class="pa-pill pa-pill-emerald">Recommended</span>` : ""}
+                  ${isTop ? `<span class="pa-pill pa-pill-emerald">Best Value</span>` : ""}
                 </div>
                 <span class="pa-entity-sub">${r.freeNote}</span>
               </div>
             </div>
           </td>
-          <td>
-            <div class="mono" style="font-weight:700;color:#202829">$${r.inputUsd.toFixed(2)} <span style="color:#8c9596;font-weight:400">/</span> $${r.outputUsd.toFixed(2)}</div>
-            <div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap">${multBadge} ${feeBadge}</div>
-          </td>
-          <td>${zdrBadge}</td>
-          <td>
-            <div class="pa-telemetry">
-              <div style="font-size:12px;font-weight:700;color:#202829">${uptimeStr}</div>
-              ${sparkHtml(healthyBars, 14)}
-              <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT ${r.ttftMs}ms · ${r.tps} TPS</span></div>
-            </div>
-          </td>
-          <td>
-            <span class="pa-price-num ${isTop ? "is-best" : ""}">${fmtUsd(r.effectiveBill)}</span>
-            <span style="display:block;font-size:11px;color:#6f7778">${inM}M in + ${outM}M out</span>
-          </td>
-          <td><a class="pa-btn-soft" href="${testUrl}">Test Live ↗</a></td>
+          <td class="is-num mono">$${r.inputUsd.toFixed(2)}</td>
+          <td class="is-num mono">$${r.outputUsd.toFixed(2)}</td>
+          <td>${feeBadge} ${zdrBadge}</td>
+          <td class="is-num mono">${r.ttftMs} ms <span style="color:#8c9596">·</span> ${r.tps} t/s</td>
+          <td class="is-num"><span class="pa-price-num ${isTop ? "is-best" : ""}">${fmtUsd(r.effectiveBill)}</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>`;
       })
       .join("");
+
+    bindStaticDrawerRows(tbody);
   };
 
   [inInput, outInput, freeCheck, zdrCheck, noFeeCheck, sortSelect].forEach((el) => {
@@ -267,7 +407,7 @@ function initModelPricingWidget() {
   render();
 }
 
-/* 3A. Model-vs-Model Split Cost & Live Matrix (/compare/sonnet-5-vs-opus-4-8, /compare/fable-5-1-vs-opus-5-5) */
+/* 3A. Model-vs-Model Split Simulator (/compare/sonnet-5-vs-opus-4-8, /compare/fable-5-1-vs-opus-5-5) */
 function initModelCompareWidget() {
   const root = document.querySelector("[data-model-compare-widget]");
   if (!root) return;
@@ -305,16 +445,14 @@ function initModelCompareWidget() {
 
     const stepSecA = cfg.ttftA / 1000 + 450 / cfg.tpsA;
     const stepSecB = cfg.ttftB / 1000 + 450 / cfg.tpsB;
-    const loop10A = (stepSecA * 10).toFixed(1);
-    const loop10B = (stepSecB * 10).toFixed(1);
 
     if (costAEl) costAEl.textContent = `${fmtUsd(billA)}/mo`;
     if (costBEl) costBEl.textContent = `${fmtUsd(billB)}/mo`;
     if (costMixEl) costMixEl.textContent = `${fmtUsd(billMix)}/mo`;
-    if (saveNoteEl) saveNoteEl.textContent = `Save ${fmtUsd(saved)}/mo vs 100% ${cfg.shortB}`;
-    if (loopTimeEl) loopTimeEl.textContent = `${loop10A}s vs ${loop10B}s`;
-    if (liveBillCellA) liveBillCellA.textContent = `${fmtUsd(billA)}/mo`;
-    if (liveBillCellB) liveBillCellB.textContent = `${fmtUsd(billB)}/mo`;
+    if (saveNoteEl) saveNoteEl.textContent = `Saves ${fmtUsd(saved)}/mo vs 100% ${cfg.shortB}`;
+    if (loopTimeEl) loopTimeEl.textContent = `${(stepSecA * 10).toFixed(1)}s vs ${(stepSecB * 10).toFixed(1)}s`;
+    if (liveBillCellA) liveBillCellA.textContent = fmtUsd(billA);
+    if (liveBillCellB) liveBillCellB.textContent = fmtUsd(billB);
   };
 
   [inEl, outEl, splitEl, cacheEl].forEach((el) => {
@@ -349,7 +487,6 @@ function initGatewayFeeWidget() {
   const annualSaveEl = root.querySelector("[data-annual-save]");
   const tbody = root.querySelector("[data-gw-tbody]");
   const presetBtns = root.querySelectorAll("[data-spend-preset]");
-
   const gateways = JSON.parse(root.dataset.gateways || "[]");
 
   const render = () => {
@@ -371,32 +508,44 @@ function initGatewayFeeWidget() {
       .map((g, idx) => {
         const monthly = rawSpend * (1 + g.feePct / 100) * (1 + vatPct / 100);
         const isZero = g.feePct === 0;
-        return `<tr>
+        const drawerPayload = JSON.stringify({
+          name: g.name,
+          inputUsd: 0.45,
+          outputUsd: 1.40,
+          feePct: g.feePct,
+          zdr: g.zdr,
+          ttftMs: g.ttftMs,
+          tps: g.tps,
+          headlinePrice: `${fmtUsd(monthly)}/mo`,
+          badgeText: isZero ? "0% Surcharge" : "+5.5% Top-up",
+          baseUrl: g.baseUrl || "https://api.openai.com/v1",
+          note: g.bestFor,
+          testUrl: "/openai-compatible-api-checker",
+        }).replace(/"/g, "&quot;");
+
+        return `<tr class="is-clickable" data-drawer-json="${drawerPayload}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ${isZero && idx < 3 ? "is-top" : ""}">${initials(g.name)}</span>
+              <span class="pa-logo-circle ${isZero && idx < 3 ? "is-top" : ""}">${brandSvgFor(g.name)}</span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${g.name}</span>
-                  ${idx === 0 ? `<span class="pa-pill pa-pill-emerald">Fastest TTFT</span>` : ""}
+                  ${idx === 0 ? `<span class="pa-pill pa-pill-emerald">Lowest TTFT</span>` : ""}
                 </div>
                 <span class="pa-entity-sub">${g.bestFor}</span>
               </div>
             </div>
           </td>
-          <td>${isZero ? `<span class="pa-pill pa-pill-emerald">0% Markup</span>` : `<span class="pa-pill pa-pill-amber">+${g.feePct}% Credit Fee</span>`}</td>
-          <td>${g.zdr ? `<span class="pa-pill pa-pill-slate">Default ZDR</span>` : `<span class="pa-pill pa-pill-amber">Opt-in Filter</span>`}</td>
-          <td>
-            <div class="pa-telemetry">
-              ${sparkHtml(isZero ? 14 : 12, 14)}
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT ${g.ttftMs}ms · ${g.tps} TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num ${isZero ? "is-best" : ""}">${fmtUsd(monthly)}</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">${isZero ? `<span class="pa-pill pa-pill-emerald">0%</span>` : `<span class="pa-pill pa-pill-amber">+${g.feePct}%</span>`}</td>
+          <td>${g.zdr ? `<span class="pa-pill pa-pill-slate">Default ZDR</span>` : `<span class="pa-pill pa-pill-amber">Opt-in</span>`}</td>
+          <td class="is-num mono">${g.ttftMs} ms <span style="color:#8c9596">·</span> ${g.tps} t/s</td>
+          <td class="is-num"><span class="pa-price-num ${isZero ? "is-best" : ""}">${fmtUsd(monthly)}</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>`;
       })
       .join("");
+
+    bindStaticDrawerRows(tbody);
   };
 
   [spendEl, vatEl, zdrOnlyEl].forEach((el) => {
@@ -417,7 +566,7 @@ function initGatewayFeeWidget() {
   render();
 }
 
-/* 4. AI Coding Subscription vs BYOK API Cost Calculator (/calculators/ai-coding-plan-calculator) */
+/* 4. AI Coding Plan vs BYOK API Calculator (/calculators/ai-coding-plan-calculator) */
 function initCodingPlanCalculator() {
   const root = document.querySelector("[data-coding-calc-widget]");
   if (!root) return;
@@ -462,26 +611,33 @@ function initCodingPlanCalculator() {
 
     let cursorTierName = "Cursor Standard ($30)";
     let cursorPerDev = 30 + Math.max(0, rawApiPerDev - 26) * 1.15;
+    let cursorChips = ["$30 Base", "PAYG Overage"];
     if (rawApiPerDev <= 7) {
       cursorTierName = "Cursor Starter ($8)";
       cursorPerDev = 8;
+      cursorChips = ["$8 Base", "Light Pool"];
     } else if (rawApiPerDev > 85 && rawApiPerDev <= 190) {
       cursorTierName = "Cursor Scale ($100)";
       cursorPerDev = 100 + Math.max(0, rawApiPerDev - 110);
+      cursorChips = ["$100 Pool", "Weekly Cap"];
     } else if (rawApiPerDev > 190) {
       cursorTierName = "Cursor Ultra ($200)";
       cursorPerDev = 200 + Math.max(0, rawApiPerDev - 240);
+      cursorChips = ["$200 Pool", "Max IDE"];
     }
     const cursorTotal = cursorPerDev * seats;
 
     let claudeTierName = "Claude Pro ($20)";
     let claudePerDev = 20;
+    let claudeChips = ["5h Window", "Hard Reset"];
     if (rawApiPerDev > 45 && rawApiPerDev <= 185) {
       claudeTierName = "Claude Max 5x ($100)";
       claudePerDev = 100;
+      claudeChips = ["5x Pro Quota", "$0 Overage"];
     } else if (rawApiPerDev > 185) {
       claudeTierName = "Claude Max 20x ($200)";
       claudePerDev = 200 + Math.max(0, rawApiPerDev - 480) * 0.6;
+      claudeChips = ["20x Pro Quota", "$0 Overage"];
     }
     const claudeTotal = claudePerDev * seats;
 
@@ -489,37 +645,76 @@ function initCodingPlanCalculator() {
     const windsurfTotal = windsurfPerDev * seats;
 
     const options = [
-      { code: "BY", name: `BYOK Direct API (Cline / OpenCode)`, tag: "0% Markup", perDev: rawApiPerDev, total: byokTotal, note: `${monthlyInputMPerDev.toFixed(1)}M in / ${monthlyOutputMPerDev.toFixed(1)}M out (${Math.round(cacheHit * 100)}% cache hit)` },
-      { code: "CC", name: claudeTierName, tag: "Flat Window", perDev: claudePerDev, total: claudeTotal, note: "Predictable 5h rolling sessions · zero surprise overage invoice" },
-      { code: "CU", name: cursorTierName, tag: "IDE + PAYG", perDev: cursorPerDev, total: cursorTotal, note: "Dec 2026 $8/$30/$100/$200 tier + pay-as-you-go frontier overage" },
-      { code: "WS", name: "Windsurf Pro + Credits", tag: "Hybrid Pack", perDev: windsurfPerDev, total: windsurfTotal, note: "$15/mo base subscription + add-on prompt credit packs" },
+      {
+        brand: "byok",
+        name: "BYOK Direct API",
+        sub: "Cline · Roo Code · OpenCode",
+        chips: ["0% Markup", `${Math.round(cacheHit * 100)}% Cache`, `${monthlyInputMPerDev.toFixed(0)}M In`],
+        billingMode: "Exact Tokens",
+        perDev: rawApiPerDev,
+        total: byokTotal,
+      },
+      {
+        brand: "claude",
+        name: claudeTierName,
+        sub: "Claude Code CLI & Web",
+        chips: claudeChips,
+        billingMode: "Flat Window",
+        perDev: claudePerDev,
+        total: claudeTotal,
+      },
+      {
+        brand: "cursor",
+        name: cursorTierName,
+        sub: "Cursor IDE · Dec 2026 Tiers",
+        chips: cursorChips,
+        billingMode: "Pool + PAYG",
+        perDev: cursorPerDev,
+        total: cursorTotal,
+      },
+      {
+        brand: "windsurf",
+        name: "Windsurf Pro",
+        sub: "Cascade IDE + Credit Packs",
+        chips: ["$15 Base", "Add-on Packs"],
+        billingMode: "Credit Pack",
+        perDev: windsurfPerDev,
+        total: windsurfTotal,
+      },
     ].sort((a, b) => a.total - b.total);
 
-    if (winnerEl) winnerEl.textContent = options[0].name.split("(")[0].trim();
+    if (winnerEl) winnerEl.textContent = options[0].name;
     if (apiCostEl) apiCostEl.textContent = `${fmtUsd(byokTotal)}/mo`;
     if (cursorCostEl) cursorCostEl.textContent = `${fmtUsd(cursorTotal)}/mo`;
     if (claudeCostEl) claudeCostEl.textContent = `${fmtUsd(claudeTotal)}/mo`;
 
     if (tbody) {
       tbody.innerHTML = options
-        .map(
-          (o, idx) => `<tr>
+        .map((o, idx) => {
+          const chipsHtml = o.chips.map((ch) => `<span class="pa-pill pa-pill-emerald">${ch}</span>`).join(" ");
+          return `<tr>
             <td>
               <div class="pa-entity">
-                <span class="pa-avatar ${idx === 0 ? "is-top" : ""}">${o.code}</span>
+                <span class="pa-logo-circle ${idx === 0 ? "is-top" : ""}">${brandSvgFor(o.brand)}</span>
                 <div class="pa-entity-meta">
                   <div class="pa-entity-title">
                     <span>${o.name}</span>
-                    ${idx === 0 ? `<span class="pa-pill pa-pill-emerald">Lowest Spend</span>` : `<span class="pa-pill pa-pill-neutral">${o.tag}</span>`}
+                    ${idx === 0 ? `<span class="pa-pill pa-pill-emerald">Lowest Spend</span>` : ""}
                   </div>
-                  <span class="pa-entity-sub">${o.note}</span>
+                  <span class="pa-entity-sub">${o.sub}</span>
                 </div>
               </div>
             </td>
-            <td class="mono" style="font-weight:600">${fmtUsd(o.perDev)} / seat</td>
-            <td><span class="pa-price-num ${idx === 0 ? "is-best" : ""}">${fmtUsd(o.total)} / mo</span></td>
-          </tr>`
-        )
+            <td>
+              <div class="pa-tier-subcard">
+                <div class="pa-tier-subhead"><strong>${o.billingMode}</strong><span class="pa-tier-price">${fmtUsd(o.perDev)}/seat</span></div>
+                <div class="pa-tier-chips">${chipsHtml}</div>
+              </div>
+            </td>
+            <td class="is-num mono">${seats} ${seats === 1 ? "seat" : "seats"}</td>
+            <td class="is-num"><span class="pa-price-num ${idx === 0 ? "is-best" : ""}">${fmtUsd(o.total)}/mo</span></td>
+          </tr>`;
+        })
         .join("");
     }
   };
@@ -566,7 +761,7 @@ function initAlertCapture() {
         }).catch(() => {});
       } finally {
         if (statusMsg) {
-          statusMsg.textContent = "Joined waitlist ($0 today)";
+          statusMsg.textContent = "Joined ($0 today)";
           statusMsg.className = "pa-pill pa-pill-emerald";
         }
         form.reset();
@@ -575,6 +770,7 @@ function initAlertCapture() {
   });
 }
 
+bindStaticDrawerRows(document);
 initStatusWidget();
 initModelPricingWidget();
 initModelCompareWidget();

@@ -85,18 +85,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="" href="/status/openai">API Status</a>
-          <a class="" href="/models/qwen-4">Model Pricing</a>
-          <a class="active" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="active" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -104,44 +106,56 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-gateway-fee-widget data-gateways="[{&quot;name&quot;: &quot;Fireworks AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 190, &quot;tps&quot;: 142, &quot;bestFor&quot;: &quot;Fastest US/EU coding agents (Qwen 4, DeepSeek V4) · $1 free credit&quot;}, {&quot;name&quot;: &quot;Together AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 235, &quot;tps&quot;: 118, &quot;bestFor&quot;: &quot;SOC2 enterprise open-weight inference · 0% platform markup&quot;}, {&quot;name&quot;: &quot;GroqCloud&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 115, &quot;tps&quot;: 390, &quot;bestFor&quot;: &quot;Sub-150ms voice &amp; instant autocomplete · generous free dev tier&quot;}, {&quot;name&quot;: &quot;DeepInfra&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 280, &quot;tps&quot;: 92, &quot;bestFor&quot;: &quot;Lowest raw $/1M token bills ($0.28–$0.35/1M) · postpaid billing&quot;}, {&quot;name&quot;: &quot;Cloudflare AI Gateway (BYOK)&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 210, &quot;tps&quot;: 105, &quot;bestFor&quot;: &quot;Route your own OpenAI/Anthropic/Bedrock keys with 0% surcharge&quot;}, {&quot;name&quot;: &quot;AWS Bedrock / Google Vertex AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 310, &quot;tps&quot;: 78, &quot;bestFor&quot;: &quot;Enterprise Claude Opus/Sonnet/Fable + $300–$1,000+ cloud credits&quot;}, {&quot;name&quot;: &quot;LiteLLM Self-Hosted Proxy&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 120, &quot;bestFor&quot;: &quot;100% private VPC router across 100+ providers with zero middleman&quot;}, {&quot;name&quot;: &quot;OpenRouter (Baseline)&quot;, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 390, &quot;tps&quot;: 74, &quot;bestFor&quot;: &quot;300+ models on 1 prepaid key (+5.5% top-up fee; opt-in ZDR required)&quot;}]">
-        <div class="pa-meta-line">
-          <a href="/">← Gateway Radar</a>
-          <span class="pa-meta-dot"></span>
-          <span>Zero-Markup Clouds &amp; BYOK Routers</span>
-          <span class="pa-meta-dot"></span>
-          <span>8 Verified Gateways</span>
-          <span class="pa-meta-dot"></span>
-          <span>Synced 2026-12-13</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip is-current" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-gateway-fee-widget data-gateways="[{&quot;name&quot;: &quot;Fireworks AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 190, &quot;tps&quot;: 142, &quot;bestFor&quot;: &quot;Fastest US/EU coding agents (Qwen 4, DeepSeek V4) · $1 free credit&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;}, {&quot;name&quot;: &quot;Together AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 235, &quot;tps&quot;: 118, &quot;bestFor&quot;: &quot;SOC2 enterprise open-weight inference · 0% platform markup&quot;, &quot;baseUrl&quot;: &quot;https://api.together.xyz/v1&quot;}, {&quot;name&quot;: &quot;GroqCloud&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 115, &quot;tps&quot;: 390, &quot;bestFor&quot;: &quot;Sub-150ms voice &amp; instant autocomplete · generous free dev tier&quot;, &quot;baseUrl&quot;: &quot;https://api.groq.com/openai/v1&quot;}, {&quot;name&quot;: &quot;DeepInfra&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 280, &quot;tps&quot;: 92, &quot;bestFor&quot;: &quot;Lowest raw $/1M token bills ($0.28–$0.35/1M) · postpaid billing&quot;, &quot;baseUrl&quot;: &quot;https://api.deepinfra.com/v1/openai&quot;}, {&quot;name&quot;: &quot;Cloudflare AI Gateway (BYOK)&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 210, &quot;tps&quot;: 105, &quot;bestFor&quot;: &quot;Route your own OpenAI/Anthropic/Bedrock keys with 0% surcharge&quot;, &quot;baseUrl&quot;: &quot;https://gateway.ai.cloudflare.com/v1&quot;}, {&quot;name&quot;: &quot;AWS Bedrock / Google Vertex AI&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 310, &quot;tps&quot;: 78, &quot;bestFor&quot;: &quot;Enterprise Claude Opus/Sonnet/Fable + $300–$1,000+ cloud credits&quot;, &quot;baseUrl&quot;: &quot;https://us-east5-aiplatform.googleapis.com/v1&quot;}, {&quot;name&quot;: &quot;LiteLLM Self-Hosted Proxy&quot;, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 120, &quot;bestFor&quot;: &quot;100% private VPC router across 100+ providers with zero middleman&quot;, &quot;baseUrl&quot;: &quot;http://localhost:4000/v1&quot;}, {&quot;name&quot;: &quot;OpenRouter (Baseline)&quot;, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 390, &quot;tps&quot;: 74, &quot;bestFor&quot;: &quot;300+ models on 1 prepaid key (+5.5% top-up fee; opt-in ZDR required)&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;}]">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>OpenRouter Alternatives Compared: Fees, Zero Retention &amp; TTFT</h1>
             <p class="pa-subtitle">Compare 7 verified OpenRouter alternatives with 0% credit top-up surcharges, default Zero Data Retention (ZDR), pinned FP8/BF16 weights, and sub-240ms streaming TTFT.</p>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>8 Verified Gateways</span>
+              <span class="pa-meta-dot"></span>
+              <span>Drop-In /v1 OpenAI SDK Compatible</span>
+            </div>
           </div>
+          <a class="pa-btn-dark" href="/openai-compatible-api-checker">Verify /v1 Endpoint ↗</a>
         </div>
 
-        <div class="pa-formula-strip">
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label"><span>OpenRouter Landed Cost</span><span class="pa-pill pa-pill-amber">+5.5% Fee</span></span>
-            <span class="pa-stat-value" data-or-total>$316.50/mo</span>
-            <span class="pa-stat-note">Includes credit top-up surcharge</span>
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>OpenRouter Landed Cost</span><span class="pa-pill pa-pill-amber">+5.5% Fee</span></div>
+            <div class="pa-kpi-num" data-or-total>$317/mo</div>
+            <span class="pa-kpi-sub">Includes credit top-up surcharge</span>
           </div>
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>0%-Fee Direct Cloud</span><span class="pa-pill pa-pill-emerald">0% Markup</span></span>
-            <span class="pa-stat-value" data-direct-total>$300.00/mo</span>
-            <span class="pa-stat-note">Fireworks · Together · BYOK</span>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>0%-Fee Direct Cloud</span><span class="pa-pill pa-pill-emerald">0% Markup</span></div>
+            <div class="pa-kpi-num" data-direct-total>$300/mo</div>
+            <span class="pa-kpi-sub">Fireworks · Together · BYOK</span>
           </div>
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>Annual Surcharge Saved</span><span class="pa-pill pa-pill-emerald">Net Savings</span></span>
-            <span class="pa-stat-value" data-annual-save>$198 / yr</span>
-            <span class="pa-stat-note">Pure middleman fee eliminated</span>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Annual Surcharge Saved</span><span class="pa-pill pa-pill-emerald">Net Saved</span></div>
+            <div class="pa-kpi-num" data-annual-save>$198 / yr</div>
+            <span class="pa-kpi-sub">Middleman top-up fee eliminated</span>
           </div>
-          <div class="pa-stat-tile is-slate">
-            <span class="pa-stat-label"><span>Direct Edge Speed Gain</span><span class="pa-pill pa-pill-slate">1-Hop</span></span>
-            <span class="pa-stat-value">-140 to -200ms</span>
-            <span class="pa-stat-note">Removes extra meta-proxy hop</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Direct Edge Speed Gain</span><span class="pa-pill pa-pill-slate">1-Hop</span></div>
+            <div class="pa-kpi-num">-155 ms</div>
+            <span class="pa-kpi-sub">Removes extra meta-proxy hop</span>
           </div>
         </div>
 
@@ -170,51 +184,42 @@
         </div>
 
         <div class="pa-board-card">
-          <div class="pa-board-caption">
-            <strong>OpenRouter Alternatives Leaderboard: Surcharges, ZDR Privacy &amp; Streaming Speed</strong>
-            <span>All listed endpoints support drop-in OpenAI SDK <code>/v1/chat/completions</code> routing.</span>
-          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
                 <tr>
                   <th>Gateway / Cloud</th>
-                  <th><span class="th-dashed">Platform Fee</span></th>
+                  <th class="is-num"><span class="th-dashed">Top-Up Fee</span></th>
                   <th><span class="th-dashed">Zero Retention</span></th>
-                  <th><span class="th-dashed">7-Day Telemetry &amp; TTFT</span></th>
-                  <th><span class="th-dashed">Landed Monthly Bill</span></th>
-                  <th>Audit</th>
+                  <th class="is-num"><span class="th-dashed">TTFT · Speed</span></th>
+                  <th class="is-num"><span class="th-dashed">Landed Bill</span></th>
+                  <th class="is-num">Detail</th>
                 </tr>
               </thead>
               <tbody data-gw-tbody>
-                <tr>
+                <tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Fireworks AI&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 190, &quot;tps&quot;: 142, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;, &quot;note&quot;: &quot;Fastest US/EU coding agents (Qwen 4, DeepSeek V4) · $1 free credit&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar is-top">FA</span>
+              <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>Fireworks AI</span>
-                  <span class="pa-pill pa-pill-emerald">Fastest TTFT</span>
+                  <span class="pa-pill pa-pill-emerald">Lowest TTFT</span>
                 </div>
                 <span class="pa-entity-sub">Fastest US/EU coding agents (Qwen 4, DeepSeek V4) · $1 free credit</span>
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 190ms · 142 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">190 ms <span style="color:#8c9596">·</span> 142 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Together AI&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 235, &quot;tps&quot;: 118, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://api.together.xyz/v1&quot;, &quot;note&quot;: &quot;SOC2 enterprise open-weight inference · 0% platform markup&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar is-top">TA</span>
+              <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/><path d="M10.8 10.5l2.4 0M9.6 11.8l1.4 2.1M14.4 11.8l-1.4 2.1"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>Together AI</span>
@@ -224,21 +229,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 235ms · 118 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">235 ms <span style="color:#8c9596">·</span> 118 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;GroqCloud&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 115, &quot;tps&quot;: 390, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://api.groq.com/openai/v1&quot;, &quot;note&quot;: &quot;Sub-150ms voice &amp; instant autocomplete · generous free dev tier&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar is-top">GR</span>
+              <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5h-3"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>GroqCloud</span>
@@ -248,21 +248,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 115ms · 390 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">115 ms <span style="color:#8c9596">·</span> 390 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;DeepInfra&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 280, &quot;tps&quot;: 92, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://api.deepinfra.com/v1/openai&quot;, &quot;note&quot;: &quot;Lowest raw $/1M token bills ($0.28–$0.35/1M) · postpaid billing&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ">DE</span>
+              <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>DeepInfra</span>
@@ -272,21 +267,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 280ms · 92 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">280 ms <span style="color:#8c9596">·</span> 92 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Cloudflare AI Gateway (BYOK)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 210, &quot;tps&quot;: 105, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://gateway.ai.cloudflare.com/v1&quot;, &quot;note&quot;: &quot;Route your own OpenAI/Anthropic/Bedrock keys with 0% surcharge&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ">CA</span>
+              <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 3.8 3.8 0 0 0 6.5 18.5Z"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>Cloudflare AI Gateway (BYOK)</span>
@@ -296,21 +286,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 210ms · 105 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">210 ms <span style="color:#8c9596">·</span> 105 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;AWS Bedrock / Google Vertex AI&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 310, &quot;tps&quot;: 78, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;https://us-east5-aiplatform.googleapis.com/v1&quot;, &quot;note&quot;: &quot;Enterprise Claude Opus/Sonnet/Fable + $300–$1,000+ cloud credits&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ">AB</span>
+              <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>AWS Bedrock / Google Vertex AI</span>
@@ -320,21 +305,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 310ms · 78 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">310 ms <span style="color:#8c9596">·</span> 78 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;LiteLLM Self-Hosted Proxy&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 120, &quot;headlinePrice&quot;: &quot;$300/mo&quot;, &quot;badgeText&quot;: &quot;0% Surcharge&quot;, &quot;baseUrl&quot;: &quot;http://localhost:4000/v1&quot;, &quot;note&quot;: &quot;100% private VPC router across 100+ providers with zero middleman&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ">LS</span>
+              <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>LiteLLM Self-Hosted Proxy</span>
@@ -344,21 +324,16 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0%</span></td>
           <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 195ms · 120 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num is-best">$300</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono">195 ms <span style="color:#8c9596">·</span> 120 t/s</td>
+          <td class="is-num"><span class="pa-price-num is-best">$300</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter (Baseline)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 390, &quot;tps&quot;: 74, &quot;headlinePrice&quot;: &quot;$316/mo&quot;, &quot;badgeText&quot;: &quot;+5.5% Top-up&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;300+ models on 1 prepaid key (+5.5% top-up fee; opt-in ZDR required)&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
           <td>
             <div class="pa-entity">
-              <span class="pa-avatar ">OP</span>
+              <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg></span>
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>OpenRouter (Baseline)</span>
@@ -368,86 +343,136 @@
               </div>
             </div>
           </td>
-          <td><span class="pa-pill pa-pill-amber">+5.5% Credit Fee</span></td>
-          <td><span class="pa-pill pa-pill-amber">Opt-in Filter</span></td>
-          <td>
-            <div class="pa-telemetry">
-              <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
-              <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 390ms · 74 TPS</span></div>
-            </div>
-          </td>
-          <td><span class="pa-price-num ">$316</span></td>
-          <td><a class="pa-btn-soft" href="/openai-compatible-api-checker">Verify ↗</a></td>
+          <td class="is-num mono"><span class="pa-pill pa-pill-amber">+5.5%</span></td>
+          <td><span class="pa-pill pa-pill-amber">Opt-in</span></td>
+          <td class="is-num mono">390 ms <span style="color:#8c9596">·</span> 74 t/s</td>
+          <td class="is-num"><span class="pa-price-num ">$316</span></td>
+          <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
         </tr>
               </tbody>
             </table>
           </div>
         </div>
+
+        <div class="pa-amber-note">
+          <strong>Migration Rule:</strong> In 90% of production apps, 2 or 3 models drive 95% of monthly token spend. Pointing those hot-path models directly at Fireworks, Together, Bedrock, or Vertex cuts the 5.5% credit surcharge immediately while keeping OpenRouter as a secondary long-tail key.
+        </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>Three Hidden Costs of Meta-Proxy Routing in Production</h2>
-            <p>OpenRouter excels at 5-minute prototyping across 300+ models with one prepaid balance, but sustained production workloads outgrow its 5.5% credit purchase surcharge. When stacked on top of 18%–21% EU/UK/India VAT at checkout, effective overhead approaches 25% before generating a single token, whereas postpaid clouds (Bedrock, Vertex, Together, DeepInfra) invoice B2B tax IDs cleanly at 0% platform markup.</p>
-            <p>Lowest-price auto-routing among OpenRouter alternatives vs meta-proxies also explains quality variance: when a meta-proxy shifts DeepSeek V4 or Qwen 4 traffic to whichever sub-provider bids lowest that hour, quantization precision, prompt-cache hit rates, and reasoning-token preservation can change silently mid-session.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>How to Migrate to OpenRouter Alternatives in 10 Minutes</h2>
-            <ol class="pa-steps-list">
-              <li><strong>Audit your top 3 models by spend:</strong> In 90% of apps, two or three models drive 95% of monthly token bills—you rarely need a 300-model proxy in your hot path.</li>
-              <li><strong>Swap the OpenAI-compatible Base URL:</strong> Fireworks (<code>https://api.fireworks.ai/inference/v1</code>), Together (<code>https://api.together.xyz/v1</code>), Groq, and DeepInfra use drop-in OpenAI SDK routes.</li>
-              <li><strong>Verify SSE streaming &amp; reasoning fields:</strong> Run your new endpoint through our <a href="/openai-compatible-api-checker">OpenAI Compatible API Checker</a> to confirm <code>reasoning_content</code> and tool calling.</li>
-              <li><strong>Wrap with 0%-fee failover:</strong> Put Cloudflare AI Gateway or LiteLLM in front of primary and backup keys so regional 503s fail over automatically with zero token tax.</li>
-            </ol>
-          </article>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Compliance Matrix</span>
+          <h2>Zero Data Retention (ZDR) &amp; Enterprise Billing Comparison</h2>
         </div>
-
-        <article class="pa-doc-card" style="margin-top:16px">
-          <h2>Zero Data Retention (ZDR) &amp; Enterprise Compliance Matrix</h2>
+        <div class="pa-board-card">
           <div class="pa-table-scroll">
             <table class="pa-table">
-              <thead><tr><th>Architecture Pattern</th><th>Representative OpenRouter Alternatives</th><th>Prompt Logging Policy</th><th>Account Freeze Resilience</th></tr></thead>
+              <thead>
+                <tr>
+                  <th>Routing Pattern</th>
+                  <th>Representative Gateways</th>
+                  <th>Prompt Retention</th>
+                  <th>Billing &amp; Tax</th>
+                  <th>SLA Resilience</th>
+                </tr>
+              </thead>
               <tbody>
-                <tr><td>Direct Serverless GPU Cloud</td><td>Fireworks AI, Together AI, Groq, DeepInfra</td><td>Zero training retention; SOC2 / HIPAA options</td><td>High (Direct B2B billing &amp; SLA)</td></tr>
-                <tr><td>Hyperscaler Enterprise AI</td><td>AWS Bedrock, Google Vertex AI, Azure OpenAI</td><td>Strict VPC isolation; prompts stay in region</td><td>Highest (Covered by cloud MSA)</td></tr>
-                <tr><td>BYOK Edge / VPC Router</td><td>Cloudflare AI Gateway, Self-Hosted LiteLLM</td><td>0-second log TTL supported</td><td>Zero single-vendor lock-in</td></tr>
-                <tr><td>Prepaid Meta-Proxy</td><td>OpenRouter</td><td>Sub-provider dependent unless ZDR forced</td><td>Single prepaid balance bottleneck</td></tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Direct Serverless GPU</span></div></div></div></td>
+                  <td style="font-weight:600">Fireworks · Together · Groq · DeepInfra</td>
+                  <td><span class="pa-pill pa-pill-slate">Default ZDR · SOC2</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">0% Postpaid B2B</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Direct SLA</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Hyperscaler Cloud AI</span></div></div></div></td>
+                  <td style="font-weight:600">AWS Bedrock · Google Vertex · Azure</td>
+                  <td><span class="pa-pill pa-pill-slate">Regional VPC Isolation</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">0% Cloud Invoice</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">99.9% MSA</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 3.8 3.8 0 0 0 6.5 18.5Z"/></svg></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>BYOK Edge / VPC Router</span></div></div></div></td>
+                  <td style="font-weight:600">Cloudflare AI Gateway · LiteLLM</td>
+                  <td><span class="pa-pill pa-pill-slate">0-Second Log TTL</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">0% Token Tax</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Multi-Cloud</span></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Prepaid Meta-Proxy</span></div></div></div></td>
+                  <td style="font-weight:600">OpenRouter</td>
+                  <td><span class="pa-pill pa-pill-amber">Opt-In ZDR Filter</span></td>
+                  <td><span class="pa-pill pa-pill-amber">+5.5% + Checkout VAT</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">Single Balance</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
-        </article>
-      </section>
-
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>What is the best 0%-fee OpenRouter alternative for production apps?</summary>
-            <p>For open-weight models like DeepSeek V4, Qwen 4, GLM 6, and Llama, Fireworks AI and Together AI deliver faster streaming TTFT (190–235 ms vs 390 ms) with 0% credit top-up fees and default Zero Data Retention. If you want unified multi-provider failover across OpenAI, Anthropic, and Gemini without paying middleman fees, pair your direct keys with Cloudflare AI Gateway or open-source LiteLLM.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Why are developers switching away from OpenRouter for sustained workloads?</summary>
-            <p>Three recurring production friction points drive migrations: the ~5.5% credit purchase surcharge (which compounds to 15%–25% total checkout overhead when stacked with regional VAT), inconsistent sub-provider error rates (&gt;5% HTTP 502s or dropped reasoning_content on bargain hosts), and corporate security rules prohibiting third-party prompt proxies without strict default Zero Data Retention.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Which OpenRouter alternative offers the best free API tier?</summary>
-            <p>GroqCloud offers one of the most generous no-credit-card free developer tiers for ultra-fast open models, Z.ai provides a free GLM-6 Flash API tier, and Google Vertex AI provides $300 in new-account cloud credits that work on proprietary Claude and Gemini models.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>How do I test if an OpenRouter alternative is truly OpenAI-compatible?</summary>
-            <p>Paste the provider&#x27;s /v1 Base URL and a test key into our OpenAI Compatible API Checker to validate /v1/models, JSON schema compliance, unbuffered SSE streaming, TTFT, and tool calling in one click.</p>
-          </details>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>Related Status Monitors, Base URLs &amp; Cost Calculators</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/status/openrouter"><strong>OpenRouter Live Status</strong><span>Isolate core gateway uptime vs sub-provider 502 errors.</span></a>
-          <a class="pa-arrow-card" href="/guides/openai-api-base-url"><strong>OpenAI Base URL List</strong><span>Copy-paste /v1 endpoints for 10+ official clouds.</span></a>
-          <a class="pa-arrow-card" href="/models/qwen-4"><strong>Qwen 4 Provider Pricing</strong><span>Compare DeepInfra ($0.35/1M) vs Fireworks vs Model Studio.</span></a>
-          <a class="pa-arrow-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API break-even math.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Migration Playbook</span>
+          <h2>Hidden Meta-Proxy Costs &amp; 10-Minute Cutover Steps</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Three Hidden Costs of Meta-Proxy Routing in Production</h2>
+            <div class="pa-qa-a">
+              <p>OpenRouter excels at 5-minute prototyping across 300+ models with one prepaid balance, but sustained production workloads outgrow its 5.5% credit purchase surcharge. When stacked on top of 18%–21% EU/UK/India VAT at checkout, effective overhead approaches 25% before generating a single token, whereas postpaid clouds (Bedrock, Vertex, Together, DeepInfra) invoice B2B tax IDs cleanly at 0% platform markup.</p>
+              <p>Lowest-price auto-routing among OpenRouter alternatives vs meta-proxies also explains quality variance: when a meta-proxy shifts DeepSeek V4 or Qwen 4 traffic to whichever sub-provider bids lowest that hour, quantization precision, prompt-cache hit rates, and reasoning-token preservation can change silently mid-session.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Migrate to OpenRouter Alternatives in 10 Minutes</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Audit your top 3 models by spend:</strong> In 90% of apps, two or three models drive 95% of monthly token bills—you rarely need a 300-model proxy in your hot path.</li>
+                <li><strong>Swap the OpenAI-compatible Base URL:</strong> Fireworks (<code>https://api.fireworks.ai/inference/v1</code>), Together (<code>https://api.together.xyz/v1</code>), Groq, and DeepInfra use drop-in OpenAI SDK routes.</li>
+                <li><strong>Verify SSE streaming &amp; reasoning fields:</strong> Run your new endpoint through our <a href="/openai-compatible-api-checker">OpenAI Compatible API Checker</a> to confirm <code>reasoning_content</code> and tool calling.</li>
+                <li><strong>Wrap with 0%-fee failover:</strong> Put Cloudflare AI Gateway or LiteLLM in front of primary and backup keys so regional 503s fail over automatically with zero token tax.</li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the best 0%-fee OpenRouter alternative for production apps?</h3>
+            <div class="pa-qa-a"><p>For open-weight models like DeepSeek V4, Qwen 4, GLM 6, and Llama, Fireworks AI and Together AI deliver faster streaming TTFT (190–235 ms vs 390 ms) with 0% credit top-up fees and default Zero Data Retention. If you want unified multi-provider failover across OpenAI, Anthropic, and Gemini without paying middleman fees, pair your direct keys with Cloudflare AI Gateway or open-source LiteLLM.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why are developers switching away from OpenRouter for sustained workloads?</h3>
+            <div class="pa-qa-a"><p>Three recurring production friction points drive migrations: the ~5.5% credit purchase surcharge (which compounds to 15%–25% total checkout overhead when stacked with regional VAT), inconsistent sub-provider error rates (&gt;5% HTTP 502s or dropped reasoning_content on bargain hosts), and corporate security rules prohibiting third-party prompt proxies without strict default Zero Data Retention.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Which OpenRouter alternative offers the best free API tier?</h3>
+            <div class="pa-qa-a"><p>GroqCloud offers one of the most generous no-credit-card free developer tiers for ultra-fast open models, Z.ai provides a free GLM-6 Flash API tier, and Google Vertex AI provides $300 in new-account cloud credits that work on proprietary Claude and Gemini models.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I test if an OpenRouter alternative is truly OpenAI-compatible?</h3>
+            <div class="pa-qa-a"><p>Paste the provider&#x27;s /v1 Base URL and a test key into our OpenAI Compatible API Checker to validate /v1/models, JSON schema compliance, unbuffered SSE streaming, TTFT, and tool calling in one click.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>Related Status Monitors, Base URLs &amp; Cost Calculators</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/status/openrouter"><strong>OpenRouter Live Status</strong><span>Isolate core gateway uptime vs sub-provider 502 errors.</span></a>
+          <a class="pa-dir-item" href="/guides/openai-api-base-url"><strong>OpenAI Base URL List</strong><span>Copy-paste /v1 endpoints for 10+ official clouds.</span></a>
+          <a class="pa-dir-item" href="/models/qwen-4"><strong>Qwen 4 Provider Pricing</strong><span>Compare DeepInfra ($0.35/1M) vs Fireworks vs Model Studio.</span></a>
+          <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API break-even math.</span></a>
         </div>
       </section>
 

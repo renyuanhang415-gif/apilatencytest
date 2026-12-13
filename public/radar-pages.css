@@ -1,16 +1,11 @@
 /* ==========================================================================
-   PriceAI-Inspired High-Density Data-Board Design System (Zero AI Slop)
-   Tokens:
-     Canvas:         #f9f9f9 (warm stone off-white, zero dot-grid noise)
-     Panel:          #ffffff (ambient shadow + 1px subtle ring)
-     Surface Dock:   #f2f4f4 (recessed filter dock & table header)
-     Track Muted:    #e4e9ea (segmented pill track)
-     Divider:        #edf0f1 (whisper-soft row hairline)
-     Ink Primary:    #202829
-     Ink Body:       #2d3435
-     Ink Muted:      #5a6061
-     Semantic Pills: Emerald (#e8f3ec / #2f7a4b), Slate (#eef3f8 / #47657a),
-                     Amber (#fff7e8 / #7a541b), Neutral (#f2f4f4 / #5a6061)
+   PriceAI × OpenRouter Editorial Terminal System (Radar, Pricing & Compare)
+   Zero AI Slop:
+     - True-centered 1400px header + Brand SVG Sub-Strip horizontal anchor
+     - Editorial Serif 36px H1 (calm, grounded, single-line balanced cadence)
+     - Edge-to-edge tables (0 card-in-card padding, 0 prose sentences in cells)
+     - PriceAI inset tier sub-cards + 14-bar sparklines + interactive row drawer
+     - PriceAI unified 2-column (290px | 1fr) divide-y Q&A & Notes ledgers
    ========================================================================== */
 
 body.is-radar-page {
@@ -18,29 +13,27 @@ body.is-radar-page {
   color: #2d3435;
 }
 
-/* Remove generic SaaS dot-grid background on radar data-board pages */
-body.is-radar-page::before {
-  display: none !important;
-}
-
 body.is-radar-page .site-shell {
-  width: min(1280px, calc(100% - 40px));
+  width: min(1400px, calc(100% - 48px));
 }
 
-/* ---------- Floating Pill Header (PriceAI Style) ---------- */
+/* ---------- Sticky True-Centered Header ---------- */
 body.is-radar-page .topbar {
   position: sticky;
   top: 0;
-  z-index: 40;
-  width: calc(100% + 40px);
+  z-index: 50;
+  width: calc(100% + 48px);
   max-width: none;
-  margin: 0 -20px;
-  padding: 12px 20px;
-  background: rgba(249, 249, 249, 0.94);
+  margin: 0 -24px;
+  padding: 12px 24px;
+  background: rgba(249, 249, 249, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid #dfe4e5;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
 }
 
 .pa-brand {
@@ -70,15 +63,19 @@ body.is-radar-page .topbar {
   letter-spacing: 0.02em;
 }
 
-/* Recessed Pill Nav Dock */
+.pa-nav-center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
 .pa-nav-dock {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   padding: 4px;
   border-radius: 9999px;
-  background: #eceff0;
-  box-shadow: inset 0 1px 2px rgba(32, 40, 41, 0.04);
+  background: #e4e9ea;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -97,26 +94,25 @@ body.is-radar-page .topbar {
   font-weight: 600;
   color: #5a6061;
   white-space: nowrap;
-  transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  transition: color 0.15s ease, background 0.15s ease;
 }
 
 .pa-nav-dock a:hover {
   color: #202829;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .pa-nav-dock a.active {
   background: #202829;
   color: #ffffff;
-  font-weight: 600;
-  box-shadow: 0 6px 18px rgba(32, 40, 41, 0.16);
+  box-shadow: 0 6px 18px rgba(32, 40, 41, 0.15);
 }
 
 .pa-right-pills {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  justify-self: end;
 }
 
 .pa-icon-pill {
@@ -124,50 +120,122 @@ body.is-radar-page .topbar {
   align-items: center;
   gap: 6px;
   height: 34px;
-  padding: 0 13px;
+  padding: 0 14px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.28);
+  border: 1px solid rgba(173, 179, 180, 0.3);
   color: #2d3435;
   font-size: 12.5px;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(45, 52, 53, 0.04);
   white-space: nowrap;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .pa-icon-pill:hover {
   border-color: #202829;
 }
 
-/* Fix Upstream Status Strip Clipping Across All Pages */
-body.is-radar-page .upstream-status-strip {
-  padding: 7px 2px;
-  border-bottom: 1px solid #e6eaeb;
-  font-size: 12px;
-  gap: 10px;
-  flex-wrap: wrap;
+/* ---------- Full-Width Brand / Category Sub-Strip (PriceAI Horizontal Anchor) ---------- */
+.pa-brand-substrip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid #dfe4e5;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-body.is-radar-page .upstream-status-items {
-  gap: 11px;
-  flex-wrap: wrap;
+.pa-brand-substrip::-webkit-scrollbar {
+  display: none;
 }
 
-/* ---------- Compact Editorial Header + PriceAI Reference Anchor Strip ---------- */
+.pa-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5a6061;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.pa-brand-chip:hover {
+  background: #eceff0;
+  color: #202829;
+}
+
+.pa-brand-chip.is-current {
+  background: #e4e9ea;
+  color: #202829;
+  font-weight: 700;
+}
+
+.pa-brand-chip svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* ---------- Grounded Editorial Title Zone (Never Crooked or Orphan-Wrapped) ---------- */
 .pa-header-zone {
-  padding: 20px 0 14px;
+  padding: 26px 0 10px;
 }
 
-.pa-meta-line {
+.pa-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.pa-hero-copy {
+  flex: 1 1 680px;
+  min-width: 0;
+}
+
+.pa-hero-copy h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(27px, 2.45vw, 36px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: #202829;
+  max-width: 100%;
+}
+
+.pa-hero-copy h1 .pa-h1-sub {
+  font-family: var(--sans);
+  font-size: 0.56em;
+  font-weight: 500;
+  color: #5a6061;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.pa-subtitle {
+  margin: 10px 0 0;
+  max-width: 78ch;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #5a6061;
+}
+
+.pa-sync-meta {
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 8px;
   font-size: 12px;
   font-weight: 500;
-  color: #5a6061;
+  color: #6f7778;
 }
 
 .pa-meta-dot {
@@ -178,76 +246,13 @@ body.is-radar-page .upstream-status-items {
   display: inline-block;
 }
 
-.pa-title-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 12px;
-}
-
-.pa-title-row h1 {
-  margin: 0;
-  font-size: clamp(24px, 2.5vw, 32px);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #202829;
-  max-width: 820px;
-}
-
-.pa-subtitle {
-  margin: 6px 0 0;
-  max-width: 780px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: #5a6061;
-}
-
-/* PriceAI-style Recessed Reference Anchor Strip (like /products/gemini-ultra-5x) */
-.pa-anchor-strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 15px;
-  border-radius: 14px;
-  background: #f2f4f4;
-  border: 1px solid rgba(173, 179, 180, 0.18);
-  margin-top: 12px;
-}
-
-.pa-anchor-items {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  font-size: 12.5px;
-  color: #5a6061;
-}
-
-.pa-anchor-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.pa-anchor-item strong {
-  font-family: var(--mono);
-  font-variant-numeric: tabular-nums;
-  color: #202829;
-  font-weight: 700;
-}
-
-/* ---------- Semantic Micro-Pills (PriceAI Exact Palette) ---------- */
+/* ---------- Semantic Micro-Pills ---------- */
 .pa-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: 22px;
-  padding: 0 9px;
+  height: 21px;
+  padding: 0 8px;
   border-radius: 9999px;
   font-size: 11px;
   font-weight: 700;
@@ -262,13 +267,13 @@ body.is-radar-page .upstream-status-items {
 }
 
 .pa-pill-emerald {
-  background: #e8f3ec;
-  color: #2f7a4b;
+  background: #d8f5e4;
+  color: #1e6b3f;
 }
 
 .pa-pill-slate {
   background: #eef3f8;
-  color: #47657a;
+  color: #426178;
 }
 
 .pa-pill-amber {
@@ -276,7 +281,6 @@ body.is-radar-page .upstream-status-items {
   color: #7a541b;
 }
 
-/* Pill Buttons */
 .pa-btn-dark {
   appearance: none;
   display: inline-flex;
@@ -287,18 +291,17 @@ body.is-radar-page .upstream-status-items {
   padding: 0 18px;
   border: 0;
   border-radius: 9999px;
-  background: #202829;
-  color: #ffffff;
-  font-size: 13px;
+  background: #2d3435;
+  color: #f8f8f8;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(32, 40, 41, 0.12);
-  transition: background 0.15s ease, transform 0.12s ease;
+  transition: background 0.15s ease;
 }
 
 .pa-btn-dark:hover {
-  background: #141a1b;
+  background: #181d1e;
 }
 
 .pa-btn-soft {
@@ -307,13 +310,13 @@ body.is-radar-page .upstream-status-items {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  height: 34px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 13px;
   border: 1px solid rgba(173, 179, 180, 0.32);
   border-radius: 9999px;
   background: #ffffff;
   color: #202829;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -322,16 +325,17 @@ body.is-radar-page .upstream-status-items {
 
 .pa-btn-soft:hover {
   background: #f2f4f4;
-  border-color: #9aa2a3;
+  border-color: #8c9596;
 }
 
-/* ---------- Recessed Filter & Simulator Dock (PriceAI Control Bar) ---------- */
+/* ---------- Recessed Control Dock (Exact PriceAI /official-api Toolbar) ---------- */
 .pa-control-dock {
-  margin: 14px 0;
-  padding: 14px 16px;
-  border-radius: 16px;
+  margin: 18px 0 14px;
+  padding: 13px 15px;
+  border-radius: 12px;
   background: #f2f4f4;
   border: 1px solid rgba(173, 179, 180, 0.16);
+  box-shadow: 0 18px 50px rgba(45, 52, 53, 0.035);
 }
 
 .pa-dock-top {
@@ -340,15 +344,14 @@ body.is-radar-page .upstream-status-items {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 
-/* Segmented Pill Switcher */
 .pa-segmented {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  padding: 3px;
+  padding: 4px;
   border-radius: 9999px;
   background: #e4e9ea;
 }
@@ -356,16 +359,16 @@ body.is-radar-page .upstream-status-items {
 .pa-seg-btn {
   appearance: none;
   border: 0;
-  height: 30px;
-  padding: 0 13px;
+  height: 32px;
+  padding: 0 14px;
   border-radius: 9999px;
   background: transparent;
   color: #5a6061;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
 }
 
 .pa-seg-btn:hover {
@@ -375,27 +378,25 @@ body.is-radar-page .upstream-status-items {
 .pa-seg-btn.is-active {
   background: #ffffff;
   color: #202829;
-  box-shadow: 0 4px 14px rgba(45, 52, 53, 0.09);
+  box-shadow: 0 6px 18px rgba(45, 52, 53, 0.08);
 }
 
-/* Clean Aligned Control Inputs Grid */
 .pa-inputs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 12px;
+  gap: 10px;
   align-items: stretch;
 }
 
 .pa-input-box {
   background: #ffffff;
-  border-radius: 12px;
-  padding: 11px 13px;
-  border: 1px solid rgba(173, 179, 180, 0.2);
-  box-shadow: 0 4px 14px rgba(45, 52, 53, 0.025);
+  border-radius: 10px;
+  padding: 10px 13px;
+  border: 1px solid rgba(173, 179, 180, 0.18);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 72px;
+  min-height: 70px;
 }
 
 .pa-input-head {
@@ -412,19 +413,16 @@ body.is-radar-page .upstream-status-items {
   font-weight: 600;
   color: #5a6061;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .pa-input-val {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  color: #2f7a4b;
-  background: #e8f3ec;
-  padding: 1px 7px;
+  color: #1e6b3f;
+  background: #d8f5e4;
+  padding: 2px 7px;
   border-radius: 9999px;
-  white-space: nowrap;
 }
 
 .pa-input-box input[type="number"],
@@ -432,24 +430,18 @@ body.is-radar-page .upstream-status-items {
 .pa-input-box input[type="password"],
 .pa-input-box select {
   width: 100%;
-  height: 30px;
+  height: 28px;
   border: 0;
   border-bottom: 1px solid #e4e9ea;
   padding: 0 2px;
   background: transparent;
   color: #202829;
   font-family: var(--mono);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   outline: none;
 }
 
-.pa-input-box input:focus,
-.pa-input-box select:focus {
-  border-bottom-color: #202829;
-}
-
-/* Custom Sleek Range Slider (Replaces Raw Black Browser Slider) */
 .pa-range {
   -webkit-appearance: none;
   appearance: none;
@@ -464,58 +456,28 @@ body.is-radar-page .upstream-status-items {
 .pa-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: #ffffff;
   border: 2.5px solid #202829;
-  box-shadow: 0 2px 6px rgba(32, 40, 41, 0.22);
+  box-shadow: 0 2px 6px rgba(32, 40, 41, 0.2);
   cursor: pointer;
-  transition: transform 0.12s ease;
-}
-
-.pa-range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-.pa-range::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 2.5px solid #202829;
-  box-shadow: 0 2px 6px rgba(32, 40, 41, 0.22);
-  cursor: pointer;
-}
-
-/* Filter Chip Row */
-.pa-chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
 }
 
 .pa-filter-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 30px;
-  padding: 0 12px;
+  height: 32px;
+  padding: 0 13px;
   border-radius: 9999px;
   background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.25);
+  border: 1px solid rgba(173, 179, 180, 0.24);
   color: #2d3435;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  user-select: none;
-  transition: all 0.14s ease;
-}
-
-.pa-filter-pill:hover {
-  border-color: #202829;
 }
 
 .pa-filter-pill input[type="checkbox"] {
@@ -523,93 +485,70 @@ body.is-radar-page .upstream-status-items {
   margin: 0;
 }
 
-/* ---------- PriceAI Formula / Equation Breakdown Strip ---------- */
-.pa-formula-strip {
+/* ---------- Single-Row Inline Summary Ledger (Replaces 4 Boxy Gray Cards) ---------- */
+.pa-kpi-ledger {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 10px;
-  margin: 14px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.2);
+  box-shadow: 0 12px 34px rgba(45, 52, 53, 0.03);
+  overflow: hidden;
+  margin: 12px 0 16px;
 }
 
-.pa-stat-tile {
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.18);
-  box-shadow: 0 10px 30px rgba(45, 52, 53, 0.035);
+.pa-kpi-cell {
+  padding: 14px 18px;
+  border-right: 1px solid #edf0f1;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
-.pa-stat-tile.is-emerald {
-  background: #eef7f1;
-  border-color: rgba(47, 122, 75, 0.22);
+.pa-kpi-cell:last-child {
+  border-right: 0;
 }
 
-.pa-stat-tile.is-slate {
-  background: #f2f6fa;
-  border-color: rgba(71, 101, 122, 0.2);
+.pa-kpi-cell.is-highlight {
+  background: #f4faf6;
 }
 
-.pa-stat-label {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #5a6061;
+.pa-kpi-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5a6061;
 }
 
-.pa-stat-value {
+.pa-kpi-num {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 800;
   color: #202829;
   letter-spacing: -0.02em;
 }
 
-.pa-stat-tile.is-emerald .pa-stat-value {
-  color: #1f6338;
+.pa-kpi-cell.is-highlight .pa-kpi-num {
+  color: #1e6b3f;
 }
 
-.pa-stat-tile.is-slate .pa-stat-value {
-  color: #2a4d66;
-}
-
-.pa-stat-note {
+.pa-kpi-sub {
   font-size: 11.5px;
   color: #6f7778;
 }
 
-/* ---------- Elevated PriceAI Data-Board Table ---------- */
+/* ---------- Edge-to-Edge Data-Board Table (ZERO Card-in-Card Padding!) ---------- */
 .pa-board-card {
-  margin: 12px 0 24px;
-  border-radius: 16px;
+  margin: 0 0 22px;
+  border-radius: 12px;
   background: #ffffff;
   border: 1px solid rgba(173, 179, 180, 0.2);
-  box-shadow: 0 18px 50px rgba(45, 52, 53, 0.045);
+  box-shadow: 0 20px 55px rgba(45, 52, 53, 0.045);
   overflow: hidden;
-}
-
-.pa-board-caption {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 18px;
-  background: #fbfcfc;
-  border-bottom: 1px solid #edf0f1;
-  font-size: 12.5px;
-  color: #5a6061;
-}
-
-.pa-board-caption strong {
-  color: #202829;
-  font-size: 13.5px;
 }
 
 .pa-table-scroll {
@@ -628,73 +567,87 @@ body.is-radar-page .upstream-status-items {
   color: #5a6061;
   font-size: 11.5px;
   font-weight: 600;
-  padding: 11px 16px;
+  padding: 12px 18px;
   text-align: left;
   white-space: nowrap;
   border-bottom: 1px solid #e4e9ea;
 }
 
+.pa-table th.is-num,
+.pa-table td.is-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .pa-table th span.th-dashed {
   border-bottom: 1px dashed #8c9596;
   padding-bottom: 1px;
+  cursor: help;
 }
 
 .pa-table td {
-  padding: 14px 16px;
+  padding: 15px 18px;
   border-bottom: 1px solid #edf0f1;
   vertical-align: middle;
   color: #2d3435;
-  transition: background 0.14s ease;
+  transition: background 0.12s ease;
 }
 
 .pa-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+.pa-table tbody tr.is-clickable {
+  cursor: pointer;
+}
+
 .pa-table tbody tr:hover td {
   background: #f7f9f9;
 }
 
-/* Provider Identity Cell with Circular Monogram Avatar (PriceAI Signature) */
+/* 40x40 Vector Brand Logo Circle (Exact PriceAI Avatar Craft) */
 .pa-entity {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
 }
 
-.pa-avatar {
-  width: 36px;
-  height: 36px;
+.pa-logo-circle {
+  width: 40px;
+  height: 40px;
   border-radius: 9999px;
   background: #f2f4f4;
-  border: 1px solid rgba(173, 179, 180, 0.25);
+  border: 1px solid rgba(173, 179, 180, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 800;
-  color: #202829;
   flex-shrink: 0;
+  color: #202829;
 }
 
-.pa-avatar.is-top {
+.pa-logo-circle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pa-logo-circle.is-top {
   background: #e8f3ec;
   border-color: rgba(47, 122, 75, 0.25);
-  color: #1f6338;
+  color: #1e6b3f;
 }
 
 .pa-entity-meta {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .pa-entity-title {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-weight: 700;
   color: #202829;
   font-size: 14px;
@@ -705,9 +658,46 @@ body.is-radar-page .upstream-status-items {
   color: #6f7778;
 }
 
-/* 14-Bar Vertical Telemetry Sparkline (Exact PriceAI Visual Cue) */
-.pa-telemetry {
+/* PriceAI-Style Inset Tier Sub-Card (like /official-api Coding Plan cards!) */
+.pa-tier-subcard {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: #f7f9f9;
+  border: 1px solid rgba(173, 179, 180, 0.16);
   display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 440px;
+}
+
+.pa-tier-subhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pa-tier-subhead strong {
+  font-size: 13px;
+  color: #202829;
+}
+
+.pa-tier-price {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #2f7a4b;
+}
+
+.pa-tier-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* Horizontal Relative Metric Micro-Bar + 14-Bar Heartbeat */
+.pa-telemetry {
+  display: inline-flex;
   flex-direction: column;
   gap: 4px;
 }
@@ -735,7 +725,7 @@ body.is-radar-page .upstream-status-items {
 .pa-price-num {
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   color: #202829;
 }
@@ -744,143 +734,273 @@ body.is-radar-page .upstream-status-items {
   color: #2f7a4b;
 }
 
-/* ---------- 2-Column Clean Editorial Reference Cards (Below the Fold) ---------- */
-.pa-editorial-section {
-  margin: 26px 0;
+/* ---------- PriceAI Warm-Amber Callout Strip (4-Sided Ring, No Left Black Bar) ---------- */
+.pa-amber-note {
+  margin: 0 0 26px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff7e8;
+  border: 1px solid #efdfbd;
+  color: #7a541b;
+  font-size: 13.5px;
+  line-height: 1.7;
 }
 
-.pa-section-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
+.pa-amber-note strong {
+  color: #5e3f0d;
+  margin-right: 6px;
 }
 
-.pa-section-heading h2 {
+/* ---------- Architectural Split-Rail Methodology & Q&A Ledgers (PriceAI /?home=1) ---------- */
+.pa-ledger-block {
+  margin: 32px 0;
+}
+
+.pa-ledger-header {
+  margin-bottom: 14px;
+}
+
+.pa-ledger-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #2f7a4b;
+  margin-bottom: 4px;
+}
+
+.pa-ledger-header h2 {
   margin: 0;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
   color: #202829;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.005em;
 }
 
-.pa-two-col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.pa-doc-card {
-  padding: 20px 22px;
-  border-radius: 16px;
+/* Single Quiet White Panel Separated Solely by 1px Hairlines */
+.pa-qa-ledger {
+  border-radius: 12px;
   background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.18);
-  box-shadow: 0 12px 34px rgba(45, 52, 53, 0.03);
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  box-shadow: 0 14px 40px rgba(45, 52, 53, 0.03);
+  overflow: hidden;
 }
 
-.pa-doc-card h2,
-.pa-doc-card h3 {
-  margin: 0 0 10px;
-  font-size: 16.5px;
+.pa-qa-row {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 32px;
+  padding: 22px 26px;
+  border-bottom: 1px solid #edf0f1;
+  align-items: start;
+}
+
+.pa-qa-row:last-child {
+  border-bottom: 0;
+}
+
+.pa-qa-q {
+  margin: 0;
+  font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.45;
   color: #202829;
-  line-height: 1.35;
 }
 
-.pa-doc-card p {
-  margin: 0 0 10px;
+.pa-qa-a {
   font-size: 13.8px;
-  line-height: 1.65;
-  color: #4b5253;
+  line-height: 1.75;
+  color: #5a6061;
 }
 
-.pa-doc-card p:last-child {
+.pa-qa-a p {
+  margin: 0 0 10px;
+}
+
+.pa-qa-a p:last-child {
   margin-bottom: 0;
 }
 
-.pa-steps-list {
+.pa-qa-a ol {
   margin: 0;
   padding-left: 18px;
   display: grid;
-  gap: 8px;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: #4b5253;
+  gap: 7px;
 }
 
-/* ---------- Sleek Compact FAQ Accordion & Nav Pills ---------- */
-.pa-faq-stack {
+/* ---------- Single-Row Hairline Directory Ledger (Replaces Gray 4-Card Box) ---------- */
+.pa-dir-ledger {
   display: grid;
-  gap: 8px;
-}
-
-.pa-faq-card {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: 12px;
   background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.2);
-  padding: 0 16px;
-  transition: border-color 0.15s ease;
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  overflow: hidden;
+  margin-top: 12px;
 }
 
-.pa-faq-card:hover {
-  border-color: #9aa2a3;
+.pa-dir-item {
+  padding: 16px 18px;
+  border-right: 1px solid #edf0f1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: background 0.14s ease;
 }
 
-.pa-faq-card summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 14px 0;
-  font-size: 14px;
-  font-weight: 600;
+.pa-dir-item:last-child {
+  border-right: 0;
+}
+
+.pa-dir-item:hover {
+  background: #f7f9f9;
+}
+
+.pa-dir-item strong {
+  font-size: 13.5px;
   color: #202829;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+}
+
+.pa-dir-item strong::after {
+  content: "↗";
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #8c9596;
+}
+
+.pa-dir-item span {
+  font-size: 12px;
+  color: #6f7778;
+  line-height: 1.5;
+}
+
+/* ---------- PriceAI Interactive Slide-Over Detail Drawer (final_step_30.png) ---------- */
+.pa-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(24, 30, 31, 0.36);
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pa-drawer-panel {
+  width: min(480px, 100vw);
+  height: 100%;
+  background: #ffffff;
+  box-shadow: -18px 0 55px rgba(24, 30, 31, 0.14);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.pa-drawer-head {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid #edf0f1;
+  display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
 
-.pa-faq-card summary::-webkit-details-marker {
-  display: none;
-}
-
-.pa-faq-card summary::after {
-  content: "+";
-  width: 22px;
-  height: 22px;
+.pa-drawer-close {
+  appearance: none;
+  width: 32px;
+  height: 32px;
   border-radius: 9999px;
+  border: 0;
   background: #f2f4f4;
   color: #5a6061;
-  display: inline-flex;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pa-drawer-body {
+  padding: 20px 22px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pa-drawer-big {
+  font-family: var(--mono);
+  font-size: 30px;
+  font-weight: 800;
+  color: #202829;
+  display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 10px;
+}
+
+.pa-drawer-kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pa-drawer-kv td {
+  padding: 10px 0;
+  border-bottom: 1px solid #edf0f1;
+}
+
+.pa-drawer-kv td:last-child {
+  text-align: right;
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.pa-eq-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pa-eq-box {
+  flex: 1 1 100px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f2f4f4;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pa-eq-box.is-res {
+  background: #e8f3ec;
+  color: #1e6b3f;
+}
+
+.pa-eq-box small {
+  font-size: 11px;
+  color: #6f7778;
+}
+
+.pa-eq-box strong {
   font-family: var(--mono);
   font-size: 14px;
-  font-weight: 700;
-  flex-shrink: 0;
 }
 
-.pa-faq-card[open] summary::after {
-  content: "−";
-  background: #202829;
-  color: #ffffff;
+.pa-drawer-foot {
+  padding: 16px 22px;
+  border-top: 1px solid #edf0f1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
-.pa-faq-card p {
-  margin: 0 0 14px;
-  padding-top: 2px;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: #5a6061;
-}
-
-/* Inline Webhook Alert Bar (Sleek Pill Strip, No Dashed Box) */
+/* Webhook Bar & Probe Output */
 .pa-webhook-bar {
-  margin: 14px 0 0;
-  padding: 10px 16px;
-  border-radius: 14px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
   background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.22);
+  border: 1px solid rgba(173, 179, 180, 0.2);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -897,104 +1017,66 @@ body.is-radar-page .upstream-status-items {
 }
 
 .pa-webhook-form input[type="email"] {
-  height: 34px;
-  padding: 0 14px;
+  height: 32px;
+  padding: 0 13px;
   border-radius: 9999px;
   border: 1px solid rgba(173, 179, 180, 0.38);
   background: #f9f9f9;
-  font-size: 12.5px;
-  outline: none;
-}
-
-.pa-webhook-form input[type="email"]:focus {
-  border-color: #202829;
-  background: #ffffff;
-}
-
-/* Related Guide Arrow Pills Card (PriceAI Bottom Guide Nav) */
-.pa-guide-dock {
-  margin: 22px 0 10px;
-  padding: 18px 20px;
-  border-radius: 16px;
-  background: #f2f4f4;
-  border: 1px solid rgba(173, 179, 180, 0.16);
-}
-
-.pa-guide-dock h2 {
-  margin: 0 0 12px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #202829;
-}
-
-.pa-arrow-pills {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 10px;
-}
-
-.pa-arrow-card {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  background: #ffffff;
-  border: 1px solid rgba(173, 179, 180, 0.18);
-  transition: transform 0.14s ease, border-color 0.14s ease;
-}
-
-.pa-arrow-card:hover {
-  border-color: #202829;
-  transform: translateY(-1px);
-}
-
-.pa-arrow-card strong {
-  font-size: 13.5px;
-  color: #202829;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.pa-arrow-card strong::after {
-  content: "→";
-  color: #6f7778;
-  font-family: var(--mono);
-}
-
-.pa-arrow-card span {
   font-size: 12px;
-  color: #6f7778;
-  line-height: 1.45;
-}
-
-/* Fix Footer Full-Container Alignment Bug */
-body.is-radar-page .footer.authority-footer {
-  width: 100%;
-  margin: 24px 0 0;
-  padding: 20px 0 28px;
-  background: transparent;
-  border-top: 1px solid #dfe4e5;
+  outline: none;
 }
 
 .probe-output-box {
   margin-top: 12px;
   padding: 13px 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   background: #181e1f;
-  color: #e8f3ec;
+  color: #d8f5e4;
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.55;
   white-space: pre-wrap;
 }
 
-@media (max-width: 860px) {
-  .pa-two-col {
+body.is-radar-page .footer.authority-footer {
+  width: 100%;
+  margin: 28px 0 0;
+  padding: 22px 0 30px;
+  background: transparent;
+  border-top: 1px solid #dfe4e5;
+}
+
+body.is-radar-page .footer-links {
+  gap: 8px 13px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 960px) {
+  .pa-kpi-ledger,
+  .pa-dir-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pa-kpi-cell {
+    border-bottom: 1px solid #edf0f1;
+  }
+  .pa-qa-row {
     grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 18px 20px;
   }
   body.is-radar-page .topbar {
     position: static;
+    grid-template-columns: 1fr auto;
+  }
+  .pa-nav-center {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 560px) {
+  .pa-kpi-ledger,
+  .pa-dir-ledger {
+    grid-template-columns: 1fr;
   }
 }

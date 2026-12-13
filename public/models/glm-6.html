@@ -100,18 +100,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="" href="/status/openai">API Status</a>
-          <a class="active" href="/models/qwen-4">Model Pricing</a>
-          <a class="" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="active" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -119,32 +121,57 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-model-pricing-widget data-providers="[{&quot;name&quot;: &quot;Z.ai Official (GLM-6 Flash Free)&quot;, &quot;inputUsd&quot;: 0.0, &quot;outputUsd&quot;: 0.0, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 295, &quot;tps&quot;: 110, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;100% free Flash API (concurrency-capped)&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;}, {&quot;name&quot;: &quot;DeepInfra (GLM-6 Open Weights)&quot;, &quot;inputUsd&quot;: 0.28, &quot;outputUsd&quot;: 0.88, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 290, &quot;tps&quot;: 89, &quot;hasFree&quot;: false, &quot;freeNote&quot;: &quot;Lowest paid $/1M rate · 0% top-up fee&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;}, {&quot;name&quot;: &quot;Together AI (GLM-6 US/EU Cluster)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.35, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 240, &quot;tps&quot;: 115, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;Starter credits · US SOC2 Zero-Retention&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;}, {&quot;name&quot;: &quot;Z.ai Global API (GLM-6 Pro)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 72, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;New developer welcome token bundle&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;}, {&quot;name&quot;: &quot;OpenRouter (GLM-6 Routed)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 5.5, &quot;ttftMs&quot;: 435, &quot;tps&quot;: 64, &quot;hasFree&quot;: false, &quot;freeNote&quot;: &quot;+5.5% credit fee · single-key convenience&quot;, &quot;zdr&quot;: false, &quot;modelId&quot;: &quot;glm-5.3&quot;}]">
-        <div class="pa-meta-line">
-          <a href="/pricing">← All Models</a>
-          <span class="pa-meta-dot"></span>
-          <span>Z.ai GLM 6 Series · Pro / Open Weights / Free Flash</span>
-          <span class="pa-meta-dot"></span>
-          <span>5 Verified Cloud Gateways</span>
-          <span class="pa-meta-dot"></span>
-          <span>Synced 2026-12-13</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip is-current" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-model-pricing-widget data-providers="[{&quot;name&quot;: &quot;Z.ai Official (GLM-6 Flash Free)&quot;, &quot;inputUsd&quot;: 0.0, &quot;outputUsd&quot;: 0.0, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 295, &quot;tps&quot;: 110, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;100% free Flash API (concurrency-capped)&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;, &quot;baseUrl&quot;: &quot;https://api.z.ai/api/paas/v4&quot;}, {&quot;name&quot;: &quot;DeepInfra (GLM-6 Open Weights)&quot;, &quot;inputUsd&quot;: 0.28, &quot;outputUsd&quot;: 0.88, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 290, &quot;tps&quot;: 89, &quot;hasFree&quot;: false, &quot;freeNote&quot;: &quot;Lowest paid $/1M rate · 0% top-up fee&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;, &quot;baseUrl&quot;: &quot;https://api.deepinfra.com/v1/openai&quot;}, {&quot;name&quot;: &quot;Together AI (GLM-6 US/EU Cluster)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.35, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 240, &quot;tps&quot;: 115, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;Starter credits · US SOC2 Zero-Retention&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;, &quot;baseUrl&quot;: &quot;https://api.together.xyz/v1&quot;}, {&quot;name&quot;: &quot;Z.ai Global API (GLM-6 Pro)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 0, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 72, &quot;hasFree&quot;: true, &quot;freeNote&quot;: &quot;New developer welcome token bundle&quot;, &quot;zdr&quot;: true, &quot;modelId&quot;: &quot;glm-5.3&quot;, &quot;baseUrl&quot;: &quot;https://api.z.ai/api/paas/v4&quot;}, {&quot;name&quot;: &quot;OpenRouter (GLM-6 Routed)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 5.5, &quot;ttftMs&quot;: 435, &quot;tps&quot;: 64, &quot;hasFree&quot;: false, &quot;freeNote&quot;: &quot;+5.5% credit fee · single-key convenience&quot;, &quot;zdr&quot;: false, &quot;modelId&quot;: &quot;glm-5.3&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;}]">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>GLM 6 API Pricing, Free Tiers, and Gateway Benchmarks</h1>
             <p class="pa-subtitle">Compare real GLM 6 API pricing, 100% free GLM-6 Flash developer quota, US SOC2 Zero Data Retention clouds, and streaming TTFT across 5 verified OpenAI-compatible gateways.</p>
-          </div>
-        </div>
-
-        <div class="pa-anchor-strip">
-          <div class="pa-anchor-items">
-            <span class="pa-anchor-item">Channel Floor: <strong>$0.28 / 1M</strong> <span class="pa-pill pa-pill-emerald">Free Flash + $0.28 ZDR</span></span>
-            <span class="pa-anchor-item">Official Reference: <strong>$1.00 / $3.00</strong></span>
-            <span class="pa-anchor-item">Your Landed Bill: <strong data-kpi-lowest-bill>Calculating...</strong></span>
-            <span class="pa-anchor-item">Top Speed: <strong data-kpi-fastest-ttft>185 ms · 148 TPS</strong></span>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>Z.ai GLM 6 Series · Pro / Open Weights / Free Flash</span>
+              <span class="pa-meta-dot"></span>
+              <span>5 Verified Cloud Gateways</span>
+            </div>
           </div>
           <a class="pa-btn-dark" href="/?model=glm-5.3#test-tool">Benchmark Live Key ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Lowest Channel Floor</span><span class="pa-pill pa-pill-emerald">Free Flash + $0.28 ZDR</span></div>
+            <div class="pa-kpi-num">$0.28/1M</div>
+            <span class="pa-kpi-sub">0% platform markup input rate</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Official List Reference</span><span class="pa-pill pa-pill-neutral">1st-Party</span></div>
+            <div class="pa-kpi-num">$1.00 / $3.00</div>
+            <span class="pa-kpi-sub">Input / Output per 1M tokens</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Simulated Landed Bill</span><span class="pa-pill pa-pill-emerald">Live</span></div>
+            <div class="pa-kpi-num" data-kpi-lowest-bill>$4.65/mo</div>
+            <span class="pa-kpi-sub">Includes gateway credit fees</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Fastest Verified TTFT</span><span class="pa-pill pa-pill-slate">115 t/s</span></div>
+            <div class="pa-kpi-num" data-kpi-fastest-ttft>240 ms</div>
+            <span class="pa-kpi-sub">Median first-token stream delay</span>
+          </div>
         </div>
 
         <div class="pa-control-dock">
@@ -154,7 +181,7 @@
               <button type="button" class="pa-seg-btn" data-workload-preset data-in="40" data-out="12">Daily Coding · 40M / 12M</button>
               <button type="button" class="pa-seg-btn" data-workload-preset data-in="120" data-out="35">Production · 120M / 35M</button>
             </div>
-            <div class="pa-chip-row" style="margin-top:0">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <label class="pa-filter-pill"><input type="checkbox" data-filter-free /> Free Quota / Credits</label>
               <label class="pa-filter-pill"><input type="checkbox" data-filter-zdr /> Default ZDR</label>
               <label class="pa-filter-pill"><input type="checkbox" data-filter-nofee /> 0% Markup Only</label>
@@ -183,58 +210,44 @@
         </div>
 
         <div class="pa-board-card">
-          <div class="pa-board-caption">
-            <strong>Verified Gateway Pricing, Surcharges &amp; Live Telemetry</strong>
-            <span>Sorted by effective landed USD (token rate + credit top-up surcharge).</span>
-          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
                 <tr>
                   <th>Gateway &amp; Free Quota</th>
-                  <th><span class="th-dashed">Input / Output (1M)</span></th>
-                  <th><span class="th-dashed">Data Retention</span></th>
-                  <th><span class="th-dashed">7-Day Uptime &amp; TTFT</span></th>
-                  <th><span class="th-dashed">Landed Monthly Bill</span></th>
-                  <th>Live Audit</th>
+                  <th class="is-num"><span class="th-dashed">Input / 1M</span></th>
+                  <th class="is-num"><span class="th-dashed">Output / 1M</span></th>
+                  <th><span class="th-dashed">Fee &amp; ZDR</span></th>
+                  <th class="is-num"><span class="th-dashed">TTFT · Speed</span></th>
+                  <th class="is-num"><span class="th-dashed">Landed Bill</span></th>
+                  <th class="is-num">Detail</th>
                 </tr>
               </thead>
               <tbody data-provider-tbody>
-                <tr>
+                <tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Z.ai Official (GLM-6 Flash Free)&quot;, &quot;inputUsd&quot;: 0.0, &quot;outputUsd&quot;: 0.0, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 295, &quot;tps&quot;: 110, &quot;headlinePrice&quot;: &quot;$0.00/mo&quot;, &quot;badgeText&quot;: &quot;Lowest Landed&quot;, &quot;baseUrl&quot;: &quot;https://api.z.ai/api/paas/v4&quot;, &quot;note&quot;: &quot;100% free Flash API (concurrency-capped)&quot;, &quot;testUrl&quot;: &quot;/?model=glm-5.3#test-tool&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">ZO</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Z.ai Official (GLM-6 Flash Free)</span>
-                      <span class="pa-pill pa-pill-emerald">Recommended</span>
+                      <span class="pa-pill pa-pill-emerald">Best Value</span>
                     </div>
                     <span class="pa-entity-sub">100% free Flash API (concurrency-capped)</span>
                   </div>
                 </div>
               </td>
-              <td>
-                <div class="mono" style="font-weight:700;color:#202829">$0.00 <span style="color:#8c9596;font-weight:400">/</span> $0.00</div>
-                <div style="margin-top:4px"><span class="pa-pill pa-pill-emerald">0% fee</span></div>
-              </td>
-              <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <div style="font-size:12px;font-weight:700;color:#202829">7d 99.9% · Direct</div>
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT 295ms · 110 TPS</span></div>
-                </div>
-              </td>
-              <td>
-                <span class="pa-price-num is-best">$0.00</span>
-                <span style="display:block;font-size:11px;color:#6f7778">10M in + 3M out</span>
-              </td>
-              <td><a class="pa-btn-soft" href="/?model=glm-5.3#test-tool">Test Live ↗</a></td>
+              <td class="is-num mono">$0.00</td>
+              <td class="is-num mono">$0.00</td>
+              <td><span class="pa-pill pa-pill-emerald">0%</span> <span class="pa-pill pa-pill-slate">ZDR</span></td>
+              <td class="is-num mono">295 ms <span style="color:#8c9596">·</span> 110 t/s</td>
+              <td class="is-num"><span class="pa-price-num is-best">$0.00</span></td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;DeepInfra (GLM-6 Open Weights)&quot;, &quot;inputUsd&quot;: 0.28, &quot;outputUsd&quot;: 0.88, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 290, &quot;tps&quot;: 89, &quot;headlinePrice&quot;: &quot;$5.44/mo&quot;, &quot;badgeText&quot;: &quot;Verified&quot;, &quot;baseUrl&quot;: &quot;https://api.deepinfra.com/v1/openai&quot;, &quot;note&quot;: &quot;Lowest paid $/1M rate · 0% top-up fee&quot;, &quot;testUrl&quot;: &quot;/?model=glm-5.3#test-tool&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">DE</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>DeepInfra (GLM-6 Open Weights)</span>
@@ -244,28 +257,17 @@
                   </div>
                 </div>
               </td>
-              <td>
-                <div class="mono" style="font-weight:700;color:#202829">$0.28 <span style="color:#8c9596;font-weight:400">/</span> $0.88</div>
-                <div style="margin-top:4px"><span class="pa-pill pa-pill-emerald">0% fee</span></div>
-              </td>
-              <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <div style="font-size:12px;font-weight:700;color:#202829">7d 99.9% · Direct</div>
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT 290ms · 89 TPS</span></div>
-                </div>
-              </td>
-              <td>
-                <span class="pa-price-num ">$5.44</span>
-                <span style="display:block;font-size:11px;color:#6f7778">10M in + 3M out</span>
-              </td>
-              <td><a class="pa-btn-soft" href="/?model=glm-5.3#test-tool">Test Live ↗</a></td>
+              <td class="is-num mono">$0.28</td>
+              <td class="is-num mono">$0.88</td>
+              <td><span class="pa-pill pa-pill-emerald">0%</span> <span class="pa-pill pa-pill-slate">ZDR</span></td>
+              <td class="is-num mono">290 ms <span style="color:#8c9596">·</span> 89 t/s</td>
+              <td class="is-num"><span class="pa-price-num ">$5.44</span></td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Together AI (GLM-6 US/EU Cluster)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.35, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 240, &quot;tps&quot;: 115, &quot;headlinePrice&quot;: &quot;$8.55/mo&quot;, &quot;badgeText&quot;: &quot;Verified&quot;, &quot;baseUrl&quot;: &quot;https://api.together.xyz/v1&quot;, &quot;note&quot;: &quot;Starter credits · US SOC2 Zero-Retention&quot;, &quot;testUrl&quot;: &quot;/?model=glm-5.3#test-tool&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">TA</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Together AI (GLM-6 US/EU Cluster)</span>
@@ -275,28 +277,17 @@
                   </div>
                 </div>
               </td>
-              <td>
-                <div class="mono" style="font-weight:700;color:#202829">$0.45 <span style="color:#8c9596;font-weight:400">/</span> $1.35</div>
-                <div style="margin-top:4px"><span class="pa-pill pa-pill-emerald">0% fee</span></div>
-              </td>
-              <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <div style="font-size:12px;font-weight:700;color:#202829">7d 99.9% · Direct</div>
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT 240ms · 115 TPS</span></div>
-                </div>
-              </td>
-              <td>
-                <span class="pa-price-num ">$8.55</span>
-                <span style="display:block;font-size:11px;color:#6f7778">10M in + 3M out</span>
-              </td>
-              <td><a class="pa-btn-soft" href="/?model=glm-5.3#test-tool">Test Live ↗</a></td>
+              <td class="is-num mono">$0.45</td>
+              <td class="is-num mono">$1.35</td>
+              <td><span class="pa-pill pa-pill-emerald">0%</span> <span class="pa-pill pa-pill-slate">ZDR</span></td>
+              <td class="is-num mono">240 ms <span style="color:#8c9596">·</span> 115 t/s</td>
+              <td class="is-num"><span class="pa-price-num ">$8.55</span></td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Z.ai Global API (GLM-6 Pro)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 72, &quot;headlinePrice&quot;: &quot;$19.00/mo&quot;, &quot;badgeText&quot;: &quot;Verified&quot;, &quot;baseUrl&quot;: &quot;https://api.z.ai/api/paas/v4&quot;, &quot;note&quot;: &quot;New developer welcome token bundle&quot;, &quot;testUrl&quot;: &quot;/?model=glm-5.3#test-tool&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">ZG</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Z.ai Global API (GLM-6 Pro)</span>
@@ -306,28 +297,17 @@
                   </div>
                 </div>
               </td>
-              <td>
-                <div class="mono" style="font-weight:700;color:#202829">$1.00 <span style="color:#8c9596;font-weight:400">/</span> $3.00</div>
-                <div style="margin-top:4px"><span class="pa-pill pa-pill-emerald">0% fee</span></div>
-              </td>
-              <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <div style="font-size:12px;font-weight:700;color:#202829">7d 99.9% · Direct</div>
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT 340ms · 72 TPS</span></div>
-                </div>
-              </td>
-              <td>
-                <span class="pa-price-num ">$19.00</span>
-                <span style="display:block;font-size:11px;color:#6f7778">10M in + 3M out</span>
-              </td>
-              <td><a class="pa-btn-soft" href="/?model=glm-5.3#test-tool">Test Live ↗</a></td>
+              <td class="is-num mono">$1.00</td>
+              <td class="is-num mono">$3.00</td>
+              <td><span class="pa-pill pa-pill-emerald">0%</span> <span class="pa-pill pa-pill-slate">ZDR</span></td>
+              <td class="is-num mono">340 ms <span style="color:#8c9596">·</span> 72 t/s</td>
+              <td class="is-num"><span class="pa-price-num ">$19.00</span></td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter (GLM-6 Routed)&quot;, &quot;inputUsd&quot;: 1.0, &quot;outputUsd&quot;: 3.0, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 435, &quot;tps&quot;: 64, &quot;headlinePrice&quot;: &quot;$20.04/mo&quot;, &quot;badgeText&quot;: &quot;Verified&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;+5.5% credit fee · single-key convenience&quot;, &quot;testUrl&quot;: &quot;/?model=glm-5.3#test-tool&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">OP</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>OpenRouter (GLM-6 Routed)</span>
@@ -337,23 +317,82 @@
                   </div>
                 </div>
               </td>
+              <td class="is-num mono">$1.00</td>
+              <td class="is-num mono">$3.00</td>
+              <td><span class="pa-pill pa-pill-amber">+5.5%</span> <span class="pa-pill pa-pill-neutral">Opt-in</span></td>
+              <td class="is-num mono">435 ms <span style="color:#8c9596">·</span> 64 t/s</td>
+              <td class="is-num"><span class="pa-price-num ">$20.04</span></td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
+            </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>Channel Verdict:</strong> Developers have three clean price tiers for GLM 6: Z.ai&#x27;s free GLM-6 Flash endpoint ($0.00 under concurrency limits), US-hosted open-weight GLM 6 on DeepInfra ($0.28 / $0.88 per 1M) and Together AI ($0.45 / $1.35 per 1M with 240 ms TTFT and US SOC2 Zero Data Retention), and flagship GLM-6 Pro at $1.00 / $3.00 per 1M tokens.
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Model Lineup</span>
+          <h2>Variant &amp; Access Tier Reference</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Variant / Access Path</th>
+                  <th>License / Credit</th>
+                  <th class="is-num">Context</th>
+                  <th class="is-num">List Rate (1M)</th>
+                  <th>Recommended Host</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
               <td>
-                <div class="mono" style="font-weight:700;color:#202829">$1.00 <span style="color:#8c9596;font-weight:400">/</span> $3.00</div>
-                <div style="margin-top:4px"><span class="pa-pill pa-pill-amber">+5.5% top-up</span></div>
-              </td>
-              <td><span class="pa-pill pa-pill-neutral">Opt-in ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <div style="font-size:12px;font-weight:700;color:#202829">7d 98.4% · Routed</div>
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
-                  <div style="margin-top:2px"><span class="pa-pill pa-pill-slate">TTFT 435ms · 64 TPS</span></div>
+                <div class="pa-entity">
+                  <span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title"><span>GLM-6 Pro Flagship</span></div>
+                  </div>
                 </div>
               </td>
+              <td><span class="pa-pill pa-pill-slate">Proprietary API</span></td>
+              <td class="is-num mono">200K</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">$1.00 / $3.00</td>
+              <td style="font-weight:600;color:#5a6061">Z.ai Global Direct</td>
+            </tr>
+<tr>
               <td>
-                <span class="pa-price-num ">$20.04</span>
-                <span style="display:block;font-size:11px;color:#6f7778">10M in + 3M out</span>
+                <div class="pa-entity">
+                  <span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/><path d="M10.8 10.5l2.4 0M9.6 11.8l1.4 2.1M14.4 11.8l-1.4 2.1"/></svg></span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title"><span>GLM-6 Open Weights</span></div>
+                  </div>
+                </div>
               </td>
-              <td><a class="pa-btn-soft" href="/?model=glm-5.3#test-tool">Test Live ↗</a></td>
+              <td><span class="pa-pill pa-pill-emerald">US SOC2 ZDR</span></td>
+              <td class="is-num mono">200K</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">$0.28 / $0.88</td>
+              <td style="font-weight:600;color:#5a6061">Together AI · DeepInfra</td>
+            </tr>
+<tr>
+              <td>
+                <div class="pa-entity">
+                  <span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg></span>
+                  <div class="pa-entity-meta">
+                    <div class="pa-entity-title"><span>GLM-6 Flash Free</span></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="pa-pill pa-pill-emerald">Free Dev Quota</span></td>
+              <td class="is-num mono">128K</td>
+              <td class="is-num mono" style="font-weight:700;color:#202829">$0.00 / $0.00</td>
+              <td style="font-weight:600;color:#5a6061">Z.ai Free Concurrency Tier</td>
             </tr>
               </tbody>
             </table>
@@ -361,74 +400,73 @@
         </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>Why Do GLM 6 Costs Vary 3.5x Across API Providers?</h2>
-            <p>The GLM 6 family spans proprietary flagship checkpoints served by Z.ai ($1.00 input / $3.00 output per 1M tokens) alongside open-weight releases hosted independently on US serverless GPU clouds like DeepInfra ($0.28 / $0.88) and Together AI ($0.45 / $1.35). Meta-proxies like OpenRouter pass through upstream prices but add a 5.5% credit purchase fee plus local VAT.</p>
-            <p>Reddit users running high-context roleplay or multi-file coding agents frequently report burning through prepaid OpenRouter credits faster than expected on GLM models when long conversation histories re-send 60K+ uncached tokens per turn. Choosing a direct provider with automatic prefix caching cuts effective input bills by 50% to 75%.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>US/EU Zero-Retention Hosting vs Official Z.ai Global Endpoints</h2>
-            <p>For Western SaaS startups subject to GDPR, HIPAA, or SOC2 vendor reviews, hosting location matters as much as raw token price. Running open-weight GLM 6 through Together AI or DeepInfra keeps all prompt traffic inside US or EU data centers under strict Zero Data Retention terms while cutting cross-Pacific network RTT by 90 to 140 ms.</p>
-            <p>If you need the completely free GLM-6 Flash API or flagship proprietary features directly from Z.ai, use their OpenAI-compatible v4 base URL and verify SSE chunk timing and reasoning-field formatting in our live validator before shipping to production.</p>
-          </article>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Selection Guide</span>
+          <h2>Token Economics &amp; Legitimate Free Access</h2>
         </div>
-
-        <div class="pa-two-col" style="margin-top:16px">
-          <article class="pa-doc-card">
-            <h2>How to Calculate Your GLM 6 API Bill and Verify Endpoint Speed</h2>
-            <p>Developers have three clean price tiers for GLM 6: Z.ai&#x27;s free GLM-6 Flash endpoint ($0.00 under concurrency limits), US-hosted open-weight GLM 6 on DeepInfra ($0.28 / $0.88 per 1M) and Together AI ($0.45 / $1.35 per 1M with 240 ms TTFT and US SOC2 Zero Data Retention), and flagship GLM-6 Pro at $1.00 / $3.00 per 1M tokens.</p>
-            <ol class="pa-steps-list">
-              <li>Pick a monthly token workload preset above or enter exact input and output millions of tokens.</li>
-<li>Check Default ZDR Only if compliance requires US or EU inference servers that never retain prompt payloads.</li>
-<li>Toggle Free Tier Only to view zero-cost GLM-6 Flash and starter-credit hosts.</li>
-<li>Click Test Live on any row to measure real TTFB, streaming TTFT, and tool-calling compliance in your browser.</li>
-            </ol>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why Do GLM 6 Costs Vary 3.5x Across API Providers?</h2>
+            <div class="pa-qa-a">
+              <p>The GLM 6 family spans proprietary flagship checkpoints served by Z.ai ($1.00 input / $3.00 output per 1M tokens) alongside open-weight releases hosted independently on US serverless GPU clouds like DeepInfra ($0.28 / $0.88) and Together AI ($0.45 / $1.35). Meta-proxies like OpenRouter pass through upstream prices but add a 5.5% credit purchase fee plus local VAT.</p>
+              <p>Reddit users running high-context roleplay or multi-file coding agents frequently report burning through prepaid OpenRouter credits faster than expected on GLM models when long conversation histories re-send 60K+ uncached tokens per turn. Choosing a direct provider with automatic prefix caching cuts effective input bills by 50% to 75%.</p>
+            </div>
           </article>
-          <article class="pa-doc-card">
-            <h2>Variant &amp; Access Tier Reference</h2>
-            <div class="pa-table-scroll">
-              <table class="pa-table">
-                <thead><tr><th>Tier / Path</th><th>Type</th><th>Context</th><th>Rate</th><th>Primary Host</th></tr></thead>
-                <tbody><tr><td>GLM-6 Pro (Flagship)</td><td>Complex multi-step coding &amp; agent tool loops</td><td>200K</td><td>$1.00 / $3.00</td><td>Z.ai Global Direct</td></tr>
-<tr><td>GLM-6 Open-Weight</td><td>SOC2/GDPR apps needing US ZDR + &lt;250ms TTFT</td><td>128K – 200K</td><td>$0.28 / $0.88</td><td>Together AI / DeepInfra</td></tr>
-<tr><td>GLM-6 Flash (Free)</td><td>Prototyping, batch extraction, summarization</td><td>128K</td><td>$0.00 / $0.00</td><td>Z.ai Free Tier</td></tr></tbody>
-              </table>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">US/EU Zero-Retention Hosting vs Official Z.ai Global Endpoints</h2>
+            <div class="pa-qa-a">
+              <p>For Western SaaS startups subject to GDPR, HIPAA, or SOC2 vendor reviews, hosting location matters as much as raw token price. Running open-weight GLM 6 through Together AI or DeepInfra keeps all prompt traffic inside US or EU data centers under strict Zero Data Retention terms while cutting cross-Pacific network RTT by 90 to 140 ms.</p>
+              <p>If you need the completely free GLM-6 Flash API or flagship proprietary features directly from Z.ai, use their OpenAI-compatible v4 base URL and verify SSE chunk timing and reasoning-field formatting in our live validator before shipping to production.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Calculate Your GLM 6 API Bill and Verify Endpoint Speed</h2>
+            <div class="pa-qa-a">
+              <ol><li>Pick a monthly token workload preset above or enter exact input and output millions of tokens.</li>
+<li>Check Default ZDR if compliance requires US or EU inference servers that never retain prompt payloads.</li>
+<li>Toggle Free Quota to view zero-cost GLM-6 Flash and starter-credit hosts.</li>
+<li>Click Inspect on any row to view its landed cost formula, Base URL, and live browser TTFT probe.</li></ol>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>Is there a genuinely free GLM 6 API?</summary>
-            <p>Yes. Z.ai offers a free Flash-tier API for developers with concurrency limits rather than a hard trial expiration, and US clouds like Together AI provide free starter credits for testing open-weight GLM 6 deployments.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Which GLM 6 provider is cheapest for heavy sustained usage?</summary>
-            <p>DeepInfra offers the lowest pay-as-you-go rate for open-weight GLM 6 at $0.28 per 1M input tokens and $0.88 per 1M output tokens with 0% top-up fee. For teams needing sub-250ms US latency, Together AI ($0.45 / $1.35) provides faster sustained throughput.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Does GLM 6 work with Cline, Roo Code, and OpenAI SDKs?</summary>
-            <p>Yes. Every provider listed in our calculator exposes a standard OpenAI-compatible /chat/completions endpoint supporting streaming SSE, system prompts, and function calling.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>How does GLM 6 pricing compare to Claude Sonnet 5.5?</summary>
-            <p>At $0.28 to $1.00 per 1M input tokens, GLM 6 costs roughly 70% to 90% less than Claude Sonnet ($3.00–$14.00 tier range depending on variant), making it popular for high-volume background coding tasks.</p>
-          </details>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Is there a genuinely free GLM 6 API?</h3>
+            <div class="pa-qa-a"><p>Yes. Z.ai offers a free Flash-tier API for developers with concurrency limits rather than a hard trial expiration, and US clouds like Together AI provide free starter credits for testing open-weight GLM 6 deployments.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Which GLM 6 provider is cheapest for heavy sustained usage?</h3>
+            <div class="pa-qa-a"><p>DeepInfra offers the lowest pay-as-you-go rate for open-weight GLM 6 at $0.28 per 1M input tokens and $0.88 per 1M output tokens with 0% top-up fee. For teams needing sub-250ms US latency, Together AI ($0.45 / $1.35) provides faster sustained throughput.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does GLM 6 work with Cline, Roo Code, and OpenAI SDKs?</h3>
+            <div class="pa-qa-a"><p>Yes. Every provider listed in our calculator exposes a standard OpenAI-compatible /chat/completions endpoint supporting streaming SSE, system prompts, and function calling.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How does GLM 6 pricing compare to Claude Sonnet 5.5?</h3>
+            <div class="pa-qa-a"><p>At $0.28 to $1.00 per 1M input tokens, GLM 6 costs roughly 70% to 90% less than Claude Sonnet ($3.00–$14.00 tier range depending on variant), making it popular for high-volume background coding tasks.</p></div>
+          </article>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>Explore More Model Pricing &amp; Gateway Comparisons</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/models/qwen-4"><strong>Qwen 4 API Pricing</strong><span>Qwen 4 Max vs 35B open-weight hosts from $0.35/1M.</span></a>
-          <a class="pa-arrow-card" href="/models/glm-6"><strong>GLM 6 API Pricing</strong><span>Free GLM-6 Flash tier vs US SOC2 Zero-Retention clouds.</span></a>
-          <a class="pa-arrow-card" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; API</strong><span>$300 Vertex/Bedrock credits &amp; 90% prompt-cache math.</span></a>
-          <a class="pa-arrow-card" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% credit top-up fees with 0%-markup direct clouds.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>Explore More Model Pricing &amp; Gateway Comparisons</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/models/qwen-4"><strong>Qwen 4 API Pricing</strong><span>Qwen 4 Max vs 35B open-weight hosts from $0.35/1M.</span></a>
+          <a class="pa-dir-item" href="/models/glm-6"><strong>GLM 6 API Pricing</strong><span>Free GLM-6 Flash tier vs US SOC2 Zero-Retention clouds.</span></a>
+          <a class="pa-dir-item" href="/models/fable-5-1"><strong>Claude Fable 5.1 Free &amp; API</strong><span>$300 Vertex/Bedrock credits &amp; 90% prompt-cache math.</span></a>
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>OpenRouter Alternatives</strong><span>Cut 5.5% credit top-up fees with 0%-markup direct clouds.</span></a>
         </div>
       </section>
 

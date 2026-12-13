@@ -85,18 +85,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="active" href="/status/openai">API Status</a>
-          <a class="" href="/models/qwen-4">Model Pricing</a>
-          <a class="" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="active" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -104,40 +106,56 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-status-widget data-provider-id="openrouter">
-        <div class="pa-meta-line">
-          <a href="/">← Live Radar</a>
-          <span class="pa-meta-dot"></span>
-          <span>Sub-Provider 502 &amp; Reasoning Audit</span>
-          <span class="pa-meta-dot"></span>
-          <span>10-Min Automated Heartbeat</span>
-          <span class="pa-meta-dot"></span>
-          <span>Synced 2026-12-13</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip is-current" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-status-widget data-provider-id="openrouter">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>OpenRouter Status and Upstream Provider Error Checker</h1>
             <p class="pa-subtitle">Audit live OpenRouter API catalog latency and sub-provider routing health. Expose why specific models throw HTTP 502/429 errors or drop reasoning tokens even while top-level status shows 100% uptime.</p>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>Sub-Provider 502 &amp; Reasoning Audit</span>
+              <span class="pa-meta-dot"></span>
+              <span>10-Min Automated Probe</span>
+            </div>
           </div>
           <button type="button" class="pa-btn-soft" data-refresh-status>↻ Re-ping Edge</button>
         </div>
 
-        <div class="pa-formula-strip">
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>Automated Edge Status</span><span data-live-updated>Live</span></span>
-            <span class="pa-stat-value"><span class="pa-pill pa-pill-emerald" data-live-badge>Operational · HTTP 200</span></span>
-            <span class="pa-stat-note">Active endpoint reachability check</span>
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Automated Edge Status</span><span data-live-updated>Live</span></div>
+            <div class="pa-kpi-num"><span class="pa-pill pa-pill-emerald" data-live-badge>Operational · 200 OK</span></div>
+            <span class="pa-kpi-sub">Active /v1 endpoint reachability</span>
           </div>
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label">Measured Discovery RTT</span>
-            <span class="pa-stat-value" data-live-rtt>Checking...</span>
-            <span class="pa-stat-note">Live HTTP handshake &amp; catalog reply</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Discovery RTT</span><span class="pa-pill pa-pill-neutral">HTTP</span></div>
+            <div class="pa-kpi-num" data-live-rtt>Checking...</div>
+            <span class="pa-kpi-sub">Handshake &amp; catalog latency</span>
           </div>
-          <div class="pa-stat-tile is-slate">
-            <span class="pa-stat-label">Healthy Streaming Target</span>
-            <span class="pa-stat-value">390 ms</span>
-            <span class="pa-stat-note">Median TTFT · 74 TPS sustained</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Healthy TTFT Baseline</span><span class="pa-pill pa-pill-slate">P50</span></div>
+            <div class="pa-kpi-num">390 ms</div>
+            <span class="pa-kpi-sub">First streamed SSE chunk target</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Sustained Throughput</span><span class="pa-pill pa-pill-slate">SSE</span></div>
+            <div class="pa-kpi-num">74 t/s</div>
+            <span class="pa-kpi-sub">Healthy non-throttled decode</span>
           </div>
         </div>
 
@@ -167,7 +185,7 @@
 <option value="claude-sonnet-5-5">claude-sonnet-5-5</option></select>
               </div>
               <div class="pa-input-box">
-                <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Free Demo</span></div>
+                <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Demo</span></div>
                 <input id="probeApiKey" type="password" placeholder="Leave blank for instant Demo Probe" autocomplete="off" />
               </div>
               <div style="display:flex;align-items:center">
@@ -181,7 +199,7 @@
           <div class="pa-webhook-bar">
             <div>
               <strong>Slack / Webhook Outage &amp; Reasoning-Drop Alerts</strong>
-              <span style="color:#6f7778;margin-left:6px">Get notified when OPENROUTER TTFT spikes &gt;2s ($9/mo Pro waitlist · $0 today).</span>
+              <span style="color:#6f7778;margin-left:6px">Get alerted when OPENROUTER TTFT spikes &gt;2s ($9/mo Pro waitlist · $0 today).</span>
             </div>
             <form class="pa-webhook-form" data-alert-form data-alert-topic="status-openrouter">
               <input type="email" placeholder="you@company.com" aria-label="Work email for outage alerts" required />
@@ -193,10 +211,6 @@
       </section>
 
       <section class="pa-board-card" aria-label="Endpoint failover and telemetry table">
-        <div class="pa-board-caption">
-          <strong>OpenRouter Error Symptoms vs 0%-Fee Direct Cloud Alternatives</strong>
-          <span>OpenRouter routes each model ID across dozens of third-party GPU hosts. Because aggregate uptime averages healthy and degraded hosts to...</span>
-        </div>
         <div class="pa-table-scroll">
           <table class="pa-table">
             <thead>
@@ -204,15 +218,16 @@
                 <th>Endpoint &amp; Base URL</th>
                 <th><span class="th-dashed">Markup / Credits</span></th>
                 <th><span class="th-dashed">Privacy / ZDR</span></th>
-                <th><span class="th-dashed">7-Day Telemetry &amp; TTFT</span></th>
-                <th>Production Failover Behavior</th>
+                <th><span class="th-dashed">7-Day Continuity</span></th>
+                <th class="is-num"><span class="th-dashed">TTFT · Speed</span></th>
+                <th class="is-num">Detail</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Fireworks AI (Direct Bypass)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 190, &quot;tps&quot;: 142, &quot;headlinePrice&quot;: &quot;190 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;, &quot;note&quot;: &quot;Eliminates sub-provider HTTP 502 routing lottery&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">FW</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Fireworks AI (Direct Bypass)</span>
@@ -224,18 +239,14 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
               <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 185 – 230 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Eliminates sub-provider 502 lottery</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">190 ms <span style="color:#8c9596">·</span> 142 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Together AI (Direct Bypass)&quot;, &quot;inputUsd&quot;: 0.5, &quot;outputUsd&quot;: 1.5, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 235, &quot;tps&quot;: 118, &quot;headlinePrice&quot;: &quot;235 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.together.xyz/v1&quot;, &quot;note&quot;: &quot;Pinned FP8/BF16 weights · preserves reasoning&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">TG</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><circle cx="12" cy="16" r="3.2"/><path d="M10.8 10.5l2.4 0M9.6 11.8l1.4 2.1M14.4 11.8l-1.4 2.1"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Together AI (Direct Bypass)</span>
@@ -247,18 +258,14 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
               <td><span class="pa-pill pa-pill-slate">SOC2 ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 220 – 270 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Pinned FP8/BF16 weights · preserves reasoning</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">235 ms <span style="color:#8c9596">·</span> 118 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;GroqCloud (Free &amp; Paid LPU)&quot;, &quot;inputUsd&quot;: 0.25, &quot;outputUsd&quot;: 0.8, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 120, &quot;tps&quot;: 380, &quot;headlinePrice&quot;: &quot;120 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.groq.com/openai/v1&quot;, &quot;note&quot;: &quot;Replaces throttled OpenRouter :free endpoints&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">GQ</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5h-3"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>GroqCloud (Free &amp; Paid LPU)</span>
@@ -270,18 +277,14 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">Free Dev Tier</span></td>
               <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 110 – 155 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Replaces throttled OpenRouter :free models</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">120 ms <span style="color:#8c9596">·</span> 380 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;DeepInfra (Direct Low-Cost)&quot;, &quot;inputUsd&quot;: 0.35, &quot;outputUsd&quot;: 1.1, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 280, &quot;tps&quot;: 92, &quot;headlinePrice&quot;: &quot;280 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.deepinfra.com/v1/openai&quot;, &quot;note&quot;: &quot;Lowest $/1M bill without 5.5% top-up surcharge&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">DI</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3.5" y="4.5" width="17" height="5" rx="1.5"/><rect x="3.5" y="14.5" width="17" height="5" rx="1.5"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>DeepInfra (Direct Low-Cost)</span>
@@ -293,18 +296,14 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
               <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 265 – 320 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Lowest $/1M bill without 5.5% top-up fee</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">280 ms <span style="color:#8c9596">·</span> 92 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter Meta-Proxy&quot;, &quot;inputUsd&quot;: 0.5, &quot;outputUsd&quot;: 1.5, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 410, &quot;tps&quot;: 74, &quot;headlinePrice&quot;: &quot;410 ms&quot;, &quot;badgeText&quot;: &quot;Variable Pool&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;Pin provider.ignore in JSON to skip broken hosts&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">OR</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>OpenRouter Meta-Proxy</span>
@@ -314,75 +313,88 @@
                   </div>
                 </div>
               </td>
-              <td><span class="pa-pill pa-pill-amber">+5.5% Credit Fee</span></td>
+              <td><span class="pa-pill pa-pill-amber">+5.5% Fee</span></td>
               <td><span class="pa-pill pa-pill-neutral">Opt-in Filter</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 360 – 680 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Pin provider.ignore to avoid broken hosts</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span></td>
+              <td class="is-num mono">410 ms <span style="color:#8c9596">·</span> 74 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>Why Does OpenRouter Show 100% Uptime While My Model Fails?</h2>
-            <p>OpenRouter&#x27;s status indicator primarily reflects whether its Cloudflare proxy edge and credit ledger are accepting HTTP connections—not whether every downstream GPU vendor is healthy. When a low-cost sub-provider hosting Qwen 4, Kimi K3, or DeepSeek V4 runs out of KV-cache memory, 5% to 20% of routed requests can fail or stall before fallback triggers.</p>
-            <p>Another frequent late-2026 developer complaint involves silent reasoning-field omission: certain backend providers drop reasoning_content chunks or serve heavily quantized weights when traffic spikes. Running an independent live probe verifies actual SSE chunk structure, decode speed, and reasoning output rather than trusting self-reported status badges.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>Fixing OpenRouter 429 Too Many Requests and Unexpected Account Restrictions</h2>
-            <p>If you hit relentless HTTP 429 Too Many Requests errors on OpenRouter :free models (such as free DeepSeek, Gemma, or Nemotron variants), note that OpenRouter enforces tight daily request caps that shrink sharply for accounts holding under $10 in purchased credits, plus shared upstream pool throttling during peak hours.</p>
-            <p>For paid production workloads, relying on a single meta-proxy introduces two extra risks: an extra 40 to 110 ms proxy hop plus a 5.5% credit purchase surcharge (often 15% to 25% total overhead once regional VAT applies). Keeping direct 0%-markup keys for Together AI, Fireworks AI, or Groq eliminates both the fee markup and single-account ban risk.</p>
-          </article>
+      <div class="pa-amber-note">
+        <strong>Diagnostic Note:</strong> OpenRouter routes each model ID across dozens of third-party GPU hosts. Because aggregate uptime averages healthy and degraded hosts together, developers frequently hit consecutive 502 provider errors, :free tier 429 blocks, or stripped reasoning_content while the main status badge reads 100% operational. Click any row above to inspect landed rate math and copy its OpenAI-compatible Base URL.
+      </div>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Incident Diagnostics</span>
+          <h2>Outage Isolation &amp; Failover Playbook</h2>
         </div>
-        <article class="pa-doc-card" style="margin-top:16px">
-          <h2>How to Diagnose OpenRouter Status, 429 Errors, and Bad Sub-Providers</h2>
-          <p>OpenRouter routes each model ID across dozens of third-party GPU hosts. Because aggregate uptime averages healthy and degraded hosts together, developers frequently hit consecutive 502 provider errors, :free tier 429 blocks, or stripped reasoning_content while the main status badge reads 100% operational.</p>
-          <ol class="pa-steps-list">
-            <li>Verify live OpenRouter catalog RTT above to confirm openrouter.ai/api/v1/models responds under 500 ms.</li>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why Does OpenRouter Show 100% Uptime While My Model Fails?</h2>
+            <div class="pa-qa-a">
+              <p>OpenRouter&#x27;s status indicator primarily reflects whether its Cloudflare proxy edge and credit ledger are accepting HTTP connections—not whether every downstream GPU vendor is healthy. When a low-cost sub-provider hosting Qwen 4, Kimi K3, or DeepSeek V4 runs out of KV-cache memory, 5% to 20% of routed requests can fail or stall before fallback triggers.</p>
+              <p>Another frequent late-2026 developer complaint involves silent reasoning-field omission: certain backend providers drop reasoning_content chunks or serve heavily quantized weights when traffic spikes. Running an independent live probe verifies actual SSE chunk structure, decode speed, and reasoning output rather than trusting self-reported status badges.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Fixing OpenRouter 429 Too Many Requests and Unexpected Account Restrictions</h2>
+            <div class="pa-qa-a">
+              <p>If you hit relentless HTTP 429 Too Many Requests errors on OpenRouter :free models (such as free DeepSeek, Gemma, or Nemotron variants), note that OpenRouter enforces tight daily request caps that shrink sharply for accounts holding under $10 in purchased credits, plus shared upstream pool throttling during peak hours.</p>
+              <p>For paid production workloads, relying on a single meta-proxy introduces two extra risks: an extra 40 to 110 ms proxy hop plus a 5.5% credit purchase surcharge (often 15% to 25% total overhead once regional VAT applies). Keeping direct 0%-markup keys for Together AI, Fireworks AI, or Groq eliminates both the fee markup and single-account ban risk.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Diagnose OpenRouter Status, 429 Errors, and Bad Sub-Providers</h2>
+            <div class="pa-qa-a">
+              <ol><li>Verify live OpenRouter catalog RTT above to confirm openrouter.ai/api/v1/models responds under 500 ms.</li>
 <li>Run the Demo Stream Probe or paste a temporary OpenRouter key with your exact model slug.</li>
 <li>Inspect Streaming TTFT and TPS; spikes above 1,500 ms usually indicate cheapest-provider routing hit a saturated GPU host.</li>
-<li>Pin provider.order in your JSON body or switch sustained workloads to 0%-fee direct clouds below.</li>
-          </ol>
-        </article>
-      </section>
-
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>Is OpenRouter down right now or just a specific model provider?</summary>
-            <p>Look at the live catalog probe above. If openrouter.ai responds in under 450 ms, OpenRouter&#x27;s core gateway is up and the failure belongs to the specific upstream provider serving your chosen model ID. Blacklisting the failing sub-provider or calling Together/Fireworks directly resolves it immediately.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Why did my OpenRouter bill cost more than the listed $/1M token price?</summary>
-            <p>OpenRouter charges list token rates during inference but adds roughly a 5.5% fee when purchasing credits (5% card/crypto processing surcharge plus fixed fees), and adds local sales tax or VAT at checkout in many regions.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Does OpenRouter log prompts by default?</summary>
-            <p>While OpenRouter itself offers privacy controls, default multi-provider routing can send prompts to sub-providers that retain logs unless you explicitly enable the Zero Data Retention (ZDR) enforcement setting in your account or request.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>How do I test if an OpenRouter model is dropping reasoning tokens?</summary>
-            <p>Paste https://openrouter.ai/api/v1 and a temporary key into our main API Latency Tester with a reasoning model selected; our engine inspects reasoning_content chunks, TTFB vs TTFT split, and output integrity automatically.</p>
-          </details>
+<li>Pin provider.order in your JSON body or switch sustained workloads to 0%-fee direct clouds below.</li></ol>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>Related Live Monitors &amp; Cost Benchmarks</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/status/gemini"><strong>Gemini API Status</strong><span>Google AI Studio vs Vertex AI live TTFT &amp; 429 quota guide.</span></a>
-          <a class="pa-arrow-card" href="/status/openai"><strong>OpenAI API Status</strong><span>api.openai.com streaming probe &amp; Azure failover check.</span></a>
-          <a class="pa-arrow-card" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Sub-provider 502 rates &amp; reasoning-token drop audit.</span></a>
-          <a class="pa-arrow-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API monthly math.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Is OpenRouter down right now or just a specific model provider?</h3>
+            <div class="pa-qa-a"><p>Look at the live catalog probe above. If openrouter.ai responds in under 450 ms, OpenRouter&#x27;s core gateway is up and the failure belongs to the specific upstream provider serving your chosen model ID. Blacklisting the failing sub-provider or calling Together/Fireworks directly resolves it immediately.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why did my OpenRouter bill cost more than the listed $/1M token price?</h3>
+            <div class="pa-qa-a"><p>OpenRouter charges list token rates during inference but adds roughly a 5.5% fee when purchasing credits (5% card/crypto processing surcharge plus fixed fees), and adds local sales tax or VAT at checkout in many regions.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does OpenRouter log prompts by default?</h3>
+            <div class="pa-qa-a"><p>While OpenRouter itself offers privacy controls, default multi-provider routing can send prompts to sub-providers that retain logs unless you explicitly enable the Zero Data Retention (ZDR) enforcement setting in your account or request.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I test if an OpenRouter model is dropping reasoning tokens?</h3>
+            <div class="pa-qa-a"><p>Paste https://openrouter.ai/api/v1 and a temporary key into our main API Latency Tester with a reasoning model selected; our engine inspects reasoning_content chunks, TTFB vs TTFT split, and output integrity automatically.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>Related Live Monitors &amp; Cost Benchmarks</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/status/gemini"><strong>Gemini API Status</strong><span>Google AI Studio vs Vertex AI live TTFT &amp; 429 quota guide.</span></a>
+          <a class="pa-dir-item" href="/status/openai"><strong>OpenAI API Status</strong><span>api.openai.com streaming probe &amp; Azure failover check.</span></a>
+          <a class="pa-dir-item" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Sub-provider 502 rates &amp; reasoning-token drop audit.</span></a>
+          <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API monthly math.</span></a>
         </div>
       </section>
 

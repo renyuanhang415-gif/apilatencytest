@@ -85,18 +85,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="active" href="/status/openai">API Status</a>
-          <a class="" href="/models/qwen-4">Model Pricing</a>
-          <a class="" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="active" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -104,40 +106,56 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-status-widget data-provider-id="openai">
-        <div class="pa-meta-line">
-          <a href="/">← Live Radar</a>
-          <span class="pa-meta-dot"></span>
-          <span>api.openai.com &amp; Azure Failover</span>
-          <span class="pa-meta-dot"></span>
-          <span>10-Min Automated Heartbeat</span>
-          <span class="pa-meta-dot"></span>
-          <span>Synced 2026-12-13</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-status-widget data-provider-id="openai">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>OpenAI API Status and Real-Time TTFT Monitor</h1>
             <p class="pa-subtitle">Active OpenAI API status and streaming Time to First Token (TTFT) monitor for GPT-6.2 Sol, GPT-6.2 Astra, and /v1/responses. Catch prefill queue spikes 15 minutes before official incident banners update.</p>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>api.openai.com &amp; Azure Failover</span>
+              <span class="pa-meta-dot"></span>
+              <span>10-Min Automated Probe</span>
+            </div>
           </div>
           <button type="button" class="pa-btn-soft" data-refresh-status>↻ Re-ping Edge</button>
         </div>
 
-        <div class="pa-formula-strip">
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>Automated Edge Status</span><span data-live-updated>Live</span></span>
-            <span class="pa-stat-value"><span class="pa-pill pa-pill-emerald" data-live-badge>Operational · HTTP 200</span></span>
-            <span class="pa-stat-note">Active endpoint reachability check</span>
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Automated Edge Status</span><span data-live-updated>Live</span></div>
+            <div class="pa-kpi-num"><span class="pa-pill pa-pill-emerald" data-live-badge>Operational · 200 OK</span></div>
+            <span class="pa-kpi-sub">Active /v1 endpoint reachability</span>
           </div>
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label">Measured Discovery RTT</span>
-            <span class="pa-stat-value" data-live-rtt>Checking...</span>
-            <span class="pa-stat-note">Live HTTP handshake &amp; catalog reply</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Discovery RTT</span><span class="pa-pill pa-pill-neutral">HTTP</span></div>
+            <div class="pa-kpi-num" data-live-rtt>Checking...</div>
+            <span class="pa-kpi-sub">Handshake &amp; catalog latency</span>
           </div>
-          <div class="pa-stat-tile is-slate">
-            <span class="pa-stat-label">Healthy Streaming Target</span>
-            <span class="pa-stat-value">245 ms</span>
-            <span class="pa-stat-note">Median TTFT · 94 TPS sustained</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Healthy TTFT Baseline</span><span class="pa-pill pa-pill-slate">P50</span></div>
+            <div class="pa-kpi-num">245 ms</div>
+            <span class="pa-kpi-sub">First streamed SSE chunk target</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Sustained Throughput</span><span class="pa-pill pa-pill-slate">SSE</span></div>
+            <div class="pa-kpi-num">94 t/s</div>
+            <span class="pa-kpi-sub">Healthy non-throttled decode</span>
           </div>
         </div>
 
@@ -167,7 +185,7 @@
 <option value="gpt-6.1-sol">gpt-6.1-sol</option></select>
               </div>
               <div class="pa-input-box">
-                <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Free Demo</span></div>
+                <div class="pa-input-head"><label for="probeApiKey">Optional API Key</label><span class="pa-pill pa-pill-emerald">Blank = Demo</span></div>
                 <input id="probeApiKey" type="password" placeholder="Leave blank for instant Demo Probe" autocomplete="off" />
               </div>
               <div style="display:flex;align-items:center">
@@ -181,7 +199,7 @@
           <div class="pa-webhook-bar">
             <div>
               <strong>Slack / Webhook Outage &amp; Reasoning-Drop Alerts</strong>
-              <span style="color:#6f7778;margin-left:6px">Get notified when OPENAI TTFT spikes &gt;2s ($9/mo Pro waitlist · $0 today).</span>
+              <span style="color:#6f7778;margin-left:6px">Get alerted when OPENAI TTFT spikes &gt;2s ($9/mo Pro waitlist · $0 today).</span>
             </div>
             <form class="pa-webhook-form" data-alert-form data-alert-topic="status-openai">
               <input type="email" placeholder="you@company.com" aria-label="Work email for outage alerts" required />
@@ -193,10 +211,6 @@
       </section>
 
       <section class="pa-board-card" aria-label="Endpoint failover and telemetry table">
-        <div class="pa-board-caption">
-          <strong>OpenAI Production Routing Options: Live Latency, Independence &amp; Markup</strong>
-          <span>OpenAI API status incidents fall into three categories: elevated 500/503 rates on POST /v1/chat/completions and /v1/responses, stalled ...</span>
-        </div>
         <div class="pa-table-scroll">
           <table class="pa-table">
             <thead>
@@ -204,15 +218,16 @@
                 <th>Endpoint &amp; Base URL</th>
                 <th><span class="th-dashed">Markup / Credits</span></th>
                 <th><span class="th-dashed">Privacy / ZDR</span></th>
-                <th><span class="th-dashed">7-Day Telemetry &amp; TTFT</span></th>
-                <th>Production Failover Behavior</th>
+                <th><span class="th-dashed">7-Day Continuity</span></th>
+                <th class="is-num"><span class="th-dashed">TTFT · Speed</span></th>
+                <th class="is-num">Detail</th>
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;OpenAI Direct API&quot;, &quot;inputUsd&quot;: 2.0, &quot;outputUsd&quot;: 10.0, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 245, &quot;tps&quot;: 94, &quot;headlinePrice&quot;: &quot;245 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.openai.com/v1&quot;, &quot;note&quot;: &quot;Primary origin · fastest new model rollouts&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">OA</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>OpenAI Direct API</span>
@@ -224,41 +239,33 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Official</span></td>
               <td><span class="pa-pill pa-pill-slate">Zero Training</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 210 – 440 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Primary origin · fastest new model access</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">245 ms <span style="color:#8c9596">·</span> 94 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Azure OpenAI Service&quot;, &quot;inputUsd&quot;: 2.0, &quot;outputUsd&quot;: 10.0, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 265, &quot;tps&quot;: 91, &quot;headlinePrice&quot;: &quot;265 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://eastus2.api.cognitive.microsoft.com/openai/v1&quot;, &quot;note&quot;: &quot;Independent Microsoft GPU fleet failover&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">AZ</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Azure OpenAI Service</span>
                       <span class="pa-pill pa-pill-emerald">Verified</span>
                     </div>
-                    <span class="pa-entity-sub mono">https://{res}.openai.azure.com/openai/v1</span>
+                    <span class="pa-entity-sub mono">https://eastus2.api.cognitive.microsoft.com/openai/v1</span>
                   </div>
                 </div>
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Official</span></td>
               <td><span class="pa-pill pa-pill-slate">Enterprise VPC</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 230 – 470 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Independent Microsoft GPU fleet failover</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">265 ms <span style="color:#8c9596">·</span> 91 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Cloudflare AI Gateway (BYOK)&quot;, &quot;inputUsd&quot;: 2.0, &quot;outputUsd&quot;: 10.0, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 255, &quot;tps&quot;: 92, &quot;headlinePrice&quot;: &quot;255 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://gateway.ai.cloudflare.com/v1&quot;, &quot;note&quot;: &quot;Auto-switches OpenAI to Azure or Anthropic&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar is-top">CF</span>
+                  <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 18.5h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 9.2 3.8 3.8 0 0 0 6.5 18.5Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>Cloudflare AI Gateway (BYOK)</span>
@@ -269,22 +276,18 @@
                 </div>
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Surcharge</span></td>
-              <td><span class="pa-pill pa-pill-neutral">Configurable</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 225 – 460 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Auto-switches OpenAI -&gt; Azure/Anthropic</td>
+              <td><span class="pa-pill pa-pill-slate">0s Log TTL</span></td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">255 ms <span style="color:#8c9596">·</span> 92 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;Fireworks AI (Open Fallback)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0.0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 190, &quot;tps&quot;: 142, &quot;headlinePrice&quot;: &quot;190 ms&quot;, &quot;badgeText&quot;: &quot;Verified Route&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;, &quot;note&quot;: &quot;100% independent open-weight emergency route&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">FW</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
-                      <span>Fireworks / Together Backup</span>
+                      <span>Fireworks AI (Open Fallback)</span>
                       <span class="pa-pill pa-pill-emerald">Verified</span>
                     </div>
                     <span class="pa-entity-sub mono">https://api.fireworks.ai/inference/v1</span>
@@ -293,18 +296,14 @@
               </td>
               <td><span class="pa-pill pa-pill-emerald">0% Markup</span></td>
               <td><span class="pa-pill pa-pill-slate">Default ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 180 – 250 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">100% independent open-weight fallback</td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></td>
+              <td class="is-num mono">190 ms <span style="color:#8c9596">·</span> 142 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
-<tr>
+<tr class="is-clickable" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter (OpenAI Pool)&quot;, &quot;inputUsd&quot;: 2.0, &quot;outputUsd&quot;: 10.0, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 410, &quot;tps&quot;: 78, &quot;headlinePrice&quot;: &quot;410 ms&quot;, &quot;badgeText&quot;: &quot;Variable Pool&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;Routes across OpenAI + Azure on a single key&quot;, &quot;testUrl&quot;: &quot;/openai-api-latency-test&quot;}">
               <td>
                 <div class="pa-entity">
-                  <span class="pa-avatar ">OR</span>
+                  <span class="pa-logo-circle "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg></span>
                   <div class="pa-entity-meta">
                     <div class="pa-entity-title">
                       <span>OpenRouter (OpenAI Pool)</span>
@@ -315,74 +314,87 @@
                 </div>
               </td>
               <td><span class="pa-pill pa-pill-amber">+5.5% Fee</span></td>
-              <td><span class="pa-pill pa-pill-slate">Opt-in ZDR</span></td>
-              <td>
-                <div class="pa-telemetry">
-                  <span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span>
-                  <div style="margin-top:3px"><span class="pa-pill pa-pill-slate">TTFT 360 – 650 ms</span></div>
-                </div>
-              </td>
-              <td style="font-size:12.5px;color:#5a6061">Routes across OpenAI + Azure on 1 key</td>
+              <td><span class="pa-pill pa-pill-neutral">Opt-in ZDR</span></td>
+              <td><span class="pa-sparkbars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-warn"></i><i class="is-warn"></i></span></td>
+              <td class="is-num mono">410 ms <span style="color:#8c9596">·</span> 78 t/s</td>
+              <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 13px;font-size:11.5px">Inspect ›</button></td>
             </tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>Is OpenAI API Down When ChatGPT Web Works Fine?</h2>
-            <p>Yes—api.openai.com and chatgpt.com run on separate authentication edges, rate-limit schedulers, and GPU deployment pools. It is common for ChatGPT Plus web sessions to respond normally while developer API traffic on Tier 1 through Tier 4 projects experiences HTTP 500 internal errors, elevated TTFT above 3 seconds, or dropped tool-calling payloads.</p>
-            <p>Conversely, if status.openai.com reports all systems operational and your curl ping succeeds, yet browser or Node.js streaming hangs until completion, your own Nginx reverse proxy or serverless gateway is likely buffering text/event-stream responses. Our streaming diagnostic isolates upstream OpenAI delay from middlebox buffering in one run.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>OpenAI Direct vs Azure OpenAI Multi-Region Failover Strategy</h2>
-            <p>Teams running revenue-critical workflows pair api.openai.com with an Azure OpenAI deployment in East US 2 or Sweden Central using a zero-markup router like Cloudflare AI Gateway or LiteLLM. Because Azure hosts independent weight replicas on Microsoft&#x27;s backbone, incidents on OpenAI&#x27;s primary Cloudflare edge rarely impact Azure endpoints at the same time.</p>
-            <p>Keep prompt caching behavior in mind during failover: failing over cold to a backup cluster temporarily resets cached prefix discounts, increasing input token spend and prefill TTFT on 50K+ token agent contexts until the secondary cache warms up.</p>
-          </article>
+      <div class="pa-amber-note">
+        <strong>Diagnostic Note:</strong> OpenAI API status incidents fall into three categories: elevated 500/503 rates on POST /v1/chat/completions and /v1/responses, stalled SSE token streaming where connections hang mid-generation, and regional edge timeouts. Active SSE probing separates true OpenAI outages from local Nginx proxy buffering. Click any row above to inspect landed rate math and copy its OpenAI-compatible Base URL.
+      </div>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Incident Diagnostics</span>
+          <h2>Outage Isolation &amp; Failover Playbook</h2>
         </div>
-        <article class="pa-doc-card" style="margin-top:16px">
-          <h2>How to Verify OpenAI API Status and Benchmark /v1 Streaming Live</h2>
-          <p>OpenAI API status incidents fall into three categories: elevated 500/503 rates on POST /v1/chat/completions and /v1/responses, stalled SSE token streaming where connections hang mid-generation, and regional edge timeouts. Active SSE probing separates true OpenAI outages from local Nginx proxy buffering.</p>
-          <ol class="pa-steps-list">
-            <li>Check the live OpenAI status pill and round-trip millisecond reading fetched from our 10-minute automated probe.</li>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Is OpenAI API Down When ChatGPT Web Works Fine?</h2>
+            <div class="pa-qa-a">
+              <p>Yes—api.openai.com and chatgpt.com run on separate authentication edges, rate-limit schedulers, and GPU deployment pools. It is common for ChatGPT Plus web sessions to respond normally while developer API traffic on Tier 1 through Tier 4 projects experiences HTTP 500 internal errors, elevated TTFT above 3 seconds, or dropped tool-calling payloads.</p>
+              <p>Conversely, if status.openai.com reports all systems operational and your curl ping succeeds, yet browser or Node.js streaming hangs until completion, your own Nginx reverse proxy or serverless gateway is likely buffering text/event-stream responses. Our streaming diagnostic isolates upstream OpenAI delay from middlebox buffering in one run.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">OpenAI Direct vs Azure OpenAI Multi-Region Failover Strategy</h2>
+            <div class="pa-qa-a">
+              <p>Teams running revenue-critical workflows pair api.openai.com with an Azure OpenAI deployment in East US 2 or Sweden Central using a zero-markup router like Cloudflare AI Gateway or LiteLLM. Because Azure hosts independent weight replicas on Microsoft&#x27;s backbone, incidents on OpenAI&#x27;s primary Cloudflare edge rarely impact Azure endpoints at the same time.</p>
+              <p>Keep prompt caching behavior in mind during failover: failing over cold to a backup cluster temporarily resets cached prefix discounts, increasing input token spend and prefill TTFT on 50K+ token agent contexts until the secondary cache warms up.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Verify OpenAI API Status and Benchmark /v1 Streaming Live</h2>
+            <div class="pa-qa-a">
+              <ol><li>Check the live OpenAI status pill and round-trip millisecond reading fetched from our 10-minute automated probe.</li>
 <li>Click Run Live Stream Probe to test chunked SSE delivery instantly, or enter https://api.openai.com/v1 with a low-limit test key.</li>
 <li>Choose gpt-6.2-sol or gpt-6.2-astra to measure exact first-token delay and sustained decode TPS.</li>
-<li>Compare your live reading against our healthy baseline (210–440 ms TTFT) or switch traffic to Azure OpenAI.</li>
-          </ol>
-        </article>
-      </section>
-
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>Why does status.openai.com say Operational when my API requests time out?</summary>
-            <p>Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.2 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>What do OpenAI HTTP 429 insufficient_quota vs rate_limit_exceeded mean?</summary>
-            <p>insufficient_quota means your prepaid OpenAI credit balance reached $0.00 or your monthly hard spend cap triggered—retrying will never succeed until you top up. rate_limit_exceeded means you crossed per-minute RPM or TPM limits and exponential backoff will recover.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Does testing my OpenAI API key here store any credentials?</summary>
-            <p>No. Your API key is sent over HTTPS strictly to execute the single on-demand test request and is never written to any database, log file, or browser local storage.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>What is a healthy TTFT for GPT-6.2 Sol vs deep reasoning endpoints?</summary>
-            <p>Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.2 Astra or /v1/responses thinking modes legitimately take 1.5 to 8+ seconds before visible text streams.</p>
-          </details>
+<li>Click any verified failover row below to inspect Azure OpenAI or Cloudflare Gateway backup parameters.</li></ol>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>Related Live Monitors &amp; Cost Benchmarks</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/status/gemini"><strong>Gemini API Status</strong><span>Google AI Studio vs Vertex AI live TTFT &amp; 429 quota guide.</span></a>
-          <a class="pa-arrow-card" href="/status/openai"><strong>OpenAI API Status</strong><span>api.openai.com streaming probe &amp; Azure failover check.</span></a>
-          <a class="pa-arrow-card" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Sub-provider 502 rates &amp; reasoning-token drop audit.</span></a>
-          <a class="pa-arrow-card" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API monthly math.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why does status.openai.com say Operational when my API requests time out?</h3>
+            <div class="pa-qa-a"><p>Official status pages aggregate global error thresholds over multi-minute windows and rarely flag single-model congestion on newly released weights like GPT-6.2 Astra within the first 15 minutes. Live TTFT spikes above 2,500 ms are the earliest indicator of cluster saturation.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What do OpenAI HTTP 429 insufficient_quota vs rate_limit_exceeded mean?</h3>
+            <div class="pa-qa-a"><p>insufficient_quota means your prepaid OpenAI credit balance reached $0.00 or your monthly hard spend cap triggered—retrying will never succeed until you top up. rate_limit_exceeded means you crossed per-minute RPM or TPM limits and exponential backoff will recover.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does testing my OpenAI API key here store any credentials?</h3>
+            <div class="pa-qa-a"><p>No. Your API key is sent over HTTPS strictly to execute the single on-demand test request and is never written to any database, log file, or browser local storage.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What is a healthy TTFT for GPT-6.2 Sol vs deep reasoning endpoints?</h3>
+            <div class="pa-qa-a"><p>Standard non-reasoning completions on GPT-6.2 Sol should deliver the first token in 200 to 480 ms. High-effort reasoning runs on GPT-6.2 Astra or /v1/responses thinking modes legitimately take 1.5 to 8+ seconds before visible text streams.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>Related Live Monitors &amp; Cost Benchmarks</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/status/gemini"><strong>Gemini API Status</strong><span>Google AI Studio vs Vertex AI live TTFT &amp; 429 quota guide.</span></a>
+          <a class="pa-dir-item" href="/status/openai"><strong>OpenAI API Status</strong><span>api.openai.com streaming probe &amp; Azure failover check.</span></a>
+          <a class="pa-dir-item" href="/status/openrouter"><strong>OpenRouter Status</strong><span>Sub-provider 502 rates &amp; reasoning-token drop audit.</span></a>
+          <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>AI Coding Cost Calculator</strong><span>Cursor vs Claude Code Max vs BYOK API monthly math.</span></a>
         </div>
       </section>
 

@@ -214,16 +214,16 @@
           Many LLM transit providers advertise headline "model multipliers" (such as <code>0.05x</code> or <code>0.3x</code>) separately from their "recharge exchange ratio" (for example, ¥1 buying $1 of platform credit versus ¥7 buying $1 of official USD credit). Comparing model multipliers alone is misleading: a <code>0.05x</code> model group on a <code>7.0x</code> recharge gateway costs the exact same effective CNY per million tokens as a <code>0.35x</code> group on a <code>1:1</code> gateway.
         </p>
         <p>
-          Every row in the comparison table above normalizes both variables into **effective CNY per 1M input and output tokens**, alongside the official 1:7 USD-to-CNY list benchmark (`¥56 / ¥280` for <code>gpt-6.2-astra</code>, `¥14 / ¥70` for <code>gpt-6.2-sol</code> and <code>claude-sonnet-5-5</code>, `¥28 / ¥140` for <code>claude-opus-5-5</code> and <code>gemini-4-carbon</code>, and `¥4.5 / ¥13.5` for <code>deepseek-v4-pro</code>). When estimating your monthly bill for coding agents, pay close attention to **output token rates** and **prompt cache read support**, because multi-turn agent loops typically re-read 10x to 30x more context tokens than they generate.
+          Every row in the comparison table above normalizes both variables into <strong>effective CNY per 1M input and output tokens</strong>, alongside the official 1:7 USD-to-CNY list benchmark (<code>¥56 / ¥280</code> for <code>gpt-6.2-astra</code>, <code>¥14 / ¥70</code> for <code>gpt-6.2-sol</code> and <code>claude-sonnet-5-5</code>, <code>¥28 / ¥140</code> for <code>claude-opus-5-5</code> and <code>gemini-4-carbon</code>, and <code>¥4.5 / ¥13.5</code> for <code>deepseek-v4-pro</code>). When estimating your monthly bill for coding agents, pay close attention to <strong>output token rates</strong> and <strong>prompt cache read support</strong>, because multi-turn agent loops typically re-read 10x to 30x more context tokens than they generate.
         </p>
 
         <h2>3-Step Verification Checklist Before Topping Up Credits</h2>
         <p>
           Low prices mean nothing if an endpoint drops Server-Sent Events mid-stream or routes your <code>claude-opus-5-5</code> request to a smaller distilled model. Before committing your team's budget to any gateway listed above:
         </p>
-        <ol>
+        <ol class="guide-steps">
           <li><strong>Start with a minimal test balance:</strong> Create a scoped API key with $1–$2 of test credit rather than buying large prepaid bundles upfront.</li>
-          <li><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify `/v1/models` availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard `choices` JSON structure.</li>
+          <li><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify <code>/v1/models</code> availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard <code>choices</code> JSON structure.</li>
           <li><strong>Measure real streaming TTFT under your target workload:</strong> Use our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> during peak hours to confirm first-token latency stays below 1.5 seconds and generation throughput stays above 30 tokens/sec.</li>
         </ol>
 

@@ -85,18 +85,20 @@
           <span class="brand-mark"></span>
           <span class="pa-brand-text">
             <strong>API Latency Test</strong>
-            <small>AI Price &amp; Speed Radar</small>
+            <small>Price &amp; Speed Radar</small>
           </span>
         </a>
 
-        <nav class="pa-nav-dock" aria-label="Primary navigation">
-          <a href="/">API Tester</a>
-          <a class="" href="/status/openai">API Status</a>
-          <a class="" href="/models/qwen-4">Model Pricing</a>
-          <a class="" href="/compare/openrouter-alternatives">Compare</a>
-          <a class="active" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
-          <a href="/leaderboard">Leaderboard</a>
-        </nav>
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a class="" href="/status/openai">API Status</a>
+            <a class="" href="/models/qwen-4">Model Pricing</a>
+            <a class="" href="/compare/openrouter-alternatives">Compare</a>
+            <a class="active" href="/calculators/ai-coding-plan-calculator">Coding Cost</a>
+            <a href="/leaderboard">Leaderboard</a>
+          </nav>
+        </div>
 
         <div class="pa-right-pills">
           <a class="pa-icon-pill" href="/zh">中文</a>
@@ -104,42 +106,56 @@
         </div>
       </header>
 
-      <section class="pa-header-zone" data-coding-calc-widget>
-        <div class="pa-meta-line">
-          <a href="/">← Cost Calculators</a>
-          <span class="pa-meta-dot"></span>
-          <span>Subscription vs BYOK API Break-Even</span>
-          <span class="pa-meta-dot"></span>
-          <span>Updated Dec 2026 Cursor &amp; Claude Tiers</span>
-        </div>
+      <nav class="pa-brand-substrip" aria-label="Vendor and benchmark shortcuts">
+        <a class="pa-brand-chip" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Live Tester</span></a>
+        <a class="pa-brand-chip" href="/status/openai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3a4.5 4.5 0 0 1 4.1 2.7l3.1 5.3a4.5 4.5 0 0 1-1.6 6.1l-5.4 3.1a4.5 4.5 0 0 1-6.1-1.6l-3.1-5.4A4.5 4.5 0 0 1 4.6 7L10 3.9A4.4 4.4 0 0 1 12 3Z"/></svg><span>OpenAI</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.7 4.9 4.6 8.8 9.5 9.5-4.9.7-8.8 4.6-9.5 9.5-.7-4.9-4.6-8.8-9.5-9.5 4.9-.7 8.8-4.6 9.5-9.5Z"/></svg><span>Gemini</span></a>
+        <a class="pa-brand-chip" href="/status/openrouter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l3-5h7"/><path d="M13 12l3 5h4"/><polyline points="17 4 20 7 17 10"/></svg><span>OpenRouter</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><polygon points="12 2.5 20.5 7.5 20.5 16.5 12 21.5 3.5 16.5 3.5 7.5"/><circle cx="12" cy="12" r="3.2"/></svg><span>Qwen 4</span></a>
+        <a class="pa-brand-chip" href="/models/glm-6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h6l-6 6h6"/></svg><span>GLM 6</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable 5.1</span></a>
+        <a class="pa-brand-chip" href="/compare/openrouter-alternatives"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2Z"/></svg><span>0% Gateways</span></a>
+        <a class="pa-brand-chip" href="/compare/fable-5-1-vs-opus-5-5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Fable vs Opus</span></a>
+        <a class="pa-brand-chip" href="/compare/sonnet-5-vs-opus-4-8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg><span>Sonnet vs Opus</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/ai-coding-plan-calculator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg><span>Coding Plans</span></a>
+      </nav>
 
-        <div class="pa-title-row">
-          <div>
+      <section class="pa-header-zone" data-coding-calc-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
             <h1>AI Coding Cost Comparison: Cursor vs Claude Code vs API Keys</h1>
             <p class="pa-subtitle">Run an accurate AI coding cost comparison across Cursor ($8 / $30 / $100 / $200 + overage), Claude Code Pro &amp; Max ($20 / $100 / $200), Windsurf Pro, and 0%-markup BYOK API keys.</p>
+            <div class="pa-sync-meta">
+              <span>Database Synced: 2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span>Dec 2026 Cursor &amp; Claude Max Tiers</span>
+              <span class="pa-meta-dot"></span>
+              <span>22 Active Coding Days / Month</span>
+            </div>
           </div>
+          <a class="pa-btn-dark" href="/compare/openrouter-alternatives">0%-Fee BYOK Clouds ↗</a>
         </div>
 
-        <div class="pa-formula-strip">
-          <div class="pa-stat-tile is-emerald">
-            <span class="pa-stat-label"><span>Recommended Stack</span><span class="pa-pill pa-pill-emerald">Best Value</span></span>
-            <span class="pa-stat-value" data-calc-winner>BYOK Direct API</span>
-            <span class="pa-stat-note">Lowest quality-adjusted spend</span>
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Lowest-Cost Winner</span><span class="pa-pill pa-pill-emerald">Best Value</span></div>
+            <div class="pa-kpi-num" data-calc-winner>Claude Pro ($20)</div>
+            <span class="pa-kpi-sub">Updates live with your daily runs</span>
           </div>
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label"><span>BYOK Direct API</span><span class="pa-pill pa-pill-slate">0% Markup</span></span>
-            <span class="pa-stat-value" data-calc-api-cost>$49/mo</span>
-            <span class="pa-stat-note">Cline / OpenCode + prompt cache</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>BYOK Direct API</span><span class="pa-pill pa-pill-slate">0% Markup</span></div>
+            <div class="pa-kpi-num" data-calc-api-cost>$63.69/mo</div>
+            <span class="pa-kpi-sub">Cline · Roo Code · OpenCode</span>
           </div>
-          <div class="pa-stat-tile">
-            <span class="pa-stat-label"><span>Cursor (Incl. Overage)</span><span class="pa-pill pa-pill-amber">PAYG Cap</span></span>
-            <span class="pa-stat-value" data-calc-cursor-cost>$56/mo</span>
-            <span class="pa-stat-note">$8 / $30 / $100 / $200 tiers</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Cursor (Incl. Overage)</span><span class="pa-pill pa-pill-amber">Pool + PAYG</span></div>
+            <div class="pa-kpi-num" data-calc-cursor-cost>$73.34/mo</div>
+            <span class="pa-kpi-sub">$8 / $30 / $100 / $200 tiers</span>
           </div>
-          <div class="pa-stat-tile is-slate">
-            <span class="pa-stat-label"><span>Claude Code Flat Plan</span><span class="pa-pill pa-pill-slate">5h Window</span></span>
-            <span class="pa-stat-value" data-calc-claude-cost>$100/mo</span>
-            <span class="pa-stat-note">Pro $20 · Max $100 · Max $200</span>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Claude Code Flat Plan</span><span class="pa-pill pa-pill-slate">5h Window</span></div>
+            <div class="pa-kpi-num" data-calc-claude-cost>$100/mo</div>
+            <span class="pa-kpi-sub">Pro $20 · Max $100 · Max $200</span>
           </div>
         </div>
 
@@ -150,7 +166,7 @@
               <button type="button" class="pa-seg-btn is-active" data-coding-preset data-seats="1" data-runs="45" data-ctx="35" data-tier="balanced">Solo Full-Stack · 45/day</button>
               <button type="button" class="pa-seg-btn" data-coding-preset data-seats="8" data-runs="110" data-ctx="55" data-tier="frontier">8-Dev Heavy Agent Team</button>
             </div>
-            <a class="pa-btn-soft" href="/compare/openrouter-alternatives">0%-Fee BYOK API Clouds →</a>
+            <a class="pa-btn-soft" href="/models/qwen-4">$0.35/1M Qwen 4 Coding Hosts →</a>
           </div>
 
           <form onsubmit="return false;">
@@ -184,32 +200,143 @@
         </div>
 
         <div class="pa-board-card">
-          <div class="pa-board-caption">
-            <strong>Live Monthly AI Coding Cost Comparison Leaderboard</strong>
-            <span>Assumes 22 active coding days/month · updates instantly as you drag sliders above.</span>
-          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
                 <tr>
                   <th>Coding Plan / BYOK Stack</th>
-                  <th><span class="th-dashed">Effective Cost / Seat</span></th>
-                  <th><span class="th-dashed">Total Monthly Team Bill</span></th>
+                  <th>Tier Quota &amp; Billing Structure</th>
+                  <th class="is-num">Seats</th>
+                  <th class="is-num">Monthly Total</th>
                 </tr>
               </thead>
               <tbody data-calc-tbody>
                 <tr>
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-avatar is-top">BY</span>
+                      <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7.5 9.5 10.5 12 7.5 14.5"/><line x1="12.5" y1="14.5" x2="16.5" y2="14.5"/></svg></span>
                       <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>BYOK Direct API (Cline / OpenCode)</span> <span class="pa-pill pa-pill-emerald">Lowest Spend</span></div>
-                        <span class="pa-entity-sub">65% prompt cache hit on 0%-markup API</span>
+                        <div class="pa-entity-title"><span>BYOK Direct API</span><span class="pa-pill pa-pill-emerald">Lowest Spend</span></div>
+                        <span class="pa-entity-sub">Cline · Roo Code · OpenCode</span>
                       </div>
                     </div>
                   </td>
-                  <td class="mono" style="font-weight:600">$49.00 / seat</td>
-                  <td><span class="pa-price-num is-best">$49.00 / mo</span></td>
+                  <td>
+                    <div class="pa-tier-subcard">
+                      <div class="pa-tier-subhead"><strong>Exact Tokens</strong><span class="pa-tier-price">$63.69/seat</span></div>
+                      <div class="pa-tier-chips"><span class="pa-pill pa-pill-emerald">0% Markup</span> <span class="pa-pill pa-pill-emerald">65% Cache</span></div>
+                    </div>
+                  </td>
+                  <td class="is-num mono">1 seat</td>
+                  <td class="is-num"><span class="pa-price-num is-best">$63.69/mo</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>Break-Even Rule:</strong> Below 25 daily runs (or when using $0.35/1M open-weight Qwen 4 / GLM 6 models), 0%-markup BYOK API keys stay under $20/month. Above 75 daily frontier Opus/Sonnet runs, flat-rate Claude Max ($100/$200) beats uncapped per-token overages by 55% to 70%.
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Plan Architecture</span>
+          <h2>Late-2026 AI Coding Subscription vs BYOK Reference Matrix</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Plan / Stack</th>
+                  <th>Included Quota &amp; Tiers</th>
+                  <th class="is-num">Monthly Sticker</th>
+                  <th>Overage Policy</th>
+                  <th>Primary Environment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4l14 7-6 2-2 6-6-15Z"/></svg></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><span>Cursor IDE</span></div>
+                        <span class="pa-entity-sub">Starter · Standard · Scale · Ultra</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="pa-tier-subcard">
+                      <div class="pa-tier-subhead"><strong>Credit Pool</strong><span class="pa-tier-price">4 Paid Tiers</span></div>
+                      <div class="pa-tier-chips"><span class="pa-pill pa-pill-neutral">$8</span> <span class="pa-pill pa-pill-neutral">$30</span> <span class="pa-pill pa-pill-neutral">$100</span> <span class="pa-pill pa-pill-neutral">$200</span></div>
+                    </div>
+                  </td>
+                  <td class="is-num mono">$8 – $200</td>
+                  <td><span class="pa-pill pa-pill-amber">PAYG Overage</span></td>
+                  <td><span class="pa-pill pa-pill-slate">Cursor Tab IDE</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 19L12 5l4.5 14"/><path d="M9.2 14.5h5.6"/><path d="M16.8 5l3.7 14"/></svg></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><span>Claude Code</span></div>
+                        <span class="pa-entity-sub">Pro · Max 5x · Max 20x</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="pa-tier-subcard">
+                      <div class="pa-tier-subhead"><strong>5h Rolling Window</strong><span class="pa-tier-price">Sonnet + Opus</span></div>
+                      <div class="pa-tier-chips"><span class="pa-pill pa-pill-emerald">Pro $20</span> <span class="pa-pill pa-pill-emerald">Max $100</span> <span class="pa-pill pa-pill-emerald">Max $200</span></div>
+                    </div>
+                  </td>
+                  <td class="is-num mono">$20 – $200</td>
+                  <td><span class="pa-pill pa-pill-emerald">$0 Surprise Cap</span></td>
+                  <td><span class="pa-pill pa-pill-slate">Terminal CLI + IDE</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c3-2 6-2 9 0s6 2 9 0"/><path d="M3 15c3-2 6-2 9 0s6 2 9 0"/></svg></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><span>Windsurf / Copilot</span></div>
+                        <span class="pa-entity-sub">Pro Seat + Add-on Packs</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="pa-tier-subcard">
+                      <div class="pa-tier-subhead"><strong>Base + Credits</strong><span class="pa-tier-price">Fixed Packs</span></div>
+                      <div class="pa-tier-chips"><span class="pa-pill pa-pill-neutral">Copilot $10</span> <span class="pa-pill pa-pill-neutral">Windsurf $15</span></div>
+                    </div>
+                  </td>
+                  <td class="is-num mono">$10 – $15</td>
+                  <td><span class="pa-pill pa-pill-slate">Manual Pack Top-Up</span></td>
+                  <td><span class="pa-pill pa-pill-slate">Cascade / VS Code</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><polyline points="7.5 9.5 10.5 12 7.5 14.5"/><line x1="12.5" y1="14.5" x2="16.5" y2="14.5"/></svg></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><span>BYOK Direct API</span></div>
+                        <span class="pa-entity-sub">Cline · Roo Code · OpenCode</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="pa-tier-subcard">
+                      <div class="pa-tier-subhead"><strong>Exact Token Usage</strong><span class="pa-tier-price">0% Markup</span></div>
+                      <div class="pa-tier-chips"><span class="pa-pill pa-pill-emerald">90% Cache</span> <span class="pa-pill pa-pill-emerald">$0.35 Open Weights</span></div>
+                    </div>
+                  </td>
+                  <td class="is-num mono">Pay-Per-1M</td>
+                  <td><span class="pa-pill pa-pill-emerald">Hard Cloud Cap</span></td>
+                  <td><span class="pa-pill pa-pill-slate">Any Editor / CLI</span></td>
                 </tr>
               </tbody>
             </table>
@@ -217,69 +344,68 @@
         </div>
       </section>
 
-      <section class="pa-editorial-section">
-        <div class="pa-two-col">
-          <article class="pa-doc-card">
-            <h2>Cursor Pricing Explained vs Claude Code &amp; Windsurf</h2>
-            <p>Engineering managers running a Q1 2027 AI coding cost comparison face opaque credit units because vendors bundle model markups, background indexing, and rolling weekly/5-hour caps differently. To make any team AI coding cost comparison apples-to-apples, convert marketing credits back into effective frontier input and output millions of tokens.</p>
-            <p>Flat-rate subscriptions directly from model makers (like Anthropic's Claude Pro and Claude Max) carry an inherent structural advantage on heavy frontier usage because Anthropic does not pay an external gross-margin markup to itself, whereas third-party IDE wrappers must either cap frontier third-party models aggressively or pass raw API overages straight to your invoice.</p>
-          </article>
-          <article class="pa-doc-card">
-            <h2>How to Stop $200+ Surprise AI Coding Bills</h2>
-            <ol class="pa-steps-list">
-              <li><strong>Audit pay-as-you-go fallback toggles:</strong> In Cursor's updated $8 / $30 / $100 / $200 structure, leaving usage-based overage uncapped while running Opus-class agents across large repos can add $50 to $300/week without warning.</li>
-              <li><strong>Eliminate overlapping subscriptions:</strong> Pick one primary frontier subscription instead of paying simultaneously for Cursor Ultra, Claude Max, and ChatGPT Pro.</li>
-              <li><strong>Verify prompt caching on BYOK keys:</strong> Uncached 60K-token turns cost 5x–8x more than cached turns, and avoid meta-proxies adding 5.5% credit top-up fees.</li>
-              <li><strong>Route boilerplate to $0.35/1M open weights:</strong> Use <a href="/models/qwen-4">Qwen 4 35B</a> or <a href="/models/glm-6">GLM 6</a> for unit tests and lint fixes, reserving frontier quota for complex architecture.</li>
-            </ol>
-          </article>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Cost Mechanics</span>
+          <h2>Subscription Arbitrage &amp; Overage Guardrails</h2>
         </div>
-
-        <article class="pa-doc-card" style="margin-top:16px">
-          <h2>Late-2026 AI Coding Subscription vs BYOK Reference Matrix</h2>
-          <div class="pa-table-scroll">
-            <table class="pa-table">
-              <thead><tr><th>Plan / Stack</th><th>Monthly Sticker</th><th>Frontier Inclusion</th><th>Overage Risk</th><th>Best Fit in AI Coding Cost Comparison</th></tr></thead>
-              <tbody>
-                <tr><td>Cursor ($8 / $30 / $100 / $200)</td><td>$8 – $200 / seat</td><td>Tiered credit pool; frontier draws fast</td><td>High if PAYG uncapped</td><td>Developers prioritizing Cursor Tab UX</td></tr>
-                <tr><td>Claude Code (Pro $20 / Max $100–$200)</td><td>$20 – $200 / seat</td><td>High rolling 5h Sonnet 5.5 &amp; Opus 5.5</td><td>Zero surprise bill</td><td>Heavy terminal coders (75+ runs/day)</td></tr>
-                <tr><td>Windsurf Pro / Copilot Pro</td><td>$10 – $15 / seat</td><td>Base autocomplete + capped premium</td><td>Low (add-on packs)</td><td>Moderate daily IDE completion teams</td></tr>
-                <tr><td>BYOK API (Cline / OpenCode)</td><td>Pay exact tokens</td><td>100% choice: Sonnet, Fable, Qwen 4</td><td>Hard cloud spend cap</td><td>Light-medium usage or open-weight mix</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </article>
-      </section>
-
-      <section class="pa-editorial-section">
-        <div class="pa-section-heading"><h2>Frequently Asked Questions</h2></div>
-        <div class="pa-faq-stack">
-          <details class="pa-faq-card" open>
-            <summary>How did Cursor pricing change in late 2026 ($8 / $30 / $100 / $200 tiers)?</summary>
-            <p>Cursor restructured its plans around usage-backed tiers ($0 Free, $8 Starter, $30 Standard, $100 Scale, and $200 Ultra) and tightened how third-party frontier models like Claude Opus and GPT-6.2 Astra draw down included credit pools before switching to pay-as-you-go API overage rates.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Is Claude Max ($100 or $200) cheaper than paying per token via an API key?</summary>
-            <p>For heavy daily agentic coding using Sonnet 5.5 or Opus 5.5, yes. A developer running 90+ long-context terminal turns per day easily burns $250 to $600/month in raw uncached API tokens, making Claude Max ($100 for 5x Pro quota or $200 for 20x Pro quota) significantly cheaper than raw frontier API billing.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>When is BYOK Direct API (Cline / Roo Code / OpenCode) cheaper than subscriptions?</summary>
-            <p>BYOK API wins decisively in two scenarios: light-to-moderate coding (&lt;25 agent runs/day with 70%+ prompt cache hits, costing $12–$24/month) OR teams routing routine coding to open-weight Qwen 4 35B, DeepSeek V4, or GLM 6 on 0%-markup clouds ($0.30–$0.50/1M input), which keeps full-time monthly spend under $15/developer.</p>
-          </details>
-          <details class="pa-faq-card">
-            <summary>Why are teams cancelling overlapping AI coding subscriptions?</summary>
-            <p>Paying simultaneously for Cursor ($30–$200), Claude Max ($100–$200), and ChatGPT/Codex ($20–$200) routinely pushes solo bills to $300–$400/month. Standardizing on one flat-rate frontier plan (such as Claude Max) paired with a zero-markup open-weight BYOK API key for fast inline edits cuts total spend by 60% to 75%.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Cursor Pricing Explained vs Claude Code &amp; Windsurf</h2>
+            <div class="pa-qa-a">
+              <p>Engineering managers running a Q1 2027 AI coding cost comparison face opaque credit units because vendors bundle model markups, background indexing, and rolling weekly/5-hour caps differently. To make any team AI coding cost comparison apples-to-apples, convert marketing credits back into effective frontier input and output millions of tokens.</p>
+              <p>Flat-rate subscriptions directly from model makers (like Anthropic's Claude Pro and Claude Max) carry an inherent structural advantage on heavy frontier usage because Anthropic does not pay an external gross-margin markup to itself, whereas third-party IDE wrappers must either cap frontier third-party models aggressively or pass raw API overages straight to your invoice.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Stop $200+ Surprise AI Coding Bills</h2>
+            <div class="pa-qa-a">
+              <ol>
+                <li><strong>Audit pay-as-you-go fallback toggles:</strong> In Cursor's updated $8 / $30 / $100 / $200 structure, leaving usage-based overage uncapped while running Opus-class agents across large repos can add $50 to $300/week without warning.</li>
+                <li><strong>Eliminate overlapping subscriptions:</strong> Pick one primary frontier subscription instead of paying simultaneously for Cursor Ultra, Claude Max, and ChatGPT Pro.</li>
+                <li><strong>Verify prompt caching on BYOK keys:</strong> Uncached 60K-token turns cost 5x–8x more than cached turns, and avoid meta-proxies adding 5.5% credit top-up fees.</li>
+                <li><strong>Route boilerplate to $0.35/1M open weights:</strong> Use <a href="/models/qwen-4">Qwen 4 35B</a> or <a href="/models/glm-6">GLM 6</a> for unit tests and lint fixes, reserving frontier quota for complex architecture.</li>
+              </ol>
+            </div>
+          </article>
         </div>
       </section>
 
-      <section class="pa-guide-dock">
-        <h2>Related Model Showdowns &amp; Live Latency Benchmarks</h2>
-        <div class="pa-arrow-pills">
-          <a class="pa-arrow-card" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>80/20 task-split savings &amp; 10-step agent speed math.</span></a>
-          <a class="pa-arrow-card" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>$8/$40 vs $15/$75 frontier coding tier comparison.</span></a>
-          <a class="pa-arrow-card" href="/compare/openrouter-alternatives"><strong>0%-Fee OpenRouter Alternatives</strong><span>Stop paying 5.5% credit top-up fees on BYOK keys.</span></a>
-          <a class="pa-arrow-card" href="/"><strong>Live API TTFT Tester</strong><span>Benchmark your coding endpoint's real streaming speed.</span></a>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How did Cursor pricing change in late 2026 ($8 / $30 / $100 / $200 tiers)?</h3>
+            <div class="pa-qa-a"><p>Cursor restructured its plans around usage-backed tiers ($0 Free, $8 Starter, $30 Standard, $100 Scale, and $200 Ultra) and tightened how third-party frontier models like Claude Opus and GPT-6.2 Astra draw down included credit pools before switching to pay-as-you-go API overage rates.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Is Claude Max ($100 or $200) cheaper than paying per token via an API key?</h3>
+            <div class="pa-qa-a"><p>For heavy daily agentic coding using Sonnet 5.5 or Opus 5.5, yes. A developer running 90+ long-context terminal turns per day easily burns $250 to $600/month in raw uncached API tokens, making Claude Max ($100 for 5x Pro quota or $200 for 20x Pro quota) significantly cheaper than raw frontier API billing.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">When is BYOK Direct API (Cline / Roo Code / OpenCode) cheaper than subscriptions?</h3>
+            <div class="pa-qa-a"><p>BYOK API wins decisively in two scenarios: light-to-moderate coding (&lt;25 agent runs/day with 70%+ prompt cache hits, costing $12–$24/month) OR teams routing routine coding to open-weight Qwen 4 35B, DeepSeek V4, or GLM 6 on 0%-markup clouds ($0.30–$0.50/1M input), which keeps full-time monthly spend under $15/developer.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why are teams cancelling overlapping AI coding subscriptions?</h3>
+            <div class="pa-qa-a"><p>Paying simultaneously for Cursor ($30–$200), Claude Max ($100–$200), and ChatGPT/Codex ($20–$200) routinely pushes solo bills to $300–$400/month. Standardizing on one flat-rate frontier plan (such as Claude Max) paired with a zero-markup open-weight BYOK API key for fast inline edits cuts total spend by 60% to 75%.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Directory</span>
+          <h2>Related Model Showdowns &amp; Live Latency Benchmarks</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/compare/sonnet-5-vs-opus-4-8"><strong>Sonnet 5 vs Opus 4.8</strong><span>80/20 task-split savings &amp; 10-step agent speed math.</span></a>
+          <a class="pa-dir-item" href="/compare/fable-5-1-vs-opus-5-5"><strong>Fable 5.1 vs Opus 5.5</strong><span>$8/$40 vs $15/$75 frontier coding tier comparison.</span></a>
+          <a class="pa-dir-item" href="/compare/openrouter-alternatives"><strong>0%-Fee OpenRouter Alternatives</strong><span>Stop paying 5.5% credit top-up fees on BYOK keys.</span></a>
+          <a class="pa-dir-item" href="/"><strong>Live API TTFT Tester</strong><span>Benchmark your coding endpoint's real streaming speed.</span></a>
         </div>
       </section>
 

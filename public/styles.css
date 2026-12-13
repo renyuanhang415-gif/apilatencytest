@@ -2913,3 +2913,304 @@ h1 {
 .pro-probe-chip:has(input:checked) input[type="checkbox"] {
   accent-color: #10b981;
 }
+
+/* ==========================================================================
+   Global PriceAI × OpenRouter Editorial Terminal Unification (All 26 Pages)
+   ========================================================================== */
+
+:root {
+  --bg: #f9f9f9;
+  --bg-subtle: #f2f4f4;
+  --panel: #ffffff;
+  --soft: #eceff0;
+  --soft-hover: #e2e7e8;
+  --line: #e4e8e9;
+  --line-strong: #cfd6d8;
+  --text: #202829;
+  --text-secondary: #3d4647;
+  --muted: #5f6768;
+  --accent: #202829;
+  --emerald: #2f7a4b;
+  --emerald-soft: #e8f3ec;
+  --emerald-border: #c5e3cf;
+  --emerald-text: #23683d;
+  --info-soft: #eef3f8;
+  --info-border: #d2e0ec;
+  --info-text: #3f5e75;
+  --warning: #8a5a12;
+  --warning-soft: #fff7e8;
+  --warning-border: #efdfbd;
+  --shadow-sm: 0 4px 14px rgba(45, 52, 53, 0.04);
+  --shadow: 0 18px 48px rgba(45, 52, 53, 0.045);
+  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+}
+
+body {
+  background: #f9f9f9;
+  color: #2d3435;
+}
+
+body::before {
+  display: none !important;
+}
+
+.site-shell {
+  width: min(1400px, calc(100% - 48px));
+}
+
+/* True-Centered Pill Nav Header Across Old & New Pages */
+.topbar {
+  position: relative;
+  padding: 14px 0;
+  border-bottom: 1px solid #dfe4e5;
+  gap: 16px;
+}
+
+.brand {
+  font-size: 16px;
+  font-weight: 800;
+  color: #202829;
+}
+
+.nav {
+  flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: #e6ebec;
+}
+
+@media (min-width: 1160px) {
+  .topbar > .header-actions > .nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.nav a {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 9999px;
+  border: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5a6061;
+}
+
+.nav a:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: #202829;
+}
+
+.nav a.active {
+  background: #202829;
+  color: #ffffff;
+  border-color: transparent;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(32, 40, 41, 0.16);
+}
+
+.nav .header-cta {
+  margin-left: 4px;
+  background: #ffffff;
+  color: #202829;
+  border: 1px solid rgba(173, 179, 180, 0.35);
+}
+
+.lang-switch {
+  border-radius: 9999px;
+  padding: 3px;
+  background: #e6ebec;
+  border: 0;
+}
+
+.lang-switch a {
+  border-radius: 9999px;
+  padding: 0 11px;
+}
+
+/* Editorial Serif Headings — Balanced, Calm, Zero Crooked Orphan Wraps */
+h1,
+.seo-hero h1,
+.contact-hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.55vw, 36px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: #202829;
+  max-width: 1140px;
+}
+
+.eyebrow,
+.seo-kicker {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #2f7a4b;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  margin-bottom: 8px;
+}
+
+.eyebrow::before {
+  width: 6px;
+  height: 6px;
+  background: #2f7a4b;
+}
+
+.lede,
+.seo-lede {
+  max-width: 76ch;
+  color: #5a6061;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.content-section h2,
+.compact-copy h2,
+.guide-section h2,
+.page-band h2 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: #202829;
+}
+
+/* Clean Architectural Surfaces for Old Tool Cards, Tables, Tool Maps & FAQs */
+.test-card,
+.price-table-panel,
+.guide-table-wrap,
+.contact-panel,
+.contact-form-card {
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(45, 52, 53, 0.04);
+}
+
+.pricing-toolbar {
+  border: 1px solid rgba(173, 179, 180, 0.18);
+  border-radius: 12px;
+  background: #f2f4f4;
+  box-shadow: none;
+}
+
+.price-stat {
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(45, 52, 53, 0.03);
+}
+
+.leaderboard-source {
+  border: 1px solid #efdfbd;
+  border-left: 1px solid #efdfbd;
+  border-radius: 10px;
+  background: #fff7e8;
+  color: #7a541b;
+}
+
+.leaderboard-source p {
+  color: #7a541b;
+}
+
+.price-table th,
+.guide-table th {
+  background: #f2f4f4;
+  color: #5a6061;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  border-bottom: 1px solid #e4e8e9;
+}
+
+.price-table td,
+.guide-table td {
+  border-bottom: 1px solid #edf0f1;
+}
+
+.price-table tbody tr:hover,
+.guide-table tbody tr:hover {
+  background: #f7f9f9;
+}
+
+.content-section .price-table-wrap {
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(45, 52, 53, 0.04);
+  overflow: hidden;
+}
+
+.content-section .price-table {
+  min-width: 0;
+  width: 100%;
+}
+
+.content-section .price-table td {
+  white-space: normal;
+  line-height: 1.6;
+  vertical-align: top;
+}
+
+.content-section .price-table td:nth-child(1),
+.content-section .price-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* Unified Hairline Directory Grid for Old Page .tool-map */
+.tool-map {
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  box-shadow: 0 14px 36px rgba(45, 52, 53, 0.03);
+}
+
+.tool-map-item {
+  border: 0;
+  border-right: 1px solid #edf0f1;
+  border-bottom: 1px solid #edf0f1;
+  border-radius: 0;
+  padding: 16px 18px;
+}
+
+.tool-map-item:hover {
+  background: #f7f9f9;
+  transform: none;
+}
+
+/* Unified Hairline Ledger for Old Page .faq-list */
+.faq-list {
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 0 22px;
+  box-shadow: 0 14px 36px rgba(45, 52, 53, 0.03);
+}
+
+.faq-item,
+.faq-list details {
+  border-bottom: 1px solid #edf0f1;
+  padding: 16px 0;
+}
+
+.faq-item:last-child,
+.faq-list details:last-child {
+  border-bottom: 0;
+}
+
+.btn {
+  border-radius: 9999px;
+}
