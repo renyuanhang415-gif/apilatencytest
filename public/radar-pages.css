@@ -177,10 +177,12 @@ body.is-radar-page .topbar {
   font-weight: 700;
 }
 
-.pa-brand-chip svg {
+.pa-brand-chip svg,
+.pa-brand-chip img {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
+  display: block;
 }
 
 /* ---------- Grounded Editorial Title Zone (Never Crooked or Orphan-Wrapped) ---------- */
@@ -636,9 +638,11 @@ body.is-radar-page .topbar {
   color: #202829;
 }
 
-.pa-logo-circle svg {
+.pa-logo-circle svg,
+.pa-logo-circle img {
   width: 20px;
   height: 20px;
+  display: block;
 }
 
 .pa-logo-circle.is-top {
@@ -895,9 +899,11 @@ body.is-radar-page .topbar {
   flex-shrink: 0;
 }
 
-.pa-dir-icon svg {
+.pa-dir-icon svg,
+.pa-dir-icon img {
   width: 15px;
   height: 15px;
+  display: block;
 }
 
 .pa-dir-item strong::after {
@@ -939,9 +945,11 @@ body.is-radar-page .topbar {
   gap: 6px;
 }
 
-.pa-th-model svg {
+.pa-th-model svg,
+.pa-th-model img {
   width: 14px;
   height: 14px;
+  display: block;
 }
 
 .pa-dir-item span {
@@ -1260,7 +1268,8 @@ body.is-radar-page .footer-links {
     height: 34px;
   }
 
-  .pa-logo-circle svg {
+  .pa-logo-circle svg,
+  .pa-logo-circle img {
     width: 17px;
     height: 17px;
   }

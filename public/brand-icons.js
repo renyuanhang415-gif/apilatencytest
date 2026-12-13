@@ -1,179 +1,115 @@
 /* ==========================================================================
-   Unified Color-Accented AI Brand & Editorial UI Vector Icon System
-   Zero external network requests · Crisp at 13px, 20px, 32px, and 40px
+   Unified 1:1 Official AI Brand & Editorial UI Vector Icon System
+   Self-hosted local static SVGs (/icons/*.svg from @lobehub/icons-static-svg)
+   Zero external CDN calls · Zero duplicate gradient/clipPath ID collisions
    ========================================================================== */
 
 export const BRAND_THEMES = {
-  all: {
-    fg: "#202829",
-    bg: "#eef1f2",
-    border: "rgba(32, 40, 41, 0.14)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#202829" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>`,
-  },
-  openai: {
-    fg: "#0f8a6b",
-    bg: "#e7f7f2",
-    border: "rgba(16, 163, 127, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#10a37f" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a4.3 4.3 0 0 1 3.8 2.3l3.1 5.4a4.3 4.3 0 0 1-1.5 5.9l-5.4 3.1a4.3 4.3 0 0 1-5.9-1.5L3 13a4.3 4.3 0 0 1 1.5-5.9l5.4-3.1A4.2 4.2 0 0 1 12 3.2Z"/><polygon points="12 7.4 16 9.7 16 14.3 12 16.6 8 14.3 8 9.7"/></svg>`,
-  },
-  anthropic: {
-    fg: "#c6613f",
-    bg: "#fdf0eb",
-    border: "rgba(217, 119, 87, 0.28)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#d97757" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17"/><path d="M4.6 7.8l14.8 8.4"/><path d="M19.4 7.8L4.6 16.2"/><path d="M7.7 4.6l8.6 14.8"/><path d="M16.3 4.6L7.7 19.4"/></svg>`,
-  },
-  gemini: {
-    fg: "#3b6ef5",
-    bg: "#edf3ff",
-    border: "rgba(59, 130, 246, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none"><path fill="#4f6ef7" d="M12 2.3c.72 5.02 4.68 8.98 9.7 9.7-5.02.72-8.98 4.68-9.7 9.7-.72-5.02-4.68-8.98-9.7-9.7 5.02-.72 8.98-4.68 9.7-9.7Z"/><path fill="#a855f7" fill-opacity="0.55" d="M12 2.3c.72 5.02 4.68 8.98 9.7 9.7-5.02.72-8.98 4.68-9.7 9.7V2.3Z"/></svg>`,
-  },
-  deepseek: {
-    fg: "#3b5bfd",
-    bg: "#edf1ff",
-    border: "rgba(77, 107, 254, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#4d6bfe" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5c0-4.4 3.6-7.8 8.2-7.8 3.9 0 7.1 2.4 7.8 5.8-1.6-.6-3.1-.4-4.5.5-1.4.9-2.5 2.7-4.5 3.8-2.4 1.3-5.3.7-7-2.3Z"/><path d="M16.5 5.8c1.1-1.3 2.6-1.8 4-1.5-.3 1.4-.9 2.6-2.1 3.3"/><circle cx="10.2" cy="10.8" r="1" fill="#4d6bfe" stroke="none"/></svg>`,
-  },
-  qwen: {
-    fg: "#5b54e8",
-    bg: "#f1f0ff",
-    border: "rgba(97, 92, 237, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#615ced" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2.8 19.8 7.3 19.8 16.7 12 21.2 4.2 16.7 4.2 7.3"/><circle cx="12" cy="12" r="3.4"/><path d="M14.6 14.6L18 18"/></svg>`,
-  },
-  glm: {
-    fg: "#1d5fe0",
-    bg: "#ecf3ff",
-    border: "rgba(37, 99, 235, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.8" y="3.8" width="16.4" height="16.4" rx="4.4"/><path d="M8.5 8.8h7l-7 6.4h7"/></svg>`,
-  },
-  grok: {
-    fg: "#18181b",
-    bg: "#eceff1",
-    border: "rgba(24, 24, 27, 0.2)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><path d="M5 19L19 5"/></svg>`,
-  },
-  kimi: {
-    fg: "#1e293b",
-    bg: "#eef2f6",
-    border: "rgba(30, 41, 59, 0.2)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.2a8 8 0 1 0 4.3 12.6A6.5 6.5 0 0 1 15.5 4.2Z"/><circle cx="16.8" cy="7.5" r="1.4" fill="#2563eb" stroke="none"/></svg>`,
-  },
-  openrouter: {
-    fg: "#5457e5",
-    bg: "#eef0ff",
-    border: "rgba(99, 102, 241, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12h6l3.2-5h7.3"/><path d="M12.7 12l3.2 5H20"/><polyline points="17.2 4.2 20.2 7 17.2 9.8"/><polyline points="17.2 14.2 20.2 17 17.2 19.8"/></svg>`,
-  },
-  fireworks: {
-    fg: "#d9550a",
-    bg: "#fff2e8",
-    border: "rgba(234, 88, 12, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.5L5 13.4h6.2L10.2 21.5 19 10.6h-6.2l.4-8.1Z"/></svg>`,
-  },
-  together: {
-    fg: "#0277b5",
-    bg: "#e7f5fe",
-    border: "rgba(2, 132, 199, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="8" cy="9" r="3.1"/><circle cx="16" cy="9" r="3.1"/><circle cx="12" cy="16.2" r="3.1"/><path d="M10.8 10.2h2.4M9.5 11.7l1.3 2.1M14.5 11.7l-1.3 2.1"/></svg>`,
-  },
-  deepinfra: {
-    fg: "#0d8a7e",
-    bg: "#e6f7f5",
-    border: "rgba(13, 148, 136, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><rect x="3.5" y="4.5" width="17" height="5.5" rx="1.6"/><rect x="3.5" y="14" width="17" height="5.5" rx="1.6"/><circle cx="7.2" cy="7.25" r="1.1" fill="#0d9488" stroke="none"/><circle cx="7.2" cy="16.75" r="1.1" fill="#0d9488" stroke="none"/></svg>`,
-  },
-  groq: {
-    fg: "#e04329",
-    bg: "#fff0ed",
-    border: "rgba(245, 80, 54, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#f55036" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M15.6 9.6a4.2 4.2 0 1 0 0 4.8H12"/><circle cx="12" cy="12" r="8.4"/></svg>`,
-  },
-  cloudflare: {
-    fg: "#d96c10",
-    bg: "#fff4ea",
-    border: "rgba(243, 128, 32, 0.26)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#f38020" stroke-width="2" stroke-linejoin="round"><path d="M6.4 18.2h11.1a3.9 3.9 0 0 0 .6-7.75 5.4 5.4 0 0 0-10.5-1.3 3.7 3.7 0 0 0-1.2 9.05Z"/></svg>`,
-  },
-  bedrock: {
-    fg: "#c46d04",
-    bg: "#fef6e7",
-    border: "rgba(217, 119, 6, 0.26)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="1.95" stroke-linejoin="round"><path d="M12 3l7.8 4.4v9.2L12 21l-7.8-4.4V7.4L12 3Z"/><path d="M12 12l7.8-4.6M12 12v9M12 12L4.2 7.4"/></svg>`,
-  },
-  azure: {
-    fg: "#006cbe",
-    bg: "#e8f3fc",
-    border: "rgba(0, 120, 212, 0.24)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#0078d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 3.5L5.2 18.5h5.3l3.9-7.2 2.4 7.2h4L13.4 3.5Z"/><path d="M9.8 18.5h9"/></svg>`,
-  },
-  cursor: {
-    fg: "#18181b",
-    bg: "#eceff1",
-    border: "rgba(24, 24, 27, 0.22)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#18181b" stroke-width="2" stroke-linejoin="round"><path d="M12 2.8l7.6 4.4v9.6L12 21.2l-7.6-4.4V7.2L12 2.8Z"/><path fill="#18181b" d="M8.8 8.5l8 3.5-3.6 1.2-1.2 3.6-3.2-8.3Z"/></svg>`,
-  },
-  windsurf: {
-    fg: "#079685",
-    bg: "#e6f8f5",
-    border: "rgba(9, 182, 162, 0.26)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#09b6a2" stroke-width="2.15" stroke-linecap="round"><path d="M3.5 9.4c2.8-2.2 5.7-2.2 8.5 0s5.7 2.2 8.5 0"/><path d="M3.5 14.8c2.8-2.2 5.7-2.2 8.5 0s5.7 2.2 8.5 0"/></svg>`,
-  },
-  byok: {
-    fg: "#246b3f",
-    bg: "#e8f5ed",
-    border: "rgba(47, 122, 75, 0.25)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#2f7a4b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="3.2"/><polyline points="7.6 9.6 10.6 12 7.6 14.4"/><line x1="12.6" y1="14.4" x2="16.4" y2="14.4"/></svg>`,
-  },
-  relay: {
-    fg: "#435366",
-    bg: "#eef2f6",
-    border: "rgba(71, 85, 105, 0.22)",
-    svg: `<svg viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="6.5" r="2.4"/><circle cx="18" cy="17.5" r="2.4"/><path d="M8.2 11l7.6-3.5M8.2 13l7.6 3.5"/></svg>`,
-  },
+  all: { label: "All Models", bg: "#eef1f2", border: "rgba(32, 40, 41, 0.14)" },
+  openai: { label: "OpenAI", bg: "#f2f4f5", border: "rgba(24, 24, 27, 0.16)" },
+  anthropic: { label: "Anthropic", bg: "#f7f3ef", border: "rgba(24, 24, 27, 0.16)" },
+  claude: { label: "Claude", bg: "#fdf0eb", border: "rgba(217, 119, 87, 0.26)" },
+  claudecode: { label: "Claude Code", bg: "#fdf0eb", border: "rgba(217, 119, 87, 0.26)" },
+  gemini: { label: "Google Gemini", bg: "#edf3ff", border: "rgba(59, 130, 246, 0.22)" },
+  vertexai: { label: "Google Vertex AI", bg: "#edf4ff", border: "rgba(66, 133, 244, 0.24)" },
+  deepseek: { label: "DeepSeek", bg: "#edf1ff", border: "rgba(77, 107, 254, 0.24)" },
+  qwen: { label: "Qwen", bg: "#f1f0ff", border: "rgba(97, 92, 237, 0.24)" },
+  alibabacloud: { label: "Alibaba Cloud", bg: "#fff3eb", border: "rgba(255, 106, 0, 0.24)" },
+  glm: { label: "GLM", bg: "#ecf3ff", border: "rgba(37, 99, 235, 0.22)" },
+  zai: { label: "Z.ai", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.16)" },
+  grok: { label: "Grok", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  xai: { label: "xAI", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  kimi: { label: "Kimi", bg: "#eef2f6", border: "rgba(30, 41, 59, 0.18)" },
+  openrouter: { label: "OpenRouter", bg: "#eef0ff", border: "rgba(100, 103, 242, 0.24)" },
+  fireworks: { label: "Fireworks AI", bg: "#fff2e8", border: "rgba(234, 88, 12, 0.24)" },
+  together: { label: "Together AI", bg: "#e8f3ff", border: "rgba(15, 111, 255, 0.22)" },
+  deepinfra: { label: "DeepInfra", bg: "#eaf5f8", border: "rgba(13, 148, 136, 0.22)" },
+  groq: { label: "Groq", bg: "#fff0ed", border: "rgba(245, 80, 54, 0.24)" },
+  cloudflare: { label: "Cloudflare", bg: "#fff4ea", border: "rgba(243, 128, 32, 0.25)" },
+  bedrock: { label: "AWS Bedrock", bg: "#eef6ff", border: "rgba(37, 99, 235, 0.22)" },
+  aws: { label: "AWS", bg: "#fef6e7", border: "rgba(217, 119, 6, 0.24)" },
+  azure: { label: "Azure OpenAI", bg: "#e8f3fc", border: "rgba(0, 120, 212, 0.24)" },
+  cursor: { label: "Cursor", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  windsurf: { label: "Windsurf", bg: "#e6f8f5", border: "rgba(9, 182, 162, 0.25)" },
+  copilot: { label: "GitHub Copilot", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  cline: { label: "Cline", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  opencode: { label: "OpenCode", bg: "#f1f3f5", border: "rgba(24, 24, 27, 0.18)" },
+  siliconcloud: { label: "SiliconFlow", bg: "#f1efff", border: "rgba(109, 90, 255, 0.24)" },
+  cometapi: { label: "CometAPI", bg: "#edf4ff", border: "rgba(59, 130, 246, 0.22)" },
+  ollama: { label: "Ollama", bg: "#f3f4f6", border: "rgba(24, 24, 27, 0.16)" },
+  vllm: { label: "vLLM", bg: "#eef6ff", border: "rgba(59, 130, 246, 0.22)" },
+  byok: { label: "BYOK Direct API", bg: "#e8f5ed", border: "rgba(47, 122, 75, 0.24)" },
+  relay: { label: "API Gateway", bg: "#eef2f6", border: "rgba(71, 85, 105, 0.2)" },
 };
 
 export function resolveBrandKey(name = "") {
   const s = String(name || "").toLowerCase();
   if (!s || s === "all") return "all";
-  if (s.includes("azure")) return "azure";
-  if (s.includes("anthropic") || s.includes("claude") || s.includes("fable") || s.includes("sonnet") || s.includes("opus")) return "anthropic";
-  if (s.includes("gemini") || s.includes("vertex") || s.includes("google")) return "gemini";
-  if (s.includes("deepseek")) return "deepseek";
-  if (s.includes("qwen") || s.includes("alibaba") || s.includes("bailian") || s.includes("dashscope") || s.includes("model studio")) return "qwen";
-  if (s.includes("glm") || s.includes("z.ai") || s.includes("zhipu")) return "glm";
-  if (s.includes("grok") || s.includes("xai") || s.includes("x.ai")) return "grok";
-  if (s.includes("kimi") || s.includes("moonshot")) return "kimi";
-  if (s.includes("openrouter") || s.includes("meta-proxy")) return "openrouter";
+  // 1. Specific Cloud Gateways, Routers & IDEs first (so "DeepInfra (Qwen 4)" -> DeepInfra)
+  if (s.includes("deepinfra")) return "deepinfra";
   if (s.includes("fireworks")) return "fireworks";
   if (s.includes("together")) return "together";
-  if (s.includes("deepinfra")) return "deepinfra";
   if (s.includes("groq")) return "groq";
   if (s.includes("cloudflare")) return "cloudflare";
-  if (s.includes("bedrock") || s.includes("aws") || s.includes("hyperscaler")) return "bedrock";
+  if (s.includes("openrouter") || s.includes("meta-proxy")) return "openrouter";
+  if (s.includes("vertex")) return "vertexai";
+  if (s.includes("bedrock") || s.includes("hyperscaler")) return "bedrock";
+  if (s.includes("aws")) return "aws";
+  if (s.includes("azure")) return "azure";
+  if (s.includes("alibaba") || s.includes("bailian") || s.includes("model studio") || s.includes("dashscope")) return "alibabacloud";
+  if (s.includes("silicon")) return "siliconcloud";
+  if (s.includes("comet")) return "cometapi";
+  if (s.includes("ollama")) return "ollama";
+  if (s.includes("vllm") || s.includes("sglang")) return "vllm";
   if (s.includes("cursor")) return "cursor";
-  if (s.includes("windsurf") || s.includes("copilot") || s.includes("codeium")) return "windsurf";
-  if (s.includes("byok") || s.includes("ollama") || s.includes("vllm") || s.includes("litellm") || s.includes("local") || s.includes("lm studio")) return "byok";
+  if (s.includes("windsurf") || s.includes("codeium")) return "windsurf";
+  if (s.includes("copilot")) return "copilot";
+  if (s.includes("claude code") || s.includes("claudecode")) return "claudecode";
+  if (s.includes("cline") && !s.includes("byok")) return "cline";
+  if (s.includes("opencode") && !s.includes("byok")) return "opencode";
+  if (s.includes("byok") || s.includes("litellm") || s.includes("local") || s.includes("lm studio")) return "byok";
+  if (s.includes("z.ai") || s === "zai") return "zai";
+  // 2. Model Families & First-Party Labs
+  if (s.includes("claude") || s.includes("fable") || s.includes("sonnet") || s.includes("opus")) return "claude";
+  if (s.includes("anthropic")) return "anthropic";
+  if (s.includes("gemini") || s.includes("ai studio") || s.includes("google")) return "gemini";
+  if (s.includes("deepseek")) return "deepseek";
+  if (s.includes("qwen")) return "qwen";
+  if (s.includes("glm") || s.includes("zhipu")) return "glm";
+  if (s.includes("xai") || s.includes("x.ai")) return "xai";
+  if (s.includes("grok")) return "grok";
+  if (s.includes("kimi") || s.includes("moonshot")) return "kimi";
   if (s.includes("openai") || s.includes("gpt") || s.includes("codex")) return "openai";
   return "relay";
 }
 
+export function brandImgHtml(name = "", size = 18) {
+  const key = resolveBrandKey(name);
+  const meta = BRAND_THEMES[key] || BRAND_THEMES.relay;
+  return `<img class="brand-icon-img" src="/icons/${key}.svg" alt="${meta.label} icon" width="${size}" height="${size}" decoding="async" />`;
+}
+
 export function brandThemeFor(name = "") {
-  return BRAND_THEMES[resolveBrandKey(name)] || BRAND_THEMES.relay;
+  const key = resolveBrandKey(name);
+  const meta = BRAND_THEMES[key] || BRAND_THEMES.relay;
+  return { ...meta, key, svg: brandImgHtml(name, 18) };
 }
 
 export function brandSvgFor(name = "") {
-  return brandThemeFor(name).svg;
+  return brandImgHtml(name, 16);
 }
 
 export function brandCircleHtml(name = "", extraClass = "") {
-  const t = brandThemeFor(name);
+  const key = resolveBrandKey(name);
+  const t = BRAND_THEMES[key] || BRAND_THEMES.relay;
   const cls = ["pa-logo-circle", extraClass].filter(Boolean).join(" ");
-  return `<span class="${cls}" style="background:${t.bg};border-color:${t.border};color:${t.fg}" aria-hidden="true">${t.svg}</span>`;
+  return `<span class="${cls}" style="background:${t.bg};border-color:${t.border}" aria-hidden="true">${brandImgHtml(name, 20)}</span>`;
 }
 
 export function providerAvatarHtml(name = "", isOfficial = false) {
-  const t = brandThemeFor(name);
-  return `<span class="provider-avatar ${isOfficial ? "is-brand" : ""}" style="background:${t.bg};border-color:${t.border};color:${t.fg}" aria-hidden="true">${t.svg}</span>`;
+  const key = resolveBrandKey(name);
+  const t = BRAND_THEMES[key] || BRAND_THEMES.relay;
+  return `<span class="provider-avatar ${isOfficial ? "is-brand" : ""}" style="background:${t.bg};border-color:${t.border}" aria-hidden="true">${brandImgHtml(name, 18)}</span>`;
 }
 
 /* Crisp 15px Editorial UI Micro-Icons */
@@ -202,9 +138,8 @@ export function decorateLegacyPageIcons() {
   if (document.body.dataset.iconsDecorated === "1") return;
   document.body.dataset.iconsDecorated = "1";
 
-  // 1. Model family filter chips on tester pages ([data-model-filter])
   document.querySelectorAll("[data-model-filter]").forEach((btn) => {
-    if (btn.querySelector("svg")) return;
+    if (btn.querySelector("svg, img")) return;
     const key = btn.dataset.modelFilter || "all";
     const span = document.createElement("span");
     span.className = "inline-brand-icon";
@@ -212,7 +147,6 @@ export function decorateLegacyPageIcons() {
     btn.prepend(span);
   });
 
-  // 2. Guide tables with Provider / Engine first column (e.g., /guides/openai-api-base-url)
   document.querySelectorAll(".guide-table").forEach((tbl) => {
     const firstTh = (tbl.querySelector("thead th")?.textContent || "").toLowerCase();
     if (!firstTh.includes("provider") && !firstTh.includes("平台") && !firstTh.includes("服务商")) return;
@@ -225,16 +159,15 @@ export function decorateLegacyPageIcons() {
     });
   });
 
-  // 3. Tool-map directory cards on legacy pages (.tool-map-item strong)
   document.querySelectorAll(".tool-map-item").forEach((card) => {
     const strong = card.querySelector("strong");
-    if (!strong || strong.querySelector("svg")) return;
+    if (!strong || strong.querySelector("svg, img")) return;
     const href = (card.getAttribute("href") || "").toLowerCase();
     const label = strong.textContent.toLowerCase();
     let iconHtml = UI_ICONS.compass;
     if (href.includes("qwen") || label.includes("qwen")) iconHtml = brandSvgFor("qwen");
     else if (href.includes("glm") || label.includes("glm")) iconHtml = brandSvgFor("glm");
-    else if (href.includes("fable") || href.includes("sonnet") || href.includes("opus") || label.includes("claude")) iconHtml = brandSvgFor("anthropic");
+    else if (href.includes("fable") || href.includes("sonnet") || href.includes("opus") || label.includes("claude")) iconHtml = brandSvgFor("claude");
     else if (href.includes("gemini") || label.includes("gemini")) iconHtml = brandSvgFor("gemini");
     else if (href.includes("openrouter") || label.includes("openrouter")) iconHtml = brandSvgFor("openrouter");
     else if (href.includes("coding") || label.includes("coding")) iconHtml = brandSvgFor("cursor");
@@ -249,17 +182,16 @@ export function decorateLegacyPageIcons() {
     strong.prepend(badge);
   });
 
-  // 4. Primary tester action buttons (Try demo / Fetch models / Start test)
   const demoBtn = document.querySelector("[data-demo-test]");
-  if (demoBtn && !demoBtn.querySelector("svg")) {
+  if (demoBtn && !demoBtn.querySelector("svg, img")) {
     demoBtn.insertAdjacentHTML("afterbegin", `<span class="inline-btn-icon">${UI_ICONS.zap}</span>`);
   }
   const fetchBtn = document.querySelector("[data-fetch-models]");
-  if (fetchBtn && !fetchBtn.querySelector("svg")) {
+  if (fetchBtn && !fetchBtn.querySelector("svg, img")) {
     fetchBtn.insertAdjacentHTML("afterbegin", `<span class="inline-btn-icon">${UI_ICONS.layers}</span>`);
   }
   const runBtn = document.querySelector("[data-run-test]");
-  if (runBtn && !runBtn.querySelector("svg")) {
+  if (runBtn && !runBtn.querySelector("svg, img")) {
     runBtn.insertAdjacentHTML("afterbegin", `<span class="inline-btn-icon">${UI_ICONS.play}</span>`);
   }
 }
