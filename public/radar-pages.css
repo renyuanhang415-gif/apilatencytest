@@ -14,7 +14,7 @@ body.is-radar-page {
 }
 
 body.is-radar-page .site-shell {
-  width: min(1400px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 96px));
 }
 
 /* ---------- Sticky True-Centered Header ---------- */
@@ -22,10 +22,10 @@ body.is-radar-page .topbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  width: calc(100% + 48px);
-  max-width: none;
-  margin: 0 -24px;
-  padding: 12px 24px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 0;
   background: rgba(249, 249, 249, 0.95);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -139,10 +139,11 @@ body.is-radar-page .topbar {
 .pa-brand-substrip {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 0;
+  gap: 4px;
+  padding: 8px 0;
   border-bottom: 1px solid #dfe4e5;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -153,14 +154,15 @@ body.is-radar-page .topbar {
 .pa-brand-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 13px;
+  gap: 5px;
+  height: 32px;
+  padding: 0 9px;
   border-radius: 9999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: #5a6061;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: background 0.14s ease, color 0.14s ease;
 }
 
@@ -354,13 +356,21 @@ body.is-radar-page .topbar {
   padding: 4px;
   border-radius: 9999px;
   background: #e4e9ea;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pa-segmented::-webkit-scrollbar {
+  display: none;
 }
 
 .pa-seg-btn {
   appearance: none;
   border: 0;
   height: 32px;
-  padding: 0 14px;
+  padding: 0 13px;
   border-radius: 9999px;
   background: transparent;
   color: #5a6061;
@@ -368,6 +378,7 @@ body.is-radar-page .topbar {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.14s ease;
 }
 
@@ -383,7 +394,7 @@ body.is-radar-page .topbar {
 
 .pa-inputs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
   gap: 10px;
   align-items: stretch;
 }
@@ -952,6 +963,8 @@ body.is-radar-page .topbar {
   text-align: right;
   font-family: var(--mono);
   font-weight: 700;
+  word-break: break-all;
+  padding-left: 12px;
 }
 
 .pa-eq-row {
@@ -1052,31 +1065,189 @@ body.is-radar-page .footer-links {
 }
 
 @media (max-width: 960px) {
+  body.is-radar-page .site-shell {
+    width: calc(100% - 40px);
+  }
+
+  body.is-radar-page .topbar {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 10px;
+    padding: 10px 0;
+  }
+
+  .pa-right-pills {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .pa-nav-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .pa-nav-dock {
+    max-width: 100%;
+  }
+
   .pa-kpi-ledger,
   .pa-dir-ledger {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pa-kpi-cell {
+
+  .pa-kpi-cell:nth-child(2n),
+  .pa-dir-item:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .pa-kpi-cell:nth-child(1),
+  .pa-kpi-cell:nth-child(2),
+  .pa-dir-item:nth-child(1),
+  .pa-dir-item:nth-child(2) {
     border-bottom: 1px solid #edf0f1;
   }
+
   .pa-qa-row {
     grid-template-columns: 1fr;
     gap: 8px;
     padding: 18px 20px;
   }
-  body.is-radar-page .topbar {
-    position: static;
-    grid-template-columns: 1fr auto;
-  }
-  .pa-nav-center {
-    grid-column: 1 / -1;
-    justify-content: flex-start;
-  }
 }
 
-@media (max-width: 560px) {
-  .pa-kpi-ledger,
+@media (max-width: 640px) {
+  body.is-radar-page .site-shell {
+    width: calc(100% - 28px);
+  }
+
+  .pa-brand-text small {
+    display: none;
+  }
+
+  .pa-icon-pill {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .pa-nav-dock a {
+    height: 31px;
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+
+  .pa-header-zone {
+    padding: 18px 0 8px;
+  }
+
+  .pa-hero-head {
+    gap: 12px;
+  }
+
+  .pa-hero-copy h1 {
+    font-size: 24px;
+    line-height: 1.28;
+  }
+
+  .pa-subtitle {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+
+  .pa-kpi-cell {
+    padding: 11px 12px;
+  }
+
+  .pa-kpi-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .pa-kpi-num {
+    font-size: 16.5px;
+  }
+
+  .pa-control-dock {
+    padding: 11px 12px;
+  }
+
+  .pa-inputs-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .pa-input-box {
+    min-height: 56px;
+    padding: 9px 12px;
+  }
+
+  .pa-table th {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+
+  .pa-table td {
+    padding: 12px;
+    font-size: 12.8px;
+  }
+
+  .pa-logo-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .pa-logo-circle svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .pa-tier-subcard {
+    min-width: 205px;
+    padding: 8px 10px;
+  }
+
+  .pa-ledger-header h2 {
+    font-size: 21px;
+  }
+
+  .pa-qa-row {
+    padding: 16px;
+    gap: 6px;
+  }
+
   .pa-dir-ledger {
     grid-template-columns: 1fr;
+  }
+
+  .pa-dir-item {
+    border-right: 0;
+    border-bottom: 1px solid #edf0f1;
+    padding: 14px 16px;
+  }
+
+  .pa-dir-item:last-child {
+    border-bottom: 0;
+  }
+
+  .pa-webhook-form {
+    width: 100%;
+  }
+
+  .pa-webhook-form input[type="email"] {
+    flex: 1 1 160px;
+    min-width: 0;
+  }
+
+  .pa-drawer-head,
+  .pa-drawer-body,
+  .pa-drawer-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .pa-drawer-big {
+    font-size: 24px;
   }
 }

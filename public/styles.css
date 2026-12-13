@@ -2955,7 +2955,7 @@ body::before {
 }
 
 .site-shell {
-  width: min(1400px, calc(100% - 48px));
+  width: min(1180px, calc(100% - 96px));
 }
 
 /* True-Centered Pill Nav Header Across Old & New Pages */
@@ -2975,14 +2975,17 @@ body::before {
 .nav {
   flex: 0 1 auto;
   display: inline-flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   align-items: center;
-  gap: 3px;
+  gap: 2px;
   padding: 4px;
   border-radius: 9999px;
   background: #e6ebec;
+  max-width: 100%;
 }
 
-@media (min-width: 1160px) {
+@media (min-width: 1140px) {
   .topbar > .header-actions > .nav {
     position: absolute;
     left: 50%;
@@ -2992,13 +2995,14 @@ body::before {
 }
 
 .nav a {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 33px;
+  padding: 0 11.5px;
   border-radius: 9999px;
   border: 0;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #5a6061;
+  white-space: nowrap;
 }
 
 .nav a:hover {
@@ -3149,11 +3153,12 @@ h1,
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 18px 48px rgba(45, 52, 53, 0.04);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .content-section .price-table {
-  min-width: 0;
+  min-width: 660px;
   width: 100%;
 }
 
@@ -3213,4 +3218,68 @@ h1,
 
 .btn {
   border-radius: 9999px;
+}
+
+/* Unified Flush Architectural Footer Across All 26 Pages (Fixes 100vw Off-Center Gray Box) */
+.footer.authority-footer,
+.authority-footer {
+  width: 100%;
+  max-width: 100%;
+  margin: auto 0 0;
+  padding: 22px 0 30px;
+  border-top: 1px solid #dfe4e5;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.footer-links {
+  gap: 8px 14px;
+  font-size: 12.5px;
+  white-space: normal;
+}
+
+@media (max-width: 960px) {
+  .site-shell {
+    width: calc(100% - 40px);
+  }
+
+  .footer.authority-footer,
+  .authority-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: auto 0 0;
+    padding: 18px 0 26px;
+    gap: 12px;
+  }
+
+  .footer-links {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-shell {
+    width: calc(100% - 28px);
+  }
+
+  h1,
+  .seo-hero h1,
+  .contact-hero h1 {
+    font-size: 24px;
+    line-height: 1.28;
+  }
+
+  .content-section h2,
+  .compact-copy h2,
+  .guide-section h2,
+  .page-band h2 {
+    font-size: 20px;
+  }
+
+  .tool-map-item {
+    border-right: 0;
+  }
 }
