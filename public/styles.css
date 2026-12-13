@@ -3384,6 +3384,25 @@ h1,
   flex-shrink: 0;
 }
 
+.field select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 13px;
+  background: var(--soft);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field select:focus {
+  border-color: var(--text);
+  background: #ffffff;
+}
+
 .common-model-card .common-model-logo {
   width: 34px;
   height: 34px;

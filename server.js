@@ -7,6 +7,7 @@ import { buildModelsResult, buildQuickTestResult, buildSupplementTestResult, bui
 import { buildLoadTestResult } from "./lib/load-test.js";
 import { handleMcpHttp, MCP_REGISTRY_AUTH_RECORD } from "./lib/mcp-handler.js";
 import contactHandler from "./api/contact.js";
+import adminHandler from "./api/admin.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +39,8 @@ const pages = {
   "/api-relay-test": "api-relay-test.html",
   "/ttft-test": "ttft-test.html",
   "/load-test": "load-test.html",
+  "/zh/load-test": "zh/load-test.html",
+  "/admin": "admin.html",
 };
 
 const contentTypes = {
@@ -336,8 +339,12 @@ async function handleRequest(req, res) {
     return handleApiLoadTest(req, res);
   }
 
-  if (req.method === "POST" && url.pathname === "/api/contact") {
+  if ((req.method === "POST" || req.method === "OPTIONS") && url.pathname === "/api/contact") {
     return contactHandler(req, res);
+  }
+
+  if (url.pathname.startsWith("/api/admin/")) {
+    return adminHandler(req, res, url.pathname);
   }
 
   if (url.pathname === "/v1/models" || url.pathname === "/v1/chat/completions" || url.pathname === "/v1/responses") {

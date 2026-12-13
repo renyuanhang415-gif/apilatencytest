@@ -1,45 +1,70 @@
 import { createHmac } from "node:crypto";
 import { methodNotAllowed, readJson, sendJson } from "./_utils.js";
+import {
+  appendContactMessage,
+  checkContactRateLimit,
+  clientIpFromReq,
+  hashIp,
+} from "../lib/contact-store.js";
 
 function cleanText(value, maxLength) {
   return String(value || "").trim().slice(0, maxLength);
+}
+
+function normalizeCategory(raw, note, source) {
+  const val = String(raw || "").trim().toLowerCase();
+  if (["bug", "feature", "partnership", "waitlist", "feedback"].includes(val)) return val;
+  const combined = `${note} ${source}`.toLowerCase();
+  if (combined.includes("waitlist") || combined.includes("webhook alert")) return "waitlist";
+  if (combined.includes("partner") || combined.includes("合作") || combined.includes("收录")) return "partnership";
+  if (combined.includes("bug") || combined.includes("error") || combined.includes("报错")) return "bug";
+  return "feedback";
 }
 
 function feishuSign(timestamp, secret) {
   return createHmac("sha256", `${timestamp}\n${secret}`).digest("base64");
 }
 
-function feishuMessage(payload, req) {
-  const submittedAt = new Date().toLocaleString("zh-CN", {
-    timeZone: "Asia/Shanghai",
-    hour12: false,
-  });
-  const source = cleanText(payload.source, 200) || req.headers.referer || "-";
-
-  return {
-    msg_type: "text",
-    content: {
-      text: [
-        "新联系我们提交",
-        "",
-        `称呼：${payload.name}`,
-        `联系方式：${payload.contact}`,
-        `备注：${payload.note}`,
-        `来源：${source}`,
-        `时间：${submittedAt}`,
-      ].join("\n"),
-    },
-  };
+async function tryForwardToFeishu(record) {
+  const webhook = process.env.FEISHU_CONTACT_WEBHOOK;
+  const secret = process.env.FEISHU_CONTACT_SECRET;
+  if (!webhook || !secret) return;
+  try {
+    const timestamp = Math.floor(Date.now() / 1000);
+    await fetch(webhook, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        timestamp: String(timestamp),
+        sign: feishuSign(timestamp, secret),
+        msg_type: "text",
+        content: {
+          text: [
+            `[API Latency Test 新留言 · ${record.category.toUpperCase()}]`,
+            `称呼：${record.name}`,
+            `联系方式：${record.contact}`,
+            `内容：${record.note}`,
+            `来源：${record.source}`,
+            `时间：${record.createdAt}`,
+          ].join("\n"),
+        },
+      }),
+    });
+  } catch {
+    // Never fail user submission if optional webhook is unreachable
+  }
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "POST") return methodNotAllowed(res);
-
-  const webhook = process.env.FEISHU_CONTACT_WEBHOOK;
-  const secret = process.env.FEISHU_CONTACT_SECRET;
-  if (!webhook || !secret) {
-    return sendJson(res, 500, { error: "Contact notification is not configured." });
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, {
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+    });
+    res.end();
+    return;
   }
+  if (req.method !== "POST") return methodNotAllowed(res);
 
   let payload;
   try {
@@ -48,37 +73,39 @@ export default async function handler(req, res) {
     return sendJson(res, 400, { error: "Invalid JSON body." });
   }
 
-  const data = {
-    name: cleanText(payload.name, 40),
-    contact: cleanText(payload.contact, 120),
-    note: cleanText(payload.note, 1000),
-    source: cleanText(payload.source, 200),
-  };
-  if (!data.name || !data.contact || !data.note) {
-    return sendJson(res, 400, { error: "Name, contact, and note are required." });
+  // Honeypot anti-bot field: silently accept without saving
+  if (payload?.website) {
+    return sendJson(res, 200, { ok: true });
   }
 
-  const timestamp = Math.floor(Date.now() / 1000);
-  const response = await fetch(webhook, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      timestamp: String(timestamp),
-      sign: feishuSign(timestamp, secret),
-      ...feishuMessage(data, req),
-    }),
+  const ipHash = hashIp(clientIpFromReq(req));
+  if (!checkContactRateLimit(ipHash)) {
+    return sendJson(res, 429, { error: "Too many submissions. Please try again in a few minutes." });
+  }
+
+  const name = cleanText(payload.name, 60);
+  const contact = cleanText(payload.contact || payload.email, 140);
+  const note = cleanText(payload.note || payload.message, 2000);
+  const source = cleanText(payload.source || req.headers.referer, 200) || "/contact";
+  const locale = cleanText(payload.locale, 12) || "en";
+
+  if (!name || !contact || !note) {
+    return sendJson(res, 400, { error: "Name, contact info, and message are required." });
+  }
+
+  const category = normalizeCategory(payload.category, note, source);
+  const saved = await appendContactMessage({
+    category,
+    name,
+    contact,
+    note,
+    source,
+    locale,
+    ipHash,
+    userAgent: req.headers["user-agent"] || "",
   });
 
-  let result = {};
-  try {
-    result = await response.json();
-  } catch {
-    result = {};
-  }
+  void tryForwardToFeishu(saved);
 
-  if (!response.ok || result.code !== 0) {
-    return sendJson(res, 502, { error: result.msg || "Failed to send contact notification." });
-  }
-
-  return sendJson(res, 200, { ok: true });
+  return sendJson(res, 200, { ok: true, id: saved.id });
 }

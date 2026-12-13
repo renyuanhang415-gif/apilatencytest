@@ -1,92 +1,103 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API 并发压测 - TTFT、TPS、TPOT</title>
-    <meta name="description" content="使用固定输入和输出上限测试 OpenAI 兼容 API 的 TTFT、TPS、TPOT、P95 和最大合规并发。" />
+    <title>OpenAI API Load Benchmark - Concurrent Streaming TTFT, TPS &amp; P95</title>
+    <meta
+      name="description"
+      content="Run concurrent streaming load benchmarks against any OpenAI-compatible API endpoint. Measure P95 TTFT, TPS, TPOT, inter-token stall, error rate, and max SLO-compliant concurrency."
+    />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href="https://apilatencytest.com/load-test" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/load-test" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/load-test" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/load-test" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
   </head>
-  <body data-locale="zh">
+  <body data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="header-actions">
           <nav class="nav">
-            <a href="/zh">质量检测</a>
-            <a class="active" href="/load-test">并发压测</a>
-            <a href="/zh/pricing">中转站比价</a>
-            <a href="/zh/leaderboard">模型实测榜单</a>
-            <a class="header-cta" href="/zh/contact">联系我们</a>
+            <a href="/">API Tester</a>
+            <a class="active" href="/load-test">Load Benchmark</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/leaderboard">Leaderboard</a>
+            <a class="header-cta" href="/contact">Contact</a>
           </nav>
           <div class="lang-switch" aria-label="Language switch">
-            <a href="/ttft-test">EN</a>
-            <a class="active" href="/load-test">中文</a>
+            <a class="active" href="/load-test">EN</a>
+            <a href="/zh/load-test">中文</a>
           </div>
         </div>
       </header>
 
       <section class="tester-hero">
         <div class="hero-copy">
-          <p class="eyebrow">Streaming load test</p>
-          <h1>AI API 并发压测</h1>
-          <p class="lede">固定输入规模和输出上限，测试流式 API 的 TTFT、TPS、TPOT、P95、错误率与最大合规并发。</p>
+          <p class="eyebrow">Concurrent SSE streaming stress test · KV-cache bypass</p>
+          <h1>AI API Streaming Load Benchmark</h1>
+          <p class="lede">
+            Stress-test any OpenAI-compatible <code>/v1/chat/completions</code> endpoint under stepped concurrency with fixed prompt lengths and randomized cache-busting prefixes. Measure P95 TTFT, decode TPS, TPOT, inter-token stalls, and maximum SLO-compliant concurrency.
+          </p>
         </div>
 
-        <section class="test-card" aria-label="AI API load test">
+        <section class="test-card" aria-label="AI API load benchmark">
           <form data-load-form>
             <div class="config-grid load-grid">
               <div class="field field-wide">
                 <label for="load-base-url">API Base URL</label>
-                <input id="load-base-url" name="baseUrl" placeholder="https://api.example.com" required />
+                <input id="load-base-url" name="baseUrl" placeholder="https://api.openai.com/v1" required />
+                <div class="quick-presets-bar" data-load-presets></div>
               </div>
               <div class="field field-wide">
                 <label for="load-api-key">API Key</label>
-                <input id="load-api-key" name="apiKey" type="password" placeholder="临时测试 key" autocomplete="off" />
+                <input id="load-api-key" name="apiKey" type="password" placeholder="sk-... (use a scoped temporary test key)" autocomplete="off" />
               </div>
               <div class="field">
-                <label for="load-model">模型</label>
-                <input id="load-model" name="model" placeholder="gpt-6.1-sol" required />
+                <label for="load-model">Target Model</label>
+                <input id="load-model" name="model" placeholder="gpt-6.2-sol" required />
               </div>
               <div class="field">
-                <label for="load-input-tokens">目标输入 token</label>
+                <label for="load-input-tokens">Target Input Tokens</label>
                 <input id="load-input-tokens" name="inputTokens" type="number" min="16" max="8192" value="1024" />
               </div>
               <div class="field">
-                <label for="load-output-tokens">输出上限 token</label>
+                <label for="load-output-tokens">Max Output Tokens</label>
                 <input id="load-output-tokens" name="outputTokens" type="number" min="16" max="2048" value="512" />
               </div>
               <div class="field">
-                <label for="load-min-ratio">最低输出比例</label>
+                <label for="load-min-ratio">Min Valid Output Ratio</label>
                 <input id="load-min-ratio" name="minOutputRatio" type="number" min="0" max="1" step="0.05" value="0.8" />
-                <p class="field-note">0.8 表示少于 410 token 的成功请求不纳入性能统计。</p>
+                <p class="field-note">0.8 excludes truncated replies (&lt;410 tokens) from speed percentiles.</p>
               </div>
               <div class="field field-wide">
-                <label for="load-concurrency">并发阶梯</label>
+                <label for="load-concurrency">Concurrency Ladder</label>
                 <input id="load-concurrency" name="concurrency" value="1,5,10" />
-                <p class="field-note">MVP 默认先测 1、5、10；确认稳定后再填 20,50,100。</p>
+                <p class="field-note">Start with 1,5,10; step up to 20,50,100 only after confirming rate-limit headroom.</p>
               </div>
               <div class="field">
-                <label for="load-duration">每档秒数</label>
+                <label for="load-duration">Seconds per Step</label>
                 <input id="load-duration" name="durationSeconds" type="number" min="1" max="60" value="5" />
               </div>
               <div class="field">
-                <label for="load-warmup">预热秒数</label>
+                <label for="load-warmup">Warmup Seconds</label>
                 <input id="load-warmup" name="warmupSeconds" type="number" min="0" max="30" value="1" />
               </div>
             </div>
 
             <div class="load-slo-note">
-              默认 SLO：TTFT P95 ≤ 3000ms，TPOT P95 ≤ 100ms，错误率 &lt; 5%。页面不会保存 API Key；请使用临时或限额 key。
+              Default SLO thresholds: TTFT P95 ≤ 3,000 ms · TPOT P95 ≤ 100 ms · Error rate &lt; 5%. API keys run strictly in memory and are never logged or persisted.
             </div>
             <div class="action-row">
-              <button class="btn btn-primary btn-large" type="submit" data-start-load>开始压测</button>
-              <button class="btn btn-secondary btn-large" type="button" data-demo-load>使用本地 Demo</button>
+              <button class="btn btn-primary btn-large" type="submit" data-start-load>Start Load Benchmark</button>
+              <button class="btn btn-secondary btn-large" type="button" data-demo-load>Try Local Demo</button>
             </div>
-            <p class="hint" data-load-status>尚未开始。压测期间请不要关闭页面。</p>
+            <p class="hint" data-load-status>Ready. Keep this browser tab open while stepped concurrency runs.</p>
           </form>
         </section>
       </section>
@@ -95,11 +106,11 @@
         <div class="result-summary">
           <div class="score-card">
             <span data-max-concurrency>-</span>
-            <small>最大合规并发</small>
+            <small>Max SLO Concurrency</small>
           </div>
           <div class="verdict">
-            <div class="label">Load test result</div>
-            <h2 data-load-verdict>等待结果</h2>
+            <div class="label">Load benchmark summary</div>
+            <h2 data-load-verdict>Waiting for run</h2>
             <p data-load-summary></p>
           </div>
         </div>
@@ -109,19 +120,38 @@
             <table class="load-table">
               <thead>
                 <tr>
-                  <th>并发</th><th>请求数</th><th>有效数</th><th>错误率</th>
-                  <th>TTFT 平均 / P95</th><th>TPS 平均 / P95</th><th>TPOT 平均 / P95</th><th>ITL P95 / 最大卡顿</th><th>SLO</th>
+                  <th>Concurrency</th>
+                  <th>Requests</th>
+                  <th>Valid / OK</th>
+                  <th>Error Rate</th>
+                  <th>TTFT Avg / P95</th>
+                  <th>TPS Avg / P95</th>
+                  <th>TPOT Avg / P95</th>
+                  <th>ITL P95 / Max Stall</th>
+                  <th>SLO</th>
                 </tr>
               </thead>
               <tbody data-load-rows></tbody>
             </table>
           </div>
           <details class="debug-panel" open>
-            <summary>测试说明</summary>
+            <summary>Methodology Notes</summary>
             <ul class="load-notes" data-load-notes></ul>
           </details>
         </div>
       </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/openai-compatible-api-checker">Compatible Checker</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
     </main>
     <script type="module" src="/load-test.js"></script>
   </body>

@@ -2203,7 +2203,7 @@ function enhanceWorkbenchChrome() {
     <div class="mode-tabs" role="tablist" aria-label="${locale === "zh" ? "检测模式" : "Diagnostic mode"}">
       <button type="button" class="mode-tab is-active" data-mode-tab="endpoint"><span class="inline-btn-icon">${uiIconSvg("pulse")}</span><span>${locale === "zh" ? "接口与流式检测" : "Endpoint & SSE"}</span></button>
       <button type="button" class="mode-tab" data-mode-tab="presets"><span class="inline-btn-icon">${uiIconSvg("sliders")}</span><span>${locale === "zh" ? "主流平台预设" : "Provider Presets"}</span></button>
-      <a class="mode-tab" href="/load-test"><span class="inline-btn-icon">${uiIconSvg("gauge")}</span><span>${locale === "zh" ? "并发压测 ↗" : "Load Benchmark ↗"}</span></a>
+      <a class="mode-tab" href="${locale === "zh" ? "/zh/load-test" : "/load-test"}"><span class="inline-btn-icon">${uiIconSvg("gauge")}</span><span>${locale === "zh" ? "并发压测 ↗" : "Load Benchmark ↗"}</span></a>
     </div>
     <button type="button" class="recent-runs-btn" data-toggle-recent aria-expanded="false">
       <span class="inline-btn-icon">${uiIconSvg("history")}</span>

@@ -69,21 +69,31 @@
               </div>
             </div>
             <div class="contact-tip">
-              <strong>安全提醒与公开反馈通道</strong>
-              <p>留言中切勿粘贴任何有效 API Key。公开 Bug 反馈或新模型适配需求也可直接提交至 <a href="https://github.com/renyuanhang415-gif/apilatencytest/issues" rel="noopener noreferrer" target="_blank" style="text-decoration: underline; font-weight: 800;">GitHub Issues</a>。</p>
+              <strong>私密直达与安全提醒</strong>
+              <p>此处提交的留言仅直达团队内部管理后台，不会在任何公开页面展示。留言中请勿粘贴有效的私钥 API Key。</p>
             </div>
           </div>
 
           <section class="contact-form-card">
             <h2>填写留言</h2>
             <form class="contact-form" data-contact-form novalidate>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true" />
+              <div class="field">
+                <label for="contactCategory">留言类型</label>
+                <select id="contactCategory" name="category">
+                  <option value="bug">检测异常 / Bug 反馈</option>
+                  <option value="feature">新模型或协议指标建议</option>
+                  <option value="partnership">服务商收录与商务合作</option>
+                  <option value="feedback">其他建议</option>
+                </select>
+              </div>
               <div class="field">
                 <label for="contactName">称呼</label>
-                <input id="contactName" name="name" placeholder="怎么称呼你" maxlength="40" />
+                <input id="contactName" name="name" placeholder="怎么称呼你" maxlength="60" />
               </div>
               <div class="field">
                 <label for="contactMethod">联系方式</label>
-                <input id="contactMethod" name="contact" placeholder="邮箱、微信或 Telegram" maxlength="120" />
+                <input id="contactMethod" name="contact" placeholder="邮箱、微信或 Telegram" maxlength="140" />
               </div>
               <div class="field">
                 <label for="contactNote">备注内容</label>
@@ -91,7 +101,7 @@
                   id="contactNote"
                   name="note"
                   placeholder="简要描述你的反馈、需求或合作说明"
-                  maxlength="1000"
+                  maxlength="2000"
                 ></textarea>
               </div>
               <div class="contact-actions">

@@ -46,6 +46,10 @@
       "destination": "https://apilatencytest.onrender.com/api/contact"
     },
     {
+      "source": "/api/admin/:path*",
+      "destination": "https://apilatencytest.onrender.com/api/admin/:path*"
+    },
+    {
       "source": "/api/mcp",
       "destination": "https://apilatencytest.onrender.com/api/mcp"
     },

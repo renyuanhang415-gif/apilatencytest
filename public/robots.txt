@@ -2,6 +2,8 @@ User-agent: *
 Allow: /
 Allow: /.well-known/llm-price-radar.json
 Allow: /llm-price-radar-api.md
+Disallow: /admin
+Disallow: /api/admin
 
 User-agent: OAI-SearchBot
 Allow: /

@@ -69,21 +69,31 @@
               </div>
             </div>
             <div class="contact-tip">
-              <strong>Security reminder &amp; public tracker</strong>
-              <p>Never include active secret API keys in support notes. For public bug reports or model requests, you can also open an issue on <a href="https://github.com/renyuanhang415-gif/apilatencytest/issues" rel="noopener noreferrer" target="_blank" style="text-decoration: underline; font-weight: 800;">GitHub Issues</a>.</p>
+              <strong>Private inbox &amp; security reminder</strong>
+              <p>Messages submitted here are delivered directly to our internal engineering inbox and are never posted publicly. Never paste active secret API keys in support notes.</p>
             </div>
           </div>
 
           <section class="contact-form-card">
             <h2>Your details</h2>
             <form class="contact-form" data-contact-form novalidate>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true" />
+              <div class="field">
+                <label for="contactCategory">Topic</label>
+                <select id="contactCategory" name="category">
+                  <option value="bug">Bug report / endpoint check issue</option>
+                  <option value="feature">Model or protocol feature request</option>
+                  <option value="partnership">Gateway listing &amp; partnership</option>
+                  <option value="feedback">General feedback</option>
+                </select>
+              </div>
               <div class="field">
                 <label for="contactName">Name</label>
-                <input id="contactName" name="name" placeholder="How should we address you?" maxlength="40" />
+                <input id="contactName" name="name" placeholder="How should we address you?" maxlength="60" />
               </div>
               <div class="field">
                 <label for="contactMethod">Contact</label>
-                <input id="contactMethod" name="contact" placeholder="Email, Telegram, or X handle" maxlength="120" />
+                <input id="contactMethod" name="contact" placeholder="Email, Telegram, or X handle" maxlength="140" />
               </div>
               <div class="field">
                 <label for="contactNote">Note</label>
@@ -91,7 +101,7 @@
                   id="contactNote"
                   name="note"
                   placeholder="Briefly describe your feedback, request, or question"
-                  maxlength="1000"
+                  maxlength="2000"
                 ></textarea>
               </div>
               <div class="contact-actions">

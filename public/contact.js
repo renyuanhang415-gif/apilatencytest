@@ -10,27 +10,27 @@ const locale = (document.body.dataset.locale || document.documentElement.lang ||
 
 const copy = {
   zh: {
-    missing: "请把称呼、联系方式和备注都填一下。",
-    sending: "正在提交...",
-    sent: "已提交，我们会尽快查看。",
-    failed: "提交失败，请稍后再试。",
+    missing: "请把称呼、联系方式和备注内容填写完整。",
+    sending: "正在加密发送至内部后台…",
+    sent: (id) => `留言已送达内部管理后台（编号 #${id.slice(-6)}），我们会尽快查看并联系你。`,
+    failed: "发送失败，请检查网络后稍后再试。",
     verifyTitle: "请先完成滑动验证",
-    verifySubtitle: "滑到右侧后提交本次内容。",
+    verifySubtitle: "滑到最右侧即可直接送达内部收件箱。",
     verifyDrag: "按住滑块拖到最右侧",
-    verifySuccess: "验证通过，正在提交",
+    verifySuccess: "验证通过，正在发送",
     verifyCancel: "取消",
     verifyClose: "关闭验证窗口",
     verifyHandle: "拖动滑块完成验证",
   },
   en: {
-    missing: "Please fill in your name, contact info, and note.",
-    sending: "Submitting...",
-    sent: "Submitted. We will review it soon.",
-    failed: "Submission failed. Please try again later.",
+    missing: "Please fill in your name, contact handle, and message.",
+    sending: "Sending directly to our private team inbox…",
+    sent: (id) => `Message received in our private team inbox (Ref #${id.slice(-6)}). We will review it shortly.`,
+    failed: "Submission failed. Please check your connection and try again.",
     verifyTitle: "Complete the slider check",
-    verifySubtitle: "Slide to the right to submit your message.",
+    verifySubtitle: "Slide to the right to deliver your message directly to our team.",
     verifyDrag: "Drag the slider all the way to the right",
-    verifySuccess: "Verified. Submitting",
+    verifySuccess: "Verified. Sending",
     verifyCancel: "Cancel",
     verifyClose: "Close verification dialog",
     verifyHandle: "Drag slider to verify",
@@ -42,10 +42,13 @@ let verificationModal = null;
 function readContactPayload() {
   const formData = new FormData(form);
   return {
+    category: String(formData.get("category") || "feedback").trim(),
     name: String(formData.get("name") || "").trim(),
     contact: String(formData.get("contact") || "").trim(),
     note: String(formData.get("note") || "").trim(),
+    website: String(formData.get("website") || "").trim(),
     source: window.location.pathname,
+    locale,
   };
 }
 
@@ -179,39 +182,17 @@ async function submitContact(payload) {
     const res = await fetch("/api/contact", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: payload.name,
-        contact: payload.contact,
-        note: payload.note,
-        source: payload.source,
-      }),
+      body: JSON.stringify(payload),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || copy[locale].failed);
 
     form.reset();
     statusEl.className = "contact-status is-pass";
-    statusEl.textContent = copy[locale].sent;
+    statusEl.textContent = copy[locale].sent(String(data.id || "ok"));
   } catch (error) {
     statusEl.className = "contact-status is-fail";
-    const ghIssueUrl = new URL("https://github.com/renyuanhang415-gif/apilatencytest/issues/new");
-    ghIssueUrl.searchParams.set("title", `[Feedback] ${payload.name}`);
-    ghIssueUrl.searchParams.set("body", `${payload.note}\n\nContact: ${payload.contact}\nSource: ${payload.source}`);
-    const fallbackLabel =
-      locale === "zh"
-        ? "直接通过 GitHub Issues 提交（已自动预填内容）"
-        : "Submit via GitHub Issues instead (pre-filled)";
-    statusEl.innerHTML = "";
-    const msgSpan = document.createElement("span");
-    msgSpan.textContent = `${error.message || copy[locale].failed} `;
-    const link = document.createElement("a");
-    link.href = ghIssueUrl.toString();
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.style.textDecoration = "underline";
-    link.style.fontWeight = "800";
-    link.textContent = fallbackLabel;
-    statusEl.append(msgSpan, link);
+    statusEl.textContent = error.message || copy[locale].failed;
   } finally {
     submitBtn.disabled = false;
   }
