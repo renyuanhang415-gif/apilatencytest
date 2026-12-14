@@ -369,6 +369,11 @@ function initCnClaudeGuideWidget() {
   const orCostEl = root.querySelector("[data-cnc-or-cost]");
   const vpsCostEl = root.querySelector("[data-cnc-vps-cost]");
   const hybridCostEl = root.querySelector("[data-cnc-hybrid-cost]");
+  const hybridTitleEl = root.querySelector("[data-cnc-hybrid-title]");
+  const hybridSubEl = root.querySelector("[data-cnc-hybrid-sub]");
+  const cellOr = root.querySelector('[data-cnc-cell="or"]');
+  const cellHybrid = root.querySelector('[data-cnc-cell="hybrid"]');
+  const cellVps = root.querySelector('[data-cnc-cell="vps"]');
   const verdictTitleEl = root.querySelector("[data-cnc-verdict-title]");
   const verdictDescEl = root.querySelector("[data-cnc-verdict-desc]");
   const cmdPreEl = root.querySelector("[data-cnc-cmd-pre]");
@@ -404,6 +409,13 @@ function initCnClaudeGuideWidget() {
     if (orCostEl) orCostEl.textContent = `¥${orMonthlyCny}/月`;
     if (vpsCostEl) vpsCostEl.textContent = `¥${vpsMonthlyCny}/月`;
     if (hybridCostEl) hybridCostEl.textContent = `¥${hybridCny}/月`;
+    if (hybridTitleEl) {
+      hybridTitleEl.textContent = stack === "cn_flagship" ? "纯国产旗舰直连 API" : "主副模型高低混搭 API";
+    }
+    if (hybridSubEl) {
+      hybridSubEl.textContent =
+        stack === "cn_flagship" ? "GLM-6 / Qwen 4 / DeepSeek 国内专票直连" : "Claude 改核心 + Qwen 4 / GLM-6 跑搜索";
+    }
 
     let bestRoute = "or_alipay";
     if (payment === "invoice" || stack === "cn_flagship") {
@@ -413,6 +425,10 @@ function initCnClaudeGuideWidget() {
     } else if (stack === "hybrid") {
       bestRoute = "or_hybrid";
     }
+
+    cellOr?.classList.toggle("is-highlight", bestRoute === "or_alipay");
+    cellHybrid?.classList.toggle("is-highlight", bestRoute === "cn_hybrid" || bestRoute === "or_hybrid");
+    cellVps?.classList.toggle("is-highlight", bestRoute === "vps_max");
 
     if (bestRoute === "cn_hybrid") {
       if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 C：阿里云百炼 / 智谱开放平台 / 硅基流动正规直连（支持专票 · 0 封号）";

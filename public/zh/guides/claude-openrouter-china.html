@@ -149,54 +149,54 @@
         <div class="pa-control-dock">
           <div style="font-size:13.5px;font-weight:700;color:#202829;margin-bottom:10px">交互式防封路线匹配与月度隐形损耗算账器（点选你的真实情况）：</div>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+          <div class="pa-inputs-grid">
             <div class="pa-input-box">
-              <div class="pa-input-head"><label>1. 每日 AI 编程强度</label></div>
-              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
-                <button type="button" class="pa-seg-btn" data-cnc-intensity="light">轻度 (35轮/天)</button>
-                <button type="button" class="pa-seg-btn is-active" data-cnc-intensity="mid">主力 (100轮/天)</button>
-                <button type="button" class="pa-seg-btn" data-cnc-intensity="heavy">重度并发 (240轮)</button>
+              <div class="pa-input-head"><label>1. 每日 AI 编程强度</label><span class="pa-pill pa-pill-neutral">调用频次</span></div>
+              <div class="pa-segmented" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%">
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-intensity="light">轻度 35轮</button>
+                <button type="button" class="pa-seg-btn is-active" style="padding:0 4px;font-size:12px" data-cnc-intensity="mid">主力 100轮</button>
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-intensity="heavy">重度 240轮</button>
               </div>
             </div>
 
             <div class="pa-input-box">
-              <div class="pa-input-head"><label>2. 你手头方便的支付方式</label></div>
-              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
-                <button type="button" class="pa-seg-btn is-active" data-cnc-pay="alipay">仅支付宝 / 微信</button>
-                <button type="button" class="pa-seg-btn" data-cnc-pay="card">有外币信用卡</button>
-                <button type="button" class="pa-seg-btn" data-cnc-pay="invoice">需报销国内发票</button>
+              <div class="pa-input-head"><label>2. 手头方便的支付方式</label><span class="pa-pill pa-pill-neutral">结算通道</span></div>
+              <div class="pa-segmented" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%">
+                <button type="button" class="pa-seg-btn is-active" style="padding:0 4px;font-size:12px" data-cnc-pay="alipay">支付宝/微信</button>
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-pay="card">外币信用卡</button>
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-pay="invoice">需开发票</button>
               </div>
             </div>
 
             <div class="pa-input-box">
-              <div class="pa-input-head"><label>3. 模型能力组合偏好</label></div>
-              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
-                <button type="button" class="pa-seg-btn is-active" data-cnc-stack="claude_pure">全程满血 Claude</button>
-                <button type="button" class="pa-seg-btn" data-cnc-stack="hybrid">Claude+国产混搭</button>
-                <button type="button" class="pa-seg-btn" data-cnc-stack="cn_flagship">纯国产高性价比</button>
+              <div class="pa-input-head"><label>3. 模型能力组合偏好</label><span class="pa-pill pa-pill-neutral">路由策略</span></div>
+              <div class="pa-segmented" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%">
+                <button type="button" class="pa-seg-btn is-active" style="padding:0 4px;font-size:12px" data-cnc-stack="claude_pure">满血 Claude</button>
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-stack="hybrid">高低混搭</button>
+                <button type="button" class="pa-seg-btn" style="padding:0 4px;font-size:12px" data-cnc-stack="cn_flagship">纯国产旗舰</button>
               </div>
             </div>
           </div>
 
-          <div class="pa-kpi-grid" style="margin-top:14px">
-            <div class="pa-kpi-card" style="border-color:#fecaca;background:#fff5f5">
-              <div class="pa-kpi-top"><span style="color:#991b1b;font-weight:700">✗ 买灰产成品号实际月损</span><span class="pa-pill" style="background:#fee2e2;color:#991b1b">高危必封</span></div>
-              <div class="pa-kpi-val" style="color:#dc2626" data-cnc-grey-loss>¥308/月</div>
-              <div class="pa-kpi-sub">万人共用节点平均 4~9 天封号清零不退费</div>
+          <div class="pa-kpi-ledger" style="margin-top:14px;margin-bottom:0">
+            <div class="pa-kpi-cell" style="background:#fff7f7">
+              <div class="pa-kpi-top"><span style="color:#991b1b;font-weight:700">✗ 灰产成品号实际月损</span><span class="pa-pill" style="background:#fee2e2;color:#991b1b">高危必封</span></div>
+              <div class="pa-kpi-num" style="color:#dc2626" data-cnc-grey-loss>¥308/月</div>
+              <div class="pa-kpi-sub">共享节点平均 4~9 天封号清零不退费</div>
             </div>
-            <div class="pa-kpi-card" style="border-color:#a7f3d0;background:#f0fdf4">
-              <div class="pa-kpi-top"><span style="color:#065f46;font-weight:700">✓ OpenRouter 支付宝直充</span><span class="pa-pill pa-pill-emerald">0 封号首选</span></div>
-              <div class="pa-kpi-val" style="color:#059669" data-cnc-or-cost>¥312/月</div>
-              <div class="pa-kpi-sub">含 5.5% 支付宝通道费与 90% 缓存命中</div>
+            <div class="pa-kpi-cell is-highlight" data-cnc-cell="or">
+              <div class="pa-kpi-top"><span>OpenRouter 支付宝直充</span><span class="pa-pill pa-pill-emerald">0 封号首选</span></div>
+              <div class="pa-kpi-num" data-cnc-or-cost>¥312/月</div>
+              <div class="pa-kpi-sub">含 5.5% 支付宝通道费与 90% 缓存折扣</div>
             </div>
-            <div class="pa-kpi-card">
-              <div class="pa-kpi-top"><span>主副模型高低混搭 API</span><span class="pa-pill pa-pill-emerald">省 55%+</span></div>
-              <div class="pa-kpi-val" data-cnc-hybrid-cost>¥128/月</div>
-              <div class="pa-kpi-sub">Claude 改核心 + Qwen 4 / GLM-6 跑搜索</div>
+            <div class="pa-kpi-cell" data-cnc-cell="hybrid">
+              <div class="pa-kpi-top"><span data-cnc-hybrid-title>主副模型高低混搭 API</span><span class="pa-pill pa-pill-emerald">省 55%+</span></div>
+              <div class="pa-kpi-num" data-cnc-hybrid-cost>¥128/月</div>
+              <div class="pa-kpi-sub" data-cnc-hybrid-sub>Claude 改核心 + Qwen 4 / GLM-6 跑搜索</div>
             </div>
-            <div class="pa-kpi-card">
-              <div class="pa-kpi-top"><span>独享固定 IP VPS + 官方包月</span><span class="pa-pill pa-pill-neutral">重度封顶</span></div>
-              <div class="pa-kpi-val" data-cnc-vps-cost>¥769/月</div>
+            <div class="pa-kpi-cell" data-cnc-cell="vps">
+              <div class="pa-kpi-top"><span>独享固定 IP + 官方包月</span><span class="pa-pill pa-pill-neutral">重度封顶</span></div>
+              <div class="pa-kpi-num" data-cnc-vps-cost>¥769/月</div>
               <div class="pa-kpi-sub">$6/月 Vultr 固定原生 IP 锁死出口防风控</div>
             </div>
           </div>
