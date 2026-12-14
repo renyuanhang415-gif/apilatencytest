@@ -180,4 +180,16 @@
     <loc>https://apilatencytest.com/zh/models/gpt-6-3-astra</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/tools/new-api-deploy</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/guides/claude-openrouter-china</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/cn-llm-api-pricing</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
 </urlset>

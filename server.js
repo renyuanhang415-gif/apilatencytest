@@ -58,6 +58,9 @@ const pages = {
   "/zh/calculators/qwen-4-vram-calculator": "zh/calculators/qwen-4-vram-calculator.html",
   "/zh/guides/openai-api-base-url": "zh/guides/openai-api-base-url.html",
   "/zh/models/gpt-6-3-astra": "zh/models/gpt-6-3-astra.html",
+  "/zh/tools/new-api-deploy": "zh/tools/new-api-deploy.html",
+  "/zh/guides/claude-openrouter-china": "zh/guides/claude-openrouter-china.html",
+  "/zh/cn-llm-api-pricing": "zh/cn-llm-api-pricing.html",
   "/admin": "admin.html",
 };
 

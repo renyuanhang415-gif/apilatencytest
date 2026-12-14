@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>国内免封号使用 Claude Code 与 OpenRouter 支付宝直充指南 (2026 实测防坑)</title>
+    <meta name="description" content="别再买三天就封的灰产成品号：对比 Claude 官方订阅、OpenRouter 支付宝 Alipay 直充、国产 Coding 套餐与自购固定原生 IP 四种国内正规接入方案，内置封号成本算账器与 Claude Code 一键防冲突配置。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/guides/claude-openrouter-china" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/guides/claude-openrouter-china" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "国内免封号使用 Claude Code 与 OpenRouter 支付宝接入算账工作台",
+  "url": "https://apilatencytest.com/zh/guides/claude-openrouter-china",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "description": "别再买三天就封的灰产成品号：对比 Claude 官方订阅、OpenRouter 支付宝 Alipay 直充、国产 Coding 套餐与自购固定原生 IP 四种国内正规接入方案，内置封号成本算账器与 Claude Code 一键防冲突配置。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么我自己注册或买的 Claude 账号用两三天就被秒封（Your account has been disabled）？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 登录与调用 API 时的出口 IP 是否在短时间内跨国跳动或属于万人共用的机场污染 IP。只要改走 OpenRouter 官方 API，就不存在账号封禁问题；若必须用官方网页/Max 订阅，请务必绑定独享固定海外 VPS IP。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenRouter 在国内不挂梯子可以直接调 API 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置 HTTP_PROXY 环境变量，非常适合服务器后台任务与团队统一配置。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么有些香港或虚拟信用卡在 OpenRouter 充值会被拒付，怎么解决？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走官方跨境人民币通道 100% 一次通过。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "第三方野鸡中转站号称“1 折满血 Claude Opus”，真的能用吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Anthropic 从未向任何个人代理商发放过一折批发价。低于官方价 3 折的野鸡中转无一例外只有两种来源：要么是盗刷拒付黑卡池（随时卷款跑路），要么在后台把你的请求偷换成 DeepSeek 或 Haiku 小模型并注入伪造身份提示词。你可以把它的地址填进本站首页测速台一键验真。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a class="active" href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/cn-llm-api-pricing">人民币比价</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cn-claude-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">拒绝三天必封的灰产成品号 · 100% 合规白帽直连方案</p>
+            <h1>国内免封号使用 Claude Code 与 OpenRouter 支付宝直充实战指南</h1>
+            <p class="pa-subtitle">为什么买的 Claude 成品号和代充 Pro 总是活不过一周？本页帮你算清<strong>灰产买号沉没损耗</strong>与三种正规零封号路线（<strong>OpenRouter 支付宝 Alipay 扫码直充</strong>、<strong>独享固定原生 IP 防封</strong>、<strong>国产旗舰混合路由</strong>）的真实月成本，并一键生成终端接入命令。</p>
+            <div class="pa-sync-meta">
+              <span>无需美区信用卡即可合规充值</span>
+              <span class="pa-meta-dot"></span>
+              <span>国内网络免代理直连 API</span>
+              <span class="pa-meta-dot"></span>
+              <span>支持 90% 提示词缓存省钱</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/tools/claude-code-router">打开完整 Claude Code 路由生成器 ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div style="font-size:13.5px;font-weight:700;color:#202829;margin-bottom:10px">交互式防封路线匹配与月度隐形损耗算账器（点选你的真实情况）：</div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label>1. 每日 AI 编程强度</label></div>
+              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
+                <button type="button" class="pa-seg-btn" data-cnc-intensity="light">轻度 (35轮/天)</button>
+                <button type="button" class="pa-seg-btn is-active" data-cnc-intensity="mid">主力 (100轮/天)</button>
+                <button type="button" class="pa-seg-btn" data-cnc-intensity="heavy">重度并发 (240轮)</button>
+              </div>
+            </div>
+
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label>2. 你手头方便的支付方式</label></div>
+              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
+                <button type="button" class="pa-seg-btn is-active" data-cnc-pay="alipay">仅支付宝 / 微信</button>
+                <button type="button" class="pa-seg-btn" data-cnc-pay="card">有外币信用卡</button>
+                <button type="button" class="pa-seg-btn" data-cnc-pay="invoice">需报销国内发票</button>
+              </div>
+            </div>
+
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label>3. 模型能力组合偏好</label></div>
+              <div class="pa-segmented" style="display:flex;flex-wrap:wrap;gap:4px">
+                <button type="button" class="pa-seg-btn is-active" data-cnc-stack="claude_pure">全程满血 Claude</button>
+                <button type="button" class="pa-seg-btn" data-cnc-stack="hybrid">Claude+国产混搭</button>
+                <button type="button" class="pa-seg-btn" data-cnc-stack="cn_flagship">纯国产高性价比</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pa-kpi-grid" style="margin-top:14px">
+            <div class="pa-kpi-card" style="border-color:#fecaca;background:#fff5f5">
+              <div class="pa-kpi-top"><span style="color:#991b1b;font-weight:700">✗ 买灰产成品号实际月损</span><span class="pa-pill" style="background:#fee2e2;color:#991b1b">高危必封</span></div>
+              <div class="pa-kpi-val" style="color:#dc2626" data-cnc-grey-loss>¥308/月</div>
+              <div class="pa-kpi-sub">万人共用节点平均 4~9 天封号清零不退费</div>
+            </div>
+            <div class="pa-kpi-card" style="border-color:#a7f3d0;background:#f0fdf4">
+              <div class="pa-kpi-top"><span style="color:#065f46;font-weight:700">✓ OpenRouter 支付宝直充</span><span class="pa-pill pa-pill-emerald">0 封号首选</span></div>
+              <div class="pa-kpi-val" style="color:#059669" data-cnc-or-cost>¥312/月</div>
+              <div class="pa-kpi-sub">含 5.5% 支付宝通道费与 90% 缓存命中</div>
+            </div>
+            <div class="pa-kpi-card">
+              <div class="pa-kpi-top"><span>主副模型高低混搭 API</span><span class="pa-pill pa-pill-emerald">省 55%+</span></div>
+              <div class="pa-kpi-val" data-cnc-hybrid-cost>¥128/月</div>
+              <div class="pa-kpi-sub">Claude 改核心 + Qwen 4 / GLM-6 跑搜索</div>
+            </div>
+            <div class="pa-kpi-card">
+              <div class="pa-kpi-top"><span>独享固定 IP VPS + 官方包月</span><span class="pa-pill pa-pill-neutral">重度封顶</span></div>
+              <div class="pa-kpi-val" data-cnc-vps-cost>¥769/月</div>
+              <div class="pa-kpi-sub">$6/月 Vultr 固定原生 IP 锁死出口防风控</div>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin-top:14px;background:#ecfdf5;border-color:#a7f3d0;color:#065f46">
+            <div style="font-weight:800;font-size:14px;margin-bottom:4px" data-cnc-verdict-title></div>
+            <div style="font-size:13px;line-height:1.6" data-cnc-verdict-desc></div>
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>对应零封号终端环境变量配置（直接粘贴进 ~/.zshrc 或项目配置）</span>
+              <button type="button" class="pa-code-copy-btn" data-cnc-cmd-copy>复制终端配置</button>
+            </div>
+            <pre class="pa-code-pre" data-cnc-cmd-pre></pre>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+            <a class="pa-btn-dark" style="height:36px" href="/zh/tools/claude-code-router">定制完整 .claude/settings.local.json ↗</a>
+            <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="vultr" data-aff-placement="claude_cn_fixed_ip">获取 $6/月 东京/硅谷独享固定 IP (防封号) ↗</a>
+            <a class="pa-btn-soft" style="height:36px" href="/zh/cn-llm-api-pricing">对比国内直连人民币 API 底价 →</a>
+          </div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:28px">
+          <span class="pa-ledger-eyebrow">手把手避坑 · 解决账单地址报错与找不到支付宝选项</span>
+          <h2>OpenRouter 支付宝（Alipay）扫码充值与防盗刷 4 步标准流程</h2>
+        </div>
+
+        <div class="gw-step-ledger">
+          <div class="gw-step-item">
+            <span class="gw-step-num">01</span>
+            <div class="gw-step-body">
+              <h3>进入 Credits 页面并开启单次手动充值（切勿绑虚拟黑卡开启 Auto-Topup）</h3>
+              <p>使用 GitHub 或 Google 账号登录 <code>openrouter.ai</code>，进入右上角 <strong>Settings → Credits</strong>，点击 <strong>Add Credits</strong>。切记关闭自动续充（Auto-Topup），只做单次手动充值（最低 <code>$5</code> 起充，余额永不过期）。</p>
+            </div>
+          </div>
+          <div class="gw-step-item">
+            <span class="gw-step-num">02</span>
+            <div class="gw-step-body">
+              <h3>在 Stripe 结账页正确调出「支付宝 Alipay」扫码入口</h3>
+              <p>点击跳转至 Stripe 官方收银台后，如果默认只显示银行卡输入框，将账单国家/地区（Country or region）切换为 <strong>中国（China）</strong> 或使用美元默认结算页展开支付方式列表，即可看到原生的 <strong>Alipay（支付宝）</strong> 图标。手机支付宝扫码后按当日实时汇率直接扣人民币，秒级到账（OpenRouter 官方统一收取 <code>5.5%</code> 支付通道手续费，无任何隐形二次扣款）。</p>
+            </div>
+          </div>
+          <div class="gw-step-item">
+            <span class="gw-step-num">03</span>
+            <div class="gw-step-body">
+              <h3>创建带消费上限（Credit Limit）的子 API Key，防止脚本死循环烧穿余额</h3>
+              <p>进入 <strong>Settings → Keys → Create Key</strong>，务必在 <strong>Credit limit</strong> 一栏填入单月或单周上限（例如 <code>$15</code>）。哪怕你的 Agent 陷入死循环或本地环境变量意外推上公开仓库，损失也被硬性锁死在该额度内。</p>
+            </div>
+          </div>
+          <div class="gw-step-item">
+            <span class="gw-step-num">04</span>
+            <div class="gw-step-body">
+              <h3>接入 Claude Code 时记住“去 /v1、清空旧 Key”两条铁律</h3>
+              <p>OpenRouter 原生支持 Anthropic <code>/v1/messages</code> 协议：<code>ANTHROPIC_BASE_URL</code> 必须填 <code>https://openrouter.ai/api</code>（末尾不要带 <code>/v1</code>），并同时设置 <code>ANTHROPIC_API_KEY=""</code>、把你的 <code>sk-or-v1-...</code> 密钥填入 <code>ANTHROPIC_AUTH_TOKEN</code>，即可在国内网络免挂代理直连满血 Claude。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">国内四种接入方式全面对比</span>
+          <h2>灰产成品号 vs OpenRouter 支付宝 vs 自购固定 IP vs 国产 Coding 套餐</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>接入方案</th>
+                  <th>封号 / 跑路风险</th>
+                  <th>支付门槛</th>
+                  <th>是否需挂代理</th>
+                  <th>适用人群与真实结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OpenRouter 支付宝直充</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">0 封号 (官方合规聚合)</span></td>
+                  <td>支付宝扫码 ($5 起充)</td>
+                  <td>国内直连免代理</td>
+                  <td><strong>90% 国内个人开发者首选</strong>，随用随充，同时可调 Claude / GPT-6.3 / Gemini 4</td>
+                </tr>
+                <tr>
+                  <td><strong>自购独享固定 IP VPS + 官方订阅</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">极低 (独享干净出口)</span></td>
+                  <td>正规外币卡 / PayPal</td>
+                  <td>走自建固定隧道</td>
+                  <td>每天重度跑满 5 小时限额的全职工程师，用 <code>$6/月</code> 固定 IP 保住 <code>$100</code> Max 账号</td>
+                </tr>
+                <tr>
+                  <td><strong>智谱 GLM-6 / 百炼 / 硅基流动</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">0 封号 (国内正规备案)</span></td>
+                  <td>支付宝 / 微信 / 对公专票</td>
+                  <td>国内极速直连 (&lt;240ms)</td>
+                  <td>企业合规报销、代码不出境，或作为 Claude Code 的高速副模型省钱</td>
+                </tr>
+                <tr>
+                  <td><strong>发卡网成品号 / 虚拟黑卡代充</strong></td>
+                  <td><span class="pa-pill" style="background:#fee2e2;color:#991b1b">✗ 极高 (平均 3~9 天封禁)</span></td>
+                  <td>微信/口令红包无担保</td>
+                  <td>万人机场节点必触发风控</td>
+                  <td><strong>强烈不建议</strong>：批量机注号 + 拒付黑卡，Anthropic 二次风控扫号一封一片且申诉必败</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>高频实操排障与避坑问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么我自己注册或买的 Claude 账号用两三天就被秒封（Your account has been disabled）？</h3>
+            <div class="pa-qa-a"><p>Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 登录与调用 API 时的出口 IP 是否在短时间内跨国跳动或属于万人共用的机场污染 IP。只要改走 OpenRouter 官方 API，就不存在账号封禁问题；若必须用官方网页/Max 订阅，请务必绑定独享固定海外 VPS IP。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">OpenRouter 在国内不挂梯子可以直接调 API 吗？</h3>
+            <div class="pa-qa-a"><p>实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置 HTTP_PROXY 环境变量，非常适合服务器后台任务与团队统一配置。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么有些香港或虚拟信用卡在 OpenRouter 充值会被拒付，怎么解决？</h3>
+            <div class="pa-qa-a"><p>2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走官方跨境人民币通道 100% 一次通过。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">第三方野鸡中转站号称“1 折满血 Claude Opus”，真的能用吗？</h3>
+            <div class="pa-qa-a"><p>Anthropic 从未向任何个人代理商发放过一折批发价。低于官方价 3 折的野鸡中转无一例外只有两种来源：要么是盗刷拒付黑卡池（随时卷款跑路），要么在后台把你的请求偷换成 DeepSeek 或 Haiku 小模型并注入伪造身份提示词。你可以把它的地址填进本站首页测速台一键验真。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
+          <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 算账</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/zh-cn-widgets.js"></script>
+  </body>
+</html>

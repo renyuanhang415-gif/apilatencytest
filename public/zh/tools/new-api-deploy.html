@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New-API 与 One-API 部署配置生成器 - 自建 API 中转站与 Cloudflare 免翻墙反代</title>
+    <meta name="description" content="可视化一键生成 New-API、One-API 与 LiteLLM 私有大模型网关 docker-compose.yml、防流式卡顿 Nginx 反代配置及 Cloudflare Workers 零服务器反代脚本，支持在线实测 /v1 接口连通与东京/新加坡低延迟节点选型。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/tools/new-api-deploy" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/tools/new-api-deploy" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "New-API / One-API 自建私有大模型网关与 Cloudflare 反代配置生成器",
+  "url": "https://apilatencytest.com/zh/tools/new-api-deploy",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "description": "可视化一键生成 New-API、One-API 与 LiteLLM 私有大模型网关 docker-compose.yml、防流式卡顿 Nginx 反代配置及 Cloudflare Workers 零服务器反代脚本，支持在线实测 /v1 接口连通与东京/新加坡低延迟节点选型。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么不要买香港或内地服务器来部署直连 OpenAI / Claude 官方的 New-API？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为 OpenAI、Anthropic 与 Google Gemini 官方均严格按服务器出口 IP 所在地区执行访问控制。香港与内地机房 IP 发起请求会直接返回 HTTP 403 Country, region, or territory not supported。实测日本东京、新加坡与美西硅谷机房既不在锁区名单内，又能保持国内三网 50ms 至 150ms 的流畅流式响应。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "搭好 New-API 并套了宝塔或 Nginx 后，为什么流式打字变成等十几秒一次性蹦出来？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是 Nginx 默认开启 proxy_buffering on 导致的典型反向代理缓冲故障，严重时还会让 Claude Code 握手超时断开。切换到上方生成器的「Nginx 防流式卡顿反代」标签，将 proxy_buffering off、proxy_cache off 和 proxy_read_timeout 600s 粘贴进站点配置文件重载即可秒解。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么端口映射推荐写 127.0.0.1:3000:3000 而不是直接暴露 0.0.0.0:3000？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Docker 直接映射 3000:3000 会绕过宿主机 UFW 防火墙把未加密的 HTTP 管理后台暴露到公网，极易被自动化脚本撞库扫描。绑定到 127.0.0.1:3000 再由本机 Nginx 统一挂载 SSL 证书对外提供 443 HTTPS 访问，是生产环境最稳妥的安全做法。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cloudflare Workers 反代为什么一定要绑自己的自定义域名？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为 Cloudflare 默认分配的 *.workers.dev 二级域名在国内运营商网络长期处于 DNS 污染与连接重置状态，直接填进 Cursor 或代码里会报连接超时。只要在 Cloudflare 面板把你自己的任意域名通过 Custom Domains 绑到该 Worker 上，国内即可免代理满速直连。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a class="active" href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/cn-llm-api-pricing">人民币比价</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-newapi-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">告别野鸡中转跑路与偷换模型 · 5 分钟搭建自有私有网关</p>
+            <h1>New-API / One-API 自建私有 API 中转站配置生成器与 Cloudflare 反代工作台</h1>
+            <p class="pa-subtitle">一键生成生产级 <strong>New-API</strong>（One-API 新一代维护分支）<code>docker-compose.yml</code>、彻底关闭 SSE 缓冲的 <strong>Nginx 反代配置</strong>以及零服务器成本的 <strong>Cloudflare Workers 多模型反代脚本</strong>，搭完即可在页内实测 <code>/v1</code> 流式首字延迟。</p>
+            <div class="pa-sync-meta">
+              <span>支持 OpenAI / Claude /v1/messages / Gemini 双协议分发</span>
+              <span class="pa-meta-dot"></span>
+              <span>本地随机生成高强度 SESSION_SECRET</span>
+              <span class="pa-meta-dot"></span>
+              <span>内置海外节点锁区避坑表</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="#" data-aff-provider="vultr" data-aff-placement="new_api_hero">选配 $5/月 东京低延迟 VPS ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+            <div class="pa-segmented" role="tablist" aria-label="选择部署模式">
+              <button type="button" class="pa-seg-btn is-active" data-na-mode="compose_prod">New-API 生产版 (MySQL+Redis)</button>
+              <button type="button" class="pa-seg-btn" data-na-mode="compose_lite">轻量单机版 (1G内存可跑)</button>
+              <button type="button" class="pa-seg-btn" data-na-mode="nginx_sse">Nginx 防流式卡顿反代</button>
+              <button type="button" class="pa-seg-btn" data-na-mode="cf_worker">Cloudflare 零服务器反代</button>
+            </div>
+            <button type="button" class="pa-btn-soft" style="height:34px" data-na-regen>随机刷新安全密钥 ↻</button>
+          </div>
+
+          <div class="pa-inputs-grid">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="naDomain">你的自定义网关域名</label><span class="pa-pill pa-pill-emerald">HTTPS 必填</span></div>
+              <input id="naDomain" type="text" value="api.yourdomain.com" data-na-domain />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="naPort">宿主机监听端口</label><span class="pa-pill pa-pill-neutral">仅绑 127.0.0.1</span></div>
+              <input id="naPort" type="text" value="3000" data-na-port />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="naUpstream">CF Worker 默认上游源站</label><span class="pa-pill pa-pill-neutral">多路由兼容</span></div>
+              <select id="naUpstream" data-na-upstream>
+                <option value="https://api.openai.com">OpenAI 官方 (api.openai.com)</option>
+                <option value="https://api.anthropic.com">Anthropic Claude (api.anthropic.com)</option>
+                <option value="https://openrouter.ai/api">OpenRouter 聚合 (openrouter.ai/api)</option>
+                <option value="https://generativelanguage.googleapis.com">Google Gemini 官方 API</option>
+              </select>
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="naTz">容器日志与额度刷新时区</label><span class="pa-pill pa-pill-neutral">TZ</span></div>
+              <select id="naTz" data-na-tz>
+                <option value="Asia/Shanghai">北京时间 (Asia/Shanghai)</option>
+                <option value="UTC">协调世界时 (UTC)</option>
+                <option value="Asia/Tokyo">东京时间 (Asia/Tokyo)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin-top:12px" data-na-note></div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span data-na-code-title>docker-compose.yml</span>
+              <button type="button" class="pa-code-copy-btn" data-na-copy>复制配置代码</button>
+            </div>
+            <pre class="pa-code-pre" data-na-code></pre>
+          </div>
+
+          <form data-na-probe-form style="margin-top:16px;padding-top:14px;border-top:1px solid #dfe4e5">
+            <div style="font-size:13px;font-weight:700;color:#202829;margin-bottom:8px">部署完成后：一键验收你的私有中转域名是否开启了真 SSE 无缓冲流式</div>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2">
+                <div class="pa-input-head"><label for="naProbeUrl">自建网关 <code>/v1</code> 地址</label><span class="pa-pill pa-pill-emerald">零密钥存储</span></div>
+                <input id="naProbeUrl" type="text" placeholder="例如 https://api.yourdomain.com/v1" data-na-probe-url />
+              </div>
+              <div class="pa-input-box" style="display:flex;align-items:flex-end;gap:8px;grid-column: span 2">
+                <button type="submit" class="pa-btn-dark" style="height:38px">带入主测速台完整验收 ↗</button>
+                <button type="button" class="pa-btn-soft" style="height:38px" data-na-probe-demo>试跑无缓冲基线示例</button>
+              </div>
+            </div>
+          </form>
+          <div data-na-probe-out hidden></div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:28px">
+          <span class="pa-ledger-eyebrow">避开香港 403 锁区大坑 · 国内三网直连实测</span>
+          <h2>自建 New-API / LiteLLM 海外 VPS 机房选型对照表（实测 RTT 与厂商锁区）</h2>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>海外 VPS 机房节点</th>
+                  <th>国内三网平均 RTT</th>
+                  <th>OpenAI / Claude / Gemini 解锁状态</th>
+                  <th>推荐配置与适用团队</th>
+                  <th class="is-num">实测可用通道</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>日本东京 (Tokyo NRT)</strong><div style="font-size:12px;color:#059669">★ 国内自建 API 中转首选</div></td>
+                  <td style="font-family:var(--font-mono,monospace)">48 ms – 72 ms</td>
+                  <td><span class="pa-pill pa-pill-emerald">全绿原生支持 (无 403 锁区)</span></td>
+                  <td>1C1G / 1C2G（$5–$6/月），兼顾国内低延迟与三大厂官方直连</td>
+                  <td class="is-num"><a class="pa-btn-dark" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_tokyo">开东京节点 ($10起) ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>新加坡 (Singapore SIN)</strong><div style="font-size:12px;color:#5c6668">华南电信/移动极速</div></td>
+                  <td style="font-family:var(--font-mono,monospace)">62 ms – 95 ms</td>
+                  <td><span class="pa-pill pa-pill-emerald">全绿原生支持 (OpenAI/Claude/Gemini)</span></td>
+                  <td>1C2G（$6–$12/月），适合广东/福建/深圳研发团队内部分发</td>
+                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr_gpu" data-aff-placement="new_api_sg">领 $300 新户赠金 ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>美西硅谷 / 洛杉矶 (SJC / LAX)</strong><div style="font-size:12px;color:#5c6668">离 AI 官方源站最近</div></td>
+                  <td style="font-family:var(--font-mono,monospace)">135 ms – 168 ms</td>
+                  <td><span class="pa-pill pa-pill-emerald">美区本土原生 IP (风控最低)</span></td>
+                  <td>网关到 Anthropic/OpenAI 源站仅 <code>4~8 ms</code>，适合长连接 Agent 批处理</td>
+                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_us">选美西原生 IP ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>中国香港 (Hong Kong HKG)</strong><div style="font-size:12px;color:#dc2626">✗ 严重锁区避坑警告</div></td>
+                  <td style="font-family:var(--font-mono,monospace)">25 ms – 45 ms</td>
+                  <td><span class="pa-pill" style="background:#fee2e2;color:#991b1b">✗ 官方直接报 403 Unsupported Country</span></td>
+                  <td>仅可用于中转已解锁的第三方聚合（如 OpenRouter），<strong>切勿买来直连 OpenAI/Claude 官方</strong></td>
+                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="/zh/guides/claude-openrouter-china">看免锁区方案</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">New-API vs One-API vs Cloudflare Workers vs LiteLLM</span>
+          <h2>为什么国内团队纷纷从买第三方卡网中转转向自建 New-API？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">杜绝“充值跑路、偷换模型与代码泄密”三重隐患</h3>
+            <div class="pa-qa-a"><p>市面低折扣野鸡中转站普遍采用批量黑卡号池与逆向网页接口，不仅随时关站跑路，还经常在后台把 <code>claude-opus-5-5</code> 请求静默路由到廉价小模型赚取十倍差价，甚至明文记录你的企业私有代码库提示词。自己用一台 <code>$5/月</code> 海外 VPS 部署开源 <strong>New-API</strong>，上游直接填入你自己在 OpenRouter、阿里云百炼、DeepSeek 与 Anthropic 官方申请的正规 Key，可为团队每个成员分配独立限额子令牌（<code>sk-...</code>），账单透明且代码零外泄。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">New-API 与原版 One-API 有什么核心区别？</h3>
+            <div class="pa-qa-a"><p>原版 One-API 更新节奏放缓后，社区主力维护分支 <strong>New-API（<code>calciumion/new-api</code>）</strong> 原生补齐了 2026 年最刚需的三大能力：① 原生支持 <strong>Anthropic <code>/v1/messages</code> 协议透传</strong>（可直接喂给 <a href="/zh/tools/claude-code-router">Claude Code</a> 而无需再套一层转换器）；② 支持 Prompt Cache 缓存命中倍率精准计费与推理模型 <code>reasoning_content</code> 思考流；③ 内置按模型分组加权负载均衡与 <code>429</code> 自动秒级故障转移。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">什么时候选 Cloudflare Workers，什么时候必须上 VPS 跑 Docker？</h3>
+            <div class="pa-qa-a"><p>如果你只是<strong>个人开发者单人自用</strong>，不想花钱买服务器，用上方第四个标签生成的 <strong>Cloudflare Workers 脚本</strong>绑定一个几块钱的自定义域名即可实现零成本免翻墙直连（免费版每天 10 万次请求足够个人写代码）。但如果你需要<strong>给团队多人分配不同额度子 Key、统计每个人每天花了多少人民币、或者把多个渠道混合负载均衡</strong>，就必须用海外轻量 VPS 跑 Docker 版 New-API。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>高频实操排障与避坑问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么不要买香港或内地服务器来部署直连 OpenAI / Claude 官方的 New-API？</h3>
+            <div class="pa-qa-a"><p>因为 OpenAI、Anthropic 与 Google Gemini 官方均严格按服务器出口 IP 所在地区执行访问控制。香港与内地机房 IP 发起请求会直接返回 HTTP 403 Country, region, or territory not supported。实测日本东京、新加坡与美西硅谷机房既不在锁区名单内，又能保持国内三网 50ms 至 150ms 的流畅流式响应。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">搭好 New-API 并套了宝塔或 Nginx 后，为什么流式打字变成等十几秒一次性蹦出来？</h3>
+            <div class="pa-qa-a"><p>这是 Nginx 默认开启 proxy_buffering on 导致的典型反向代理缓冲故障，严重时还会让 Claude Code 握手超时断开。切换到上方生成器的「Nginx 防流式卡顿反代」标签，将 proxy_buffering off、proxy_cache off 和 proxy_read_timeout 600s 粘贴进站点配置文件重载即可秒解。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么端口映射推荐写 127.0.0.1:3000:3000 而不是直接暴露 0.0.0.0:3000？</h3>
+            <div class="pa-qa-a"><p>Docker 直接映射 3000:3000 会绕过宿主机 UFW 防火墙把未加密的 HTTP 管理后台暴露到公网，极易被自动化脚本撞库扫描。绑定到 127.0.0.1:3000 再由本机 Nginx 统一挂载 SSL 证书对外提供 443 HTTPS 访问，是生产环境最稳妥的安全做法。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Cloudflare Workers 反代为什么一定要绑自己的自定义域名？</h3>
+            <div class="pa-qa-a"><p>因为 Cloudflare 默认分配的 *.workers.dev 二级域名在国内运营商网络长期处于 DNS 污染与连接重置状态，直接填进 Cursor 或代码里会报连接超时。只要在 Cloudflare 面板把你自己的任意域名通过 Custom Domains 绑到该 Worker 上，国内即可免代理满速直连。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
+          <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 算账</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/zh-cn-widgets.js"></script>
+  </body>
+</html>

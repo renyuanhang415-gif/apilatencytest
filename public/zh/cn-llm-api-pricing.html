@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>国内直连大模型 API 人民币价格对比表 (2026) - 硅基流动/百炼/火山与中转防伪检测</title>
+    <meta name="description" content="按人民币（¥/百万 Token）实时对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站偷换模型鉴真入口。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/cn-llm-api-pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/cn-llm-api-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "国内直连大模型 API 人民币比价榜与中转防伪检测台",
+  "url": "https://apilatencytest.com/zh/cn-llm-api-pricing",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "description": "按人民币（¥/百万 Token）实时对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站偷换模型鉴真入口。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "国内公司报销需要增值税专用发票，选哪几家大模型 API 最省事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "阿里云百炼、字节火山方舟、智谱开放平台（BigModel）、硅基流动、DeepSeek 官方开放平台与月之暗面 Kimi 均支持在控制台自助申请国内正规增值税电子普通发票或企业增值税专用发票。OpenRouter 等海外平台仅提供英文电子收据（Invoice/Receipt），不可用于国内进项抵扣。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "完全不想花一分钱，国内直连有哪些正规永久免费的 API 可以练手？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "智谱开放平台的 GLM-6-Flash（对应接口模型 glm-4-flash 系列）提供完全免费的正式 API 调用；硅基流动对 Qwen/GLM 9B 以下轻量开源模型长期免收 Token 费；阿里云百炼与火山方舟则为新开通账户每款主力模型赠送 50 万至 100 万不等的免费额度。完整限速清单也可查看本站的免费 API 导航页。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "本测速台如何检测某家中转站有没有“挂羊头卖狗肉”偷换小模型？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "点击上方黄色检测栏的「带入防伪测速台一键验真」进入中文检测台后，系统会发送一组动态随机防缓存逻辑校验题、流式分片时序指纹与隐藏提示词计费倍率审计（对比预期 Token 消耗与返回结构），一旦发现伪流式整包缓冲、空 HTTP 200 或模型能力断崖异常会立即标红预警。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我想把硅基流动、百炼和 OpenRouter 合并成一个统一接口给团队里的 Cursor 用，怎么做？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "打开本站的「自建 New-API 中转配置生成器」（/zh/tools/new-api-deploy），在一台海外轻量服务器上用 Docker 启动 New-API，把你在硅基流动、百炼和 OpenRouter 申请的正规 Key 全部填进渠道池，就能生成一个统一的 /v1 地址与按人限额的子密钥分发给全团队。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a class="active" href="/zh/cn-llm-api-pricing">人民币比价</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cn-pricing-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">全人民币 (¥ / 百万 Token) 实盘口径 · 仅收录正规合规直连渠道</p>
+            <h1>国内直连大模型 API 人民币比价榜与第三方中转防伪检测台</h1>
+            <p class="pa-subtitle">按国内开发者与中小团队真实算账习惯，统一折算为<strong>人民币（¥ / 百万 Token）</strong>对比<strong>硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台、Kimi 与 OpenRouter 支付宝通道</strong>的缓存命中底价、免费赠送额度、实名并发 QPS（RPM/TPM）及增值税发票支持。</p>
+            <div class="pa-sync-meta">
+              <span>内置月度人民币账单滑块</span>
+              <span class="pa-meta-dot"></span>
+              <span>支持筛选免费额度与国内专票</span>
+              <span class="pa-meta-dot"></span>
+              <span>一键跳转在线防偷换模型实测</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/tools/new-api-deploy">多渠道聚合：5分钟自建 New-API ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center">
+            <div class="pa-segmented" role="tablist" aria-label="渠道筛选">
+              <button type="button" class="pa-seg-btn is-active" data-cnp-filter="all">全部正规渠道 (10)</button>
+              <button type="button" class="pa-seg-btn" data-cnp-filter="free">送免费额度 / 永久免费</button>
+              <button type="button" class="pa-seg-btn" data-cnp-filter="invoice">可开国内增值税发票</button>
+              <button type="button" class="pa-seg-btn" data-cnp-filter="overseas">可调 Claude / GPT-6.3</button>
+            </div>
+            <div style="min-width:230px;flex:1;max-width:320px">
+              <input type="search" placeholder="搜平台或模型：硅基流动 / Qwen 4 / DeepSeek..." data-cnp-search style="width:100%;height:34px;padding:0 12px;border:1px solid #d5dcdd;border-radius:999px;font-size:13px;background:#fff" />
+            </div>
+          </div>
+
+          <div class="pa-inputs-grid" style="margin-top:10px">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="cnpIn">每月输入调用量</label><span class="pa-pill pa-pill-emerald" data-cnp-in-val>15M Tokens</span></div>
+              <input id="cnpIn" type="range" min="1" max="200" value="15" data-cnp-in />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="cnpOut">每月输出生成量</label><span class="pa-pill pa-pill-emerald" data-cnp-out-val>4M Tokens</span></div>
+              <input id="cnpOut" type="range" min="1" max="80" value="4" data-cnp-out />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="cnpCache">提示词缓存命中率 (Agent/多轮对话)</label><span class="pa-pill pa-pill-neutral" data-cnp-cache-val>60% 命中</span></div>
+              <input id="cnpCache" type="range" min="0" max="90" step="5" value="60" data-cnp-cache />
+            </div>
+          </div>
+
+          <div class="pa-board-card" style="margin-top:14px">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>正规直连平台与代表模型</th>
+                    <th class="is-num">人民币单价 (¥ / 百万)</th>
+                    <th>免费赠送额度 &amp; 实名并发上限</th>
+                    <th>发票与充值方式</th>
+                    <th class="is-num">当前用量预估月费</th>
+                    <th class="is-num">实测与直达</th>
+                  </tr>
+                </thead>
+                <tbody data-cnp-tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <form data-cnp-relay-form style="margin-top:16px;padding:14px;border-radius:12px;background:#fff7e8;border:1px solid #f3d9a4">
+            <div style="font-size:13.5px;font-weight:800;color:#7c4a03;margin-bottom:6px">手里正在用某家第三方 API 中转站？10 秒查出它有没有“拿小模型冒充旗舰”或“假流式缓冲”：</div>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2;background:#fff">
+                <div class="pa-input-head"><label for="cnpRelayUrl">填入待验真的第三方中转站 Base URL</label><span class="pa-pill pa-pill-neutral">即测即焚</span></div>
+                <input id="cnpRelayUrl" type="text" placeholder="例如 https://api.xxx-relay.com/v1" data-cnp-relay-url />
+              </div>
+              <div class="pa-input-box" style="background:#fff">
+                <div class="pa-input-head"><label for="cnpRelayModel">它宣称提供的模型 ID</label></div>
+                <input id="cnpRelayModel" type="text" value="claude-opus-5-5" data-cnp-relay-model />
+              </div>
+              <div class="pa-input-box" style="display:flex;align-items:flex-end">
+                <button type="submit" class="pa-btn-dark" style="width:100%;height:38px">带入防伪测速台一键验真 ↗</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">中立评测标准 · 不收任何野鸡中转保护费</span>
+          <h2>国内团队选型指南：高并发抢速度、极致低价与本地 GPU 自建盈亏线</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么同样调 DeepSeek 或 Qwen 4，火山方舟和硅基流动体验差异明显？</h3>
+            <div class="pa-qa-a"><p>各家底层算力池定位不同：<strong>DeepSeek 官方开放平台</strong>在硬盘自动缓存命中（仅 <code>¥0.5/百万</code>）上成本极低，但工作日下午高峰期偶发首字排队；<strong>字节火山方舟</strong>给企业实名账号默认开放高达 <code>5,000,000 TPM</code> 的超大并发池，非常适合线上生产业务防 <code>429</code> 限流；而<strong>硅基流动（SiliconFlow）</strong>与<strong>阿里云百炼</strong>的模型上新速度最快（如 <code>Qwen4-35B-A3B</code>、各类视觉与 Embedding 模型一站配齐），新户赠送额度适合独立开发者快速试错。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">识别第三方廉价 API 中转站的三个“暗扣猫腻”</h3>
+            <div class="pa-qa-a"><p>我们在实测上百个社区中转接口后发现三类最高频猫腻：① <strong>偷换模型（降智）</strong>：客户端请求 <code>claude-opus-5-5</code> 或 <code>gpt-6.3-astra</code>，中转后台偷偷改写成单价不到十分之一的 <code>haiku</code> 或开源模型，并注入隐藏 System Prompt 强迫模型自称 Opus；② <strong>吞掉缓存折扣</strong>：官方对重复上下文只收 <code>5%~10%</code> 缓存价，劣质中转站却按 100% 未缓存全价扣你余额，实际比官方还贵 3 倍；③ <strong>倍率虚标与充值沉淀跑路</strong>。建议只用上表列出的官方/大厂直连平台，或<a href="/zh/tools/new-api-deploy">花 5 分钟自建私有 New-API 网关</a>。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">月账单超过多少人民币时，租云端显卡自跑 vLLM 比调 API 更省钱？</h3>
+            <div class="pa-qa-a"><p>以今年最火的开源编程与推理模型 <code>Qwen4-35B-A3B</code> 为例：单张 24GB 显存的 RTX 4090（按时租用约 <code>$0.59/小时 ≈ ¥4.2/小时</code>）即可跑出每秒上百 Token 的高吞吐。如果你的批处理任务或团队研发每月 API 账单超过 <strong>¥800～¥1,200</strong>，或者金融/政企客户严禁代码数据出私有环境，先用 <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算器</a> 算准量化规格，再按需启停云端 GPU 实例可省下 50% 以上成本。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>高频实操排障与避坑问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">国内公司报销需要增值税专用发票，选哪几家大模型 API 最省事？</h3>
+            <div class="pa-qa-a"><p>阿里云百炼、字节火山方舟、智谱开放平台（BigModel）、硅基流动、DeepSeek 官方开放平台与月之暗面 Kimi 均支持在控制台自助申请国内正规增值税电子普通发票或企业增值税专用发票。OpenRouter 等海外平台仅提供英文电子收据（Invoice/Receipt），不可用于国内进项抵扣。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">完全不想花一分钱，国内直连有哪些正规永久免费的 API 可以练手？</h3>
+            <div class="pa-qa-a"><p>智谱开放平台的 GLM-6-Flash（对应接口模型 glm-4-flash 系列）提供完全免费的正式 API 调用；硅基流动对 Qwen/GLM 9B 以下轻量开源模型长期免收 Token 费；阿里云百炼与火山方舟则为新开通账户每款主力模型赠送 50 万至 100 万不等的免费额度。完整限速清单也可查看本站的免费 API 导航页。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">本测速台如何检测某家中转站有没有“挂羊头卖狗肉”偷换小模型？</h3>
+            <div class="pa-qa-a"><p>点击上方黄色检测栏的「带入防伪测速台一键验真」进入中文检测台后，系统会发送一组动态随机防缓存逻辑校验题、流式分片时序指纹与隐藏提示词计费倍率审计（对比预期 Token 消耗与返回结构），一旦发现伪流式整包缓冲、空 HTTP 200 或模型能力断崖异常会立即标红预警。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">我想把硅基流动、百炼和 OpenRouter 合并成一个统一接口给团队里的 Cursor 用，怎么做？</h3>
+            <div class="pa-qa-a"><p>打开本站的「自建 New-API 中转配置生成器」（/zh/tools/new-api-deploy），在一台海外轻量服务器上用 Docker 启动 New-API，把你在硅基流动、百炼和 OpenRouter 申请的正规 Key 全部填进渠道池，就能生成一个统一的 /v1 地址与按人限额的子密钥分发给全团队。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
+          <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 算账</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/zh-cn-widgets.js"></script>
+  </body>
+</html>

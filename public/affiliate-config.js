@@ -18,6 +18,10 @@ export const AFFILIATE_IDS = {
   deepinfra: "",       // optional partner param
   fireworks: "",       // optional partner param
   together: "",        // optional partner param
+  siliconflow: "",     // optional SiliconFlow invite code, e.g. "iXXXXXX" -> https://cloud.siliconflow.cn/i/CODE
+  aliyun_bailian: "",  // optional Alibaba Cloud Bailian referral URL
+  volcengine_ark: "",  // optional Volcengine Ark referral URL
+  zhipu_bigmodel: "",  // optional Zhipu BigModel referral URL
 };
 
 const PROVIDER_TARGETS = {
@@ -65,6 +69,26 @@ const PROVIDER_TARGETS = {
     name: "Together AI",
     base: "https://www.together.ai/pricing",
     build: (id) => (id ? `https://www.together.ai/pricing?ref=${encodeURIComponent(id)}` : ""),
+  },
+  siliconflow: {
+    name: "SiliconFlow (硅基流动)",
+    base: "https://cloud.siliconflow.cn/models",
+    build: (id) => (id ? `https://cloud.siliconflow.cn/i/${encodeURIComponent(id)}` : ""),
+  },
+  aliyun_bailian: {
+    name: "阿里云百炼 (DashScope)",
+    base: "https://bailian.console.aliyun.com/",
+    build: (id) => id || "",
+  },
+  volcengine_ark: {
+    name: "火山方舟 (Volcengine Ark)",
+    base: "https://www.volcengine.com/product/ark",
+    build: (id) => id || "",
+  },
+  zhipu_bigmodel: {
+    name: "智谱开放平台 (BigModel)",
+    base: "https://open.bigmodel.cn/",
+    build: (id) => id || "",
   },
 };
 
