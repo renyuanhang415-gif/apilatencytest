@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -59,7 +60,7 @@
             "name": "Do I need an API key to preview the test workflow?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "You need a test key to probe your own live provider, or you can click Try demo in our online checker to inspect a complete sample diagnostic report without entering credentials."
+              "text": "You need a test key to probe your own live provider, or you can click Run Live Sandbox Probe below (or Try demo in our online checker) to inspect a complete live diagnostic sequence without entering credentials."
             }
           }
         ]
@@ -82,141 +83,388 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a href="/pricing">Pricing</a>
-            <a href="/leaderboard">Leaderboard</a>
-            <a class="header-cta" href="/contact">Contact</a>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="active" href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a href="/models/qwen-4">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/guides/test-openai-compatible-api">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
 
-      <article class="guide-page">
-        <header class="guide-hero">
-          <p class="eyebrow">OpenAI-compatible integration checklist</p>
-          <h1>How to Test OpenAI Compatible API Endpoints Before Production</h1>
-          <p class="lede">
-            To test OpenAI compatible API endpoints reliably, verify five concrete behaviors before shipping: <code>GET /v1/models</code> authentication, synchronous JSON completion schema, incremental SSE streaming (<code>stream: true</code>), Time to First Token (TTFT), and model-family response consistency. Run all five checks automatically in our <a href="/openai-compatible-api-checker">live OpenAI compatible API checker</a> or follow the manual checklist below.
-          </p>
-          <div class="page-cta">
-            <a class="btn btn-primary btn-large" href="/openai-compatible-api-checker">Open Live Compatible API Checker</a>
-            <a class="btn btn-secondary btn-large" href="/guides/openai-api-base-url">Check Base URL List</a>
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/openai-compatible-api-checker"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>Compatible Checker</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-streaming-not-working"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>SSE Stream Fix</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="GPT-6.3 Astra icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+      </nav>
+
+      <section class="pa-header-zone">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">OpenAI-compatible integration checklist &amp; live protocol workbench</p>
+            <h1>How to Test OpenAI Compatible API Endpoints Before Production</h1>
+            <p class="pa-subtitle">
+              To test OpenAI compatible API endpoints reliably, verify five concrete protocol behaviors before shipping: <code>GET /v1/models</code> authentication, synchronous JSON completion schema, incremental SSE streaming (<code>stream: true</code>), Time to First Token (TTFT), and model-family response consistency. Generate drop-in verification scripts below or run all five checks automatically in our <a href="/openai-compatible-api-checker">live OpenAI compatible API checker</a>.
+            </p>
+            <div class="pa-sync-meta">
+              <span>5-Layer Protocol Spec</span>
+              <span class="pa-meta-dot"></span>
+              <span>cURL · Python · TypeScript · Vercel AI SDK</span>
+              <span class="pa-meta-dot"></span>
+              <span>Zero Key Storage</span>
+            </div>
           </div>
-        </header>
+          <a class="pa-btn-dark" href="/openai-compatible-api-checker">Open Live Checker ↗</a>
+        </div>
 
-        <section class="guide-section">
-          <h2>Why "OpenAI-Compatible" Claims Need Verification</h2>
-          <p>
-            Dozens of inference servers (vLLM, SGLang, Ollama, LiteLLM, TGI) and cloud routers (OpenRouter, Groq, Together, DeepSeek, third-party relays) implement the OpenAI REST specification. In real deployments, compatibility is rarely all-or-nothing: an endpoint might pass a basic curl chat prompt while crashing the Vercel AI SDK, Cursor, or LangGraph because <code>finish_reason</code> is null, SSE chunks lack spacing, or <code>/v1/models</code> returns HTML.
-          </p>
-          <p>
-            Taking two minutes to test OpenAI compatible API behavior upfront prevents hours of debugging mysterious client-side timeouts after swapping <code>OPENAI_BASE_URL</code>.
-          </p>
-        </section>
+        <div class="pa-kpi-ledger" aria-label="Target healthy production baselines">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Catalog Discovery</span><span class="pa-pill pa-pill-emerald">Layer 1</span></div>
+            <div class="pa-kpi-num">HTTP 200</div>
+            <span class="pa-kpi-sub"><code>GET /v1/models</code> JSON array</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Interactive TTFT</span><span class="pa-pill pa-pill-slate">Layer 2–3</span></div>
+            <div class="pa-kpi-num">&lt; 500 ms</div>
+            <span class="pa-kpi-sub">First SSE delta (non-reasoning)</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Decode Throughput</span><span class="pa-pill pa-pill-emerald">Layer 4</span></div>
+            <div class="pa-kpi-num">&gt; 45 tok/s</div>
+            <span class="pa-kpi-sub">Unbuffered <code>data: [DONE]</code> frames</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>SDK Schema Match</span><span class="pa-pill pa-pill-amber">Layer 5</span></div>
+            <div class="pa-kpi-num">100%</div>
+            <span class="pa-kpi-sub"><code>finish_reason</code> + integer <code>usage</code></span>
+          </div>
+        </div>
 
-        <section class="guide-section">
-          <h2>Six-Step Checklist to Test OpenAI Compatible API Gateways</h2>
-          <ol class="guide-steps">
-            <li><strong>Verify the exact <code>/v1</code> base URL:</strong> Confirm you are targeting the machine API root (such as <code>https://api.together.xyz/v1</code>) rather than a billing portal. Cross-check our <a href="/guides/openai-api-base-url">OpenAI base URL table</a>.</li>
-            <li><strong>Probe <code>GET /v1/models</code>:</strong> Confirm Bearer authentication succeeds with HTTP 200 and returns <code>{"object": "list", "data": [...]}</code> containing the exact model string you intend to call.</li>
-            <li><strong>Validate non-streaming JSON shape:</strong> Send a short <code>POST /v1/chat/completions</code> request with <code>stream: false</code> and confirm <code>choices[0].message.content</code>, <code>finish_reason</code>, and <code>usage.total_tokens</code> are present.</li>
-            <li><strong>Test incremental SSE streaming:</strong> Repeat the request with <code>stream: true</code>. Confirm the header is <code>text/event-stream</code>, chunks arrive progressively as <code>data: {...}</code> lines, and the stream closes cleanly with <code>data: [DONE]</code>.</li>
-            <li><strong>Benchmark TTFT and tokens/sec:</strong> Measure first-token arrival and sustained throughput using our <a href="/ttft-test">online TTFT test</a> so buffered proxies or overloaded GPU pools do not freeze your UI.</li>
-            <li><strong>Run control prompts for model routing:</strong> Verify structured output and reasoning instructions on third-party gateways using our <a href="/api-relay-test">API relay test</a> to catch silent fallback routing.</li>
-          </ol>
-        </section>
+        <div class="gw-workbench" data-compat-workbench aria-label="Interactive endpoint compatibility workbench">
+          <div class="gw-wb-top">
+            <div class="gw-wb-titlebar">
+              <div class="gw-wb-title">
+                <span class="gw-live-dot" aria-hidden="true"></span>
+                <span>Interactive /v1 Endpoint Script Builder &amp; Live Sandbox Probe</span>
+              </div>
+              <span class="pa-pill pa-pill-emerald">Keyless Sandbox Ready</span>
+            </div>
+            <div class="gw-preset-strip" aria-label="Select provider preset">
+              <button type="button" class="gw-preset-btn is-active" data-cw-preset data-url="https://api.openai.com/v1" data-model="gpt-6.3-astra">
+                <img src="/icons/openai.svg" alt="OpenAI icon" width="14" height="14" /><span>OpenAI /v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://openrouter.ai/api/v1" data-model="openai/gpt-6.3-astra">
+                <img src="/icons/openrouter.svg" alt="OpenRouter icon" width="14" height="14" /><span>OpenRouter /api/v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://generativelanguage.googleapis.com/v1beta/openai" data-model="gemini-4-carbon">
+                <img src="/icons/gemini.svg" alt="Google Gemini icon" width="14" height="14" /><span>Gemini /v1beta/openai</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://api.groq.com/openai/v1" data-model="llama-4-maverick-17b-128e">
+                <img src="/icons/groq.svg" alt="Groq icon" width="14" height="14" /><span>Groq /openai/v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://api.deepseek.com/v1" data-model="deepseek-v4-pro">
+                <img src="/icons/deepseek.svg" alt="DeepSeek icon" width="14" height="14" /><span>DeepSeek /v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://api.fireworks.ai/inference/v1" data-model="accounts/fireworks/models/qwen4-max">
+                <img src="/icons/fireworks.svg" alt="Fireworks AI icon" width="14" height="14" /><span>Fireworks /inference/v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="https://api.together.xyz/v1" data-model="Qwen/Qwen4-Max">
+                <img src="/icons/together.svg" alt="Together AI icon" width="14" height="14" /><span>Together .xyz/v1</span>
+              </button>
+              <button type="button" class="gw-preset-btn" data-cw-preset data-url="http://localhost:8000/v1" data-model="Qwen/Qwen4-35B-A3B">
+                <img src="/icons/vllm.svg" alt="vLLM icon" width="14" height="14" /><span>Local vLLM :8000</span>
+              </button>
+            </div>
+          </div>
 
-        <section class="guide-section">
+          <div class="gw-wb-body">
+            <div class="gw-controls-row">
+              <div class="gw-field">
+                <label for="cwBaseUrl"><span>Target OpenAI-Compatible Base URL</span><span class="pa-pill pa-pill-neutral">Stop at /v1</span></label>
+                <input id="cwBaseUrl" type="url" value="https://api.openai.com/v1" data-cw-url spellcheck="false" />
+              </div>
+              <div class="gw-field">
+                <label for="cwModel"><span>Model ID to Probe</span><span class="pa-pill pa-pill-neutral">Exact ID</span></label>
+                <input id="cwModel" type="text" value="gpt-6.3-astra" data-cw-model spellcheck="false" />
+              </div>
+              <div class="gw-btn-group">
+                <button type="button" class="gw-btn-primary" data-cw-probe>▶ Run Live Sandbox Probe</button>
+                <a class="gw-btn-ghost" href="/openai-compatible-api-checker?baseUrl=https%3A%2F%2Fapi.openai.com%2Fv1&amp;model=gpt-6.3-astra#test-tool" data-cw-deeplink>Test With Your Key ↗</a>
+              </div>
+            </div>
+
+            <div class="gw-probe-matrix" aria-label="5-layer protocol probe telemetry">
+              <div class="gw-probe-cell" data-cw-cell>
+                <div class="gw-probe-head"><span class="gw-probe-step">01 · CATALOG</span><span class="pa-pill pa-pill-slate" data-cw-badge>READY</span></div>
+                <div class="gw-probe-title">GET /v1/models</div>
+                <div class="gw-probe-detail" data-cw-detail>Bearer auth + JSON list</div>
+              </div>
+              <div class="gw-probe-cell" data-cw-cell>
+                <div class="gw-probe-head"><span class="gw-probe-step">02 · SYNC JSON</span><span class="pa-pill pa-pill-slate" data-cw-badge>READY</span></div>
+                <div class="gw-probe-title">Chat Schema</div>
+                <div class="gw-probe-detail" data-cw-detail>choices[0].message + usage</div>
+              </div>
+              <div class="gw-probe-cell" data-cw-cell>
+                <div class="gw-probe-head"><span class="gw-probe-step">03 · STREAMING</span><span class="pa-pill pa-pill-slate" data-cw-badge>READY</span></div>
+                <div class="gw-probe-title">SSE Framing</div>
+                <div class="gw-probe-detail" data-cw-detail>text/event-stream + [DONE]</div>
+              </div>
+              <div class="gw-probe-cell" data-cw-cell>
+                <div class="gw-probe-head"><span class="gw-probe-step">04 · SPEED</span><span class="pa-pill pa-pill-slate" data-cw-badge>READY</span></div>
+                <div class="gw-probe-title">TTFT &amp; TPS</div>
+                <div class="gw-probe-detail" data-cw-detail>Detects proxy buffering</div>
+              </div>
+              <div class="gw-probe-cell" data-cw-cell>
+                <div class="gw-probe-head"><span class="gw-probe-step">05 · CONTRACT</span><span class="pa-pill pa-pill-slate" data-cw-badge>READY</span></div>
+                <div class="gw-probe-title">Routing &amp; Errors</div>
+                <div class="gw-probe-detail" data-cw-detail>Catches silent downgrades</div>
+              </div>
+            </div>
+
+            <div class="gw-terminal">
+              <div class="gw-term-bar">
+                <div class="gw-term-left">
+                  <span class="gw-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <div class="gw-term-tabs" role="tablist" aria-label="Verification snippet language">
+                    <button type="button" class="gw-term-tab is-active" data-cw-tab="curl">cURL (Sync + SSE)</button>
+                    <button type="button" class="gw-term-tab" data-cw-tab="python">Python SDK</button>
+                    <button type="button" class="gw-term-tab" data-cw-tab="typescript">TypeScript / Node</button>
+                    <button type="button" class="gw-term-tab" data-cw-tab="aisdk">Vercel AI SDK</button>
+                  </div>
+                  <span class="gw-term-file" data-cw-file>verify-sse.sh</span>
+                </div>
+                <button type="button" class="gw-copy-btn" data-cw-copy>Copy Snippet</button>
+              </div>
+              <pre class="gw-term-pre" data-cw-code># 1) Probe GET /models catalog &amp; Bearer auth
+curl -sS "https://api.openai.com/v1/models" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" | head -c 260
+
+# 2) Probe unbuffered SSE streaming (-N disables curl output buffering)
+curl -sS -N "https://api.openai.com/v1/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-6.3-astra","stream":true,"messages":[{"role":"user","content":"Reply with READY."}]}'</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Pass vs Fail Protocol Specification</span>
           <h2>Pass vs Fail Criteria for OpenAI-Compatible Endpoints</h2>
-          <p>
-            Use the reference matrix below when evaluating automated checker output or raw HTTP traces:
-          </p>
-          <div class="guide-table-wrap">
-            <table class="guide-table">
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
               <thead>
                 <tr>
-                  <th>Test Layer</th>
+                  <th>Protocol Test Layer</th>
+                  <th>Status</th>
                   <th>Healthy Passing Signal</th>
                   <th>Red-Flag Failure Mode</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><code>GET /v1/models</code></td>
-                  <td>HTTP 200 JSON array listing callable model IDs</td>
-                  <td>401 bad key, 404 wrong base path, or HTML login redirect</td>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><img src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title"><code>GET /v1/models</code></div>
+                        <span class="pa-entity-sub">Auth &amp; catalog discovery</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pa-pill pa-pill-emerald">200 JSON</span></td>
+                  <td>JSON object with <code>"data": [...]</code> array listing callable model IDs</td>
+                  <td><span class="pa-pill pa-pill-rose">401 / 404</span> Bad key, missing <code>/v1</code> suffix, or HTML console login page</td>
                 </tr>
                 <tr>
-                  <td>Standard Completion</td>
-                  <td>Non-empty <code>choices[0].message.content</code> + usage block</td>
-                  <td>HTTP 200 with empty content or custom non-OpenAI error JSON</td>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/all.svg" alt="All Models icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">Standard Completion</div>
+                        <span class="pa-entity-sub"><code>POST /chat/completions</code></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pa-pill pa-pill-emerald">Strict SDK</span></td>
+                  <td>Non-empty <code>choices[0].message.content</code>, <code>finish_reason</code>, and integer <code>usage</code></td>
+                  <td><span class="pa-pill pa-pill-rose">Schema Drift</span> HTTP 200 with empty content, null finish reason, or non-OpenAI JSON</td>
                 </tr>
                 <tr>
-                  <td>SSE Streaming (<code>stream: true</code>)</td>
-                  <td>Progressive <code>choices[0].delta.content</code> chunks + <code>[DONE]</code></td>
-                  <td>All text arrives in one delayed lump (proxy buffering)</td>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><img src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">SSE Streaming (<code>stream: true</code>)</div>
+                        <span class="pa-entity-sub"><code>text/event-stream</code> frames</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pa-pill pa-pill-emerald">Unbuffered</span></td>
+                  <td>Progressive <code>data: {...}</code> chunks arriving every 15–50 ms + <code>data: [DONE]</code></td>
+                  <td><span class="pa-pill pa-pill-amber">Buffered</span> All tokens dump in one delayed burst when socket closes</td>
                 </tr>
                 <tr>
-                  <td>First-Token Speed (TTFT)</td>
-                  <td>Under 600 ms for standard non-reasoning chat models</td>
-                  <td>Multi-second stall before first byte on simple prompts</td>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/groq.svg" alt="Groq icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">First-Token Speed (TTFT)</div>
+                        <span class="pa-entity-sub">Queue + prefill responsiveness</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pa-pill pa-pill-slate">&lt; 600 ms</span></td>
+                  <td>Sub-600 ms TTFT on standard chat models; smooth sustained <code>tok/s</code> decode</td>
+                  <td><span class="pa-pill pa-pill-amber">Stalled</span> Multi-second freeze before byte #1 on short non-reasoning prompts</td>
                 </tr>
                 <tr>
-                  <td>Error Contract</td>
-                  <td>4xx/5xx status with <code>{"error": {"message": "...", "type": "..."}}</code></td>
-                  <td>HTTP 200 status masking an upstream rate-limit message</td>
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">Error Contract &amp; Routing</div>
+                        <span class="pa-entity-sub">Typed SDK exception safety</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="pa-pill pa-pill-emerald">4xx / 5xx</span></td>
+                  <td>Proper HTTP 401/429/503 status with <code>{"error": {"message": "...", "type": "..."}}</code></td>
+                  <td><span class="pa-pill pa-pill-rose">Masked 200</span> HTTP 200 body hiding an upstream rate-limit error or silent model downgrade</td>
                 </tr>
               </tbody>
             </table>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section class="guide-section">
-          <h2>Manual curl Commands to Test Chat and Streaming</h2>
-          <p>
-            If you are debugging a private VPC or localhost endpoint that cannot be reached from public web tools, run these two minimal <code>curl</code> commands from the same network container as your app. First, test synchronous completion:
-          </p>
-          <pre class="code">curl -sS "$OPENAI_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"gpt-6.3-astra","messages":[{"role":"user","content":"Reply with OK."}]}'</pre>
-          <p>
-            Next, add <code>-N</code> (disable curl buffering) and <code>"stream": true</code> to confirm chunks print one by one rather than pausing and dumping all at once. If streaming stalls or fails, follow our <a href="/guides/openai-streaming-not-working">OpenAI streaming debugging guide</a>. For any internet-reachable gateway, save time by running the full automated suite on our <a href="/">OpenAI API tester homepage</a>.
-          </p>
-        </section>
-
-        <section class="guide-section">
-          <h2>FAQ</h2>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>How do I test OpenAI compatible API endpoints without installing tools?</summary>
-              <p>Open our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a>, paste your base URL and test key, fetch or choose a model, and run the one-click browser diagnostic.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Is OpenAI-compatible the same as official OpenAI?</summary>
-              <p>No. It means the server adopts OpenAI's HTTP request and response format so existing OpenAI client libraries can talk to non-OpenAI models or self-hosted GPU servers.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Why does streaming fail even when normal chat works?</summary>
-              <p>Either the proxy does not implement SSE framing or an Nginx/CDN layer buffers <code>text/event-stream</code> packets until the upstream request finishes.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Do I need an API key to test an endpoint?</summary>
-              <p>Live provider tests require a valid key (always prefer a low-quota temporary test key). To preview the report format first, click Try demo on any tool page.</p>
-            </details>
+      <section class="pa-ledger-block">
+        <div class="gw-checklist-head">
+          <div>
+            <span class="pa-ledger-eyebrow">Interactive Pre-Production Audit (Click rows to mark verified)</span>
+            <h2 style="margin:0;font-family:var(--serif);font-size:26px;font-weight:600;color:#202829">Six-Step Checklist to Test OpenAI Compatible API Gateways</h2>
           </div>
-        </section>
-      </article>
+          <span class="pa-pill pa-pill-slate" data-checklist-progress>0 / 6 Verified</span>
+        </div>
+
+        <div class="gw-checklist" data-preflight-checklist>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">01</span>
+            <div class="gw-check-copy"><strong>Verify the exact <code>/v1</code> base URL:</strong> Confirm you are targeting the machine API root (such as <code>https://api.together.xyz/v1</code> or <code>https://openrouter.ai/api/v1</code>) rather than a web billing portal.</div>
+            <a class="pa-icon-pill" href="/guides/openai-api-base-url">Base URL Table ↗</a>
+          </div>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">02</span>
+            <div class="gw-check-copy"><strong>Probe <code>GET /v1/models</code>:</strong> Confirm Bearer authentication succeeds with HTTP 200 and returns <code>{"object": "list", "data": [...]}</code> containing the exact model string you intend to call.</div>
+            <a class="pa-icon-pill" href="/openai-api-validator">Validate Key ↗</a>
+          </div>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">03</span>
+            <div class="gw-check-copy"><strong>Validate non-streaming JSON shape:</strong> Send a short <code>POST /v1/chat/completions</code> request with <code>stream: false</code> and confirm <code>choices[0].message.content</code>, <code>finish_reason</code>, and <code>usage.total_tokens</code> are present.</div>
+            <a class="pa-icon-pill" href="/openai-compatible-api-checker">Schema Test ↗</a>
+          </div>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">04</span>
+            <div class="gw-check-copy"><strong>Test incremental SSE streaming:</strong> Repeat with <code>stream: true</code>. Confirm the response header is <code>text/event-stream</code>, chunks arrive progressively as <code>data: {...}</code> lines, and the stream closes cleanly with <code>data: [DONE]</code>.</div>
+            <a class="pa-icon-pill" href="/guides/openai-streaming-not-working">SSE Debug ↗</a>
+          </div>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">05</span>
+            <div class="gw-check-copy"><strong>Benchmark TTFT and tokens/sec:</strong> Separate first-token arrival from sustained decode throughput so buffered proxies or saturated GPU pools do not freeze your chat UI.</div>
+            <a class="pa-icon-pill" href="/ttft-test">TTFT Probe ↗</a>
+          </div>
+          <div class="gw-check-item" data-check-row>
+            <span class="gw-check-box" aria-hidden="true">✓</span>
+            <span class="gw-check-num">06</span>
+            <div class="gw-check-copy"><strong>Run control prompts for model routing:</strong> Verify structured output, tool calling, and reasoning instructions on third-party gateways to catch silent fallback downgrades before topping up credits.</div>
+            <a class="pa-icon-pill" href="/api-relay-test">Relay Audit ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Engineering Context &amp; Private VPC Testing</span>
+          <h2>Why "OpenAI-Compatible" Claims Need Verification</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why basic curl 200 OK checks still crash typed SDKs in production</h3>
+            <div class="pa-qa-a">
+              <p>Dozens of inference engines (vLLM, SGLang, Ollama, LiteLLM, TGI) and cloud routers (OpenRouter, Groq, Together, DeepSeek, Fireworks, third-party relays) implement the OpenAI REST specification. In real deployments, compatibility is rarely all-or-nothing: an endpoint might pass a basic curl chat prompt while crashing the Vercel AI SDK, Cursor, Claude Code routers, or LangGraph because <code>finish_reason</code> is null, SSE chunks lack double-newline spacing, or <code>/v1/models</code> returns an HTML page.</p>
+              <p>Taking two minutes to test OpenAI compatible API behavior upfront prevents hours of debugging mysterious client-side timeouts after swapping <code>OPENAI_BASE_URL</code>.</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Manual curl commands for private VPC or localhost GPU containers</h3>
+            <div class="pa-qa-a">
+              <p>If you are debugging a private VPC or <code>localhost</code> endpoint that cannot be reached from public cloud probes, select the <strong>cURL (Sync + SSE)</strong> tab in the interactive script builder above (or run our self-hosted MIT Node.js workbench locally). Always pass <code>-N</code> alongside <code>"stream": true</code> so curl disables its own output buffer—if tokens still pause for several seconds and dump in one block, follow our <a href="/guides/openai-streaming-not-working">OpenAI streaming debugging guide</a>. For internet-reachable gateways, run the full automated suite on our <a href="/">OpenAI API tester homepage</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Frequently Asked Questions</span>
+          <h2>OpenAI-Compatible Endpoint Testing FAQ</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I test OpenAI compatible API endpoints without installing tools?</h3>
+            <div class="pa-qa-a"><p>Open our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> (or click <strong>Test With Your Key ↗</strong> in the workbench above), paste your base URL and temporary test key, fetch or choose a model ID, and run the one-click browser diagnostic.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Is OpenAI-compatible the same as official OpenAI?</h3>
+            <div class="pa-qa-a"><p>No. It means the server adopts OpenAI's HTTP request and response format (<code>/v1/models</code> and <code>/v1/chat/completions</code>) so standard OpenAI Python and TypeScript SDKs can talk to non-OpenAI models (Qwen 4, DeepSeek V4, GLM 6, Llama 4, Gemini 4) or self-hosted GPU servers.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why does streaming fail even when normal chat works?</h3>
+            <div class="pa-qa-a"><p>Either the proxy wrapper has not implemented Server-Sent Events framing for that model route, or an Nginx, CDN, or compression middleware layer buffers <code>text/event-stream</code> packets until the upstream request finishes.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Do I need an API key to preview the test workflow?</h3>
+            <div class="pa-qa-a"><p>Live provider tests require a valid key (always prefer a low-quota temporary test key). To inspect live protocol telemetry first without credentials, click <strong>▶ Run Live Sandbox Probe</strong> at the top of this page or click <strong>Try demo</strong> on any tool page.</p></div>
+          </div>
+        </div>
+      </section>
 
       <footer class="footer authority-footer">
         <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
@@ -226,11 +474,15 @@
           <a href="/openai-api-latency-test">Latency Test</a>
           <a href="/guides/openai-api-base-url">Base URL List</a>
           <a href="/guides/openai-streaming-not-working">Streaming Debug</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
           <a href="/pricing">Pricing</a>
           <a href="/contact">Contact</a>
           <span>© 2026</span>
         </div>
       </footer>
     </main>
+
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

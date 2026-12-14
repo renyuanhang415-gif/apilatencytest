@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -35,31 +36,31 @@
             "name": "What is the official OpenAI base URL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The official OpenAI base URL is https://api.openai.com/v1. Official Python and Node.js OpenAI SDKs automatically append paths such as /models and /chat/completions to that /v1 root."
+              "text": "The official OpenAI base URL is https://api.openai.com/v1. Official OpenAI Python and JavaScript SDKs append /models, /chat/completions, and /responses to this root automatically."
             }
           },
           {
             "@type": "Question",
-            "name": "Should my OpenAI base URL include /v1 at the end?",
+            "name": "Should an OpenAI base URL end with /v1 or /v1/chat/completions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes for almost all OpenAI SDKs, Cursor, Continue, LangChain, and Dify configurations. Omitting /v1 usually causes HTTP 404 errors, while writing /v1/chat/completions as the base URL causes duplicate path errors."
+              "text": "End your OpenAI base URL at /v1 (without a trailing slash or /chat/completions). Passing the full /v1/chat/completions path causes official SDKs to request /v1/chat/completions/chat/completions and fail with HTTP 404."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use a provider dashboard URL as the OpenAI API base URL?",
+            "name": "Why do I get Unexpected token < in JSON when changing OPENAI_BASE_URL?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Dashboard and billing URLs serve HTML pages for human browsers. Always use the dedicated API root documented by your provider and test it with the live checker on this page."
+              "text": "That error means your base URL pointed to a human web dashboard or documentation page that returned HTML instead of an API JSON response. Verify the machine /v1 endpoint in our live base URL tester."
             }
           },
           {
             "@type": "Question",
-            "name": "What environment variable sets the OpenAI base URL?",
+            "name": "Can I test a custom OpenAI base URL before deploying my app?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Modern OpenAI v1+ Python and TypeScript SDKs read OPENAI_BASE_URL automatically. Older legacy scripts and certain third-party wrappers sometimes read OPENAI_API_BASE."
+              "text": "Yes. Paste your base URL and a temporary test key into the embedded tester on this page to verify GET /v1/models, JSON chat completions, SSE streaming, and TTFT latency in seconds."
             }
           },
           {
@@ -67,7 +68,7 @@
             "name": "What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For OpenRouter, set base_url to https://openrouter.ai/api/v1. For CometAPI and most NewAPI or OneAPI gateways, set base_url to https://api.cometapi.com/v1 (ending at /v1 without appending /chat/completions)."
+              "text": "For OpenRouter, use https://openrouter.ai/api/v1. For CometAPI and standard OneAPI or NewAPI gateways, use https://api.cometapi.com/v1 (stop at /v1 and let the SDK append /chat/completions or /models automatically)."
             }
           }
         ]
@@ -90,335 +91,489 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a href="/pricing">Pricing</a>
-            <a href="/leaderboard">Leaderboard</a>
-            <a class="header-cta" href="/contact">Contact</a>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="active" href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a href="/models/qwen-4">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/guides/openai-api-base-url">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
 
-      <article class="guide-page">
-        <header class="guide-hero">
-          <p class="eyebrow">Endpoint reference &amp; instant connectivity check</p>
-          <h1>OpenAI Base URL Reference List and Live Endpoint Tester</h1>
-          <p class="lede">
-            The standard OpenAI base URL is <code>https://api.openai.com/v1</code>. When connecting an OpenAI SDK, IDE assistant, or agent framework to OpenRouter, Groq, DeepSeek, Ollama, vLLM, or a third-party gateway, you replace that OpenAI base URL with the provider's <code>/v1</code> API root so requests resolve cleanly to <code>/models</code> and <code>/chat/completions</code>.
-          </p>
-        </header>
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/openai-compatible-api-checker"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>Compatible Checker</span></a>
+        <a class="pa-brand-chip" href="/guides/test-openai-compatible-api"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>5-Step Test Guide</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-streaming-not-working"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>SSE Stream Fix</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="GPT-6.3 Astra icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4</span></a>
+      </nav>
 
-        <section class="guide-section" aria-label="Live OpenAI Base URL Tester">
-          <h2>Test Any OpenAI Base URL Live in Your Browser</h2>
-          <p>
-            Before pasting a new OpenAI base URL into production environment variables, verify right here whether it resolves <code>GET /v1/models</code>, returns valid chat JSON, and streams SSE tokens without 404 path errors:
-          </p>
-          <section class="test-card" id="test-tool" aria-label="OpenAI base URL live tester">
-            <form data-test-form>
-              <div class="config-grid">
-                <div class="field">
-                  <label for="baseUrl">OpenAI Base URL to Test</label>
-                  <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
-                </div>
-                <div class="field">
-                  <label for="apiKey">API Key</label>
-                  <div class="secret-field">
-                    <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
-                    <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
-                  </div>
-                  <p class="field-note">Keys are never saved. Used only for this immediate endpoint probe.</p>
-                </div>
-              </div>
-
-              <div class="model-step" data-model-step>
-                <label>Target model</label>
-                <div class="common-models" data-common-models></div>
-                <p class="model-source-note">Click Fetch models to confirm your base URL path resolves <code>/models</code> without a 404 or HTML redirect.</p>
-                <div class="model-filters" hidden data-model-filters>
-                  <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
-                  <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
-                  <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
-                  <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
-                  <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
-                  <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
-                <button type="button" class="filter-chip" data-model-filter="qwen">Qwen</button>
-                  <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
-                  <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
-                </div>
-                <input class="model-search" hidden data-model-search placeholder="Search models..." />
-                <div class="model-picker" hidden data-model-picker>
-                  <span class="hint">Choose a common model above.</span>
-                </div>
-              </div>
-
-              <input id="model" name="model" type="hidden" value="" />
-              <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
-
-              <div class="action-row">
-                <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
-                <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
-                <button class="btn btn-primary btn-large" type="submit" data-run-test>Test Base URL</button>
-                <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
-              </div>
-              <div class="hint" data-model-status>No account required. Instant HTTP status, schema, and TTFT diagnosis.</div>
-            </form>
-          </section>
-
-          <section class="results" hidden data-results style="margin-top: 20px;">
-            <div class="result-summary" data-result-loading>
-              <div class="score-card"><span data-score>-</span><small>quality score</small></div>
-              <div class="verdict">
-                <div class="label">Result</div>
-                <h2 data-verdict-title>Not tested</h2>
-                <p data-verdict-text>Fetch models, choose one, then start the test.</p>
-              </div>
-              <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+      <section class="pa-header-zone">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Endpoint reference &amp; instant connectivity check</p>
+            <h1>OpenAI Base URL Reference List and Live Endpoint Tester</h1>
+            <p class="pa-subtitle">
+              The standard OpenAI base URL is <code>https://api.openai.com/v1</code>. When connecting an OpenAI SDK, Cursor, Claude Code router, or agent framework to OpenRouter, Gemini, Groq, DeepSeek, Fireworks, Together, Ollama, or vLLM, replace <code>OPENAI_BASE_URL</code> with the verified <code>/v1</code> root below so requests resolve cleanly to <code>/models</code> and <code>/chat/completions</code>.
+            </p>
+            <div class="pa-sync-meta">
+              <span>14 Verified /v1 Roots</span>
+              <span class="pa-meta-dot"></span>
+              <span>1-Click Copy &amp; Live Probe</span>
+              <span class="pa-meta-dot"></span>
+              <span>No Trailing Slash Rule</span>
             </div>
+          </div>
+          <a class="pa-btn-dark" href="#base-url-table">Jump to /v1 Table ↓</a>
+        </div>
+      </section>
 
-            <div hidden data-result-details>
-              <div class="result-board">
-                <div class="result-panel model-score-panel">
-                  <div class="model-score-head">
-                    <div class="label">Model score</div>
-                    <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
-                  </div>
-                  <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
-                  <p data-model-score-note></p>
-                  <div class="score-side-status" data-result-status-summary hidden></div>
-                  <p class="result-error score-error" data-result-error hidden></p>
-                  <div class="score-factors" data-model-score-factors></div>
-                </div>
-                <div class="result-main">
-                  <div class="check-list" data-checks></div>
-                  <div class="metric-strip">
-                    <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
-                    <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
-                    <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
-                    <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
-                    <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
-                    <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
-                  </div>
-                </div>
-              </div>
-              <details class="result-panel debug-panel" hidden data-debug-panel>
-                <summary>Internal debug</summary>
-                <pre class="code" data-debug-output>{}</pre>
-              </details>
-            </div>
-          </section>
-        </section>
-
-        <section class="guide-section">
+      <section class="pa-ledger-block" id="base-url-table" data-baseurl-directory>
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Interactive Copy-Paste Directory · Click "Test ↑" to Load Into Live Tester</span>
           <h2>Copy-Paste OpenAI Base URL Table for Popular Providers</h2>
-          <p>
-            Notice how version suffixes vary by platform: most cloud gateways use <code>/v1</code>, OpenRouter uses <code>/api/v1</code>, and Groq uses <code>/openai/v1</code>. Copy the exact string below into <code>OPENAI_BASE_URL</code>:
-          </p>
-          <div class="guide-table-wrap">
-            <table class="guide-table">
+        </div>
+
+        <div class="pa-board-card">
+          <div class="gw-table-toolbar">
+            <div class="pa-segmented" aria-label="Filter Base URL providers">
+              <button type="button" class="pa-seg-btn is-active" data-bu-filter="all">All (14)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="official">Official Direct (5)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="gateway">Cloud Gateways (6)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="local">Local / VPC (3)</button>
+            </div>
+            <input type="search" class="gw-search-input" placeholder="Filter provider or /v1 path..." data-bu-search aria-label="Filter provider or base URL" />
+          </div>
+
+          <div class="pa-table-scroll">
+            <table class="pa-table">
               <thead>
                 <tr>
-                  <th>Provider / Engine</th>
-                  <th>Exact OpenAI Base URL</th>
-                  <th>Path Note</th>
+                  <th>Provider / Inference Engine</th>
+                  <th>Exact <code>OPENAI_BASE_URL</code></th>
+                  <th>Quick Actions</th>
+                  <th>Path Gotcha &amp; SDK Note</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Official OpenAI</td>
+                <tr data-bu-cat="official">
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.openai.com/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.openai.com/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.openai.com/v1">Test</button>
-                      </span>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><img src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Official OpenAI <span class="pa-pill pa-pill-emerald">Direct</span></div><span class="pa-entity-sub">GPT-6.3 Astra · GPT-6.2 Sol</span></div>
                     </div>
                   </td>
-                  <td>Default in official Python &amp; JS SDKs</td>
-                </tr>
-                <tr>
-                  <td>OpenRouter</td>
+                  <td><code>https://api.openai.com/v1</code></td>
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://openrouter.ai/api/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://openrouter.ai/api/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://openrouter.ai/api/v1">Test</button>
-                      </span>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.openai.com/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.openai.com/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.openai.com/v1" data-provider-name="Official OpenAI">Code</button>
+                    </span>
+                  </td>
+                  <td>Default in official Python &amp; TypeScript SDKs</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top"><img src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">OpenRouter <span class="pa-pill pa-pill-slate">300+ Models</span></div><span class="pa-entity-sub">Unified key + <code>:free</code> models</span></div>
                     </div>
                   </td>
-                  <td>Includes <code>/api/v1</code> prefix</td>
-                </tr>
-                <tr>
-                  <td>Google Gemini (OpenAI SDK)</td>
+                  <td><code>https://openrouter.ai/api/v1</code></td>
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://generativelanguage.googleapis.com/v1beta/openai</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://generativelanguage.googleapis.com/v1beta/openai">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://generativelanguage.googleapis.com/v1beta/openai">Test</button>
-                      </span>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://openrouter.ai/api/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://openrouter.ai/api/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://openrouter.ai/api/v1" data-provider-name="OpenRouter">Code</button>
+                    </span>
+                  </td>
+                  <td>Requires <code>/api/v1</code> subpath, not root <code>/v1</code></td>
+                </tr>
+                <tr data-bu-cat="official">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Google Gemini (AI Studio)</div><span class="pa-entity-sub">Gemini 4 Carbon · 3.8 Flash</span></div>
                     </div>
                   </td>
-                  <td>Official Gemini OpenAI-compatible root</td>
-                </tr>
-                <tr>
-                  <td>Groq Cloud</td>
+                  <td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td>
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.groq.com/openai/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.groq.com/openai/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.groq.com/openai/v1">Test</button>
-                      </span>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://generativelanguage.googleapis.com/v1beta/openai">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://generativelanguage.googleapis.com/v1beta/openai">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://generativelanguage.googleapis.com/v1beta/openai" data-provider-name="Google Gemini">Code</button>
+                    </span>
+                  </td>
+                  <td>Official OpenAI SDK adapter; omit trailing slash</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/groq.svg" alt="Groq icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">GroqCloud <span class="pa-pill pa-pill-emerald">LPU Fast</span></div><span class="pa-entity-sub">Llama 4 · Qwen · Free dev tier</span></div>
                     </div>
                   </td>
-                  <td>Requires <code>/openai/v1</code> subpath</td>
-                </tr>
-                <tr>
-                  <td>DeepSeek Official</td>
+                  <td><code>https://api.groq.com/openai/v1</code></td>
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.deepseek.com/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.deepseek.com/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.deepseek.com/v1">Test</button>
-                      </span>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.groq.com/openai/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.groq.com/openai/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.groq.com/openai/v1" data-provider-name="GroqCloud">Code</button>
+                    </span>
+                  </td>
+                  <td>Requires <code>/openai/v1</code> prefix</td>
+                </tr>
+                <tr data-bu-cat="official">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">DeepSeek Official</div><span class="pa-entity-sub">DeepSeek V4 Pro · V4.1 Flash</span></div>
                     </div>
                   </td>
-                  <td>Also accepts <code>https://api.deepseek.com</code></td>
-                </tr>
-                <tr>
-                  <td>Together AI</td>
+                  <td><code>https://api.deepseek.com/v1</code></td>
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.together.xyz/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.together.xyz/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.together.xyz/v1">Test</button>
-                      </span>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.deepseek.com/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.deepseek.com/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.deepseek.com/v1" data-provider-name="DeepSeek Official">Code</button>
+                    </span>
+                  </td>
+                  <td>Also accepts root <code>https://api.deepseek.com</code></td>
+                </tr>
+                <tr data-bu-cat="official">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/xai.svg" alt="xAI Grok icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">xAI Grok Official</div><span class="pa-entity-sub">Grok 4.7 · Vision &amp; Reasoning</span></div>
                     </div>
+                  </td>
+                  <td><code>https://api.x.ai/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.x.ai/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.x.ai/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.x.ai/v1" data-provider-name="xAI Grok">Code</button>
+                    </span>
+                  </td>
+                  <td>Drop-in compatible with OpenAI SDKs</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/together.svg" alt="Together AI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Together AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">SOC2 open-weight GPU cloud</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.together.xyz/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.together.xyz/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.together.xyz/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.together.xyz/v1" data-provider-name="Together AI">Code</button>
+                    </span>
                   </td>
                   <td>Uses <code>.xyz</code> domain, not <code>.ai</code></td>
                 </tr>
-                <tr>
-                  <td>Fireworks AI</td>
+                <tr data-bu-cat="gateway">
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.fireworks.ai/inference/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.fireworks.ai/inference/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.fireworks.ai/inference/v1">Test</button>
-                      </span>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Fireworks AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">Fastest Qwen 4 &amp; DeepSeek V4</span></div>
                     </div>
+                  </td>
+                  <td><code>https://api.fireworks.ai/inference/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.fireworks.ai/inference/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.fireworks.ai/inference/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.fireworks.ai/inference/v1" data-provider-name="Fireworks AI">Code</button>
+                    </span>
                   </td>
                   <td>Requires <code>/inference/v1</code> segment</td>
                 </tr>
-                <tr>
-                  <td>SiliconFlow / CometAPI</td>
+                <tr data-bu-cat="gateway">
                   <td>
-                    <div class="url-action-cell">
-                      <code>https://api.cometapi.com/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="https://api.cometapi.com/v1">Copy</button>
-                        <button class="inline-action-btn" type="button" data-fill-url="https://api.cometapi.com/v1">Test</button>
-                      </span>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">DeepInfra</div><span class="pa-entity-sub">Low-cost postpaid FP8/BF16</span></div>
                     </div>
+                  </td>
+                  <td><code>https://api.deepinfra.com/v1/openai</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.deepinfra.com/v1/openai">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.deepinfra.com/v1/openai">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.deepinfra.com/v1/openai" data-provider-name="DeepInfra">Code</button>
+                    </span>
+                  </td>
+                  <td>Ends with <code>/v1/openai</code></td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/cometapi.svg" alt="CometAPI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow / CometAPI</div><span class="pa-entity-sub">Multi-model relay &amp; CN/Global</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.cometapi.com/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.cometapi.com/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.cometapi.com/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.cometapi.com/v1" data-provider-name="CometAPI">Code</button>
+                    </span>
                   </td>
                   <td>SiliconFlow uses <code>https://api.siliconflow.cn/v1</code></td>
                 </tr>
-                <tr>
-                  <td>Azure OpenAI (v1 compatible)</td>
-                  <td><code>https://&lt;resource&gt;.openai.azure.com/openai/v1/</code></td>
-                  <td>Uses deployment name or model router</td>
-                </tr>
-                <tr>
-                  <td>Ollama (Local Server)</td>
+                <tr data-bu-cat="official">
                   <td>
-                    <div class="url-action-cell">
-                      <code>http://localhost:11434/v1</code>
-                      <span class="url-inline-actions">
-                        <button class="inline-action-btn" type="button" data-copy-url="http://localhost:11434/v1">Copy</button>
-                      </span>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Azure OpenAI (v1 Route)</div><span class="pa-entity-sub">Enterprise regional SLA</span></div>
                     </div>
                   </td>
-                  <td>Localhost only unless tunneled</td>
+                  <td><code>https://&lt;resource&gt;.openai.azure.com/openai/v1</code></td>
+                  <td><span class="pa-pill pa-pill-neutral">Replace &lt;resource&gt;</span></td>
+                  <td>Unified <code>/openai/v1</code> route accepts standard Bearer auth</td>
                 </tr>
-                <tr>
-                  <td>vLLM / SGLang</td>
-                  <td><code>http://&lt;host&gt;:8000/v1</code></td>
-                  <td>Standard OpenAI-compatible serving port</td>
+                <tr data-bu-cat="local">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/ollama.svg" alt="Ollama icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Ollama (Local Server)</div><span class="pa-entity-sub">macOS / Linux / Windows</span></div>
+                    </div>
+                  </td>
+                  <td><code>http://localhost:11434/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="http://localhost:11434/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:11434/v1" data-provider-name="Ollama Local">Code</button>
+                    </span>
+                  </td>
+                  <td>Pass any non-empty placeholder string as <code>api_key</code></td>
                 </tr>
-                <tr>
-                  <td>LiteLLM / NewAPI / OneAPI</td>
-                  <td><code>https://&lt;your-gateway-domain&gt;/v1</code></td>
-                  <td>Verify with our <a href="/openai-compatible-api-checker">compatible API checker</a></td>
+                <tr data-bu-cat="local">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">vLLM / SGLang</div><span class="pa-entity-sub">Self-hosted GPU cluster</span></div>
+                    </div>
+                  </td>
+                  <td><code>http://localhost:8000/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="http://localhost:8000/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:8000/v1" data-provider-name="vLLM / SGLang">Code</button>
+                    </span>
+                  </td>
+                  <td>Size GPU memory first with our <a href="/calculators/qwen-4-vram-calculator">VRAM calculator</a></td>
+                </tr>
+                <tr data-bu-cat="local">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">LiteLLM / Bifrost / AI Gateway</div><span class="pa-entity-sub">Internal VPC proxy</span></div>
+                    </div>
+                  </td>
+                  <td><code>http://localhost:4000/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="http://localhost:4000/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:4000/v1" data-provider-name="LiteLLM Proxy">Code</button>
+                    </span>
+                  </td>
+                  <td>Compare Go/Rust proxies in our <a href="/directory/llm-gateways">LLM gateways directory</a></td>
                 </tr>
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div class="gw-terminal" style="margin-top:16px">
+          <div class="gw-term-bar">
+            <div class="gw-term-left">
+              <span class="gw-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div class="gw-term-tabs" role="tablist" aria-label="SDK configuration format">
+                <button type="button" class="gw-term-tab is-active" data-bu-sdktab="env">.env / Shell</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="python">Python OpenAI SDK</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="node">TypeScript / Node</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="cursor">Cursor / Cline</button>
+              </div>
+              <span class="gw-term-file" data-bu-sdkfile>.env</span>
+            </div>
+            <button type="button" class="gw-copy-btn" data-bu-sdkcopy>Copy Config</button>
+          </div>
+          <pre class="gw-term-pre" data-bu-sdkcode>export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
+export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block" aria-label="Live OpenAI Base URL Tester">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Live Browser Connectivity &amp; SSE Probe (Zero Key Storage)</span>
+          <h2>Test Any OpenAI Base URL Live in Your Browser</h2>
+        </div>
+        <section class="test-card" id="test-tool" aria-label="OpenAI base URL live tester">
+          <form data-test-form>
+            <div class="config-grid">
+              <div class="field">
+                <label for="baseUrl">OpenAI Base URL to Test</label>
+                <input id="baseUrl" name="baseUrl" placeholder="https://api.openai.com/v1" />
+              </div>
+              <div class="field">
+                <label for="apiKey">API Key</label>
+                <div class="secret-field">
+                  <input id="apiKey" name="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+                  <button class="icon-btn" type="button" data-toggle-key aria-label="Show API key" title="Show API key">Show</button>
+                </div>
+                <p class="field-note">Keys are never saved. Used only for this immediate endpoint probe.</p>
+              </div>
+            </div>
+
+            <div class="model-step" data-model-step>
+              <label>Target model</label>
+              <div class="common-models" data-common-models></div>
+              <p class="model-source-note">Click Fetch models to confirm your base URL path resolves <code>/models</code> without a 404 or HTML redirect.</p>
+              <div class="model-filters" hidden data-model-filters>
+                <button type="button" class="filter-chip is-active" data-model-filter="">All</button>
+                <button type="button" class="filter-chip" data-model-filter="gpt">GPT</button>
+                <button type="button" class="filter-chip" data-model-filter="claude">Claude</button>
+                <button type="button" class="filter-chip" data-model-filter="gemini">Gemini</button>
+                <button type="button" class="filter-chip" data-model-filter="grok">Grok</button>
+                <button type="button" class="filter-chip" data-model-filter="deepseek">DeepSeek</button>
+                <button type="button" class="filter-chip" data-model-filter="qwen">Qwen</button>
+                <button type="button" class="filter-chip" data-model-filter="glm">GLM</button>
+                <button type="button" class="filter-chip" data-model-filter="kimi">Kimi</button>
+              </div>
+              <input class="model-search" hidden data-model-search placeholder="Search models..." />
+              <div class="model-picker" hidden data-model-picker>
+                <span class="hint">Choose a common model above.</span>
+              </div>
+            </div>
+
+            <input id="model" name="model" type="hidden" value="" />
+            <input id="prompt" name="prompt" type="hidden" value="What is the capital of France? Answer with one word." />
+
+            <div class="action-row">
+              <button class="btn btn-secondary btn-large" type="button" data-demo-test>Try demo</button>
+              <button class="btn btn-primary btn-large" type="button" data-fetch-models>Fetch models</button>
+              <button class="btn btn-primary btn-large" type="submit" data-run-test>Test Base URL</button>
+              <button class="btn btn-secondary btn-small" type="button" data-reset-flow hidden>Change endpoint</button>
+            </div>
+            <div class="hint" data-model-status>No account required. Instant HTTP status, schema, and TTFT diagnosis.</div>
+          </form>
         </section>
 
-        <section class="guide-section">
-          <h2>Base URL vs Dashboard URL vs Full Endpoint Path</h2>
-          <p>
-            Three URL mistakes cause over 80% of failed integrations when configuring an OpenAI base URL in Cursor, Dify, LangChain, or custom services:
-          </p>
-          <ol class="guide-steps">
-            <li><strong>Pasting the web console URL:</strong> Entering <code>https://provider.com/console</code> returns an HTML login page instead of JSON, causing <code>Unexpected token '&lt;'</code> parser errors.</li>
-            <li><strong>Dropping the <code>/v1</code> prefix:</strong> Official SDKs append <code>/chat/completions</code> directly to your base URL. Without <code>/v1</code>, requests hit <code>/chat/completions</code> instead of <code>/v1/chat/completions</code> and return HTTP 404.</li>
-            <li><strong>Pasting the full completion URL:</strong> Setting the base URL to <code>https://api.example.com/v1/chat/completions</code> makes the SDK call <code>.../v1/chat/completions/chat/completions</code>. Only include up to <code>/v1</code> unless a raw HTTP client asks for the complete endpoint.</li>
-          </ol>
-        </section>
+        <section class="results" hidden data-results style="margin-top: 20px;">
+          <div class="result-summary" data-result-loading>
+            <div class="score-card"><span data-score>-</span><small>quality score</small></div>
+            <div class="verdict">
+              <div class="label">Result</div>
+              <h2 data-verdict-title>Not tested</h2>
+              <p data-verdict-text>Fetch models, choose one, then start the test.</p>
+            </div>
+            <div class="tested-meta"><span data-status>-</span><small data-tested-target>-</small></div>
+          </div>
 
-        <section class="guide-section">
-          <h2>How to Set OPENAI_BASE_URL in Python, Node.js, and .env</h2>
-          <p>
-            Both official OpenAI SDKs automatically read <code>OPENAI_BASE_URL</code> and <code>OPENAI_API_KEY</code> from environment variables, so you rarely need to hardcode URLs inside application files:
-          </p>
-          <pre class="code">export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
-export OPENAI_API_KEY="sk-or-v1-your-test-key"</pre>
-          <p>
-            If you instantiate clients explicitly in code, pass <code>base_url</code> in Python (<code>OpenAI(base_url="...", api_key="...")</code>) or <code>baseURL</code> in TypeScript/JavaScript (<code>new OpenAI({ baseURL: "...", apiKey: "..." })</code>). Note that some older third-party libraries still look for <code>OPENAI_API_BASE</code>; setting both environment variables avoids version mismatches across mixed toolchains. Once configured, benchmark real response speed with our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/openai-api-validator">OpenAI API validator</a>.
-          </p>
-        </section>
-
-        <section class="guide-section">
-          <h2>FAQ</h2>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>What is the official OpenAI base URL?</summary>
-              <p>The official OpenAI base URL is <code>https://api.openai.com/v1</code>. All standard OpenAI SDK routes such as <code>/models</code>, <code>/chat/completions</code>, and <code>/responses</code> build on that root.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Should my OpenAI base URL end with a trailing slash?</summary>
-              <p>Leave off the trailing slash (write <code>https://api.example.com/v1</code>). While official SDKs normalize trailing slashes cleanly, several lightweight HTTP wrappers concatenate paths literally and fail on double slashes <code>/v1//chat/completions</code>.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Why does /v1/models return 404 when chat works?</summary>
-              <p>Certain custom relays only proxy <code>POST /v1/chat/completions</code> and block model listing. Pick or enter your exact model ID manually in the tester above and click Test Base URL to verify chat and streaming directly.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>Should I ever put my API key inside a base URL or share link?</summary>
-              <p>Never. API keys belong exclusively in the <code>Authorization: Bearer</code> HTTP header. Share links generated on this site carry only non-sensitive metadata such as the host and model ID.</p>
-            </details>
-            <details class="faq-item" open>
-              <summary>What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?</summary>
-              <p>For OpenRouter, use <code>https://openrouter.ai/api/v1</code>. For CometAPI and standard OneAPI or NewAPI gateways, use <code>https://api.cometapi.com/v1</code> (stop at <code>/v1</code> and let the SDK append <code>/chat/completions</code> or <code>/models</code> automatically).</p>
+          <div hidden data-result-details>
+            <div class="result-board">
+              <div class="result-panel model-score-panel">
+                <div class="model-score-head">
+                  <div class="label">Model score</div>
+                  <button class="share-link-btn" type="button" data-copy-share-link hidden aria-label="Copy share link"><span>Share link</span></button>
+                </div>
+                <div class="score-ring"><strong data-model-score>-</strong><span data-model-grade>-</span></div>
+                <p data-model-score-note></p>
+                <div class="score-side-status" data-result-status-summary hidden></div>
+                <p class="result-error score-error" data-result-error hidden></p>
+                <div class="score-factors" data-model-score-factors></div>
+              </div>
+              <div class="result-main">
+                <div class="check-list" data-checks></div>
+                <div class="metric-strip">
+                  <div class="metric"><div class="label">Latency</div><div class="value" data-chat-latency>-</div></div>
+                  <div class="metric"><div class="label">TTFT</div><div class="value" data-stream-latency>-</div></div>
+                  <div class="metric"><div class="label">Streaming total</div><div class="value" data-stream-total>-</div></div>
+                  <div class="metric"><div class="label">Tokens/sec</div><div class="value" data-tokens-speed>-</div></div>
+                  <div class="metric"><div class="label">Input tokens</div><div class="value" data-input-tokens>-</div></div>
+                  <div class="metric"><div class="label">Output tokens</div><div class="value" data-output-tokens>-</div></div>
+                </div>
+              </div>
+            </div>
+            <details class="result-panel debug-panel" hidden data-debug-panel>
+              <summary>Internal debug</summary>
+              <pre class="code" data-debug-output>{}</pre>
             </details>
           </div>
         </section>
-      </article>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Three Common Path Traps</span>
+          <h2>Base URL vs Dashboard URL vs Full Endpoint Path</h2>
+        </div>
+        <ol class="gw-step-ledger">
+          <li><div class="gw-step-body"><strong>Pasting the web console URL:</strong> Entering <code>https://provider.com/console</code> returns an HTML login page instead of JSON, causing <code>Unexpected token '&lt;'</code> parser crashes in JavaScript and Python.</div></li>
+          <li><div class="gw-step-body"><strong>Dropping the <code>/v1</code> prefix:</strong> Official OpenAI SDKs append <code>/chat/completions</code> directly to your base URL. Without <code>/v1</code> (or <code>/api/v1</code> on OpenRouter, <code>/openai/v1</code> on Groq), requests hit <code>/chat/completions</code> at the root domain and return HTTP 404.</div></li>
+          <li><div class="gw-step-body"><strong>Pasting the full completion URL:</strong> Setting <code>OPENAI_BASE_URL</code> to <code>https://api.example.com/v1/chat/completions</code> makes the SDK call <code>.../v1/chat/completions/chat/completions</code>. Always stop at <code>/v1</code> unless a raw HTTP client explicitly asks for the complete route, then verify speed with our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/openai-api-validator">OpenAI API validator</a>.</div></li>
+        </ol>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Frequently Asked Questions</span>
+          <h2>OpenAI Base URL Configuration FAQ</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the official OpenAI base URL?</h3>
+            <div class="pa-qa-a"><p>The official OpenAI base URL is <code>https://api.openai.com/v1</code>. All standard OpenAI SDK routes such as <code>/models</code>, <code>/chat/completions</code>, and <code>/responses</code> build automatically on top of that root.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Should my OpenAI base URL end with a trailing slash?</h3>
+            <div class="pa-qa-a"><p>Leave off the trailing slash (write <code>https://api.example.com/v1</code>). While official SDKs normalize trailing slashes cleanly, several lightweight HTTP wrappers concatenate paths literally and fail on double slashes <code>/v1//chat/completions</code>.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why does /v1/models return 404 when chat works?</h3>
+            <div class="pa-qa-a"><p>Certain custom relays only proxy <code>POST /v1/chat/completions</code> and block catalog listing. Pick a preset model ID in the tester above and click <strong>Test Base URL</strong> to verify chat and SSE streaming directly.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Should I ever put my API key inside a base URL or share link?</h3>
+            <div class="pa-qa-a"><p>Never. API keys belong exclusively in the <code>Authorization: Bearer</code> HTTP header. Share links generated on this site carry only non-sensitive metadata such as the host and model ID.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?</h3>
+            <div class="pa-qa-a"><p>For OpenRouter, use <code>https://openrouter.ai/api/v1</code>. For CometAPI and standard OneAPI or NewAPI gateways, use <code>https://api.cometapi.com/v1</code> (stop at <code>/v1</code> and let the SDK append <code>/chat/completions</code> or <code>/models</code> automatically).</p></div>
+          </div>
+        </div>
+      </section>
 
       <footer class="footer authority-footer">
         <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
@@ -428,6 +583,7 @@ export OPENAI_API_KEY="sk-or-v1-your-test-key"</pre>
           <a href="/openai-api-validator">Validator</a>
           <a href="/guides/test-openai-compatible-api">Test Compatible API</a>
           <a href="/guides/openai-streaming-not-working">Streaming Debug</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
           <a href="/pricing">Pricing</a>
           <a href="/contact">Contact</a>
           <span>© 2026</span>
@@ -436,5 +592,6 @@ export OPENAI_API_KEY="sk-or-v1-your-test-key"</pre>
     </main>
 
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

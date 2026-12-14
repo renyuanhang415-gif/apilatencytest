@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -98,26 +99,48 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
             <a class="active" href="/">API Tester</a>
             <a href="/mcp-inspector">MCP Inspector</a>
             <a href="/tools/claude-code-router">Claude Code</a>
             <a href="/free-llm-api">Free APIs</a>
             <a href="/directory/llm-gateways">Gateways</a>
-            <a href="/calculators/claude-code-pricing">Pricing Calc</a>
-            <a class="header-cta" href="/contact">Contact</a>
+            <a href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      </nav>
 
       <section class="tester-hero">
         <div class="hero-copy">
@@ -279,8 +302,7 @@
         <p>
           Status dashboards only report global outages, and a single <code>curl</code> command rarely measures streaming chunk arrival or structured JSON compliance together. The comparison below shows what each diagnostic method actually covers when validating an OpenAI or OpenAI-compatible endpoint.
         </p>
-        <div class="guide-table-wrap">
-          <table class="guide-table">
+        <div class="pa-board-card"><div class="pa-table-scroll"><table class="pa-table">
             <thead>
               <tr>
                 <th>Diagnostic Signal</th>
@@ -294,35 +316,34 @@
                 <td><code>GET /v1/models</code> authentication &amp; list</td>
                 <td>Not checked per key</td>
                 <td>Manual separate request</td>
-                <td><strong>Automated + model picker</strong></td>
+                <td><span class="pa-pill pa-pill-emerald">✓ Automated + model picker</span></td>
               </tr>
               <tr>
                 <td>Non-streaming <code>choices[0].message</code> JSON</td>
-                <td>No</td>
+                <td><span class="pa-pill pa-pill-neutral">No</span></td>
                 <td>Yes (raw JSON text)</td>
-                <td><strong>Validated + total latency ms</strong></td>
+                <td><span class="pa-pill pa-pill-emerald">✓ Validated + total latency ms</span></td>
               </tr>
               <tr>
                 <td>SSE streaming (<code>stream: true</code>) &amp; TTFT</td>
-                <td>No</td>
+                <td><span class="pa-pill pa-pill-neutral">No</span></td>
                 <td>Hard to time first chunk</td>
-                <td><strong>Exact TTFT + stream duration</strong></td>
+                <td><span class="pa-pill pa-pill-emerald">✓ Exact TTFT + stream duration</span></td>
               </tr>
               <tr>
                 <td>Output generation speed (<code>Tokens/sec</code>)</td>
-                <td>No</td>
+                <td><span class="pa-pill pa-pill-neutral">No</span></td>
                 <td>Requires custom script</td>
-                <td><strong>Calculated automatically</strong></td>
+                <td><span class="pa-pill pa-pill-emerald">✓ Calculated automatically</span></td>
               </tr>
               <tr>
                 <td>Control prompts &amp; model-family verification</td>
-                <td>No</td>
-                <td>No</td>
-                <td><strong>Multi-prompt quality score</strong></td>
+                <td><span class="pa-pill pa-pill-neutral">No</span></td>
+                <td><span class="pa-pill pa-pill-neutral">No</span></td>
+                <td><span class="pa-pill pa-pill-emerald">✓ Multi-prompt quality score</span></td>
               </tr>
             </tbody>
-          </table>
-        </div>
+          </table></div></div>
       </section>
 
       <section class="page-band compact-copy">
@@ -330,10 +351,10 @@
         <p>
           You do not need Postman collections or local Python scripts to run a complete OpenAI API test. Follow these three steps to benchmark any official or compatible gateway in your browser:
         </p>
-        <ol class="guide-steps">
-          <li><strong>Enter your API Base URL and key:</strong> Use <code>https://api.openai.com/v1</code> for official OpenAI keys, or paste your custom provider root (see our <a href="/guides/openai-api-base-url">OpenAI base URL reference list</a> if you are unsure whether to include <code>/v1</code>).</li>
-          <li><strong>Fetch or pick the target model:</strong> Click <strong>Fetch models</strong> to query <code>/v1/models</code> live and inspect response latency, or click a preset chip for GPT, Claude, Gemini, DeepSeek, Grok, GLM, or Kimi.</li>
-          <li><strong>Inspect the score, TTFT, and protocol checks:</strong> Click <strong>Start test</strong> to run both standard and streaming completions, then review the 0–100 quality score, TTFT milliseconds, tokens/sec throughput, and shareable report link.</li>
+        <ol class="gw-step-ledger">
+          <li><div class="gw-step-body"><strong>Enter your API Base URL and key:</strong> Use <code>https://api.openai.com/v1</code> for official OpenAI keys, or paste your custom provider root (see our <a href="/guides/openai-api-base-url">OpenAI base URL reference list</a> if you are unsure whether to include <code>/v1</code>).</div></li>
+          <li><div class="gw-step-body"><strong>Fetch or pick the target model:</strong> Click <strong>Fetch models</strong> to query <code>/v1/models</code> live and inspect response latency, or click a preset chip for GPT, Claude, Gemini, DeepSeek, Grok, GLM, or Kimi.</div></li>
+          <li><div class="gw-step-body"><strong>Inspect the score, TTFT, and protocol checks:</strong> Click <strong>Start test</strong> to run both standard and streaming completions, then review the 0–100 quality score, TTFT milliseconds, tokens/sec throughput, and shareable report link.</div></li>
         </ol>
       </section>
 
@@ -446,27 +467,27 @@
 
       <section class="page-band compact-copy">
         <h2>FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>What does this OpenAI API tester check in a single run?</summary>
-            <p>It checks <code>/v1/models</code> availability, selected model access, OpenAI-compatible JSON structure, SSE streaming (<code>stream: true</code>), end-to-end latency, TTFT, tokens/sec speed, and control prompts for instruction following and model-family consistency.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Do you store or log my API key during testing?</summary>
-            <p>No. Your API key is used exclusively for the immediate live request and is never saved to an account database, public leaderboard, or hosted key vault. Using a low-limit test key is always recommended.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Can I test OpenRouter, vLLM, LiteLLM, Ollama, or third-party relays?</summary>
-            <p>Yes. Any publicly reachable endpoint that implements OpenAI-style <code>/v1/models</code> or <code>/v1/chat/completions</code> routes can be tested with this OpenAI API checker.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>What is a good TTFT and tokens-per-second score for interactive chat?</summary>
-            <p>For standard chat models, a TTFT under 500 ms and generation speed above 40 tokens/sec feel responsive in UI chat boxes. Large reasoning models naturally take longer before emitting their first visible answer token.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Why can the same endpoint get different latency scores across runs?</summary>
-            <p>Gateways and relays dynamically balance load across upstream clusters and regions. Running two or three tests during peak traffic hours gives a more realistic baseline than relying on a single cold request.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What does this OpenAI API tester check in a single run?</h3>
+            <div class="pa-qa-a"><p>It checks <code>/v1/models</code> availability, selected model access, OpenAI-compatible JSON structure, SSE streaming (<code>stream: true</code>), end-to-end latency, TTFT, tokens/sec speed, and control prompts for instruction following and model-family consistency.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Do you store or log my API key during testing?</h3>
+            <div class="pa-qa-a"><p>No. Your API key is used exclusively for the immediate live request and is never saved to an account database, public leaderboard, or hosted key vault. Using a low-limit test key is always recommended.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Can I test OpenRouter, vLLM, LiteLLM, Ollama, or third-party relays?</h3>
+            <div class="pa-qa-a"><p>Yes. Any publicly reachable endpoint that implements OpenAI-style <code>/v1/models</code> or <code>/v1/chat/completions</code> routes can be tested with this OpenAI API checker.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What is a good TTFT and tokens-per-second score for interactive chat?</h3>
+            <div class="pa-qa-a"><p>For standard chat models, a TTFT under 500 ms and generation speed above 40 tokens/sec feel responsive in UI chat boxes. Large reasoning models naturally take longer before emitting their first visible answer token.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why can the same endpoint get different latency scores across runs?</h3>
+            <div class="pa-qa-a"><p>Gateways and relays dynamically balance load across upstream clusters and regions. Running two or three tests during peak traffic hours gives a more realistic baseline than relying on a single cold request.</p></div>
+          </div>
         </div>
       </section>
 
@@ -490,5 +511,6 @@
     </main>
 
     <script type="module" src="/app.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

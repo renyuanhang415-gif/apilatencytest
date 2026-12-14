@@ -832,6 +832,27 @@ function applySharedParams() {
     selectedModelMode = "fixed";
     selectedCommonModelKey = commonModels.find((item) => item.id === model)?.key || "";
   }
+  if (form && (baseUrl || model) && !form.querySelector(".pa-prefill-toast")) {
+    let hostLabel = baseUrl;
+    try {
+      if (baseUrl) hostLabel = new URL(baseUrl).host + new URL(baseUrl).pathname;
+    } catch {}
+    const toast = document.createElement("div");
+    toast.className = "pa-prefill-toast";
+    const span = document.createElement("span");
+    const codeEl = document.createElement("code");
+    codeEl.textContent = [hostLabel, model].filter(Boolean).join(" · ");
+    if (locale === "zh") {
+      span.append("✓ 已自动带入 ", codeEl, " — 粘贴临时测试 Key 或点「试跑示例」即可测速");
+    } else {
+      span.append("✓ Pre-filled ", codeEl, " — paste a temporary test key or click Try demo");
+    }
+    toast.appendChild(span);
+    form.prepend(toast);
+    if (baseUrl && apiKeyInput) {
+      window.setTimeout(() => apiKeyInput.focus({ preventScroll: true }), 120);
+    }
+  }
   return { baseUrl, model };
 }
 

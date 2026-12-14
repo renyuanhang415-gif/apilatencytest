@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -89,25 +90,48 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a class="active" href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a href="/openai-api-validator">Validator</a>
-            <a href="/openai-api-latency-test">Latency Test</a>
-            <a href="/pricing">Pricing</a>
-            <a class="header-cta" href="/contact">Contact</a>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="active" href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/openai-compatible-api-checker">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      </nav>
 
       <section class="tester-hero">
         <div class="hero-copy">
@@ -251,8 +275,7 @@
         <p>
           To pass a full OpenAI compatible API test without breaking strict typed SDKs, an endpoint must satisfy five protocol contracts. The table below outlines each check and the most common gateway failure modes:
         </p>
-        <div class="guide-table-wrap">
-          <table class="guide-table">
+        <div class="pa-board-card"><div class="pa-table-scroll"><table class="pa-table">
             <thead>
               <tr>
                 <th>Protocol Check</th>
@@ -287,8 +310,7 @@
                 <td>Silent fallback routing to a smaller or cheaper substitute model</td>
               </tr>
             </tbody>
-          </table>
-        </div>
+          </table></div></div>
       </section>
 
       <section class="page-band">
@@ -321,23 +343,23 @@
 
       <section class="page-band">
         <h2>FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How do I test an OpenAI-compatible API endpoint online?</summary>
-            <p>Enter your provider's <code>/v1</code> base URL and API key in the form at the top of this page, click Fetch models (or pick a model chip), and click Start test to inspect protocol checks, streaming chunks, and latency.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>What makes an API truly OpenAI-compatible?</summary>
-            <p>It must accept <code>Authorization: Bearer</code> headers, serve <code>/v1/models</code> and <code>/v1/chat/completions</code>, return standard <code>choices</code> arrays in JSON mode, and stream valid <code>data:</code> SSE frames ending in <code>data: [DONE]</code>.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Why does normal chat pass while streaming fails on my gateway?</summary>
-            <p>Some gateways implement synchronous completions first and omit SSE support, or sit behind CDN/Nginx layers that buffer <code>text/event-stream</code> responses until completion.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Does passing compatibility guarantee fast performance?</summary>
-            <p>No. A gateway can return perfectly formatted OpenAI JSON while suffering from 4-second TTFT or 8 tokens/sec throughput, which is why this checker benchmarks speed and protocol together.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I test an OpenAI-compatible API endpoint online?</h3>
+            <div class="pa-qa-a"><p>Enter your provider's <code>/v1</code> base URL and API key in the form at the top of this page, click Fetch models (or pick a model chip), and click Start test to inspect protocol checks, streaming chunks, and latency.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What makes an API truly OpenAI-compatible?</h3>
+            <div class="pa-qa-a"><p>It must accept <code>Authorization: Bearer</code> headers, serve <code>/v1/models</code> and <code>/v1/chat/completions</code>, return standard <code>choices</code> arrays in JSON mode, and stream valid <code>data:</code> SSE frames ending in <code>data: [DONE]</code>.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why does normal chat pass while streaming fails on my gateway?</h3>
+            <div class="pa-qa-a"><p>Some gateways implement synchronous completions first and omit SSE support, or sit behind CDN/Nginx layers that buffer <code>text/event-stream</code> responses until completion.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Does passing compatibility guarantee fast performance?</h3>
+            <div class="pa-qa-a"><p>No. A gateway can return perfectly formatted OpenAI JSON while suffering from 4-second TTFT or 8 tokens/sec throughput, which is why this checker benchmarks speed and protocol together.</p></div>
+          </div>
         </div>
       </section>
 
@@ -357,5 +379,6 @@
     </main>
 
     <script type="module" src="/app.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

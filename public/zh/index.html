@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -70,23 +71,46 @@
       })();
     </script>
   </head>
-  <body data-locale="zh">
+  <body class="is-radar-page" data-locale="zh">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
             <a class="active" href="/zh">质量检测</a>
-            <a href="/zh/pricing">中转站比价</a>
-            <a href="/zh/leaderboard">模型实测榜单</a>
-            <a class="header-cta" href="/zh/contact">联系我们</a>
+            <a href="/zh/load-test">并发压测</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a href="/zh/leaderboard">实测榜单</a>
+            <a href="/mcp-inspector">MCP 检测</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">免费 API</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a href="/">EN</a>
-            <a class="active" href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/pricing"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI" width="16" height="16" decoding="async" /><span>中转站比价</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code" width="16" height="16" decoding="async" /><span>Claude Code 配置</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="GPT-6.3 Astra" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+      </nav>
 
       <section class="tester-hero">
         <div class="hero-copy">
@@ -199,23 +223,23 @@
 
       <section class="page-band compact-copy">
         <h2>FAQ 常见问题</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>这个工具具体检测哪些内容？</summary>
-            <p>工具会检测模型列表读取、目标模型可用性、OpenAI 兼容 JSON 返回结构、SSE 流式分片行为、普通延迟、TTFT 与每秒吐字速度，并用固定控制题检验基础指令遵循、结构化输出及模型家族特征是否吻合。</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>延迟、TTFT、流式总耗时和 Tokens/sec 分别怎么看？</summary>
-            <p>普通延迟是非流式请求从发出到拿到完整回复的时间；TTFT 是流式请求收到第一个有效文字分片的时间，直接决定聊天界面“反应快不快”；流式总耗时是整段流式输出结束的时间；Tokens/sec 则是开始吐字后的生成速度。</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>你们会记录或存储我的 API Key 吗？</summary>
-            <p>不会。API Key 只在当次请求内存中转发测试，不落盘、不进数据库，也不会出现在分享链接里。测试陌生平台时建议随手建一个限额测试 Key，测完即可删除。</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>单次高分能不能证明某个中转站绝对稳定？</summary>
-            <p>不能。单次得分只能反映当下这一轮请求的技术健康度。部分中转站会在不同时段切换上游号池或线路，建议在晚高峰多测两三次，并结合自己的真实业务提示词综合判断。</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">这个工具具体检测哪些内容？</h3>
+            <div class="pa-qa-a"><p>工具会检测模型列表读取、目标模型可用性、OpenAI 兼容 JSON 返回结构、SSE 流式分片行为、普通延迟、TTFT 与每秒吐字速度，并用固定控制题检验基础指令遵循、结构化输出及模型家族特征是否吻合。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">延迟、TTFT、流式总耗时和 Tokens/sec 分别怎么看？</h3>
+            <div class="pa-qa-a"><p>普通延迟是非流式请求从发出到拿到完整回复的时间；TTFT 是流式请求收到第一个有效文字分片的时间，直接决定聊天界面“反应快不快”；流式总耗时是整段流式输出结束的时间；Tokens/sec 则是开始吐字后的生成速度。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">你们会记录或存储我的 API Key 吗？</h3>
+            <div class="pa-qa-a"><p>不会。API Key 只在当次请求内存中转发测试，不落盘、不进数据库，也不会出现在分享链接里。测试陌生平台时建议随手建一个限额测试 Key，测完即可删除。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">单次高分能不能证明某个中转站绝对稳定？</h3>
+            <div class="pa-qa-a"><p>不能。单次得分只能反映当下这一轮请求的技术健康度。部分中转站会在不同时段切换上游号池或线路，建议在晚高峰多测两三次，并结合自己的真实业务提示词综合判断。</p></div>
+          </div>
         </div>
       </section>
 
@@ -234,5 +258,6 @@
     </main>
 
     <script type="module" src="/app.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

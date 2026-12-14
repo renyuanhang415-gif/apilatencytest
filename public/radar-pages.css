@@ -2301,3 +2301,762 @@ body.is-radar-page .footer-links {
     padding: 15px;
   }
 }
+
+/* ==========================================================================
+   Site-Wide Editorial Terminal Unification & Interactive Guide Workbenches
+   ========================================================================== */
+
+.pa-pill-rose {
+  background: #fef2f2;
+  color: #b42318;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+/* Harmonize Legacy Tester / Pricing / Leaderboard Heroes inside is-radar-page */
+body.is-radar-page .upstream-status-strip {
+  font-size: 11.5px;
+  gap: 8px;
+}
+
+body.is-radar-page .upstream-status-items {
+  gap: 10px;
+}
+
+body.is-radar-page .pa-brand-chip {
+  padding: 0 7.5px;
+  font-size: 11.5px;
+  gap: 4.5px;
+}
+
+@media (min-width: 769px) {
+  .gw-preset-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+[data-baseurl-directory] .pa-table td,
+[data-baseurl-directory] .pa-table th {
+  padding: 12px 13px;
+}
+
+body.is-radar-page .tester-hero {
+  padding-top: 18px;
+}
+
+body.is-radar-page .pricing-hero,
+body.is-radar-page .contact-hero {
+  padding: 22px 0 14px;
+}
+
+body.is-radar-page .page-band,
+body.is-radar-page .content-section {
+  padding: 26px 0 6px;
+  border-top: 0;
+}
+
+/* Crisp Step-Badge Ledger (Replaces Plain Browser 1. 2. 3. <ol class="guide-steps">) */
+.gw-step-ledger {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  box-shadow: 0 12px 34px rgba(45, 52, 53, 0.03);
+  overflow: hidden;
+}
+
+.gw-step-ledger li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 15px 20px;
+  border-bottom: 1px solid #edf0f1;
+  color: #4b5253;
+  font-size: 13.8px;
+  line-height: 1.68;
+  counter-increment: gw-step;
+  transition: background 0.14s ease;
+}
+
+.gw-step-ledger {
+  counter-reset: gw-step;
+}
+
+.gw-step-ledger li:last-child {
+  border-bottom: 0;
+}
+
+.gw-step-ledger li:hover {
+  background: #f8fafa;
+}
+
+.gw-step-ledger li::before {
+  content: counter(gw-step, decimal-leading-zero);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 26px;
+  margin-top: 1px;
+  border-radius: 7px;
+  background: #f1f4f4;
+  border: 1px solid rgba(173, 179, 180, 0.28);
+  color: #202829;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.gw-step-ledger li strong {
+  color: #202829;
+}
+
+.gw-step-body {
+  min-width: 0;
+}
+
+/* Interactive Pre-Flight Checklist Variant */
+.gw-checklist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.gw-checklist {
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  box-shadow: 0 14px 38px rgba(45, 52, 53, 0.035);
+  overflow: hidden;
+}
+
+.gw-check-item {
+  display: grid;
+  grid-template-columns: 26px 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #edf0f1;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.14s ease;
+}
+
+.gw-check-item:last-child {
+  border-bottom: 0;
+}
+
+.gw-check-item:hover {
+  background: #f7f9f9;
+}
+
+.gw-check-item.is-done {
+  background: #f4faf6;
+}
+
+.gw-check-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid #b8c1c2;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-size: 12px;
+  font-weight: 800;
+  transition: all 0.14s ease;
+}
+
+.gw-check-item.is-done .gw-check-box {
+  background: #1e6b3f;
+  border-color: #1e6b3f;
+  color: #ffffff;
+}
+
+.gw-check-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: #f1f4f4;
+  color: #5a6061;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.gw-check-item.is-done .gw-check-num {
+  background: #e1f2e7;
+  color: #1e6b3f;
+}
+
+.gw-check-copy {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #3e4546;
+  min-width: 0;
+}
+
+.gw-check-copy strong {
+  color: #202829;
+}
+
+/* Interactive Guide Workbench Shell */
+.gw-workbench {
+  margin: 18px 0 26px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.25);
+  box-shadow: 0 22px 56px rgba(32, 40, 41, 0.055);
+  overflow: hidden;
+}
+
+.gw-wb-top {
+  padding: 16px 20px 14px;
+  background: #f5f7f7;
+  border-bottom: 1px solid #e4e9ea;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gw-wb-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gw-wb-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #202829;
+}
+
+.gw-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #2f7a4b;
+  box-shadow: 0 0 0 3px rgba(47, 122, 75, 0.16);
+  flex-shrink: 0;
+}
+
+.gw-preset-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.gw-preset-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.gw-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 9999px;
+  border: 1px solid rgba(173, 179, 180, 0.34);
+  background: #ffffff;
+  color: #464e4f;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.gw-preset-btn img,
+.gw-preset-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+.gw-preset-btn:hover {
+  border-color: #202829;
+  color: #202829;
+}
+
+.gw-preset-btn.is-active {
+  background: #202829;
+  border-color: #202829;
+  color: #ffffff;
+}
+
+.gw-preset-btn.is-active img {
+  background: #ffffff;
+  border-radius: 9999px;
+  padding: 1.5px;
+}
+
+.gw-wb-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gw-controls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.gw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.gw-field label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #5a6061;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gw-field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid #d5dcdd;
+  background: #f9fafa;
+  color: #202829;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gw-field input:focus {
+  border-color: #202829;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(32, 40, 41, 0.08);
+}
+
+.gw-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gw-btn-primary,
+.gw-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.gw-btn-primary {
+  border: 1px solid #202829;
+  background: #202829;
+  color: #ffffff;
+}
+
+.gw-btn-primary:hover {
+  background: #111617;
+}
+
+.gw-btn-primary:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.gw-btn-ghost {
+  border: 1px solid #cfd7d8;
+  background: #ffffff;
+  color: #202829;
+}
+
+.gw-btn-ghost:hover {
+  border-color: #202829;
+  background: #f5f7f7;
+}
+
+/* 5-Layer Live Protocol Probe Matrix */
+.gw-probe-matrix {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-radius: 10px;
+  border: 1px solid #e4e9ea;
+  background: #f9fbfb;
+  overflow: hidden;
+}
+
+.gw-probe-cell {
+  padding: 11px 13px;
+  border-right: 1px solid #e4e9ea;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  transition: background 0.18s ease;
+}
+
+.gw-probe-cell:last-child {
+  border-right: 0;
+}
+
+.gw-probe-cell.is-pass {
+  background: #f3faf5;
+}
+
+.gw-probe-cell.is-running {
+  background: #fffaf0;
+}
+
+.gw-probe-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.gw-probe-step {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #6f7778;
+}
+
+.gw-probe-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #202829;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gw-probe-detail {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #5a6061;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Editorial Dark-Graphite Code Terminal with Multi-SDK Tabs & Copy Feedback */
+.gw-terminal {
+  border-radius: 11px;
+  background: #14191a;
+  border: 1px solid #263032;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(15, 20, 21, 0.12);
+}
+
+.gw-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #1c2325;
+  border-bottom: 1px solid #2a3437;
+  flex-wrap: wrap;
+}
+
+.gw-term-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gw-term-left::-webkit-scrollbar {
+  display: none;
+}
+
+.gw-term-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.gw-term-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #3d4a4d;
+  display: inline-block;
+}
+
+.gw-term-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gw-term-tab {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9aa7aa;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.gw-term-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gw-term-tab.is-active {
+  color: #ffffff;
+  background: #2b3639;
+  border-color: #3d4c50;
+}
+
+.gw-term-file {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #8d9c9f;
+  white-space: nowrap;
+}
+
+.gw-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #384649;
+  background: #232c2e;
+  color: #dce6e8;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.gw-copy-btn:hover {
+  background: #2f3b3e;
+  border-color: #506266;
+  color: #ffffff;
+}
+
+.gw-copy-btn.is-copied {
+  background: #154d2e;
+  border-color: #2f8555;
+  color: #d7f8e4;
+}
+
+.gw-term-pre,
+.gw-terminal pre.code {
+  margin: 0 !important;
+  padding: 14px 16px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #e6eff0 !important;
+  font-family: var(--mono);
+  font-size: 12.2px;
+  line-height: 1.62;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+/* Interactive SSE Symptom Triage Doctor (/guides/openai-streaming-not-working) */
+.gw-symptom-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gw-symptom-card {
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid #dfe5e6;
+  background: #f9fbfb;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.gw-symptom-card:hover {
+  border-color: #8c9596;
+  background: #ffffff;
+}
+
+.gw-symptom-card.is-active {
+  border-color: #202829;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px #202829, 0 10px 24px rgba(32, 40, 41, 0.07);
+}
+
+.gw-symptom-card strong {
+  font-size: 13px;
+  color: #202829;
+  line-height: 1.38;
+}
+
+.gw-symptom-card span.gw-sym-sub {
+  font-size: 11.5px;
+  color: #656e6f;
+  line-height: 1.45;
+}
+
+.gw-diagnosis-box {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: #fff8eb;
+  border: 1px solid #edd9b4;
+  color: #5f4213;
+  font-size: 13px;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gw-diagnosis-box strong {
+  color: #3c2808;
+}
+
+/* Filter Toolbar for Interactive Base URL Directory (/guides/openai-api-base-url) */
+.gw-table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f7f9f9;
+  border-bottom: 1px solid #e4e9ea;
+  flex-wrap: wrap;
+}
+
+.gw-search-input {
+  height: 33px;
+  min-width: 220px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cfd7d8;
+  background: #ffffff;
+  color: #202829;
+  font-size: 12.5px;
+  outline: none;
+}
+
+.gw-search-input:focus {
+  border-color: #202829;
+}
+
+/* Pre-fill Confirmation Pill inside #test-tool */
+.pa-prefill-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  background: #ebf7ef;
+  border: 1px solid rgba(47, 122, 75, 0.28);
+  color: #195933;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pa-prefill-toast code {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(47, 122, 75, 0.22);
+  color: #144929;
+}
+
+@media (max-width: 960px) {
+  .gw-controls-row {
+    grid-template-columns: 1fr;
+  }
+  .gw-probe-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gw-probe-cell {
+    border-bottom: 1px solid #e4e9ea;
+  }
+  .gw-symptom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .gw-probe-matrix,
+  .gw-symptom-grid {
+    grid-template-columns: 1fr;
+  }
+  .gw-probe-cell {
+    border-right: 0;
+  }
+  .gw-check-item {
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .gw-check-num {
+    display: none;
+  }
+  .gw-wb-top,
+  .gw-wb-body {
+    padding: 14px;
+  }
+  .gw-search-input {
+    width: 100%;
+    min-width: 0;
+  }
+}

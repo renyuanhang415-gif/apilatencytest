@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -85,25 +86,48 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
-            <a href="/">API Tester</a>
-            <a href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a class="active" href="/openai-api-latency-test">Latency Test</a>
-            <a href="/ttft-test">TTFT Test</a>
-            <a href="/pricing">Pricing</a>
-            <a class="header-cta" href="/contact">Contact</a>
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="active" href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/openai-api-latency-test">EN</a>
-            <a href="/zh">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      </nav>
 
       <section class="tester-hero">
         <div class="hero-copy">
@@ -233,8 +257,7 @@
         <p>
           Acceptable speed depends on whether you are building a real-time voice assistant, an interactive chat UI, or an asynchronous background job. Use the reference table below when evaluating your OpenAI API latency test numbers:
         </p>
-        <div class="guide-table-wrap">
-          <table class="guide-table">
+        <div class="pa-board-card"><div class="pa-table-scroll"><table class="pa-table">
             <thead>
               <tr>
                 <th>Workload Type</th>
@@ -269,8 +292,7 @@
                 <td>Needs UI progress indicators while hidden reasoning runs</td>
               </tr>
             </tbody>
-          </table>
-        </div>
+          </table></div></div>
       </section>
 
       <section class="page-band">
@@ -278,33 +300,33 @@
         <p>
           When developers notice an OpenAI API slow response in production, comparing TTFT against tokens per second immediately isolates the root cause:
         </p>
-        <ol class="guide-steps">
-          <li><strong>High TTFT + normal tokens/sec:</strong> Upstream GPU prefill queueing, cold model loading, or long system prompts without prompt caching.</li>
-          <li><strong>TTFT equals total latency:</strong> A reverse proxy (such as Nginx without <code>proxy_buffering off</code> or a misconfigured Cloudflare Worker) is buffering the entire SSE stream until completion. See our <a href="/guides/openai-streaming-not-working">streaming debugging guide</a>.</li>
-          <li><strong>Fast TTFT + low tokens/sec:</strong> Saturated GPU memory bandwidth on overloaded third-party relays. Compare providers on the <a href="/leaderboard">relay leaderboard snapshot</a>.</li>
-          <li><strong>Fast HTTP 200 + empty or wrong output:</strong> Broken gateway routing. Cross-check with our <a href="/api-relay-test">API relay test</a> and <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a>.</li>
+        <ol class="gw-step-ledger">
+          <li><div class="gw-step-body"><strong>High TTFT + normal tokens/sec:</strong> Upstream GPU prefill queueing, cold model loading, or long system prompts without prompt caching.</div></li>
+          <li><div class="gw-step-body"><strong>TTFT equals total latency:</strong> A reverse proxy (such as Nginx without <code>proxy_buffering off</code> or a misconfigured Cloudflare Worker) is buffering the entire SSE stream until completion. See our <a href="/guides/openai-streaming-not-working">streaming debugging guide</a>.</div></li>
+          <li><div class="gw-step-body"><strong>Fast TTFT + low tokens/sec:</strong> Saturated GPU memory bandwidth on overloaded third-party relays. Compare providers on the <a href="/leaderboard">relay leaderboard snapshot</a>.</div></li>
+          <li><div class="gw-step-body"><strong>Fast HTTP 200 + empty or wrong output:</strong> Broken gateway routing. Cross-check with our <a href="/api-relay-test">API relay test</a> and <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a>.</div></li>
         </ol>
       </section>
 
       <section class="page-band">
         <h2>FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>Why is my OpenAI API slow even when HTTP 200 returns?</summary>
-            <p>HTTP 200 only confirms the gateway accepted your connection. Upstream batching queues, uncached multi-thousand-token prompts, reasoning warm-up, or proxy buffering can still add several seconds of delay.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>What is the difference between total API latency and TTFT?</summary>
-            <p>TTFT measures the wait until the first streamed token appears on screen. Total latency measures the full clock time until the final token finishes. For streaming apps, TTFT drives perceived responsiveness. Run a focused check on our <a href="/ttft-test">TTFT test page</a>.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Should I run an OpenAI API latency test more than once?</summary>
-            <p>Yes. Cloud gateways route across multiple upstream pools whose load shifts throughout the day. Testing 2–3 times during your users' peak hours gives a far more reliable latency baseline.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Can a fast endpoint still be unsafe for production?</summary>
-            <p>Yes. A misconfigured relay can return an instant empty message or route requests to a tiny quantized model, which is why our OpenAI API latency test verifies protocol and answer quality alongside speed.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why is my OpenAI API slow even when HTTP 200 returns?</h3>
+            <div class="pa-qa-a"><p>HTTP 200 only confirms the gateway accepted your connection. Upstream batching queues, uncached multi-thousand-token prompts, reasoning warm-up, or proxy buffering can still add several seconds of delay.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the difference between total API latency and TTFT?</h3>
+            <div class="pa-qa-a"><p>TTFT measures the wait until the first streamed token appears on screen. Total latency measures the full clock time until the final token finishes. For streaming apps, TTFT drives perceived responsiveness. Run a focused check on our <a href="/ttft-test">TTFT test page</a>.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Should I run an OpenAI API latency test more than once?</h3>
+            <div class="pa-qa-a"><p>Yes. Cloud gateways route across multiple upstream pools whose load shifts throughout the day. Testing 2–3 times during your users' peak hours gives a far more reliable latency baseline.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Can a fast endpoint still be unsafe for production?</h3>
+            <div class="pa-qa-a"><p>Yes. A misconfigured relay can return an instant empty message or route requests to a tiny quantized model, which is why our OpenAI API latency test verifies protocol and answer quality alongside speed.</p></div>
+          </div>
         </div>
       </section>
 
@@ -324,5 +346,6 @@
     </main>
 
     <script type="module" src="/app.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

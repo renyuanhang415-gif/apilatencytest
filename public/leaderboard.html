@@ -7,6 +7,7 @@
     <meta name="description" content="Compare public AI API relay leaderboard snapshots across GPT, Claude, Gemini, DeepSeek, Grok, GLM, and Kimi models for uptime, latency, and token pricing." />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href="https://apilatencytest.com/leaderboard" />
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
@@ -64,24 +65,48 @@
       gtag('config', 'G-WJSZRPQLHE');
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
             <a href="/">API Tester</a>
-            <a href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a href="/pricing">Pricing</a>
-            <a class="active" href="/leaderboard">Leaderboard</a>
-            <a class="header-cta" href="/contact">Contact</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a class="active" href="/directory/llm-gateways">Gateways</a>
+            <a href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/leaderboard">EN</a>
-            <a href="/zh/leaderboard">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh/leaderboard">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      </nav>
 
       <section class="pricing-hero">
         <p class="eyebrow">Public LLM gateway comparison · Filter by model &amp; provider</p>
@@ -173,10 +198,10 @@
 
       <section class="page-band compact-copy">
         <h2>Three-Step Verification Workflow Before Buying Relay Credits</h2>
-        <ol class="guide-steps">
-          <li><strong>Cross-check pricing tiers and channel groups:</strong> Compare input and output token rates on our <a href="/pricing">API relay pricing page</a>. Notice that ultra-low promotional channels often carry stricter rate limits or lower routing priority than default enterprise groups.</li>
-          <li><strong>Validate protocol and SSE streaming with a test key:</strong> Grab a minimum trial key from the provider and run our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> to confirm <code>/v1/models</code>, JSON choices schema, and unbuffered <code>data: [DONE]</code> streaming frames.</li>
-          <li><strong>Re-test during peak traffic hours:</strong> Run the <a href="/api-relay-test">API relay test</a> twice across different times of day to verify that latency, TTFT, and model-family behavior stay consistent under real load.</li>
+        <ol class="gw-step-ledger">
+          <li><div class="gw-step-body"><strong>Cross-check pricing tiers and channel groups:</strong> Compare input and output token rates on our <a href="/pricing">API relay pricing page</a>. Notice that ultra-low promotional channels often carry stricter rate limits or lower routing priority than default enterprise groups.</div></li>
+          <li><div class="gw-step-body"><strong>Validate protocol and SSE streaming with a test key:</strong> Grab a minimum trial key from the provider and run our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> to confirm <code>/v1/models</code>, JSON choices schema, and unbuffered <code>data: [DONE]</code> streaming frames.</div></li>
+          <li><div class="gw-step-body"><strong>Re-test during peak traffic hours:</strong> Run the <a href="/api-relay-test">API relay test</a> twice across different times of day to verify that latency, TTFT, and model-family behavior stay consistent under real load.</div></li>
         </ol>
       </section>
 
@@ -192,19 +217,19 @@
 
       <section class="page-band compact-copy">
         <h2>FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>How should I use this AI API relay leaderboard?</summary>
-            <p>Treat this AI API relay leaderboard as an initial discovery shortlist. Once you pick a candidate gateway and model ID, click "Test this chat model" to benchmark live latency, streaming chunks, and response quality with your own test key.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Are the uptime and latency numbers live guarantees?</summary>
-            <p>No. They come from a static third-party snapshot updated on 2026-12-08. Always run a fresh live check before committing production traffic.</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>Why do prices differ so widely for the same model name?</summary>
-            <p>Relays source capacity from different upstream channels—official enterprise tiers, cached batch pools, or promotional credits—each with distinct stability, concurrency caps, and routing reliability.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">How should I use this AI API relay leaderboard?</h3>
+            <div class="pa-qa-a"><p>Treat this AI API relay leaderboard as an initial discovery shortlist. Once you pick a candidate gateway and model ID, click "Test this chat model" to benchmark live latency, streaming chunks, and response quality with your own test key.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Are the uptime and latency numbers live guarantees?</h3>
+            <div class="pa-qa-a"><p>No. They come from a static third-party snapshot updated on 2026-12-08. Always run a fresh live check before committing production traffic.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why do prices differ so widely for the same model name?</h3>
+            <div class="pa-qa-a"><p>Relays source capacity from different upstream channels—official enterprise tiers, cached batch pools, or promotional credits—each with distinct stability, concurrency caps, and routing reliability.</p></div>
+          </div>
         </div>
       </section>
 
@@ -222,5 +247,6 @@
       </footer>
     </main>
     <script type="module" src="/leaderboard.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

@@ -9,6 +9,7 @@
       content="Compare December 2026 AI API relay and LLM gateway input and output token rates across GPT-6.3, Claude Opus 5.5, Sonnet 5.5, Gemini 4 Carbon, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max."
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -76,24 +77,48 @@
       })();
     </script>
   </head>
-  <body data-locale="en">
+  <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Developer Benchmark &amp; Price Radar</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
             <a href="/">API Tester</a>
-            <a href="/openai-compatible-api-checker">Compatible Checker</a>
-            <a class="active" href="/pricing">Pricing</a>
-            <a href="/leaderboard">Leaderboard</a>
-            <a class="header-cta" href="/contact">Contact</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a class="active" href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a class="active" href="/pricing">EN</a>
-            <a href="/zh/pricing">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh/pricing">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      </nav>
 
       <section class="pricing-hero">
         <p class="eyebrow">December 2026 API relay price radar</p>
@@ -116,17 +141,17 @@
         <div class="price-stat">
           <span>Lowest input</span>
           <strong data-lowest-input>-</strong>
-          <small>¥ / 1M tokens</small>
+          <small>$ / 1M tokens (USD / CNY)</small>
         </div>
         <div class="price-stat">
           <span>Lowest output</span>
           <strong data-lowest-output>-</strong>
-          <small>¥ / 1M tokens</small>
+          <small>$ / 1M tokens (USD / CNY)</small>
         </div>
         <div class="price-stat">
           <span>Official reference</span>
           <strong data-official-ref>-</strong>
-          <small>Input / Output (1:7 CNY)</small>
+          <small>Official USD list benchmark</small>
         </div>
         <div class="price-stat">
           <span>Updated</span>
@@ -221,26 +246,26 @@
         <p>
           Low prices mean nothing if an endpoint drops Server-Sent Events mid-stream or routes your <code>claude-opus-5-5</code> request to a smaller distilled model. Before committing your team's budget to any gateway listed above:
         </p>
-        <ol class="guide-steps">
-          <li><strong>Start with a minimal test balance:</strong> Create a scoped API key with $1–$2 of test credit rather than buying large prepaid bundles upfront.</li>
-          <li><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify <code>/v1/models</code> availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard <code>choices</code> JSON structure.</li>
-          <li><strong>Measure real streaming TTFT under your target workload:</strong> Use our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> during peak hours to confirm first-token latency stays below 1.5 seconds and generation throughput stays above 30 tokens/sec.</li>
+        <ol class="gw-step-ledger">
+          <li><div class="gw-step-body"><strong>Start with a minimal test balance:</strong> Create a scoped API key with $1–$2 of test credit rather than buying large prepaid bundles upfront.</div></li>
+          <li><div class="gw-step-body"><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify <code>/v1/models</code> availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard <code>choices</code> JSON structure.</div></li>
+          <li><div class="gw-step-body"><strong>Measure real streaming TTFT under your target workload:</strong> Use our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> during peak hours to confirm first-token latency stays below 1.5 seconds and generation throughput stays above 30 tokens/sec.</div></li>
         </ol>
 
         <h2>Frequently Asked Questions</h2>
-        <div class="faq-list">
-          <details open>
-            <summary>Why do AI API relay prices vary by more than 20x for the same model ID?</summary>
-            <p>Relays source capacity from four different tiers: promotional or IDE subscription pools (0.02x–0.10x), balanced multi-account pools (0.12x–0.45x), dedicated high-stability pools (0.50x–1.60x), and direct enterprise cloud APIs on Azure, AWS Bedrock, or Google Vertex AI.</p>
-          </details>
-          <details>
-            <summary>Does a lower price always mean the model is fake or downgraded?</summary>
-            <p>Not always—many budget groups pool legitimate subscription or promotional cloud credits—but ultra-low tiers carry higher risk of rate limiting, disabled prompt caching, or silent fallback routing when upstream pools run dry. Always re-verify with a live QA and fingerprint test.</p>
-          </details>
-          <details>
-            <summary>Which tier should I pick for Claude Code, Cursor, or production SaaS apps?</summary>
-            <p>For daily solo coding in Cursor or Claude Code, balanced or high-stability groups with strong prompt-cache hit rates offer the best price-performance ratio. For customer-facing production SaaS apps, stick to Cloud Direct or Official Key channels.</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Why do AI API relay prices vary by more than 20x for the same model ID?</h3>
+            <div class="pa-qa-a"><p>Relays source capacity from four different tiers: promotional or IDE subscription pools (0.02x–0.10x), balanced multi-account pools (0.12x–0.45x), dedicated high-stability pools (0.50x–1.60x), and direct enterprise cloud APIs on Azure, AWS Bedrock, or Google Vertex AI.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Does a lower price always mean the model is fake or downgraded?</h3>
+            <div class="pa-qa-a"><p>Not always—many budget groups pool legitimate subscription or promotional cloud credits—but ultra-low tiers carry higher risk of rate limiting, disabled prompt caching, or silent fallback routing when upstream pools run dry. Always re-verify with a live QA and fingerprint test.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Which tier should I pick for Claude Code, Cursor, or production SaaS apps?</h3>
+            <div class="pa-qa-a"><p>For daily solo coding in Cursor or Claude Code, balanced or high-stability groups with strong prompt-cache hit rates offer the best price-performance ratio. For customer-facing production SaaS apps, stick to Cloud Direct or Official Key channels.</p></div>
+          </div>
         </div>
       </section>
 
@@ -262,5 +287,6 @@
     </main>
 
     <script type="module" src="/pricing.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

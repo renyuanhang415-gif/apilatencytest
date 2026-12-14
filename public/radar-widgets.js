@@ -38,7 +38,16 @@ function openDetailDrawer(info) {
   const effIn = ((info.inputUsd || 0) * (1 + (info.feePct || 0) / 100)).toFixed(2);
   const effOut = ((info.outputUsd || 0) * (1 + (info.feePct || 0) / 100)).toFixed(2);
   const cachedIn = ((info.inputUsd || 0) * 0.1).toFixed(2);
-  const testHref = info.testUrl || "/#test-tool";
+  const rawBaseUrl = String(info.baseUrl || "https://api.openai.com/v1").trim();
+  const autoParams = new URLSearchParams();
+  if (/^https?:\/\//i.test(rawBaseUrl) && !rawBaseUrl.includes("<")) {
+    autoParams.set("baseUrl", rawBaseUrl);
+  }
+  if (info.modelId) {
+    autoParams.set("model", String(info.modelId).trim());
+  }
+  const autoHref = autoParams.toString() ? `/?${autoParams.toString()}#test-tool` : "/#test-tool";
+  const testHref = info.testUrl && info.testUrl !== "/#test-tool" ? info.testUrl : autoHref;
 
   drawerBackdrop.innerHTML = `
     <aside class="pa-drawer-panel">
@@ -70,7 +79,7 @@ function openDetailDrawer(info) {
             <tr><td>Input Rate (1M Tokens)</td><td>$${(info.inputUsd ?? 0).toFixed(2)}</td></tr>
             <tr><td>Output Rate (1M Tokens)</td><td>$${(info.outputUsd ?? 0).toFixed(2)}</td></tr>
             <tr><td>90% Prompt Cache Read (Est.)</td><td>$${cachedIn}</td></tr>
-            <tr><td>OpenAI-Compatible Base URL</td><td style="font-size:11.5px">${info.baseUrl || "https://api.openai.com/v1"}</td></tr>
+            <tr><td>OpenAI-Compatible Base URL</td><td style="font-size:11.5px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap"><code>${rawBaseUrl}</code><button type="button" class="inline-action-btn" data-drawer-copy="${rawBaseUrl}">Copy</button></td></tr>
           </tbody>
         </table>
 
@@ -110,6 +119,19 @@ function openDetailDrawer(info) {
       drawerBackdrop.hidden = true;
     });
   });
+  const copyUrlBtn = drawerBackdrop.querySelector("[data-drawer-copy]");
+  if (copyUrlBtn) {
+    copyUrlBtn.addEventListener("click", async () => {
+      const val = copyUrlBtn.dataset.drawerCopy || "";
+      try {
+        await navigator.clipboard.writeText(val);
+        copyUrlBtn.textContent = "Copied ✓";
+        window.setTimeout(() => {
+          copyUrlBtn.textContent = "Copy";
+        }, 1500);
+      } catch {}
+    });
+  }
   drawerBackdrop.hidden = false;
 }
 

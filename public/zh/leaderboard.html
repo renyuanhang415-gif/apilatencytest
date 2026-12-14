@@ -7,6 +7,7 @@
     <meta name="description" content="按模型与平台域名筛选查看 AI API 中转服务商与大模型网关公开榜单参考快照，横向对比 GPT、Claude、Gemini、DeepSeek 等主流模型的在线率、响应延迟与百万 Token 输入单价，并支持一键跳转实时流式 TTFT 与兼容性接口测速。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href="https://apilatencytest.com/zh/leaderboard" />
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
@@ -56,23 +57,46 @@
       gtag('config', 'G-WJSZRPQLHE');
     </script>
   </head>
-  <body data-locale="zh">
+  <body class="is-radar-page" data-locale="zh">
     <main class="site-shell">
       <header class="topbar">
-        <a class="brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
-        <div class="header-actions">
-          <nav class="nav">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
             <a href="/zh">质量检测</a>
-            <a href="/zh/pricing">中转站比价</a>
-            <a class="active" href="/zh/leaderboard">模型实测榜单</a>
-            <a class="header-cta" href="/zh/contact">联系我们</a>
+            <a href="/zh/load-test">并发压测</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a class="active" href="/zh/leaderboard">实测榜单</a>
+            <a href="/mcp-inspector">MCP 检测</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">免费 API</a>
           </nav>
-          <div class="lang-switch" aria-label="Language switch">
-            <a href="/leaderboard">EN</a>
-            <a class="active" href="/zh/leaderboard">中文</a>
-          </div>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/leaderboard">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
         </div>
       </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/pricing"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI" width="16" height="16" decoding="async" /><span>中转站比价</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code" width="16" height="16" decoding="async" /><span>Claude Code 配置</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="GPT-6.3 Astra" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+      </nav>
 
       <section class="pricing-hero">
         <p class="eyebrow">大模型网关公开采样快照 · 支持按平台与域名检索</p>
@@ -158,15 +182,15 @@
 
       <section class="page-band compact-copy">
         <h2>常见问题 FAQ</h2>
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>榜单里的在线率和延迟是实时自动刷新的吗？</summary>
-            <p>不是。本页展示的是固定时间点的第三方公开采样快照，仅用于帮你快速建立候选名单。具体当下哪条线路最快，请直接点击表格右上角的「检测这个聊天模型」做实时测试。</p>
-          </details>
-          <details class="faq-item" open>
-            <summary>为什么同一个模型在不同平台的价格能差出十倍？</summary>
-            <p>不同平台与分组背后的上游来源不同，有的对接官方企业直连通道，有的来自批量折扣额度或混合转发池，稳定性、并发上限以及是否支持完整上下文缓存均有差异，选型时不要只看最低单价。</p>
-          </details>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">榜单里的在线率和延迟是实时自动刷新的吗？</h3>
+            <div class="pa-qa-a"><p>不是。本页展示的是固定时间点的第三方公开采样快照，仅用于帮你快速建立候选名单。具体当下哪条线路最快，请直接点击表格右上角的「检测这个聊天模型」做实时测试。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么同一个模型在不同平台的价格能差出十倍？</h3>
+            <div class="pa-qa-a"><p>不同平台与分组背后的上游来源不同，有的对接官方企业直连通道，有的来自批量折扣额度或混合转发池，稳定性、并发上限以及是否支持完整上下文缓存均有差异，选型时不要只看最低单价。</p></div>
+          </div>
         </div>
       </section>
 
@@ -182,5 +206,6 @@
       </footer>
     </main>
     <script type="module" src="/leaderboard.js"></script>
+      <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>
