@@ -18,10 +18,11 @@ export const AFFILIATE_IDS = {
   deepinfra: "",       // optional partner param
   fireworks: "",       // optional partner param
   together: "",        // optional partner param
-  siliconflow: "",     // optional SiliconFlow invite code, e.g. "iXXXXXX" -> https://cloud.siliconflow.cn/i/CODE
+  siliconflow: "https://cloud.siliconflow.cn/i/6HaFhJBg", // Live SiliconFlow recommender link (¥16通用代金券/人)
   aliyun_bailian: "",  // optional Alibaba Cloud Bailian referral URL
   volcengine_ark: "",  // optional Volcengine Ark referral URL
   zhipu_bigmodel: "https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D", // Live Zhipu BigModel 20M-token invite link
+  zhipu_coding: "https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY", // Live Zhipu GLM Coding Plan (-10% discount + 10%-20% rebate)
 };
 
 const PROVIDER_TARGETS = {
@@ -88,6 +89,11 @@ const PROVIDER_TARGETS = {
   zhipu_bigmodel: {
     name: "智谱开放平台 (BigModel)",
     base: "https://open.bigmodel.cn/",
+    build: (id) => id || "",
+  },
+  zhipu_coding: {
+    name: "智谱 GLM Coding 套餐 (专属立减10%)",
+    base: "https://www.bigmodel.cn/glm-coding",
     build: (id) => id || "",
   },
 };

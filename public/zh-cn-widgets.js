@@ -526,6 +526,7 @@ const CN_CHANNELS = [
     id: "siliconflow_qwen4",
     provider: "硅基流动 SiliconFlow",
     affKey: "siliconflow",
+    ctaLabel: "领新户赠金 ↗",
     icon: "/icons/siliconcloud.svg",
     model: "Qwen4-35B-A3B (MoE 高速版)",
     modelId: "Qwen/Qwen4-35B-A3B",
@@ -603,6 +604,7 @@ const CN_CHANNELS = [
     id: "zhipu_glm6_flash",
     provider: "智谱开放平台 (BigModel)",
     affKey: "zhipu_bigmodel",
+    ctaLabel: "领2000万Token ↗",
     icon: "/icons/zai.svg",
     model: "GLM-6-Flash (完全免费高速版)",
     modelId: "glm-4-flash",
@@ -610,7 +612,7 @@ const CN_CHANNELS = [
     inCny: 0.0,
     cacheInCny: 0.0,
     outCny: 0.0,
-    freeQuota: "API 调用完全免费（¥0 / 百万 Token）",
+    freeQuota: "API 完全免费 (¥0) + 实名额外领 2000万 Tokens",
     qps: "免费层并发 5~20 路（按实名等级提升）",
     pay: "免充值即用 / 支付宝",
     invoice: true,
@@ -620,8 +622,9 @@ const CN_CHANNELS = [
   },
   {
     id: "zhipu_glm6_pro",
-    provider: "智谱开放平台 (BigModel)",
-    affKey: "zhipu_bigmodel",
+    provider: "智谱开放平台 (GLM Coding)",
+    affKey: "zhipu_coding",
+    ctaLabel: "套餐立减10% ↗",
     icon: "/icons/glm.svg",
     model: "GLM-6 旗舰编程版 (兼容 Claude Code)",
     modelId: "glm-6",
@@ -629,7 +632,7 @@ const CN_CHANNELS = [
     inCny: 4.0,
     cacheInCny: 0.8,
     outCny: 14.0,
-    freeQuota: "新户赠百万 Token 资源包 + Coding 套餐可选",
+    freeQuota: "走专属通道订 GLM Coding 套餐首单再减 10%",
     qps: "付费层 500+ RPM · 原生支持 /v1/messages",
     pay: "支付宝 / 微信",
     invoice: true,
@@ -767,9 +770,10 @@ function initCnPricingWidget() {
       tbody.innerHTML = rows
         .map((r) => {
           const testHref = `/zh?baseUrl=${encodeURIComponent(r.baseUrl)}&model=${encodeURIComponent(r.modelId)}`;
+          const btnText = r.ctaLabel || "官网直达 ↗";
           const openBtn = r.affKey
-            ? `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="${r.affKey}" data-aff-placement="zh_cn_pricing_table">官网直达 ↗</a>`
-            : `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="${r.officialUrl}" target="_blank" rel="noopener">官网直达 ↗</a>`;
+            ? `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="${r.affKey}" data-aff-placement="zh_cn_pricing_table">${btnText}</a>`
+            : `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="${r.officialUrl}" target="_blank" rel="noopener">${btnText}</a>`;
 
           return `<tr>
             <td>
