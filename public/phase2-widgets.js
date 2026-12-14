@@ -3,6 +3,11 @@ import { brandCircleHtml } from "/brand-icons.js";
 
 mountUpstreamStatusStrip();
 
+function isZh() {
+  const loc = (document.body?.dataset?.locale || document.documentElement.lang || "").toLowerCase();
+  return loc.startsWith("zh") || document.documentElement.dataset.uiLang === "zh";
+}
+
 function escHtml(val = "") {
   return String(val)
     .replace(/&/g, "&amp;")
@@ -21,9 +26,9 @@ async function copyTextWithFeedback(btn, text) {
   const orig = btn.textContent;
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = "Copied ✓";
+    btn.textContent = isZh() ? "已复制 ✓" : "Copied ✓";
   } catch {
-    btn.textContent = "Select & Copy";
+    btn.textContent = isZh() ? "请手动复制" : "Select & Copy";
   }
   setTimeout(() => {
     btn.textContent = orig;
@@ -58,7 +63,7 @@ function initFreeApiDirectory() {
       tr.hidden = !show;
       if (show) visible += 1;
     }
-    if (countEl) countEl.textContent = `${visible} Verified Free Tiers`;
+    if (countEl) countEl.textContent = isZh() ? `已匹配 ${visible} 家免费 API 渠道` : `${visible} Verified Free Tiers`;
   };
 
   if (searchInput) searchInput.addEventListener("input", applyFilter);
@@ -113,11 +118,15 @@ function initFreeApiDirectory() {
 
       if (passed) {
         outEl.className = "pa-probe-result-card is-ok";
-        outEl.innerHTML = `<strong>200 OK · Free Tier Accepting Traffic</strong> — Model <code>${escHtml(data?.input?.model || model)}</code> responded with TTFT <strong>${ttft ? `${Math.round(ttft)} ms` : "verified"}</strong>${tps ? ` · <strong>${Number(tps).toFixed(1)} tok/s</strong>` : ""} (Zero HTTP 429 queuing).`;
+        outEl.innerHTML = isZh()
+          ? `<strong>200 OK · 免费节点正常放行</strong> — 模型 <code>${escHtml(data?.input?.model || model)}</code> 实测首字延迟 TTFT <strong>${ttft ? `${Math.round(ttft)} ms` : "已通过"}</strong>${tps ? ` · <strong>${Number(tps).toFixed(1)} tok/s</strong>` : ""}（当前无 HTTP 429 排队限流）。`
+          : `<strong>200 OK · Free Tier Accepting Traffic</strong> — Model <code>${escHtml(data?.input?.model || model)}</code> responded with TTFT <strong>${ttft ? `${Math.round(ttft)} ms` : "verified"}</strong>${tps ? ` · <strong>${Number(tps).toFixed(1)} tok/s</strong>` : ""} (Zero HTTP 429 queuing).`;
       } else {
         outEl.className = status === 429 ? "pa-probe-result-card is-warn" : "pa-probe-result-card is-err";
         const errMsg = data?.error || streamObj?.error || `HTTP ${status}`;
-        outEl.innerHTML = `<strong>${status === 429 ? "HTTP 429 Rate Limit Triggered" : "Endpoint Rejected Probe"}</strong> — ${escHtml(errMsg)}`;
+        outEl.innerHTML = isZh()
+          ? `<strong>${status === 429 ? "触发 HTTP 429 限流排队" : "节点拒绝请求"}</strong> — ${escHtml(errMsg)}`
+          : `<strong>${status === 429 ? "HTTP 429 Rate Limit Triggered" : "Endpoint Rejected Probe"}</strong> — ${escHtml(errMsg)}`;
       }
     } catch (err) {
       outEl.className = "pa-probe-result-card is-err";
@@ -206,16 +215,16 @@ function initMcpInspector() {
       if (kpiProto) kpiProto.textContent = data.protocolVersion || (data.authRequired ? "OAuth 2.1 Gate" : "—");
       if (kpiTools) {
         kpiTools.textContent = data.authRequired
-          ? "Auth Required"
+          ? (isZh() ? "需 OAuth 鉴权" : "Auth Required")
           : typeof data.toolsCount === "number"
-            ? `${data.toolsCount} Tools`
-            : "0 Tools";
+            ? (isZh() ? `${data.toolsCount} 个工具` : `${data.toolsCount} Tools`)
+            : (isZh() ? "0 个工具" : "0 Tools");
       }
       if (kpiStatus) {
         kpiStatus.textContent = data.authRequired
-          ? `HTTP ${data.httpStatus} Protected`
+          ? (isZh() ? `HTTP ${data.httpStatus} 受保护` : `HTTP ${data.httpStatus} Protected`)
           : data.ok
-            ? "200 OK · Verified"
+            ? (isZh() ? "200 OK · 已连通" : "200 OK · Verified")
             : `HTTP ${data.httpStatus || "Error"}`;
       }
 
@@ -335,6 +344,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "anthropic/claude-opus-5.5",
     authMode: "bearer",
     note: "CRITICAL: OpenRouter's Anthropic root is https://openrouter.ai/api (omit /v1!) and ANTHROPIC_API_KEY must be set to \"\" so Claude Code does not fall back to first-party login.",
+    noteZh: "关键避坑：OpenRouter 的 Anthropic 兼容根路径为 https://openrouter.ai/api（末尾切勿加 /v1），同时必须把 ANTHROPIC_API_KEY 显式设为空字符串 \"\"，防止 CLI 回退到官方登录态报错。",
   },
   litellm: {
     label: "LiteLLM Self-Hosted Proxy",
@@ -346,6 +356,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "claude-opus-5-5",
     authMode: "bearer",
     note: "LiteLLM exposes native /v1/messages pass-through and translates open-weight models (Qwen 4, GLM 6, DeepSeek V4) into Anthropic tool_use blocks.",
+    noteZh: "LiteLLM 原生支持 /v1/messages 透传，并可将 Qwen 4、GLM 6、DeepSeek V4 等开源模型自动转换为 Anthropic tool_use 工具调用格式。",
   },
   zai: {
     label: "Z.ai GLM-6 Coding Plan (Anthropic Endpoint)",
@@ -357,6 +368,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "glm-6",
     authMode: "bearer",
     note: "Z.ai hosts an official Anthropic-compatible /v1/messages endpoint specifically tuned for Claude Code CLI tool calling.",
+    noteZh: "智谱 Z.ai 官方提供针对 Claude Code CLI 工具调用专项适配的 Anthropic 兼容 /v1/messages 入口。",
   },
   deepseek: {
     label: "DeepSeek Official Anthropic Endpoint",
@@ -368,6 +380,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "deepseek-reasoner",
     authMode: "bearer",
     note: "DeepSeek's /anthropic compatibility root accepts Claude Code /v1/messages calls directly at $0.27/1M uncached ($0.07/1M cache hit).",
+    noteZh: "DeepSeek 官方 /anthropic 兼容根路径可直接承接 Claude Code /v1/messages 请求，自动支持极低成本的前缀缓存。",
   },
   dashscope: {
     label: "Alibaba Model Studio (Qwen 4 Anthropic API)",
@@ -379,6 +392,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "qwen4-max",
     authMode: "bearer",
     note: "Alibaba Cloud Model Studio supports native Anthropic Messages API routing for Qwen 4 Max and Qwen 4 Coder.",
+    noteZh: "阿里云百炼 Model Studio 原生支持 Anthropic Messages API 协议，可直接调度 Qwen 4 Max 与 Qwen 4 Coder。",
   },
   ollama: {
     label: "Ollama Local (v0.14+ Native Anthropic API)",
@@ -390,6 +404,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "qwen4:32b",
     authMode: "bearer",
     note: "Ollama v0.14+ natively implements /v1/messages on port 11434 with zero external proxy required.",
+    noteZh: "Ollama v0.14+ 已在本地 11434 端口原生实现 /v1/messages 协议，无需额外挂载转换代理。",
   },
   anthropic: {
     label: "Official Anthropic Direct API",
@@ -401,6 +416,7 @@ const CC_GATEWAY_PRESETS = {
     opusModel: "claude-opus-5-5",
     authMode: "x-api-key",
     note: "Direct first-party Anthropic API with native 5-minute and 1-hour prompt caching.",
+    noteZh: "Anthropic 官方直连 API，使用原生 ANTHROPIC_API_KEY 鉴权并支持原厂 5 分钟及 1 小时提示词缓存。",
   },
 };
 
@@ -426,7 +442,7 @@ function initClaudeCodeRouter() {
     const primary = (primaryInput?.value || preset.primaryModel).trim();
     const fast = (fastInput?.value || preset.fastModel).trim();
 
-    if (noteEl) noteEl.textContent = preset.note;
+    if (noteEl) noteEl.textContent = isZh() ? (preset.noteZh || preset.note) : preset.note;
     if (!codePre) return;
 
     if (gwKey === "anthropic" && activeFormat !== "ccr") {
@@ -586,11 +602,11 @@ function initClaudeCodeRouter() {
         probeOut.className = "pa-probe-result-card is-ok";
         probeOut.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-            <strong>200 OK · Anthropic /v1/messages SSE Verified</strong>
+            <strong>${isZh() ? "200 OK · Anthropic /v1/messages 流式协议通过" : "200 OK · Anthropic /v1/messages SSE Verified"}</strong>
             <span class="pa-pill pa-pill-emerald">TTFT ${data.ttftMs} ms${data.tps ? ` · ${data.tps} tok/s` : ""} · ${data.chunkCount} chunks</span>
           </div>
           <div style="margin-top:6px;font-size:12.5px;color:#4f5758">
-            Resolved: <code>${escHtml(data.resolvedUrl)}</code> · Auth: <code>${escHtml(data.authHeaderUsed)}</code> · Events: <code>${escHtml((data.eventsSeen || []).join(" → "))}</code>
+            ${isZh() ? "实际地址" : "Resolved"}: <code>${escHtml(data.resolvedUrl)}</code> · ${isZh() ? "鉴权头" : "Auth"}: <code>${escHtml(data.authHeaderUsed)}</code> · ${isZh() ? "事件序列" : "Events"}: <code>${escHtml((data.eventsSeen || []).join(" → "))}</code>
           </div>
           ${data.outputText ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #dfe4e5;font-family:var(--mono);font-size:12px;color:#202829">${escHtml(data.outputText)}</div>` : ""}
         `;
@@ -691,62 +707,114 @@ function initClaudeCodePricingCalc() {
       bestCost = 200;
     }
 
-    if (kpiWinner) kpiWinner.textContent = fmtUsd(bestCost) + "/mo";
+    const zh = isZh();
+    const perMo = zh ? "/月" : "/mo";
+    if (kpiWinner) kpiWinner.textContent = fmtUsd(bestCost) + perMo;
     if (kpiWinnerSub) kpiWinnerSub.textContent = bestLabel;
-    if (kpiApi) kpiApi.textContent = fmtUsd(directApiMonthly) + "/mo";
-    if (kpiHybrid) kpiHybrid.textContent = fmtUsd(hybridMonthly) + "/mo";
+    if (kpiApi) kpiApi.textContent = fmtUsd(directApiMonthly) + perMo;
+    if (kpiHybrid) kpiHybrid.textContent = fmtUsd(hybridMonthly) + perMo;
     if (kpiWindow) {
-      kpiWindow.textContent = proFits ? "Fits Pro ($20)" : max5Fits ? "Needs Max 5x" : "Needs Max 20x";
+      kpiWindow.textContent = zh
+        ? (proFits ? "Pro ($20) 够用" : max5Fits ? "需升 Max 5x" : "需升 Max 20x")
+        : (proFits ? "Fits Pro ($20)" : max5Fits ? "Needs Max 5x" : "Needs Max 20x");
     }
 
     if (!tbody) return;
-    const rows = [
-      {
-        brand: "Claude Code",
-        name: "Claude Pro Subscription",
-        price: 20,
-        window: proFits ? `Fits (~${peak5hTurns}/45 units)` : `Caps Out (~${peak5hTurns}/45 units)`,
-        windowOk: proFits,
-        subNote: "5-hour rolling cap · Sonnet 5.5 primary, limited Opus",
-        verdict: proFits ? "Best Under 45 Turns/5h" : "5h Lockout Risk",
-      },
-      {
-        brand: "Claude Code",
-        name: "Claude Max 5x Plan",
-        price: 100,
-        window: max5Fits ? `Fits (~${peak5hTurns}/225 units)` : `Tight (~${peak5hTurns}/225 units)`,
-        windowOk: max5Fits,
-        subNote: "5× Pro quota · Daily full-time Claude Code CLI sweet spot",
-        verdict: !proFits && max5Fits && directApiMonthly > 100 ? "Recommended Flat-Rate" : "5× Rolling Quota",
-      },
-      {
-        brand: "Claude Code",
-        name: "Claude Max 20x Plan",
-        price: 200,
-        window: `Fits (~${peak5hTurns}/900 units)`,
-        windowOk: true,
-        subNote: "20× Pro quota · Heavy Opus 5.5 + parallel subagent swarms",
-        verdict: !max5Fits && directApiMonthly > 200 ? "Saves " + fmtUsd(directApiMonthly - 200) + "/mo vs API" : "Zero Overage Cap",
-      },
-      {
-        brand: "Anthropic",
-        name: "Direct Anthropic API (Cached)",
-        price: directApiMonthly,
-        window: "No 5h Lockout (Tier RPM)",
-        windowOk: true,
-        subNote: `${monthlyInputM.toFixed(1)}M in / ${monthlyOutputM.toFixed(1)}M out · Uncached would be ${fmtUsd(uncachedApiMonthly)}`,
-        verdict: directApiMonthly < 100 && !proFits ? "Cheaper Than Max 5x" : "Exact Pay-Per-Token",
-      },
-      {
-        brand: "OpenRouter",
-        name: "Hybrid Router (Claude + Qwen 4 / GLM 6)",
-        price: hybridMonthly,
-        window: "Unlimited BYOK Failover",
-        windowOk: true,
-        subNote: "Route main edits to Claude & background subagents to $0.30/1M open weights",
-        verdict: "Cuts API Spend ~" + Math.max(18, Math.round((1 - hybridMonthly / Math.max(1, directApiMonthly)) * 100)) + "%",
-      },
-    ];
+    const rows = zh
+      ? [
+          {
+            brand: "Claude Code",
+            name: "Claude Pro 订阅套餐",
+            price: 20,
+            window: proFits ? `够用（约 ${peak5hTurns}/45 单元）` : `易触顶限流（约 ${peak5hTurns}/45 单元）`,
+            windowOk: proFits,
+            subNote: "5 小时滚动限额 · 主力 Sonnet 5.5，Opus 额度受限",
+            verdict: proFits ? "轻度首选（<45 轮/5h）" : "存在 5 小时锁死风险",
+          },
+          {
+            brand: "Claude Code",
+            name: "Claude Max 5x 订阅套餐",
+            price: 100,
+            window: max5Fits ? `充裕（约 ${peak5hTurns}/225 单元）` : `偏紧（约 ${peak5hTurns}/225 单元）`,
+            windowOk: max5Fits,
+            subNote: "5 倍 Pro 额度 · 全职单兵使用 Claude Code 甜点档",
+            verdict: !proFits && max5Fits && directApiMonthly > 100 ? "最划算包月档" : "5 倍滚动配额",
+          },
+          {
+            brand: "Claude Code",
+            name: "Claude Max 20x 旗舰套餐",
+            price: 200,
+            window: `完全够用（约 ${peak5hTurns}/900 单元）`,
+            windowOk: true,
+            subNote: "20 倍 Pro 额度 · 重度 Opus 5.5 与多并行子代理重构",
+            verdict: !max5Fits && directApiMonthly > 200 ? `比直连 API 月省 ${fmtUsd(directApiMonthly - 200)}` : "封顶不超支",
+          },
+          {
+            brand: "Anthropic",
+            name: "Anthropic 官方直连 API（含提示词缓存）",
+            price: directApiMonthly,
+            window: "无 5 小时冷却锁（按 RPM）",
+            windowOk: true,
+            subNote: `月输入 ${monthlyInputM.toFixed(1)}M / 输出 ${monthlyOutputM.toFixed(1)}M · 无缓存原价需 ${fmtUsd(uncachedApiMonthly)}`,
+            verdict: directApiMonthly < 100 && !proFits ? "比买 Max 5x 更便宜" : "按实际 Token 结算",
+          },
+          {
+            brand: "OpenRouter",
+            name: "混合路由（Claude 主干 + Qwen 4 / GLM 6 子代理）",
+            price: hybridMonthly,
+            window: "无冷却限制 · BYOK 容灾",
+            windowOk: true,
+            subNote: "主编辑走 Claude，检索/单测子代理分流至 $0.30/1M 开源权重",
+            verdict: "节省约 " + Math.max(18, Math.round((1 - hybridMonthly / Math.max(1, directApiMonthly)) * 100)) + "% API 账单",
+          },
+        ]
+      : [
+          {
+            brand: "Claude Code",
+            name: "Claude Pro Subscription",
+            price: 20,
+            window: proFits ? `Fits (~${peak5hTurns}/45 units)` : `Caps Out (~${peak5hTurns}/45 units)`,
+            windowOk: proFits,
+            subNote: "5-hour rolling cap · Sonnet 5.5 primary, limited Opus",
+            verdict: proFits ? "Best Under 45 Turns/5h" : "5h Lockout Risk",
+          },
+          {
+            brand: "Claude Code",
+            name: "Claude Max 5x Plan",
+            price: 100,
+            window: max5Fits ? `Fits (~${peak5hTurns}/225 units)` : `Tight (~${peak5hTurns}/225 units)`,
+            windowOk: max5Fits,
+            subNote: "5× Pro quota · Daily full-time Claude Code CLI sweet spot",
+            verdict: !proFits && max5Fits && directApiMonthly > 100 ? "Recommended Flat-Rate" : "5× Rolling Quota",
+          },
+          {
+            brand: "Claude Code",
+            name: "Claude Max 20x Plan",
+            price: 200,
+            window: `Fits (~${peak5hTurns}/900 units)`,
+            windowOk: true,
+            subNote: "20× Pro quota · Heavy Opus 5.5 + parallel subagent swarms",
+            verdict: !max5Fits && directApiMonthly > 200 ? "Saves " + fmtUsd(directApiMonthly - 200) + "/mo vs API" : "Zero Overage Cap",
+          },
+          {
+            brand: "Anthropic",
+            name: "Direct Anthropic API (Cached)",
+            price: directApiMonthly,
+            window: "No 5h Lockout (Tier RPM)",
+            windowOk: true,
+            subNote: `${monthlyInputM.toFixed(1)}M in / ${monthlyOutputM.toFixed(1)}M out · Uncached would be ${fmtUsd(uncachedApiMonthly)}`,
+            verdict: directApiMonthly < 100 && !proFits ? "Cheaper Than Max 5x" : "Exact Pay-Per-Token",
+          },
+          {
+            brand: "OpenRouter",
+            name: "Hybrid Router (Claude + Qwen 4 / GLM 6)",
+            price: hybridMonthly,
+            window: "Unlimited BYOK Failover",
+            windowOk: true,
+            subNote: "Route main edits to Claude & background subagents to $0.30/1M open weights",
+            verdict: "Cuts API Spend ~" + Math.max(18, Math.round((1 - hybridMonthly / Math.max(1, directApiMonthly)) * 100)) + "%",
+          },
+        ];
 
     tbody.innerHTML = rows
       .map(
@@ -758,7 +826,7 @@ function initClaudeCodePricingCalc() {
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${escHtml(r.name)}</span>
-                  ${Math.abs(r.price - bestCost) < 0.5 ? '<span class="pa-pill pa-pill-emerald">Lowest Valid Fit</span>' : ""}
+                  ${Math.abs(r.price - bestCost) < 0.5 ? `<span class="pa-pill pa-pill-emerald">${zh ? "最低合规成本" : "Lowest Valid Fit"}</span>` : ""}
                 </div>
                 <span class="pa-entity-sub">${escHtml(r.subNote)}</span>
               </div>
@@ -813,7 +881,7 @@ function initGatewayDirectory() {
       tr.hidden = !(okTag && okQ);
       if (!tr.hidden) shown += 1;
     }
-    if (countEl) countEl.textContent = `${shown} Gateways Matched`;
+    if (countEl) countEl.textContent = isZh() ? `已匹配 ${shown} 款 AI 网关` : `${shown} Gateways Matched`;
   };
 
   filterBtns.forEach((btn) => {

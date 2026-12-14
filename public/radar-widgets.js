@@ -3,6 +3,11 @@ import { brandCircleHtml, brandSvgFor, uiIconSvg } from "/brand-icons.js";
 
 mountUpstreamStatusStrip();
 
+function isZh() {
+  const loc = (document.body?.dataset?.locale || document.documentElement.lang || "").toLowerCase();
+  return loc.startsWith("zh") || document.documentElement.dataset.uiLang === "zh";
+}
+
 function fmtUsd(n) {
   if (!Number.isFinite(n)) return "$0.00";
   return n >= 100 ? `$${n.toFixed(0)}` : `$${n.toFixed(2)}`;
@@ -46,7 +51,8 @@ function openDetailDrawer(info) {
   if (info.modelId) {
     autoParams.set("model", String(info.modelId).trim());
   }
-  const autoHref = autoParams.toString() ? `/?${autoParams.toString()}#test-tool` : "/#test-tool";
+  const zh = isZh();
+  const autoHref = autoParams.toString() ? `${zh ? "/zh" : "/"}?${autoParams.toString()}#test-tool` : `${zh ? "/zh" : "/"}#test-tool`;
   const testHref = info.testUrl && info.testUrl !== "/#test-tool" ? info.testUrl : autoHref;
 
   drawerBackdrop.innerHTML = `
@@ -57,8 +63,8 @@ function openDetailDrawer(info) {
           <div class="pa-entity-meta">
             <div class="pa-entity-title"><span>${info.name}</span></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
-              <span class="pa-pill ${info.feePct > 0 ? "pa-pill-amber" : "pa-pill-emerald"}">${info.feePct > 0 ? `+${info.feePct}% Credit Fee` : "0% Markup"}</span>
-              <span class="pa-pill pa-pill-slate">${info.zdr ? "Default ZDR" : "Opt-in ZDR"}</span>
+              <span class="pa-pill ${info.feePct > 0 ? "pa-pill-amber" : "pa-pill-emerald"}">${info.feePct > 0 ? (zh ? `+${info.feePct}% 充值费` : `+${info.feePct}% Credit Fee`) : (zh ? "0% 平台加价" : "0% Markup")}</span>
+              <span class="pa-pill pa-pill-slate">${info.zdr ? (zh ? "默认零留存 ZDR" : "Default ZDR") : (zh ? "需手动开 ZDR" : "Opt-in ZDR")}</span>
             </div>
           </div>
         </div>
@@ -67,38 +73,38 @@ function openDetailDrawer(info) {
 
       <div class="pa-drawer-body">
         <div>
-          <div style="font-size:12px;color:#6f7778;margin-bottom:4px">Effective Landed Estimate</div>
+          <div style="font-size:12px;color:#6f7778;margin-bottom:4px">${zh ? "实际落地成本参考" : "Effective Landed Estimate"}</div>
           <div class="pa-drawer-big">
             <span>${info.headlinePrice || `$${effIn}`}</span>
-            <span class="pa-pill pa-pill-emerald">${info.badgeText || "Verified Route"}</span>
+            <span class="pa-pill pa-pill-emerald">${info.badgeText || (zh ? "已核验节点" : "Verified Route")}</span>
           </div>
         </div>
 
         <table class="pa-drawer-kv">
           <tbody>
-            <tr><td>Input Rate (1M Tokens)</td><td>$${(info.inputUsd ?? 0).toFixed(2)}</td></tr>
-            <tr><td>Output Rate (1M Tokens)</td><td>$${(info.outputUsd ?? 0).toFixed(2)}</td></tr>
-            <tr><td>90% Prompt Cache Read (Est.)</td><td>$${cachedIn}</td></tr>
-            <tr><td>OpenAI-Compatible Base URL</td><td style="font-size:11.5px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap"><code>${rawBaseUrl}</code><button type="button" class="inline-action-btn" data-drawer-copy="${rawBaseUrl}">Copy</button></td></tr>
+            <tr><td>${zh ? "输入单价（每百万 Token）" : "Input Rate (1M Tokens)"}</td><td>$${(info.inputUsd ?? 0).toFixed(2)}</td></tr>
+            <tr><td>${zh ? "输出单价（每百万 Token）" : "Output Rate (1M Tokens)"}</td><td>$${(info.outputUsd ?? 0).toFixed(2)}</td></tr>
+            <tr><td>${zh ? "90% 缓存命中读取（预估）" : "90% Prompt Cache Read (Est.)"}</td><td>$${cachedIn}</td></tr>
+            <tr><td>OpenAI Base URL</td><td style="font-size:11.5px;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap"><code>${rawBaseUrl}</code><button type="button" class="inline-action-btn" data-drawer-copy="${rawBaseUrl}">${zh ? "复制" : "Copy"}</button></td></tr>
           </tbody>
         </table>
 
         <div>
-          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">Landed Price Formula</div>
+          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">${zh ? "落地价格换算公式" : "Landed Price Formula"}</div>
           <div class="pa-eq-row">
-            <div class="pa-eq-box"><small>List Input</small><strong>$${(info.inputUsd ?? 0).toFixed(2)}</strong></div>
+            <div class="pa-eq-box"><small>${zh ? "官方标价" : "List Input"}</small><strong>$${(info.inputUsd ?? 0).toFixed(2)}</strong></div>
             <span style="color:#8c9596;font-weight:700">×</span>
-            <div class="pa-eq-box"><small>Gateway Fee</small><strong>${feeMult}x</strong></div>
+            <div class="pa-eq-box"><small>${zh ? "网关费率" : "Gateway Fee"}</small><strong>${feeMult}x</strong></div>
             <span style="color:#8c9596;font-weight:700">=</span>
-            <div class="pa-eq-box is-res"><small>Landed Input</small><strong>$${effIn}/1M</strong></div>
+            <div class="pa-eq-box is-res"><small>${zh ? "实际落地价" : "Landed Input"}</small><strong>$${effIn}/1M</strong></div>
           </div>
         </div>
 
         <div>
-          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">Live Probe Telemetry</div>
+          <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:8px">${zh ? "实测连通与延迟指标" : "Live Probe Telemetry"}</div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;background:#f7f9f9">
             <div>
-              <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:4px">7-Day Continuity · Fingerprint 20/20</div>
+              <div style="font-size:12.5px;font-weight:700;color:#202829;margin-bottom:4px">${zh ? "7 日连通稳定性 · 指纹校验 20/20" : "7-Day Continuity · Fingerprint 20/20"}</div>
               ${sparkHtml(info.feePct > 0 ? 12 : 14, 14)}
             </div>
             <span class="pa-pill pa-pill-slate">TTFT ${info.ttftMs || 240}ms · ${info.tps || 95} t/s</span>
@@ -108,8 +114,8 @@ function openDetailDrawer(info) {
       </div>
 
       <div class="pa-drawer-foot">
-        <button type="button" class="pa-btn-soft" data-close-drawer style="height:40px">Close</button>
-        <a class="pa-btn-dark" href="${testHref}" style="height:40px">Benchmark Live ↗</a>
+        <button type="button" class="pa-btn-soft" data-close-drawer style="height:40px">${zh ? "关闭" : "Close"}</button>
+        <a class="pa-btn-dark" href="${testHref}" style="height:40px">${zh ? "带入测速台实测 ↗" : "Benchmark Live ↗"}</a>
       </div>
     </aside>
   `;

@@ -4,6 +4,11 @@ import { bindAffiliateLinks, resolveProviderUrl } from "/affiliate-config.js";
 mountUpstreamStatusStrip();
 bindAffiliateLinks(document);
 
+function isZh() {
+  const loc = (document.body?.dataset?.locale || document.documentElement.lang || "").toLowerCase();
+  return loc.startsWith("zh") || document.documentElement.dataset.uiLang === "zh";
+}
+
 function esc(val = "") {
   return String(val)
     .replace(/&/g, "&amp;")
@@ -24,9 +29,9 @@ async function copyWithFeedback(btn, text) {
   const orig = btn.textContent;
   try {
     await navigator.clipboard.writeText(text);
-    btn.textContent = "Copied ✓";
+    btn.textContent = isZh() ? "已复制 ✓" : "Copied ✓";
   } catch {
-    btn.textContent = "Select & Copy";
+    btn.textContent = isZh() ? "请手动复制" : "Select & Copy";
   }
   setTimeout(() => {
     btn.textContent = orig;
@@ -177,9 +182,10 @@ function initQwen4VramCalculator() {
     const offload = offloadChk ? offloadChk.checked : true;
     const sysOverhead = 0.8;
 
-    if (ramValEl) ramValEl.textContent = `${sysRam} GB RAM`;
+    const zh = isZh();
+    if (ramValEl) ramValEl.textContent = zh ? `${sysRam} GB 内存` : `${sysRam} GB RAM`;
     if (ctxValEl) ctxValEl.textContent = `${ctxObj.label} (+${ctxObj.kvGb}G)`;
-    if (offloadValEl) offloadValEl.textContent = offload ? "ON (Saves VRAM)" : "OFF (All on GPU)";
+    if (offloadValEl) offloadValEl.textContent = zh ? (offload ? "开启（省显存）" : "关闭（全放显卡）") : (offload ? "ON (Saves VRAM)" : "OFF (All on GPU)");
 
     const moeOnGpu = q.coreGb + (!g.unified && !offload ? q.ngramGb : g.unified ? q.ngramGb : 0);
     const gpuNeed = moeOnGpu + ctxObj.kvGb + sysOverhead;
@@ -218,7 +224,7 @@ function initQwen4VramCalculator() {
       limitPin.style.left = `${pinPct}%`;
     }
     if (limitLabel) {
-      limitLabel.textContent = `${g.vram}G Limit`;
+      limitLabel.textContent = zh ? `${g.vram}G 上限` : `${g.vram}G Limit`;
     }
 
     if (gaugePanel) {
@@ -226,33 +232,41 @@ function initQwen4VramCalculator() {
       gaugePanel.classList.toggle("is-oom", !fits);
     }
     if (gaugeTitle) {
-      gaugeTitle.textContent = `${g.label}: ${gpuNeed.toFixed(1)} GB needed of ${g.vram} GB VRAM`;
+      gaugeTitle.textContent = zh
+        ? `${g.label}：当前配置需 ${gpuNeed.toFixed(1)} GB / 共 ${g.vram} GB 显存`
+        : `${g.label}: ${gpuNeed.toFixed(1)} GB needed of ${g.vram} GB VRAM`;
     }
     if (gaugeBadge) {
       gaugeBadge.style.background = "";
       gaugeBadge.style.color = "";
       if (fits) {
         gaugeBadge.className = "pa-pill pa-pill-emerald";
-        gaugeBadge.textContent = `✓ Fits Cleanly (${(g.vram - gpuNeed).toFixed(1)} GB Free)`;
+        gaugeBadge.textContent = zh
+          ? `✓ 可流畅运行（剩余 ${(g.vram - gpuNeed).toFixed(1)} GB）`
+          : `✓ Fits Cleanly (${(g.vram - gpuNeed).toFixed(1)} GB Free)`;
       } else if (!vramOk) {
         gaugeBadge.className = "pa-pill pa-pill-amber";
         gaugeBadge.style.background = "#fee2e2";
         gaugeBadge.style.color = "#991b1b";
-        gaugeBadge.textContent = `✗ Overflows GPU by +${overflowGb.toFixed(1)} GB`;
+        gaugeBadge.textContent = zh
+          ? `✗ 显存溢出 +${overflowGb.toFixed(1)} GB`
+          : `✗ Overflows GPU by +${overflowGb.toFixed(1)} GB`;
       } else {
         gaugeBadge.className = "pa-pill pa-pill-amber";
-        gaugeBadge.textContent = `⚠ Needs ${ramNeed.toFixed(0)} GB System RAM`;
+        gaugeBadge.textContent = zh
+          ? `⚠ 需至少 ${ramNeed.toFixed(0)} GB 系统内存`
+          : `⚠ Needs ${ramNeed.toFixed(0)} GB System RAM`;
       }
     }
 
     if (offloadPill) {
       offloadPill.textContent = savedByRam > 0
-        ? `✓ ${savedByRam.toFixed(1)} GB N-Gram Table Shifted to PC RAM (Saved from GPU!)`
+        ? (zh ? `✓ 已将 ${savedByRam.toFixed(1)} GB N-Gram 词表卸载至系统内存（省下 GPU 显存）` : `✓ ${savedByRam.toFixed(1)} GB N-Gram Table Shifted to PC RAM (Saved from GPU!)`)
         : q.ngramGb === 0
-          ? "✓ Tablefree Build (20.5B N-Gram Pruned — 0 GB RAM Tax)"
+          ? (zh ? "✓ 无词表裁剪版（0 GB 额外内存占用）" : "✓ Tablefree Build (20.5B N-Gram Pruned — 0 GB RAM Tax)")
           : g.unified
-            ? `Unified Memory Pool (${sysRam} GB shared CPU/GPU)`
-            : "⚠ 20.5B N-Gram Loaded on GPU VRAM (Turn ON Offload to save VRAM)";
+            ? (zh ? `统一内存池（CPU/GPU 共享 ${sysRam} GB）` : `Unified Memory Pool (${sysRam} GB shared CPU/GPU)`)
+            : (zh ? "⚠ 20.5B N-Gram 词表全载入显存（勾选卸载可省显存）" : "⚠ 20.5B N-Gram Loaded on GPU VRAM (Turn ON Offload to save VRAM)");
     }
 
     let estTps = Math.round((g.bw * 0.62) / q.activeReadGb);
@@ -270,8 +284,11 @@ function initQwen4VramCalculator() {
       if (!fits) {
         rescueBox.hidden = false;
         const recGpu = gpuNeed <= 23.5 ? "RTX 4090 (24 GB) for $0.59/hr" : gpuNeed <= 47 ? "NVIDIA L40S (48 GB) for $0.89/hr" : "NVIDIA A100 (80 GB) for $1.39/hr";
+        const recGpuZh = gpuNeed <= 23.5 ? "RTX 4090 (24 GB，$0.59/小时)" : gpuNeed <= 47 ? "NVIDIA L40S (48 GB，$0.89/小时)" : "NVIDIA A100 (80 GB，$1.39/小时)";
         if (rescueText) {
-          rescueText.innerHTML = `<strong>Your ${esc(g.label)} is short by ${overflowGb > 0 ? `${overflowGb.toFixed(1)} GB VRAM` : `${(ramNeed - sysRam).toFixed(0)} GB RAM`}.</strong> Skip a $1,600 hardware upgrade—boot Qwen 4 on a cloud <strong>${recGpu}</strong> in 30 seconds:`;
+          rescueText.innerHTML = zh
+            ? `<strong>当前 ${esc(g.label)} ${overflowGb > 0 ? `显存还差 ${overflowGb.toFixed(1)} GB` : `系统内存还差 ${(ramNeed - sysRam).toFixed(0)} GB`}。</strong> 无需花上万元换显卡——30 秒按时租用云端 <strong>${recGpuZh}</strong> 即可满速运行：`
+            : `<strong>Your ${esc(g.label)} is short by ${overflowGb > 0 ? `${overflowGb.toFixed(1)} GB VRAM` : `${(ramNeed - sysRam).toFixed(0)} GB RAM`}.</strong> Skip a $1,600 hardware upgrade—boot Qwen 4 on a cloud <strong>${recGpu}</strong> in 30 seconds:`;
         }
         if (rescueBtn) {
           rescueBtn.href = resolveProviderUrl("runpod", "qwen4_oom_rescue");
@@ -302,12 +319,12 @@ function initQwen4VramCalculator() {
           if (!g.unified && offload && item.ngramGb > 0) rowTps = Math.round(rowTps * 0.86);
           const action = ok
             ? `<span class="mono" style="color:#16884e;font-weight:700">✓ ~${rowTps} tok/s</span>`
-            : `<a class="pa-pill pa-pill-emerald" style="text-decoration:none" data-aff-provider="runpod" data-aff-placement="qwen4_row_${k}" href="${esc(resolveProviderUrl("runpod", "qwen4_row"))}">Rent ${needG <= 24 ? "24G ($0.59/h)" : "48G ($0.89/h)"} ↗</a>`;
+            : `<a class="pa-pill pa-pill-emerald" style="text-decoration:none" data-aff-provider="runpod" data-aff-placement="qwen4_row_${k}" href="${esc(resolveProviderUrl("runpod", "qwen4_row"))}">${zh ? "按时租用" : "Rent"} ${needG <= 24 ? "24G ($0.59/h)" : "48G ($0.89/h)"} ↗</a>`;
           return `<tr${k === curQuantKey ? ' style="background:#f3faf6"' : ""}>
             <td><strong>${esc(item.label)}</strong><br><span style="font-size:12px;color:#5f6768">${esc(item.quality)}</span></td>
             <td class="is-num mono">${needG.toFixed(1)} GB</td>
             <td class="is-num mono">${item.ngramGb > 0 ? `${item.ngramGb.toFixed(1)} GB` : "0 GB"}</td>
-            <td><span class="pa-pill ${ok ? "pa-pill-emerald" : "pa-pill-slate"}">${ok ? "Fits Your Setup ✓" : `Short +${Math.max(0.1, needG - g.vram).toFixed(1)}G`}</span></td>
+            <td><span class="pa-pill ${ok ? "pa-pill-emerald" : "pa-pill-slate"}">${ok ? (zh ? "当前硬件可装下 ✓" : "Fits Your Setup ✓") : `${zh ? "显存差" : "Short"} +${Math.max(0.1, needG - g.vram).toFixed(1)}G`}</span></td>
             <td class="is-num">${action}</td>
           </tr>`;
         })
@@ -791,23 +808,38 @@ function initGpt63AstraCalculator() {
     if (barHybrid) barHybrid.style.width = `${Math.min(100, (hybrid / maxBar) * 100)}%`;
     if (priceHybrid) priceHybrid.textContent = fmtUsd(hybrid);
 
+    const zh = isZh();
     if (verdictBanner) {
       if (direct < 200) {
-        verdictBanner.innerHTML = `<strong style="color:#16884e">✓ Pay-As-You-Go API Wins:</strong> With ${Math.round(cachePct * 100)}% prompt caching, Direct API (<strong>${fmtUsd(direct)}/mo</strong>) beats the $200/mo ChatGPT Pro plan by <strong>${fmtUsd(200 - direct)}/mo</strong>—and routing 75% of routine edits to Qwen 4 drops your bill to <strong>${fmtUsd(hybrid)}/mo</strong>.`;
+        verdictBanner.innerHTML = zh
+          ? `<strong style="color:#16884e">✓ 按量 API 更省钱：</strong>在 ${Math.round(cachePct * 100)}% 提示词缓存命中下，直连 API（<strong>${fmtUsd(direct)}/月</strong>）比 $200/月的 ChatGPT Pro 套餐省 <strong>${fmtUsd(200 - direct)}/月</strong>；若将 75% 常规子任务分流给 Qwen 4，总月费可压至 <strong>${fmtUsd(hybrid)}/月</strong>。`
+          : `<strong style="color:#16884e">✓ Pay-As-You-Go API Wins:</strong> With ${Math.round(cachePct * 100)}% prompt caching, Direct API (<strong>${fmtUsd(direct)}/mo</strong>) beats the $200/mo ChatGPT Pro plan by <strong>${fmtUsd(200 - direct)}/mo</strong>—and routing 75% of routine edits to Qwen 4 drops your bill to <strong>${fmtUsd(hybrid)}/mo</strong>.`;
       } else {
-        verdictBanner.innerHTML = `<strong style="color:#b45309">💡 Heavy Output Crossover:</strong> Your ${outM.toFixed(1)}M monthly output tokens push raw API spend to <strong>${fmtUsd(direct)}/mo</strong>. Either cap interactive usage with <strong>$200/mo ChatGPT Pro</strong>, or use a <strong>25% Astra + 75% Qwen 4 Hybrid Router (${fmtUsd(hybrid)}/mo)</strong>.`;
+        verdictBanner.innerHTML = zh
+          ? `<strong style="color:#b45309">💡 高输出量越过包月线：</strong>每月 ${outM.toFixed(1)}M 输出 Token 使纯 API 账单达到 <strong>${fmtUsd(direct)}/月</strong>。建议用 <strong>$200/月 ChatGPT Pro</strong> 封顶交互用量，或改走 <strong>25% Astra + 75% Qwen 4 混合路由（${fmtUsd(hybrid)}/月）</strong>。`
+          : `<strong style="color:#b45309">💡 Heavy Output Crossover:</strong> Your ${outM.toFixed(1)}M monthly output tokens push raw API spend to <strong>${fmtUsd(direct)}/mo</strong>. Either cap interactive usage with <strong>$200/mo ChatGPT Pro</strong>, or use a <strong>25% Astra + 75% Qwen 4 Hybrid Router (${fmtUsd(hybrid)}/mo)</strong>.`;
       }
     }
 
     if (tbody) {
-      tbody.innerHTML = [
-        ["OpenAI Direct API (api.openai.com/v1)", "$8.00 in · $0.40 cache · $40.00 out", "0% Markup", "290 ms", fmtUsd(direct), direct <= 200],
-        ["OpenAI Async Batch (gpt-6.3-astra:batch)", "$4.00 in · $20.00 out (24h SLA)", "50% Batch Off", "Async", fmtUsd(uncached * 0.5), false],
-        ["Azure AI Foundry (Enterprise ZDR)", "$8.00 in · $0.40 cache · $40.00 out", "$200 Trial Credit", "310 ms", `${fmtUsd(Math.max(0, direct - 200))} (Mo 1)`, false],
-        ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 in · $0.40 cache · $40.00 out", "+5.5% Top-Up Fee", "345 ms", fmtUsd(openrouter), false],
-        ["Claude Opus 5.5 Equivalent", "$15.00 in · $1.50 cache · $75.00 out", "90% Cache Off", "640 ms", fmtUsd(opus), false],
-        ["Hybrid CLI (25% Astra + 75% Qwen 4)", "Blended Architect + Worker", "Saves ~68%", "215 ms", fmtUsd(hybrid), true],
-      ]
+      const rowsData = zh
+        ? [
+            ["OpenAI 官方直连 API (api.openai.com/v1)", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "0% 加价 · 1.05M 上下文", "290 ms", fmtUsd(direct), direct <= 200],
+            ["OpenAI 异步批处理 (gpt-6.3-astra:batch)", "$4.00 输入 · $20.00 输出（24h 返回）", "官方 5 折批处理", "异步", fmtUsd(uncached * 0.5), false],
+            ["Azure AI Foundry（企业零数据留存）", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "$200 新号赠金", "310 ms", `${fmtUsd(Math.max(0, direct - 200))}（首月）`, false],
+            ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "+5.5% 充值手续费", "345 ms", fmtUsd(openrouter), false],
+            ["Claude Opus 5.5 同量级对照", "$15.00 输入 · $1.50 缓存 · $75.00 输出", "缓存读 1 折", "640 ms", fmtUsd(opus), false],
+            ["混合路由（25% Astra 架构 + 75% Qwen 4 执行）", "主模型规划 + 开源模型改码", "立省约 68%", "215 ms", fmtUsd(hybrid), true],
+          ]
+        : [
+            ["OpenAI Direct API (api.openai.com/v1)", "$8.00 in · $0.40 cache · $40.00 out", "0% Markup", "290 ms", fmtUsd(direct), direct <= 200],
+            ["OpenAI Async Batch (gpt-6.3-astra:batch)", "$4.00 in · $20.00 out (24h SLA)", "50% Batch Off", "Async", fmtUsd(uncached * 0.5), false],
+            ["Azure AI Foundry (Enterprise ZDR)", "$8.00 in · $0.40 cache · $40.00 out", "$200 Trial Credit", "310 ms", `${fmtUsd(Math.max(0, direct - 200))} (Mo 1)`, false],
+            ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 in · $0.40 cache · $40.00 out", "+5.5% Top-Up Fee", "345 ms", fmtUsd(openrouter), false],
+            ["Claude Opus 5.5 Equivalent", "$15.00 in · $1.50 cache · $75.00 out", "90% Cache Off", "640 ms", fmtUsd(opus), false],
+            ["Hybrid CLI (25% Astra + 75% Qwen 4)", "Blended Architect + Worker", "Saves ~68%", "215 ms", fmtUsd(hybrid), true],
+          ];
+      tbody.innerHTML = rowsData
         .map(
           ([p, r, f, t, b, best]) => `<tr${best ? ' style="background:#f3faf6"' : ""}>
             <td><strong>${esc(p)}</strong></td>

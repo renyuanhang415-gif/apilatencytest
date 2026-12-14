@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code 价格计算器 - Pro $20 / Max $100 / $200 套餐 vs API 缓存账单对比</title>
+    <meta name="description" content="精准测算 Claude Code 每月真实开销：对比 Claude Pro ($20)、Max 5x ($100)、Max 20x ($200) 5 小时滚动限额、并行 Subagents 子代理倍率与 Anthropic API 90% 提示词缓存账单盈亏平衡点。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/calculators/claude-code-pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/claude-code-pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/claude-code-pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/claude-code-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Code 订阅套餐与按量 API 账单盈亏计算器",
+  "url": "https://apilatencytest.com/zh/calculators/claude-code-pricing",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "精准测算 Claude Code 每月真实开销：对比 Claude Pro ($20)、Max 5x ($100)、Max 20x ($200) 5 小时滚动限额、并行 Subagents 子代理倍率与 Anthropic API 90% 提示词缓存账单盈亏平衡点。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "全职每天用 Claude Code 写代码，买 $100 的 Max 5x 划算还是直接充 Anthropic API 划算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "取决于你的单日对话轮数与空闲间隔。如果你每天集中在终端连续交互 80 轮以上且经常唤起并行子代理（Subagents），按量 API 即便有 90% 缓存命中，月账单也往往突破 $130 至 $180，此时 $100 包月的 Max 5x 性价比最高；但如果你每天只用二三十轮、或者习惯把检索子任务分流给 Qwen 4 / GLM 6，混合按量 API 每月通常不到 $50。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么是 Anthropic API 的 5 分钟提示词缓存失效陷阱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "直连 Anthropic API 的默认缓存生命周期只有 5 分钟。一旦你停下来看代码或开会超过 5 分钟再发下一句话，9 万 Token 的仓库上下文就得按 1.25 倍单价重新写入缓存，单次成本是缓存命中的 12.5 倍。经常间歇停顿思考的开发者用包月订阅反而更省心。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "并行 Subagents（子代理）为什么会让额度消耗快好几倍？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "当 Claude Code 为加快搜索或重构同时拉起 2 到 3 个后台 Task 子代理时，每个子代理都会独立携带上下文并发起多轮工具调用，使得单次人类指令背后的实际 Token 吞吐放大到 1.5 倍至 4 倍。上方计算器专门内置了子代理并发倍率选项。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a class="active" href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/calculators/claude-code-pricing">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cc-pricing-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">2026 年 12 月最新资费 · 含 5 小时滚动限额与缓存精算</p>
+            <h1>Claude Code 价格与套餐盈亏计算器：5 小时限额 vs 按量 API</h1>
+            <p class="pa-subtitle">输入你每天的终端提问次数、仓库平均上下文大小与并行子代理（Subagents）使用强度，实时对比 Claude Pro ($20)、Max 5x ($100)、Max 20x ($200)、官方 90% 缓存 API 以及「Claude + 开源模型」混合路由的真实月支出。</p>
+            <div class="pa-sync-meta">
+              <span>同步 Anthropic 最新档位</span>
+              <span class="pa-meta-dot"></span>
+              <span>计入 5 分钟缓存读写倍率</span>
+              <span class="pa-meta-dot"></span>
+              <span>支持并行子代理分流测算</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/tools/claude-code-router">一键生成混合路由配置 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>当前最省合规方案</span><span class="pa-pill pa-pill-emerald">最优解</span></div>
+            <div class="pa-kpi-num" data-ccp-winner>$100/月</div>
+            <span class="pa-kpi-sub" data-ccp-winner-sub>Claude Max 5x ($100/mo)</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>5 小时滚动窗口校验</span><span class="pa-pill pa-pill-slate">防锁死</span></div>
+            <div class="pa-kpi-num" data-ccp-window-status>需升 Max 5x</div>
+            <span class="pa-kpi-sub">连续高强度编码峰值检验</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Anthropic 官方直连 API</span><span class="pa-pill pa-pill-amber">按量计费</span></div>
+            <div class="pa-kpi-num" data-ccp-api-bill>$142/月</div>
+            <span class="pa-kpi-sub">已计入 90% 提示词缓存折扣</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>混合路由分流方案</span><span class="pa-pill pa-pill-emerald">BYOK 降本</span></div>
+            <div class="pa-kpi-num" data-ccp-hybrid-bill>$68/月</div>
+            <span class="pa-kpi-sub">Claude 主干 + Qwen 4 / GLM 6 检索</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" aria-label="开发者日常工作强度预设">
+              <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="28" data-ctx="35" data-sub="1" data-mix="sonnet_cache90">轻度辅助 · 28 轮/天</button>
+              <button type="button" class="pa-seg-btn is-active" data-ccp-preset data-prompts="80" data-ctx="55" data-sub="1.5" data-mix="blended_80_20">全职主力开发 · 80 轮/天</button>
+              <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="160" data-ctx="85" data-sub="2.5" data-mix="opus_heavy">重度多代理重构 · 160 轮/天</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;">
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpPrompts">每日提问指令数</label><span class="pa-pill pa-pill-neutral">按每月 22 工作日</span></div>
+                <input id="ccpPrompts" type="number" min="5" max="500" step="5" value="80" data-ccp-prompts />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpCtx">单轮平均仓库上下文</label><span class="pa-pill pa-pill-neutral">千 Token (K)</span></div>
+                <input id="ccpCtx" type="number" min="10" max="200" step="5" value="55" data-ccp-ctx />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpSub">并行子代理（Subagents）倍率</label><span class="pa-pill pa-pill-neutral">放大系数</span></div>
+                <select id="ccpSub" data-ccp-subagents>
+                  <option value="1">1.0×（仅单主线程顺序执行）</option>
+                  <option value="1.5" selected>1.5×（偶尔唤起检索子代理）</option>
+                  <option value="2.5">2.5×（高频并行 2–3 个子代理）</option>
+                  <option value="4">4.0×（大规模多代理跨库重构）</option>
+                </select>
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="ccpMix">模型组合与缓存命中率</label><span class="pa-pill pa-pill-neutral">/v1/messages</span></div>
+                <select id="ccpMix" data-ccp-mix>
+                  <option value="sonnet_cache90">100% Sonnet 5.5 ($3/$15) · 90% 缓存命中</option>
+                  <option value="blended_80_20" selected>80% Sonnet + 20% Opus 5.5 · 88% 缓存</option>
+                  <option value="opus_heavy">100% Opus 5.5 ($15/$75) · 85% 缓存</option>
+                  <option value="uncached_low">Sonnet 5.5 · 45% 低缓存（频繁停顿间隔）</option>
+                </select>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>订阅档位 / API 计费方案</th>
+                  <th>5 小时滚动窗口适配度</th>
+                  <th>成本效益诊断</th>
+                  <th class="is-num">预估月支出</th>
+                </tr>
+              </thead>
+              <tbody data-ccp-tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pa-amber-note">
+          <strong>5 分钟缓存过期提醒：</strong>使用按量 API 时，若两次提问间隔超过 5 分钟，缓存前缀会失效重算（写入成本是缓存读取的 12.5 倍）。如果你写代码习惯写几句停下来思考十几分钟，固定包月的 Claude Max 往往比按量 API 更稳妥。
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Anthropic 官方 Token 价目基准</span>
+          <h2>Claude Code 底层调用模型官方单价与缓存折扣对照表</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>模型名称</th>
+                  <th class="is-num">标准输入 / 1M</th>
+                  <th class="is-num">5 分钟缓存写入</th>
+                  <th class="is-num">缓存命中读取 (-90%)</th>
+                  <th class="is-num">标准输出 / 1M</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Claude Sonnet 5.5</strong>（日常主力编码）</td>
+                  <td class="is-num mono">$3.00</td>
+                  <td class="is-num mono">$3.75</td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">$0.30</span></td>
+                  <td class="is-num mono">$15.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Opus 5.5</strong>（复杂架构与疑难排障）</td>
+                  <td class="is-num mono">$15.00</td>
+                  <td class="is-num mono">$18.75</td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">$1.50</span></td>
+                  <td class="is-num mono">$75.00</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Haiku 5.5</strong>（快速后台子代理槽位）</td>
+                  <td class="is-num mono">$0.80</td>
+                  <td class="is-num mono">$1.00</td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">$0.08</span></td>
+                  <td class="is-num mono">$4.00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">全职每天用 Claude Code 写代码，买 $100 的 Max 5x 划算还是直接充 Anthropic API 划算？</h3>
+            <div class="pa-qa-a"><p>取决于你的单日对话轮数与空闲间隔。如果你每天集中在终端连续交互 80 轮以上且经常唤起并行子代理（Subagents），按量 API 即便有 90% 缓存命中，月账单也往往突破 $130 至 $180，此时 $100 包月的 Max 5x 性价比最高；但如果你每天只用二三十轮、或者习惯把检索子任务分流给 Qwen 4 / GLM 6，混合按量 API 每月通常不到 $50。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">什么是 Anthropic API 的 5 分钟提示词缓存失效陷阱？</h3>
+            <div class="pa-qa-a"><p>直连 Anthropic API 的默认缓存生命周期只有 5 分钟。一旦你停下来看代码或开会超过 5 分钟再发下一句话，9 万 Token 的仓库上下文就得按 1.25 倍单价重新写入缓存，单次成本是缓存命中的 12.5 倍。经常间歇停顿思考的开发者用包月订阅反而更省心。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">并行 Subagents（子代理）为什么会让额度消耗快好几倍？</h3>
+            <div class="pa-qa-a"><p>当 Claude Code 为加快搜索或重构同时拉起 2 到 3 个后台 Task 子代理时，每个子代理都会独立携带上下文并发起多轮工具调用，使得单次人类指令背后的实际 Token 吞吐放大到 1.5 倍至 4 倍。上方计算器专门内置了子代理并发倍率选项。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/calculators/claude-code-pricing">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

@@ -52,9 +52,18 @@
 - [How to Test an OpenAI-Compatible API](https://apilatencytest.com/guides/test-openai-compatible-api): Step-by-step checklist for validating `/v1/models`, chat JSON schema, SSE streaming, and model routing.
 - [OpenAI Streaming Not Working: Debugging Guide](https://apilatencytest.com/guides/openai-streaming-not-working): Diagnose `stream: true` failures, Nginx/CDN proxy buffering, malformed `data:` chunks, and high TTFT.
 
-## Chinese Edition
+## Chinese Edition (中文版核心工具与算账矩阵)
 
-- [AI API 中转站质量与延迟检测（中文版）](https://apilatencytest.com/zh)
+- [AI API 中转站质量与延迟检测（中文首页）](https://apilatencytest.com/zh)
+- [AI API 并发压测与 TPS/TTFT 负载基准](https://apilatencytest.com/zh/load-test)
+- [在线 MCP Inspector 远程服务检测与公开 MCP 导航](https://apilatencytest.com/zh/mcp-inspector)
+- [Claude Code 路由配置生成器与 Anthropic /v1/messages 在线测速](https://apilatencytest.com/zh/tools/claude-code-router)
+- [Claude Code 费用计算器（Pro / Max 5x·20x 5小时限额 vs 按量 API）](https://apilatencytest.com/zh/calculators/claude-code-pricing)
+- [免费大模型 API 渠道汇总与 429 拥堵在线实测](https://apilatencytest.com/zh/free-llm-api)
+- [AI API 网关选型目录与 LiteLLM 高性能替代方案](https://apilatencytest.com/zh/directory/llm-gateways)
+- [Qwen 4 本地部署显存计算器（GGUF 量化与 20.5B N-Gram 内存卸载）](https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator)
+- [GPT-6.3 Astra API 价格与 95% 提示词缓存账单计算器](https://apilatencytest.com/zh/models/gpt-6-3-astra)
+- [OpenAI 兼容 API Base URL 官方接入地址速查表与在线验证](https://apilatencytest.com/zh/guides/openai-api-base-url)
 - [AI API 中转站价格对比 (2026.12)](https://apilatencytest.com/zh/pricing)
 - [AI API 中转服务商实测榜单](https://apilatencytest.com/zh/leaderboard)
 

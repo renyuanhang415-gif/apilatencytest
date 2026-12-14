@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>在线 MCP Inspector 检测工具 - 远程 MCP 服务器连通与 Schema 调试台</title>
+    <meta name="description" content="免安装 npx、免登录在线检测远程 Streamable-HTTP 与 SSE MCP 服务器。实时验证 JSON-RPC 2.0 initialize 握手耗时、OAuth 2.1 鉴权头与 tools/list 参数结构，内置 12 款官方远程 MCP 导航。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/mcp-inspector" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/mcp-inspector" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/mcp-inspector" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/mcp-inspector" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "在线 MCP Inspector 远程服务器握手与 Schema 检测工具",
+  "url": "https://apilatencytest.com/zh/mcp-inspector",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "免安装 npx、免登录在线检测远程 Streamable-HTTP 与 SSE MCP 服务器。实时验证 JSON-RPC 2.0 initialize 握手耗时、OAuth 2.1 鉴权头与 tools/list 参数结构，内置 12 款官方远程 MCP 导航。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么本地 npx @modelcontextprotocol/inspector 正常，接入远程 MCP 却连不上？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "本地调试多走 stdio 管道，而远程 MCP 走 Streamable HTTP（2025-03-26 / 2025-06-18 规范）或旧版 HTTP+SSE。常见问题包括反向代理缓存了流式响应、缺少 CORS 头，或者服务端要求 OAuth 2.1 Bearer 令牌并返回 HTTP 401 WWW-Authenticate。使用本页检测框可一次性看清握手耗时、协议版本和鉴权要求。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "这项在线 MCP 检测会调用我服务器上的写入工具或保存 Token 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不会。后端探测接口仅发送只读的 JSON-RPC initialize 与 tools/list 元数据读取请求，绝不触发 tools/call 执行任何动作；可选填写的 Bearer Token 仅在单次内存请求中透传，不落盘、不写日志。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何把检测通过的远程 MCP 一键配进 Cursor、Claude Code 或 Windsurf？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在上方输入框填入远程 MCP 地址后，页面下方的配置面板会自动生成标准 streamable-http 格式的 mcp.json 片段。点击「复制 mcp.json」粘贴到 .cursor/mcp.json 或项目根目录 .mcp.json 即可生效。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如果一个 MCP 服务器暴露了三四十个工具，会拖慢编码 Agent 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "会。每个工具的 JSON Schema 描述都会在每轮对话开头计入系统提示词输入 Token。若单台 MCP 暴露超过 25 个工具，往往每轮白白消耗 8,000 至 20,000 上下文 Token，建议只保留高频只读诊断工具或按需启用。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a class="active" href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/mcp-inspector">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-mcp-inspector-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">免 npx 安装 · 只读安全握手探测</p>
+            <h1>在线 MCP Inspector 远程服务器检测与导航目录</h1>
+            <p class="pa-subtitle">直接在浏览器测试任意 Streamable-HTTP 或 SSE 远程 MCP 端点，无需本地安装 Node 环境。一键验证 JSON-RPC 2.0 握手延迟、OAuth 2.1 <code>WWW-Authenticate</code> 响应头与 <code>tools/list</code> 输入参数 Schema，并支持直连测试 12 款主流官方远程 MCP。</p>
+            <div class="pa-sync-meta">
+              <span>支持协议：2025-06-18 / 2025-03-26 / 2024-11-05</span>
+              <span class="pa-meta-dot"></span>
+              <span>只读握手 · 不存储密钥</span>
+              <span class="pa-meta-dot"></span>
+              <span>收录 12 款官方远程 MCP</span>
+            </div>
+          </div>
+          <button type="button" class="pa-btn-dark" data-mcp-demo>试跑内置 MCP 示例 ↗</button>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>握手往返延迟</span><span class="pa-pill pa-pill-emerald">JSON-RPC</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-ms>就绪</div>
+            <span class="pa-kpi-sub">POST initialize 实测耗时</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>协商协议版本</span><span class="pa-pill pa-pill-slate">规范版本</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-proto>2025-03-26</div>
+            <span class="pa-kpi-sub">Streamable HTTP 与 SSE 双栈</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>端点鉴权状态</span><span class="pa-pill pa-pill-emerald">实时探测</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-status>点击检测</div>
+            <span class="pa-kpi-sub">识别 200 免密直连与 401 OAuth 门禁</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>已发现工具数</span><span class="pa-pill pa-pill-slate">tools/list</span></div>
+            <div class="pa-kpi-num" data-mcp-kpi-tools>4 个示例工具</div>
+            <span class="pa-kpi-sub">自动展开参数类型与必填项</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-filter-chips">
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp">示例：本站测速 MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp">DeepWiki 开源文档 MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp">Cloudflare 官方文档 MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/">GitHub MCP（401 OAuth 检测）</button>
+            </div>
+          </div>
+
+          <form data-mcp-form>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2">
+                <div class="pa-input-head"><label for="mcpUrlInput">远程 MCP 服务器地址（Streamable HTTP 或 SSE）</label><span class="pa-pill pa-pill-emerald">HTTPS /mcp</span></div>
+                <input id="mcpUrlInput" type="url" value="https://apilatencytest.com/api/mcp" placeholder="https://mcp.deepwiki.com/mcp" data-mcp-url required />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="mcpTokenInput">Bearer 令牌（选填）</label><span class="pa-pill pa-pill-neutral">仅内存透传</span></div>
+                <input id="mcpTokenInput" type="password" placeholder="测试 401 受保护端点时可填入临时令牌" data-mcp-token autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">立即检测 MCP 端点 ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-mcp-demo>测试本站内置免密 MCP</button>
+            </div>
+          </form>
+
+          <div data-mcp-out hidden></div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>即粘即用 <code>mcp.json</code> / <code>.cursor/mcp.json</code> / Claude Code 接入配置</span>
+              <button type="button" class="pa-code-copy-btn" data-mcp-copy-cfg>复制 mcp.json</button>
+            </div>
+            <pre class="pa-code-pre" data-mcp-config-pre></pre>
+          </div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:26px">
+          <span class="pa-ledger-eyebrow">已核验远程 MCP 导航库</span>
+          <h2>12 款可在线实测并直接接入编辑器的官方远程 MCP 服务</h2>
+        </div>
+
+        <div class="pa-filter-toolbar">
+          <div class="pa-segmented" role="tablist" aria-label="筛选远程 MCP 目录">
+            <button type="button" class="pa-seg-btn is-active" data-mcp-cat="all">全部服务 (12)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="open">免鉴权公开 (6)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="oauth">OAuth 2.1 / 令牌 (6)</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="docs">技术文档检索</button>
+            <button type="button" class="pa-seg-btn" data-mcp-cat="devops">云平台与研发协作</button>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>远程 MCP 服务名称与工具范围</th>
+                  <th>Endpoint 接入地址</th>
+                  <th>传输协议</th>
+                  <th class="is-num">一键探测</th>
+                </tr>
+              </thead>
+              <tbody data-mcp-dir-tbody>
+                <tr data-mcp-row data-mcp-tags="devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>API Latency Test Official MCP</span>
+                          <span class="pa-pill pa-pill-emerald">免鉴权直连</span>
+                        </div>
+                        <span class="pa-entity-sub">4 Tools: Base URL lookup, live /models probe, SSE error fixer, gateway pricing</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://apilatencytest.com/api/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>DeepWiki Repository Docs MCP</span>
+                          <span class="pa-pill pa-pill-emerald">免鉴权直连</span>
+                        </div>
+                        <span class="pa-entity-sub">Read structured architecture docs &amp; ask questions across public GitHub repos</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.deepwiki.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Context7 Up-to-Date SDK Docs MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Optional Key</span>
+                        </div>
+                        <span class="pa-entity-sub">Inject version-accurate library &amp; framework documentation into coding agents</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.context7.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.context7.com/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare Docs &amp; Workers MCP</span>
+                          <span class="pa-pill pa-pill-emerald">免鉴权直连</span>
+                        </div>
+                        <span class="pa-entity-sub">Search official Cloudflare Workers, AI Gateway, R2, and D1 reference docs</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://docs.mcp.cloudflare.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GitHub Copilot Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 / PAT</span>
+                        </div>
+                        <span class="pa-entity-sub">Issues, pull requests, actions workflows, code search, and security alerts</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://api.githubcopilot.com/mcp/</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,devops,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Linear Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Query, create, and triage Linear issues, cycles, and engineering projects</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.linear.app/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.linear.app/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Stripe Official Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">Bearer Secret Key</span>
+                        </div>
+                        <span class="pa-entity-sub">Inspect Stripe customers, subscriptions, invoices, payment links, and refunds</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.stripe.com</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.stripe.com">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="devops,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Sentry Issue Diagnostics MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Pull live stack traces, release regressions, and production error frequency</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.sentry.dev/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.sentry.dev/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="docs,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fef6e7;border-color:rgba(217, 119, 6, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/aws.svg" alt="AWS icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>AWS Knowledge Remote MCP</span>
+                          <span class="pa-pill pa-pill-emerald">免鉴权直连</span>
+                        </div>
+                        <span class="pa-entity-sub">Search official AWS architecture docs, Bedrock API specs, and CLI references</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://knowledge-mcp.global.api.aws</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://knowledge-mcp.global.api.aws">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,docs,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Hugging Face Hub Official MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Optional HF Token</span>
+                        </div>
+                        <span class="pa-entity-sub">Search trending models, datasets, Spaces, and paper metadata on HF Hub</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://huggingface.co/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://huggingface.co/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="data,oauth">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>PayPal Commerce Remote MCP</span>
+                          <span class="pa-pill pa-pill-amber">OAuth 2.1 Bearer</span>
+                        </div>
+                        <span class="pa-entity-sub">Manage invoices, disputes, order tracking, and catalog items via MCP</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.paypal.com/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.paypal.com/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+                <tr data-mcp-row data-mcp-tags="code,devops,open">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Semgrep Code Security MCP</span>
+                          <span class="pa-pill pa-pill-emerald">Open / Token</span>
+                        </div>
+                        <span class="pa-entity-sub">Scan agent-generated code snippets for OWASP vulnerabilities &amp; secrets</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-size:12px">https://mcp.semgrep.ai/mcp</td>
+                  <td><span class="pa-pill pa-pill-slate">Streamable HTTP</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-inspect-mcp-url="https://mcp.semgrep.ai/mcp">在线检测 ↑</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">协议演进与接入排障</span>
+          <h2>Streamable HTTP 与旧版 SSE MCP 的核心差异及常见接入故障</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么 2025–2026 主流远程 MCP 全面转向 Streamable HTTP？</h3>
+            <div class="pa-qa-a"><p>早期 HTTP+SSE 方案要求客户端维持一条长连接 GET 通道并向另一个 POST 地址发消息，经过 Cloudflare、Nginx 或 Serverless 网关时极易发生会话断链与状态丢失。Streamable HTTP 将请求统一收口到单个 <code>/mcp</code> 路由：普通只读握手可直接返回轻量 JSON，耗时任务再按需升级为流式事件，无状态部署更稳且握手延迟显著降低。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">看到 HTTP 401 与 WWW-Authenticate 头代表端点挂了吗？</h3>
+            <div class="pa-qa-a"><p>不是故障，恰恰说明该远程 MCP 在线且严格遵循了 MCP OAuth 2.1 授权发现规范（例如 GitHub Copilot MCP、Linear MCP、Stripe MCP）。当支持 OAuth 的客户端（Claude Code、Cursor、VS Code）收到该 401 响应头时，会自动拉起浏览器授权流程换取令牌。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么本地 npx @modelcontextprotocol/inspector 正常，接入远程 MCP 却连不上？</h3>
+            <div class="pa-qa-a"><p>本地调试多走 stdio 管道，而远程 MCP 走 Streamable HTTP（2025-03-26 / 2025-06-18 规范）或旧版 HTTP+SSE。常见问题包括反向代理缓存了流式响应、缺少 CORS 头，或者服务端要求 OAuth 2.1 Bearer 令牌并返回 HTTP 401 WWW-Authenticate。使用本页检测框可一次性看清握手耗时、协议版本和鉴权要求。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">这项在线 MCP 检测会调用我服务器上的写入工具或保存 Token 吗？</h3>
+            <div class="pa-qa-a"><p>不会。后端探测接口仅发送只读的 JSON-RPC initialize 与 tools/list 元数据读取请求，绝不触发 tools/call 执行任何动作；可选填写的 Bearer Token 仅在单次内存请求中透传，不落盘、不写日志。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">如何把检测通过的远程 MCP 一键配进 Cursor、Claude Code 或 Windsurf？</h3>
+            <div class="pa-qa-a"><p>在上方输入框填入远程 MCP 地址后，页面下方的配置面板会自动生成标准 streamable-http 格式的 mcp.json 片段。点击「复制 mcp.json」粘贴到 .cursor/mcp.json 或项目根目录 .mcp.json 即可生效。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">如果一个 MCP 服务器暴露了三四十个工具，会拖慢编码 Agent 吗？</h3>
+            <div class="pa-qa-a"><p>会。每个工具的 JSON Schema 描述都会在每轮对话开头计入系统提示词输入 Token。若单台 MCP 暴露超过 25 个工具，往往每轮白白消耗 8,000 至 20,000 上下文 Token，建议只保留高频只读诊断工具或按需启用。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/mcp-inspector">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

@@ -1,4 +1,5 @@
 import { brandSvgFor, decorateLegacyPageIcons } from "/brand-icons.js";
+import { initInPageZhToggle } from "/i18n-ui-toggle.js";
 
 const UPSTREAM_PROVIDERS = [
   { id: "openai", name: "OpenAI", pageUrl: "/status/openai", apiUrl: "https://status.openai.com/api/v2/status.json" },
@@ -11,7 +12,10 @@ const UPSTREAM_PROVIDERS = [
 
 export function mountUpstreamStatusStrip() {
   decorateLegacyPageIcons();
-  if (document.querySelector("[data-upstream-strip]")) return;
+  if (document.querySelector("[data-upstream-strip]")) {
+    initInPageZhToggle();
+    return;
+  }
   const topbar = document.querySelector(".topbar");
   if (!topbar) return;
 
@@ -66,6 +70,7 @@ export function mountUpstreamStatusStrip() {
     isZh ? "实时探测中" : "Live status"
   );
   topbar.insertAdjacentElement("afterend", strip);
+  initInPageZhToggle();
 
   fetch("/api/upstream-status", { method: "GET", cache: "no-store" })
     .then((res) => (res.ok ? res.json() : null))

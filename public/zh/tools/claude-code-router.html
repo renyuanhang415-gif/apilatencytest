@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Claude Code 路由配置生成器 - OpenRouter / DeepSeek / Qwen 接入与 /v1/messages 测速</title>
+    <meta name="description" content="可视化生成零鉴权冲突的 Claude Code 第三方路由配置（.zshrc、.claude/settings.local.json、PowerShell 与 claude-code-router），自动置空 ANTHROPIC_API_KEY 防止回退报错，支持在线实测 Anthropic /v1/messages 流式延迟。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/tools/claude-code-router" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/tools/claude-code-router" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/tools/claude-code-router" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/tools/claude-code-router" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claude Code 路由配置生成器与 Anthropic /v1/messages 流式检测工具",
+  "url": "https://apilatencytest.com/zh/tools/claude-code-router",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "可视化生成零鉴权冲突的 Claude Code 第三方路由配置（.zshrc、.claude/settings.local.json、PowerShell 与 claude-code-router），自动置空 ANTHROPIC_API_KEY 防止回退报错，支持在线实测 Anthropic /v1/messages 流式延迟。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么配了 ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN，Claude Code 还是报 401 或跳回官方登录？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "这是最常见的环境变量冲突坑：只要你电脑环境变量或旧配置里残留了非空的 ANTHROPIC_API_KEY，Claude Code CLI 就会优先按官方原生 x-api-key 逻辑鉴权并忽略部分第三方 Bearer 网关。把 ANTHROPIC_API_KEY 显式设为空字符串（\"\"），只把网关密钥填进 ANTHROPIC_AUTH_TOKEN 即可彻底解决。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenRouter 接入 Claude Code 时为什么 Base URL 不能带 /v1？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为 Claude Code CLI 会自动在 ANTHROPIC_BASE_URL 后面拼接 /v1/messages。如果填成 https://openrouter.ai/api/v1，实际请求会变成 .../api/v1/v1/messages 导致 404；正确填法是 https://openrouter.ai/api。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "可以直接把主模型和快速子代理拆成不同价位的模型省钱吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Claude Code 会用 ANTHROPIC_MODEL 处理主对话与代码修改，用 ANTHROPIC_SMALL_FAST_MODEL 处理高频文件搜索、终端摘要与轻量后台任务。将主模型设为 Claude Sonnet 5.5，快速槽位设为 Haiku 5.5、Qwen 4 或 GLM-6 Flash，可在不牺牲主线代码质量的前提下省下 35% 至 55% 的 Token 消耗。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何确认第三方中转或自建 LiteLLM 的 /v1/messages 流式接口真能给 Claude Code 用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "很多老旧中转站只实现了 OpenAI 的 /v1/chat/completions，并没有实现 Anthropic 原生 message_start → content_block_delta → message_stop SSE 事件帧。在上方检测框填入地址和临时测试 Key 点「实测 /v1/messages 流式连通」，几秒钟就能验证事件流是否完整。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a class="active" href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/tools/claude-code-router">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-cc-router-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">适配 2026 Claude Code CLI · 自动防鉴权冲突</p>
+            <h1>Claude Code 路由配置生成器与 /v1/messages 在线测速台</h1>
+            <p class="pa-subtitle">一键生成零鉴权冲突的 Claude Code 第三方网关配置（支持 <code>~/.zshrc</code>、项目级 <code>.claude/settings.local.json</code>、Windows PowerShell 与 <code>claude-code-router</code>），并在浏览器直接实测 Anthropic <code>/v1/messages</code> 流式首字延迟（TTFT）。</p>
+            <div class="pa-sync-meta">
+              <span>内置 7 大原生兼容网关预设</span>
+              <span class="pa-meta-dot"></span>
+              <span>自动注入 ANTHROPIC_API_KEY="" 防冲突</span>
+              <span class="pa-meta-dot"></span>
+              <span>真实 /v1/messages SSE 探针</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/calculators/claude-code-pricing">对比包月套餐 vs API 账单 ↗</a>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-dock-top">
+            <div class="pa-segmented" role="tablist" aria-label="选择导出配置格式">
+              <button type="button" class="pa-seg-btn is-active" data-cc-format="zsh">macOS / Linux (.zshrc)</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="settings">.claude/settings.local.json</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="ps1">Windows PowerShell</button>
+              <button type="button" class="pa-seg-btn" data-cc-format="ccr">claude-code-router JSON</button>
+            </div>
+          </div>
+
+          <div class="pa-inputs-grid">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccGwSelect">选择接入网关 / 服务商</label><span class="pa-pill pa-pill-emerald">7 款预设</span></div>
+              <select id="ccGwSelect" data-cc-gateway>
+                <option value="openrouter">OpenRouter (Anthropic 兼容)</option>
+                <option value="zai">智谱 Z.ai / GLM-6 Coding</option>
+                <option value="deepseek">DeepSeek 官方兼容入口</option>
+                <option value="dashscope">阿里云百炼 (Qwen 4)</option>
+                <option value="litellm">自建 LiteLLM (:4000)</option>
+                <option value="ollama">本地 Ollama (:11434)</option>
+                <option value="anthropic">Anthropic 官方直连</option>
+              </select>
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccBaseInput">ANTHROPIC_BASE_URL</label><span class="pa-pill pa-pill-neutral">勿加 /v1 后缀</span></div>
+              <input id="ccBaseInput" type="text" value="https://openrouter.ai/api" data-cc-base-url />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccPrimaryInput">主编程模型 ID</label><span class="pa-pill pa-pill-neutral">ANTHROPIC_MODEL</span></div>
+              <input id="ccPrimaryInput" type="text" value="anthropic/claude-sonnet-5.5" data-cc-primary-model />
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccFastInput">轻量快速子代理模型</label><span class="pa-pill pa-pill-neutral">SMALL_FAST_MODEL</span></div>
+              <input id="ccFastInput" type="text" value="anthropic/claude-haiku-5.5" data-cc-fast-model />
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin-top:12px" data-cc-note>
+            关键避坑：OpenRouter 的 Anthropic 兼容根路径为 https://openrouter.ai/api（千万不要在末尾加 /v1），同时必须把 ANTHROPIC_API_KEY 置为空字符串 ""，防止 CLI 回退到官方登录态报错。
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>自动生成的零冲突 Claude Code 配置代码</span>
+              <button type="button" class="pa-code-copy-btn" data-cc-copy>复制配置代码</button>
+            </div>
+            <pre class="pa-code-pre" data-cc-code-pre></pre>
+          </div>
+
+          <form data-anth-probe-form style="margin-top:16px;padding-top:14px;border-top:1px solid #dfe4e5">
+            <div style="font-size:13px;font-weight:700;color:#202829;margin-bottom:8px">在线实测 Anthropic <code>POST /v1/messages</code> SSE 流式握手与首字延迟</div>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box" style="grid-column: span 2">
+                <div class="pa-input-head"><label for="anthKeyInput">网关或 Anthropic 测试密钥（仅内存即测即焚）</label><span class="pa-pill pa-pill-emerald">绝不留存</span></div>
+                <input id="anthKeyInput" type="password" placeholder="填入 sk-or-v1-... / sk-ant-... 或直接点右侧免 Key 沙盒" data-anth-key autocomplete="off" />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="anthAuthMode">鉴权 Header 模式</label><span class="pa-pill pa-pill-neutral">请求头</span></div>
+                <select id="anthAuthMode" data-anth-auth>
+                  <option value="auto">自动识别 (Bearer / x-api-key)</option>
+                  <option value="bearer">Authorization: Bearer (ANTHROPIC_AUTH_TOKEN)</option>
+                  <option value="x-api-key">x-api-key (原生 ANTHROPIC_API_KEY)</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">实测 /v1/messages 流式连通 ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-anth-demo>试跑免 Key 沙盒示例</button>
+            </div>
+          </form>
+          <div data-anth-out hidden></div>
+        </div>
+
+        <div class="pa-ledger-header" style="margin-top:26px">
+          <span class="pa-ledger-eyebrow">免装本地转换代理 · 原生直连清单</span>
+          <h2>已原生支持 Anthropic /v1/messages 协议的 6 大主流服务商</h2>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>服务商 / 路由网关</th>
+                  <th>精确 <code>ANTHROPIC_BASE_URL</code></th>
+                  <th>推荐鉴权变量</th>
+                  <th>提示词缓存透传</th>
+                  <th class="is-num">一键带入</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>OpenRouter Anthropic 兼容入口</span></div><span class="pa-entity-sub">单 Key 切换 Claude、Qwen 4、GLM 6、DeepSeek</span></div></div></td>
+                  <td class="mono">https://openrouter.ai/api</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">支持透传</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="openrouter">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>智谱 Z.ai GLM-6 Anthropic 接口</span></div><span class="pa-entity-sub">官方针对 Claude Code 工具调用优化</span></div></div></td>
+                  <td class="mono">https://api.z.ai/api/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">原生支持</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="zai">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>DeepSeek 官方 Anthropic 根路径</span></div><span class="pa-entity-sub">极低成本自动前缀缓存</span></div></div></td>
+                  <td class="mono">https://api.deepseek.com/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">自动前缀缓存</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="deepseek">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>阿里云百炼（Qwen 4 Coding）</span></div><span class="pa-entity-sub">支持百炼按量与 Coding 套餐接入</span></div></div></td>
+                  <td class="mono">https://dashscope.aliyuncs.com/apps/anthropic</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">支持</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="dashscope">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle"><img class="brand-icon-img" src="/icons/ollama.svg" alt="Ollama icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Ollama 本地服务 (v0.14+)</span></div><span class="pa-entity-sub">断网本地跑 Qwen 4 35B GGUF</span></div></div></td>
+                  <td class="mono">http://localhost:11434</td>
+                  <td><span class="pa-pill pa-pill-neutral">任意非空令牌</span></td>
+                  <td><span class="pa-pill pa-pill-slate">本地 KV 驻留</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="ollama">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Anthropic 官方直连 API</span></div><span class="pa-entity-sub">5 分钟与 1 小时原厂提示词缓存</span></div></div></td>
+                  <td class="mono">https://api.anthropic.com</td>
+                  <td><span class="pa-pill pa-pill-emerald">ANTHROPIC_API_KEY</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">原厂 90% 折扣</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="anthropic">载入 ↑</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">项目级隔离与实战技巧</span>
+          <h2>为什么推荐优先使用 .claude/settings.local.json 而不是全局环境变量？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">多仓库开发时避免把第三方网关密钥串进公司主仓库</h3>
+            <div class="pa-qa-a"><p>把环境变量写死在全局 <code>~/.zshrc</code> 里会导致你打开所有终端窗口都走同一个网关。切到上方生成器的 <strong><code>.claude/settings.local.json</code></strong> 选项卡，把生成的 JSON 放进单个项目的 <code>.claude/</code> 目录（Claude Code 默认自动将其加入 Git 忽略规则），既能在这个仓库用 Qwen 4 / GLM 6 跑高频脚本，又不会影响其他仓库使用官方 Claude Max 订阅。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么配了 ANTHROPIC_BASE_URL 和 ANTHROPIC_AUTH_TOKEN，Claude Code 还是报 401 或跳回官方登录？</h3>
+            <div class="pa-qa-a"><p>这是最常见的环境变量冲突坑：只要你电脑环境变量或旧配置里残留了非空的 ANTHROPIC_API_KEY，Claude Code CLI 就会优先按官方原生 x-api-key 逻辑鉴权并忽略部分第三方 Bearer 网关。把 ANTHROPIC_API_KEY 显式设为空字符串（""），只把网关密钥填进 ANTHROPIC_AUTH_TOKEN 即可彻底解决。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">OpenRouter 接入 Claude Code 时为什么 Base URL 不能带 /v1？</h3>
+            <div class="pa-qa-a"><p>因为 Claude Code CLI 会自动在 ANTHROPIC_BASE_URL 后面拼接 /v1/messages。如果填成 https://openrouter.ai/api/v1，实际请求会变成 .../api/v1/v1/messages 导致 404；正确填法是 https://openrouter.ai/api。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">可以直接把主模型和快速子代理拆成不同价位的模型省钱吗？</h3>
+            <div class="pa-qa-a"><p>可以。Claude Code 会用 ANTHROPIC_MODEL 处理主对话与代码修改，用 ANTHROPIC_SMALL_FAST_MODEL 处理高频文件搜索、终端摘要与轻量后台任务。将主模型设为 Claude Sonnet 5.5，快速槽位设为 Haiku 5.5、Qwen 4 或 GLM-6 Flash，可在不牺牲主线代码质量的前提下省下 35% 至 55% 的 Token 消耗。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">如何确认第三方中转或自建 LiteLLM 的 /v1/messages 流式接口真能给 Claude Code 用？</h3>
+            <div class="pa-qa-a"><p>很多老旧中转站只实现了 OpenAI 的 /v1/chat/completions，并没有实现 Anthropic 原生 message_start → content_block_delta → message_stop SSE 事件帧。在上方检测框填入地址和临时测试 Key 点「实测 /v1/messages 流式连通」，几秒钟就能验证事件流是否完整。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/tools/claude-code-router">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

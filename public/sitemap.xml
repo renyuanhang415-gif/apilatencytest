@@ -125,8 +125,16 @@
     <lastmod>2026-12-13</lastmod>
   </url>
   <url>
+    <loc>https://apilatencytest.com/load-test</loc>
+    <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
     <loc>https://apilatencytest.com/zh</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/load-test</loc>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://apilatencytest.com/zh/leaderboard</loc>
@@ -139,5 +147,37 @@
   <url>
     <loc>https://apilatencytest.com/zh/contact</loc>
     <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/mcp-inspector</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/tools/claude-code-router</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/calculators/claude-code-pricing</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/free-llm-api</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/directory/llm-gateways</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/guides/openai-api-base-url</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/models/gpt-6-3-astra</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

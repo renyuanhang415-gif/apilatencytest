@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qwen 4 显存计算器 - 35B-A3B GGUF 量化、N-Gram 内存卸载与显卡配置测算</title>
+    <meta name="description" content="可视化计算本地部署 Qwen4-35B-A3B 所需 GPU 显存与系统内存：点击 RTX 4090 / 4070 / Mac 统一内存与 Q4_K_M / IQ4_XS / FP8 量化档位，一键开启 20.5B N-Gram 词表 CPU 内存卸载并自动生成 llama.cpp 与 vLLM 启动命令。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/qwen-4-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/qwen-4-vram-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Qwen 4 本地部署显存与 N-Gram 内存卸载计算器",
+  "url": "https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "可视化计算本地部署 Qwen4-35B-A3B 所需 GPU 显存与系统内存：点击 RTX 4090 / 4070 / Mac 统一内存与 Q4_K_M / IQ4_XS / FP8 量化档位，一键开启 20.5B N-Gram 词表 CPU 内存卸载并自动生成 llama.cpp 与 vLLM 启动命令。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么 Qwen4-35B-A3B 标称 35B 参数，普通 Q4 量化却塞不进单张 24GB 的 RTX 4090？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "因为 Qwen4-35B-A3B 除了核心 MoE 路由专家权重（4-bit 约 20.4 GB）外，还附带了一张巨大的 20.5B N-Gram 快速检索嵌入表（量化后仍占约 10.4 GB）。如果把整张 N-Gram 表一起塞进显卡，总显存需求会飙到 32 GB 以上直接爆显存（OOM）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "怎么用一行命令把 10.4 GB 的 N-Gram 词表卸载到普通电脑内存里？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在 llama.cpp（llama-server）启动参数中加入 -ot \"ngram.*=CPU\" --mmap 即可。由于 N-Gram 表只是稀疏查表而非密集矩阵乘法，放在双通道 DDR5 系统内存里只损失约 10%–14% 的吐字速度，却能立省 10.4 GB 显存，让单张 24G RTX 3090 / 4090 在 32K 上下文下跑出约 200 tok/s 的流畅速度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "16GB 显存显卡（如 RTX 4070 Ti Super / 5070）能本地跑 Qwen 4 35B 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。在上方量化档位里点选「GSQ-RCO IQ3_XXS（14.2G）」并保持开启「N-Gram 卸载到内存」，加上 8K–16K 上下文 KV Cache 后总显存刚好控制在 15.6 GB 以内，配合 32GB 以上电脑内存即可单卡运行。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a class="active" href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/calculators/qwen-4-vram-calculator">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-qwen4-vram-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">支持 20.5B N-Gram 词表卸载精算 · 自动生成 llama.cpp / vLLM 命令</p>
+            <h1>Qwen 4 显存计算器：35B-A3B GGUF 量化、内存卸载与显卡适配</h1>
+            <p class="pa-subtitle">点击下方的显卡或 Mac 型号，直观查看 <code>Qwen4-35B-A3B</code> 是否装得进你的显存、开启 20.5B N-Gram 词表内存卸载能省下多少 GB 显存，以及预估吐字速度（tok/s）与一键启动命令。</p>
+          </div>
+          <a class="pa-btn-dark" href="/zh/pricing">对比云端 API 按量价格 ↗</a>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="p3-step-label"><span class="p3-step-num">1</span> 选择你的显卡或 Mac 统一内存机型</div>
+          <div class="p3-hw-grid" role="group" aria-label="选择 GPU 或 Mac 硬件">
+            <button type="button" class="p3-hw-card" data-q4-hw="rtx3060_12">
+              <span class="p3-hw-vram">12 GB</span>
+              <span class="p3-hw-name">RTX 3060 / 4070</span>
+              <span class="p3-hw-tag">主流入门独显</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-q4-hw="rtx4070ti_16">
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">RTX 4070 Ti / 5070</span>
+              <span class="p3-hw-tag">可装 IQ3_XXS</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-q4-hw="rtx4090_24">
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">RTX 3090 / 4090</span>
+              <span class="p3-hw-tag">本地甜点卡 ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-q4-hw="mac_16">
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">Mac M3 / M4</span>
+              <span class="p3-hw-tag">统一内存</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-q4-hw="mac_36">
+              <span class="p3-hw-vram">36 GB</span>
+              <span class="p3-hw-name">MacBook Pro Max</span>
+              <span class="p3-hw-tag">统一内存</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-q4-hw="a100_80">
+              <span class="p3-hw-vram">80 GB</span>
+              <span class="p3-hw-name">云端 A100 / H100</span>
+              <span class="p3-hw-tag">满血无损 FP8</span>
+            </button>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> 选择量化精度与 N-Gram 内存卸载开关</div>
+          <div class="p3-quant-pills" role="group" aria-label="选择 Qwen 4 量化版本">
+            <button type="button" class="p3-q-pill is-active" data-q4-qpill="ud_iq4_xs">Unsloth UD-IQ4_XS（20.4G · 24G 首选）</button>
+            <button type="button" class="p3-q-pill" data-q4-qpill="gsq_iq3_xxs">GSQ-RCO IQ3_XXS（14.2G · 16G 可跑）</button>
+            <button type="button" class="p3-q-pill" data-q4-qpill="tablefree_q4">Tablefree Q4_K_M（无词表裁剪版）</button>
+            <button type="button" class="p3-q-pill" data-q4-qpill="q4_k_m">标准 Q4_K_M（22.3G）</button>
+            <button type="button" class="p3-q-pill" data-q4-qpill="fp8">vLLM FP8 服务端无损（37.8G）</button>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="q4RamRange">电脑普通内存容量（DDR4/DDR5）</label><span class="p3-slider-val" data-q4-ram-val>64 GB 内存</span></div>
+              <input id="q4RamRange" class="p3-range" type="range" min="16" max="128" step="16" value="64" data-q4-ram-range />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="q4CtxRange">并发上下文窗口长度（KV Cache）</label><span class="p3-slider-val" data-q4-ctx-val>32K Tokens (+1.5G)</span></div>
+              <input id="q4CtxRange" class="p3-range" type="range" min="0" max="4" step="1" value="1" data-q4-ctx-range />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="q4OffloadChk">将 20.5B N-Gram 卸载到系统内存</label><span class="p3-slider-val" data-q4-offload-val>开启（省显存）</span></div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#3f4849;cursor:pointer;margin-top:4px">
+                <input id="q4OffloadChk" type="checkbox" checked data-q4-offload-chk style="width:16px;height:16px;accent-color:#16884e" />
+                <span>把 10.4G 检索表移出 GPU 显存</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="p3-gauge-panel is-ok" data-q4-gauge-panel>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-q4-gauge-title>RTX 3090 / 4090：当前配置需 22.7 GB / 共 24 GB 显存</span>
+              <span class="pa-pill pa-pill-emerald" data-q4-gauge-badge>✓ 可流畅运行（剩余 1.3 GB）</span>
+            </div>
+
+            <div class="p3-vram-track-wrap">
+              <div class="p3-vram-limit-pin" data-q4-limit-pin style="left:96%"><span data-q4-limit-label>24G 上限</span></div>
+              <div class="p3-vram-track">
+                <div class="p3-seg p3-seg-moe" data-q4-seg-moe style="width:82%">Model 20.4G</div>
+                <div class="p3-seg p3-seg-kv" data-q4-seg-kv style="width:6%">KV 1.5G</div>
+                <div class="p3-seg p3-seg-sys" data-q4-seg-sys style="width:3%"></div>
+                <div class="p3-seg p3-seg-oom" data-q4-seg-oom style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="p3-legend-row">
+              <div class="p3-legend-items">
+                <span><i class="p3-leg-dot" style="background:#2b50aa"></i>MoE 核心权重</span>
+                <span><i class="p3-leg-dot" style="background:#0d9488"></i>上下文 KV 显存</span>
+                <span><i class="p3-leg-dot" style="background:#dc2626"></i>显存溢出部分（OOM）</span>
+              </div>
+              <span class="p3-ram-offload-pill" data-q4-offload-pill>✓ 已将 10.4 GB N-Gram 词表卸载至系统内存（省下 GPU 显存）</span>
+            </div>
+
+            <div class="p3-rescue-alert" data-q4-rescue hidden>
+              <div data-q4-rescue-text><strong>当前显卡显存不足。</strong>可按小时租用云端 RTX 4090（$0.59/小时）30 秒拉起满血实例：</div>
+              <a class="pa-aff-cta" data-q4-rescue-btn data-aff-provider="runpod" data-aff-placement="qwen4_oom_rescue_zh" href="https://runpod.io?ref=2vhev9ns" rel="sponsored noopener" target="_blank">按时租用云端 GPU ↗</a>
+            </div>
+
+            <div class="p3-speed-ticker">
+              <span data-q4-ticker-speed><strong style="color:#34d399">⚡ ~228 tok/s</strong> (99.4% BF16 精度保留)</span>
+              <span class="p3-speed-stream" data-q4-ticker-stream>&gt;&gt;&gt; Qwen4-35B-A3B active=3.8B streaming cleanly... ▋</span>
+            </div>
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>针对当前硬件自动生成的本地启动命令（llama.cpp / vLLM）</span>
+              <button type="button" class="pa-code-copy-btn" data-q4-copy-cmd>复制启动命令</button>
+            </div>
+            <pre class="pa-code-pre" data-q4-cmd-pre>llama-server -hf unsloth/Qwen4-35B-A3B-GGUF:Qwen4-35B-A3B-UD-IQ4_XS.gguf -ngl 99 -ot "ngram.*=CPU" --mmap -c 32768 -fa -ctk q8_0 -ctv q8_0 --port 8080</pre>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>量化格式版本</th>
+                  <th class="is-num">需占用 GPU 显存</th>
+                  <th class="is-num">卸载至内存词表</th>
+                  <th>当前硬件适配结论</th>
+                  <th class="is-num">预估速度 / 云端替代</th>
+                </tr>
+              </thead>
+              <tbody data-q4-matrix-tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">本地自部署工程建议</span>
+          <h2>启动本地 llama-server 或 vLLM 后如何验证工具调用与流式兼容？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">开启 q8_0 KV Cache 与 Flash Attention 防止长上下文掉速</h3>
+            <div class="pa-qa-a"><p>上方自动生成的命令默认附带了 <code>-fa -ctk q8_0 -ctv q8_0</code>。将 KV Cache 从 FP16 压缩为 8-bit 在代码与推理任务上几乎零精度损失，却能把 32K 至 128K 长上下文的显存占用直接砍半。服务启动在本地 8080 或 8000 端口后，若通过公网隧道暴露给团队使用，可随时回到本站 <a href="/zh">接口测速台</a> 校验流式 TTFT 与 JSON Schema 兼容性。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么 Qwen4-35B-A3B 标称 35B 参数，普通 Q4 量化却塞不进单张 24GB 的 RTX 4090？</h3>
+            <div class="pa-qa-a"><p>因为 Qwen4-35B-A3B 除了核心 MoE 路由专家权重（4-bit 约 20.4 GB）外，还附带了一张巨大的 20.5B N-Gram 快速检索嵌入表（量化后仍占约 10.4 GB）。如果把整张 N-Gram 表一起塞进显卡，总显存需求会飙到 32 GB 以上直接爆显存（OOM）。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">怎么用一行命令把 10.4 GB 的 N-Gram 词表卸载到普通电脑内存里？</h3>
+            <div class="pa-qa-a"><p>在 llama.cpp（llama-server）启动参数中加入 -ot "ngram.*=CPU" --mmap 即可。由于 N-Gram 表只是稀疏查表而非密集矩阵乘法，放在双通道 DDR5 系统内存里只损失约 10%–14% 的吐字速度，却能立省 10.4 GB 显存，让单张 24G RTX 3090 / 4090 在 32K 上下文下跑出约 200 tok/s 的流畅速度。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">16GB 显存显卡（如 RTX 4070 Ti Super / 5070）能本地跑 Qwen 4 35B 吗？</h3>
+            <div class="pa-qa-a"><p>可以。在上方量化档位里点选「GSQ-RCO IQ3_XXS（14.2G）」并保持开启「N-Gram 卸载到内存」，加上 8K–16K 上下文 KV Cache 后总显存刚好控制在 15.6 GB 以内，配合 32GB 以上电脑内存即可单卡运行。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/calculators/qwen-4-vram-calculator">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

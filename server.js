@@ -50,6 +50,14 @@ const pages = {
   "/tools/mcp-token-calculator": "tools/mcp-token-calculator.html",
   "/models/gpt-6-3-astra": "models/gpt-6-3-astra.html",
   "/directory/llm-gateways": "directory/llm-gateways.html",
+  "/zh/mcp-inspector": "zh/mcp-inspector.html",
+  "/zh/tools/claude-code-router": "zh/tools/claude-code-router.html",
+  "/zh/calculators/claude-code-pricing": "zh/calculators/claude-code-pricing.html",
+  "/zh/free-llm-api": "zh/free-llm-api.html",
+  "/zh/directory/llm-gateways": "zh/directory/llm-gateways.html",
+  "/zh/calculators/qwen-4-vram-calculator": "zh/calculators/qwen-4-vram-calculator.html",
+  "/zh/guides/openai-api-base-url": "zh/guides/openai-api-base-url.html",
+  "/zh/models/gpt-6-3-astra": "zh/models/gpt-6-3-astra.html",
   "/admin": "admin.html",
 };
 

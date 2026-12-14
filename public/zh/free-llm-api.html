@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026 免费大模型 API 接口大全 - 免绑卡正规渠道与 OpenRouter 免费模型 429 实测</title>
+    <meta name="description" content="汇总 12 家正规免绑卡免费大模型 API 与 OpenRouter :free 模型限额清单。支持按免信用卡、零数据训练、允许商用实时筛选 RPM/RPD 额度，并在浏览器实测免费节点 HTTP 429 拥堵与首字延迟。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/free-llm-api" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/free-llm-api" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/free-llm-api" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/free-llm-api" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "免费大模型 API 渠道筛选库与实时 429 拥堵检测台",
+  "url": "https://apilatencytest.com/zh/free-llm-api",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "汇总 12 家正规免绑卡免费大模型 API 与 OpenRouter :free 模型限额清单。支持按免信用卡、零数据训练、允许商用实时筛选 RPM/RPD 额度，并在浏览器实测免费节点 HTTP 429 拥堵与首字延迟。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026 年哪几家免费大模型 API 无需绑信用卡且每日额度最大？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目前免绑卡额度最慷慨的四家正规平台分别是：GroqCloud（轻量开源模型最高 14,400 次/天、30 RPM）、Cerebras（每天最高 100 万免费 Token，吐字速度超 2,000 tok/s）、Google AI Studio（Gemini Flash 每天 1,500 次请求且支持 1M 长上下文）以及 Mistral 实验层（手机验证后每月最高 10 亿免费 Token）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "OpenRouter 的 :free 免费模型具体限流规则是什么？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "未充值过的纯零余额 OpenRouter 账号调用带 :free 后缀的模型时，限制为每分钟 20 次（20 RPM）、每天 50 次（50 RPD）；只要账户累计充值保留 10 美元余额，每日 :free 免费调用上限就会解锁至 1,000 次/天（注意上游返回 429 失败也会扣减当日免费次数）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能把公司内部私有代码发给免费大模型 API 接口吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必须先看清该平台免费层的数据隐私条款。Google AI Studio 免费档、Mistral 免费实验档以及部分 OpenRouter 社区免费节点会记录提示词用于模型改进；若涉及私有业务代码，请勾选上方「零数据训练」筛选框，优先使用 GroqCloud、Cloudflare Workers AI、GitHub Models 或赠送试用金的云厂商企业节点。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a class="active" href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/free-llm-api">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-free-api-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">100% 官方正规免费额度 · 拒绝黑卡与跑路野鸡站</p>
+            <h1>免费大模型 API 服务商与 OpenRouter 免费模型导航库</h1>
+            <p class="pa-subtitle">横向对比 12 家官方核验的免费 LLM API 渠道与 OpenRouter <code>:free</code> 免费模型限额。支持按「免绑信用卡」「不拿数据训练」「允许商用」一键过滤 RPM/RPD 配额，并在页内直接实测免费接口是否处于 HTTP 429 排队拥堵。</p>
+            <div class="pa-sync-meta">
+              <span>核验日期：2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span data-free-visible-count>已匹配 12 家免费 API 渠道</span>
+              <span class="pa-meta-dot"></span>
+              <span>兼容标准 OpenAI /v1 SDK</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/tools/claude-code-router">配入 Claude Code 使用 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>最快免绑卡接口</span><span class="pa-pill pa-pill-emerald">0 信用卡</span></div>
+            <div class="pa-kpi-num">Groq &amp; Cerebras</div>
+            <span class="pa-kpi-sub">30 RPM · 实测 390–2,100 tok/s</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>最大免费上下文</span><span class="pa-pill pa-pill-emerald">1M 窗口</span></div>
+            <div class="pa-kpi-num">AI Studio</div>
+            <span class="pa-kpi-sub">Gemini Flash 每日 1,500 次免费</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>OpenRouter :free 规则</span><span class="pa-pill pa-pill-amber">$0 vs $10</span></div>
+            <div class="pa-kpi-num">50 → 1,000/天</div>
+            <span class="pa-kpi-sub">留存 $10 余额解锁每日千次免费额度</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>不训练私有代码</span><span class="pa-pill pa-pill-slate">隐私合规</span></div>
+            <div class="pa-kpi-num">7 家服务商</div>
+            <span class="pa-kpi-sub">适合内部项目原型与自动化脚本</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-filter-toolbar">
+            <input type="search" class="pa-search-inline" placeholder="搜索模型或厂商（如 Qwen 4, Gemini, Groq, DeepSeek...）" data-free-search aria-label="筛选免费大模型 API" />
+            <div class="pa-filter-chips">
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="nocard" /> 免绑信用卡</label>
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="notrain" /> 零数据训练（隐私安全）</label>
+              <label class="pa-filter-pill"><input type="checkbox" data-free-flag="commercial" /> 允许商业项目使用</label>
+            </div>
+          </div>
+
+          <form data-free-probe-form>
+            <div class="pa-inputs-grid">
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeBase">免费接口 /v1 Base URL</label><span class="pa-pill pa-pill-neutral">OpenAI 兼容</span></div>
+                <input id="freeBase" type="url" value="https://openrouter.ai/api/v1" placeholder="https://api.groq.com/openai/v1" data-free-base />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeModel">免费模型 ID</label><span class="pa-pill pa-pill-neutral">:free / flash</span></div>
+                <input id="freeModel" type="text" value="qwen/qwen3-32b:free" placeholder="llama-3.3-70b-versatile" data-free-model />
+              </div>
+              <div class="pa-input-box">
+                <div class="pa-input-head"><label for="freeKey">免费 API Key（仅内存单次请求）</label><span class="pa-pill pa-pill-emerald">零存储</span></div>
+                <input id="freeKey" type="password" placeholder="粘贴免费 Key 或点右侧沙盒试跑" data-free-key autocomplete="off" />
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
+              <button type="submit" class="pa-btn-dark" style="height:36px">实测 429 拥堵与首字延迟 ↗</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-free-demo>试跑免 Key 在线沙盒</button>
+            </div>
+          </form>
+          <div data-free-probe-out hidden></div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>免费 API 平台与代表模型</th>
+                  <th>RPM · 每日免费配额</th>
+                  <th>提示词隐私策略</th>
+                  <th>授权范围</th>
+                  <th class="is-num">在线测活</th>
+                </tr>
+              </thead>
+              <tbody data-free-tbody>
+                <tr data-provider-row data-flags="nocard,openai" data-search-text="Google AI Studio (Gemini API) Gemini 4 Flash · 1M Context 15 RPM · 1,500 RPD 免费层参与训练">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Google AI Studio (Gemini API)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Gemini 4 Flash · 1M Context</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">15 RPM · 1,500 RPD</td>
+                  <td><span class="pa-pill pa-pill-amber">免费层参与训练</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">开发测试</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://generativelanguage.googleapis.com/v1beta/openai" data-model="gemini-2.5-flash">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="GroqCloud Developer Free Tier Llama 4 Scout · Qwen 4 32B 30 RPM · 14,400 RPD Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff0ed;border-color:rgba(245, 80, 54, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GroqCloud Developer Free Tier</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 Scout · Qwen 4 32B</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">30 RPM · 14,400 RPD</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.groq.com/openai/v1" data-model="llama-3.3-70b-versatile">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Cerebras Wafer-Scale Free Tier Llama 4 · Qwen 4 (2,100 t/s) 30 RPM · 1M Tok/Day Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff1ec;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cerebras.svg" alt="Cerebras icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cerebras Wafer-Scale Free Tier</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 · Qwen 4 (2,100 t/s)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">30 RPM · 1M Tok/Day</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cerebras.ai/v1" data-model="llama3.1-8b">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,notrain,openai" data-search-text="NVIDIA NIM (build.nvidia.com) DeepSeek V4 · Nemotron · Qwen 4 40 RPM · Dev Credits Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef8e8;border-color:rgba(118, 185, 0, 0.28)" aria-hidden="true"><img class="brand-icon-img" src="/icons/nvidia.svg" alt="NVIDIA NIM icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>NVIDIA NIM (build.nvidia.com)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">DeepSeek V4 · Nemotron · Qwen 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">40 RPM · Dev Credits</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">开发测试</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://integrate.api.nvidia.com/v1" data-model="deepseek-ai/deepseek-r1">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Cloudflare Workers AI Free Llama 4 · Qwen · BGE Embed 10,000 Neurons / Day Default Edge ZDR">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare Workers AI Free</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Llama 4 · Qwen · BGE Embed</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">10,000 Neurons / Day</td>
+                  <td><span class="pa-pill pa-pill-slate">Default Edge ZDR</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cloudflare.com/client/v4/accounts/YOUR_ID/ai/v1" data-model="@cf/meta/llama-3.1-8b-instruct">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="OpenRouter (:free Models Catalog) 25+ :free Models (Qwen, Gemma) 20 RPM · 50 RPD (1k w/ $10) Logs :free prompts">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>OpenRouter (:free Models Catalog)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">25+ :free Models (Qwen, Gemma)</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">20 RPM · 50 RPD (1k w/ $10)</td>
+                  <td><span class="pa-pill pa-pill-amber">Logs :free prompts</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://openrouter.ai/api/v1" data-model="qwen/qwen3-32b:free">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,notrain,openai" data-search-text="GitHub Models (Azure Inference) GPT-6.3 Astra · GPT-6.2 Sol · DeepSeek 15 RPM · 150 RPD Zero Data Training">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/github.svg" alt="GitHub icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>GitHub Models (Azure Inference)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">GPT-6.3 Astra · GPT-6.2 Sol · DeepSeek</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">15 RPM · 150 RPD</td>
+                  <td><span class="pa-pill pa-pill-slate">Zero Data Training</span></td>
+                  <td><span class="pa-pill pa-pill-neutral">开发测试</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://models.inference.ai.azure.com" data-model="gpt-6.2-sol">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="Mistral La Plateforme Experiment Codestral · Mistral Large · Pixtral 60 RPM · 1B Tok/Mo 免费层参与训练">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff3e8;border-color:rgba(249, 115, 22, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Mistral La Plateforme Experiment</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Codestral · Mistral Large · Pixtral</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">60 RPM · 1B Tok/Mo</td>
+                  <td><span class="pa-pill pa-pill-amber">免费层参与训练</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.mistral.ai/v1" data-model="codestral-latest">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,openai" data-search-text="Z.ai Open Platform (GLM Flash) GLM-6 Flash · GLM-4.7V Flash 5 Concurrent · Uncapped RPD Opt-Out Available">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Z.ai Open Platform (GLM Flash)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">GLM-6 Flash · GLM-4.7V Flash</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">5 Concurrent · Uncapped RPD</td>
+                  <td><span class="pa-pill pa-pill-amber">Opt-Out Available</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.z.ai/api/paas/v4" data-model="glm-4-flash">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,openai" data-search-text="Cohere Developer Trial Key Command A · Rerank 3.5 · Embed 4 20 RPM · 1,000 Calls/Mo Evaluation Terms">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef6f3;border-color:rgba(57, 89, 77, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cohere.svg" alt="Cohere icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cohere Developer Trial Key</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Command A · Rerank 3.5 · Embed 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">20 RPM · 1,000 Calls/Mo</td>
+                  <td><span class="pa-pill pa-pill-amber">Evaluation Terms</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Non-Commercial</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.cohere.ai/compatibility/v1" data-model="command-r-plus">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="commercial,notrain,openai" data-search-text="Google Vertex AI ($300 Cloud Trial) Claude Sonnet 5.5 · Gemini 4 Tier-1 Cloud Quota Enterprise VPC ZDR">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Google Vertex AI ($300 Cloud Trial)</span>
+                          <span class='pa-pill pa-pill-slate'>$300 Credit</span>
+                        </div>
+                        <span class="pa-entity-sub">Claude Sonnet 5.5 · Gemini 4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">Tier-1 Cloud Quota</td>
+                  <td><span class="pa-pill pa-pill-slate">Enterprise VPC ZDR</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">Commercial ($300)</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://us-east5-aiplatform.googleapis.com/v1" data-model="gemini-2.5-pro">Test 429 ↗</button>
+                  </td>
+                </tr>
+                <tr data-provider-row data-flags="nocard,commercial,notrain,openai" data-search-text="Fireworks AI ($1 Starter Credit) Qwen 4 · DeepSeek V4 · GLM 6 60 RPM · Low Latency Default ZDR · SOC2">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Fireworks AI ($1 Starter Credit)</span>
+                          <span class='pa-pill pa-pill-emerald'>免绑卡</span>
+                        </div>
+                        <span class="pa-entity-sub">Qwen 4 · DeepSeek V4 · GLM 6</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="mono" style="font-weight:600">60 RPM · Low Latency</td>
+                  <td><span class="pa-pill pa-pill-slate">Default ZDR · SOC2</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">允许商用</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-load-free-probe data-base-url="https://api.fireworks.ai/inference/v1" data-model="accounts/fireworks/models/deepseek-v3">Test 429 ↗</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">免费层工程避坑指南</span>
+          <h2>如何利用多免费节点轮询避开高峰期 HTTP 429 限流？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">主备双免费源自动降级（Groq + AI Studio + OpenRouter）</h3>
+            <div class="pa-qa-a"><p>公共免费算力池在美国工作时段（北京时间晚 22:00 至次日凌晨 05:00）最容易出现短时 429 队列拥堵。在个人工具或开源演示项目里，建议用 <a href="/zh/directory/llm-gateways">Cloudflare AI Gateway</a> 或自建网关把 GroqCloud 设为首选低延迟节点，将 Google AI Studio 与 OpenRouter <code>:free</code> 设为 429 自动回退节点，无需花一分钱即可获得接近商用级的可用性。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">2026 年哪几家免费大模型 API 无需绑信用卡且每日额度最大？</h3>
+            <div class="pa-qa-a"><p>目前免绑卡额度最慷慨的四家正规平台分别是：GroqCloud（轻量开源模型最高 14,400 次/天、30 RPM）、Cerebras（每天最高 100 万免费 Token，吐字速度超 2,000 tok/s）、Google AI Studio（Gemini Flash 每天 1,500 次请求且支持 1M 长上下文）以及 Mistral 实验层（手机验证后每月最高 10 亿免费 Token）。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">OpenRouter 的 :free 免费模型具体限流规则是什么？</h3>
+            <div class="pa-qa-a"><p>未充值过的纯零余额 OpenRouter 账号调用带 :free 后缀的模型时，限制为每分钟 20 次（20 RPM）、每天 50 次（50 RPD）；只要账户累计充值保留 10 美元余额，每日 :free 免费调用上限就会解锁至 1,000 次/天（注意上游返回 429 失败也会扣减当日免费次数）。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">能把公司内部私有代码发给免费大模型 API 接口吗？</h3>
+            <div class="pa-qa-a"><p>必须先看清该平台免费层的数据隐私条款。Google AI Studio 免费档、Mistral 免费实验档以及部分 OpenRouter 社区免费节点会记录提示词用于模型改进；若涉及私有业务代码，请勾选上方「零数据训练」筛选框，优先使用 GroqCloud、Cloudflare Workers AI、GitHub Models 或赠送试用金的云厂商企业节点。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/free-llm-api">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>

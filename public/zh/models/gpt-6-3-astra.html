@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT-6.3 Astra API 价格计算器 - 95% 缓存折扣 vs $200 ChatGPT Pro 套餐与 TTFT 实测</title>
+    <meta name="description" content="测算 OpenAI 最新旗舰推理模型 GPT-6.3 Astra（gpt-6.3-astra，$8 输入 / $0.40 缓存命中 / $40 输出，1.05M 上下文）真实月账单：对比 $200/月 ChatGPT Pro 包月盈亏线、混合开源模型路由降本方案及在线 /v1 流式测速。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/models/gpt-6-3-astra" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/gpt-6-3-astra" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/gpt-6-3-astra" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/gpt-6-3-astra" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GPT-6.3 Astra API 价格与 95% 提示词缓存账单计算器",
+  "url": "https://apilatencytest.com/zh/models/gpt-6-3-astra",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "测算 OpenAI 最新旗舰推理模型 GPT-6.3 Astra（gpt-6.3-astra，$8 输入 / $0.40 缓存命中 / $40 输出，1.05M 上下文）真实月账单：对比 $200/月 ChatGPT Pro 包月盈亏线、混合开源模型路由降本方案及在线 /v1 流式测速。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "OpenAI 最新 GPT-6.3 Astra 的精确 API 模型 ID 和官方定价是多少？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "官方 API 调用 ID 为 gpt-6.3-astra，支持 1.05M 超长输入上下文与 128K 最大输出。标准单价为输入 $8.00 / 百万 Token、输出（含内部思维链推理 Token）$40.00 / 百万 Token；命中前缀提示词缓存时输入单价直降 95%，仅需 $0.40 / 百万 Token。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "什么情况下直接调 gpt-6.3-astra API 比订 $200/月的 ChatGPT Pro 更划算？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在多轮编码 Agent 或固定知识库问答场景下，80% 以上的输入上下文都能命中 $0.40/1M 的前缀缓存。只要你每月的总输出（含思考）Token 控制在 400 万以内，按量直连 API 的实际账单就会低于 $200/月，而且没有网页端的并发和自动化调用限制。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "如何确认第三方网关上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在上方第 2 步流式校验框填入网关地址和临时测试 Key（或回到本站首页接口测速台勾选质量与模型指纹探针），系统会同时测量推理预热 TTFT、流式分片特征以及动态防缓存推理校验题，一眼识别空壳伪造或静默降级节点。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a href="/zh/directory/llm-gateways">API 网关</a>
+            <a class="active" href="/zh/pricing">价格对比</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/models/gpt-6-3-astra">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-astra-calc-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">OpenAI 2026-12 最新 .3 旗舰推理模型 · 1.05M 上下文</p>
+            <h1>GPT-6.3 Astra API 价格计算器：95% 缓存折扣 vs $200 Pro 套餐</h1>
+            <p class="pa-subtitle">拖动下方输入量、输出思考量与 95% 折扣缓存命中率滑块，实时对比 <code>gpt-6.3-astra</code> 按量 API 与 $200/月 ChatGPT Pro 套餐的盈亏平衡点，并一键实测 <code>/v1</code> 流式首字响应速度。</p>
+          </div>
+          <a class="pa-btn-dark" href="/zh">前往完整接口测速台 ↗</a>
+        </div>
+
+        <div class="p3-workbench">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> 按量付费 API vs $200/月 ChatGPT Pro 盈亏滑块</span>
+            <div class="pa-segmented" aria-label="GPT-6.3 Astra 典型负载预设">
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="15" data-out="1.2" data-cache="85">个人 IDE 编程（API 更省）</button>
+              <button type="button" class="pa-seg-btn is-active" data-astra-preset data-in="40" data-out="3.0" data-cache="80">日常 Agent 研发 · 40M 输入</button>
+              <button type="button" class="pa-seg-btn" data-astra-preset data-in="90" data-out="6.5" data-cache="75">高强度长思考循环（$200 Pro 封顶胜）</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraIn">每月输入 Token 总量 ($8/1M)</label><span class="p3-slider-val" data-astra-in-val>40M tok/mo</span></div>
+              <input id="astraIn" class="p3-range" type="range" min="5" max="160" step="5" value="40" data-astra-in />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraOut">每月输出与思考 Token ($40/1M)</label><span class="p3-slider-val" data-astra-out-val>3.0M tok/mo</span></div>
+              <input id="astraOut" class="p3-range" type="range" min="0.5" max="12" step="0.5" value="3.0" data-astra-out />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="astraCache">95% 折扣缓存命中率 ($0.40/1M)</label><span class="p3-slider-val" data-astra-cache-val>80% Hit ($0.40/1M)</span></div>
+              <input id="astraCache" class="p3-range" type="range" min="0" max="95" step="5" value="80" data-astra-cache />
+            </div>
+          </form>
+
+          <div class="p3-bar-race" aria-label="月度账单柱状对比">
+            <div class="p3-race-row">
+              <span class="p3-race-label">无缓存原价直调 (0% 缓存)</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-uncached style="width:92%;background:#94a3b8"></div></div>
+              <span class="p3-race-price" data-astra-price-uncached>$440</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label">OpenAI 官方直连 API（含缓存）</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-direct style="width:41%;background:#2563eb"></div></div>
+              <span class="p3-race-price" data-astra-price-direct>$196.80</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label">ChatGPT Pro 包月封顶价</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-pro style="width:45%;background:#d97706"></div></div>
+              <span class="p3-race-price">$200.00</span>
+            </div>
+            <div class="p3-race-row">
+              <span class="p3-race-label" style="color:#16884e">★ 混合路由（25% Astra + 75% Qwen 4）</span>
+              <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-hybrid style="width:17%;background:#16884e"></div></div>
+              <span class="p3-race-price" style="color:#16884e" data-astra-price-hybrid>$78.10</span>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin:12px 0 18px" data-astra-verdict-banner></div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> 在线实测 <code>gpt-6.3-astra</code> 流式吐字与防缓冲校验</div>
+          <form data-astra-probe-form class="pa-filter-toolbar" style="margin-bottom:0">
+            <input type="url" class="pa-search-inline" style="max-width:330px" value="https://api.openai.com/v1" aria-label="OpenAI 兼容 Base URL" data-astra-base />
+            <input type="password" class="pa-search-inline" style="max-width:240px" placeholder="sk-...（选填，测自有网关）" aria-label="测试用 API Key" data-astra-key />
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <button type="button" class="pa-aff-cta" style="height:36px;background:#16884e;border:0;cursor:pointer" data-astra-demo>▶ 免 Key 试跑流式响应示例</button>
+              <button type="submit" class="pa-aff-cta is-outline" style="height:36px;cursor:pointer">校验我的接口</button>
+            </div>
+          </form>
+          <div class="p3-stream-console" data-astra-console hidden></div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>GPT-6.3 Astra 调用渠道 / 组合方案</th>
+                  <th>Token 计费标准（每百万）</th>
+                  <th>附加费率与赠金</th>
+                  <th class="is-num">中位 TTFT</th>
+                  <th class="is-num">当前月账单预估</th>
+                </tr>
+              </thead>
+              <tbody data-astra-tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Token 经济学与混合架构建议</span>
+          <h2>为什么 GPT-6.3 Astra 的 0.5 折前缀缓存彻底改变了多步 Agent 成本结构？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">输入缓存仅 $0.40/1M，真正决定账单高低的是思维链输出 Token</h3>
+            <div class="pa-qa-a"><p>相比上一代模型常见的 5 折缓存，<code>gpt-6.3-astra</code> 将重复前缀的读取价格直接降到了原价的 5%（<code>$0.40/1M</code>），这意味着反复携带十几万字代码库阅读的成本几乎可以忽略不计。真正的账单大头在于 <code>$40.00/1M</code> 的输出端（内部隐藏推理 Token 同样按输出单价计费）。因此最佳实践是用 <code>gpt-6.3-astra</code> 负责顶层架构拆解与疑难 Bug 定位，将确定性的批量文件改写与单测生成交给 <code>gpt-6.2-sol</code> 或开源 <code>Qwen 4</code> 执行。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">OpenAI 最新 GPT-6.3 Astra 的精确 API 模型 ID 和官方定价是多少？</h3>
+            <div class="pa-qa-a"><p>官方 API 调用 ID 为 gpt-6.3-astra，支持 1.05M 超长输入上下文与 128K 最大输出。标准单价为输入 $8.00 / 百万 Token、输出（含内部思维链推理 Token）$40.00 / 百万 Token；命中前缀提示词缓存时输入单价直降 95%，仅需 $0.40 / 百万 Token。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">什么情况下直接调 gpt-6.3-astra API 比订 $200/月的 ChatGPT Pro 更划算？</h3>
+            <div class="pa-qa-a"><p>在多轮编码 Agent 或固定知识库问答场景下，80% 以上的输入上下文都能命中 $0.40/1M 的前缀缓存。只要你每月的总输出（含思考）Token 控制在 400 万以内，按量直连 API 的实际账单就会低于 $200/月，而且没有网页端的并发和自动化调用限制。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">如何确认第三方网关上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？</h3>
+            <div class="pa-qa-a"><p>在上方第 2 步流式校验框填入网关地址和临时测试 Key（或回到本站首页接口测速台勾选质量与模型指纹探针），系统会同时测量推理预热 TTFT、流式分片特征以及动态防缓存推理校验题，一眼识别空壳伪造或静默降级节点。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/models/gpt-6-3-astra">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

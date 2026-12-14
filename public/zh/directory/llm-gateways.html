@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>大模型 API 网关选型库与 LiteLLM 替代方案 - Go/Rust 低延迟与零加价对比</title>
+    <meta name="description" content="对比 12 款主流开源自托管与托管云 AI API 网关（Bifrost、Cloudflare AI Gateway、Portkey、TensorZero、Helicone、Kong、New API 等）。按 P99 代理损耗、0% 抽成、开源协议与 /v1/messages 兼容性实时筛选。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/directory/llm-gateways" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/directory/llm-gateways" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/directory/llm-gateways" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/directory/llm-gateways" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "大模型 API 网关与 LiteLLM 替代方案对比选型库",
+  "url": "https://apilatencytest.com/zh/directory/llm-gateways",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "对比 12 款主流开源自托管与托管云 AI API 网关（Bifrost、Cloudflare AI Gateway、Portkey、TensorZero、Helicone、Kong、New API 等）。按 P99 代理损耗、0% 抽成、开源协议与 /v1/messages 兼容性实时筛选。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么高并发团队开始从 Python 版 LiteLLM 迁往 Go 或 Rust 编写的 AI 网关？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "在单机每秒几十次请求以内，Python 代理完全够用；但当并发上到 200 至 1,000+ RPS 或承载大量长连接 SSE 流时，Python 解释器与序列化开销往往带来 18ms 至 45ms 以上的 P99 尾部延迟和较高内存占用。采用 Go（如 Bifrost）或 Rust（如 TensorZero、Nexus）编写的网关可将单跳代理损耗压在 1.5ms 以内。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "有没有完全免费、不用自己买服务器运维且零 Token 加价的网关？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cloudflare AI Gateway 是目前最省心的零加价托管方案。你依然使用自己在 OpenAI、Anthropic、Groq 或百炼申请的原生 API Key（BYOK），只需把请求地址切到 Cloudflare 边缘路由，即可白嫖多厂商故障自动切换、日志统计、限流与边缘语义缓存，且平台不抽任何 Token 差价。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "网关列表里的每款产品怎么测真实流式损耗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "点击表格任意一行可拉开右侧参数抽屉查看默认 Base URL 与落地费率公式；部署好你的网关后，直接打开本站的「并发压测」页面跑一轮 1→5→10 阶梯并发，对比直连上游与经过网关的 TTFT P95 差值即可一目了然。"
+      }
+    }
+  ]
+}
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-WJSZRPQLHE');
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="主导航">
+            <a href="/zh">接口测速</a>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <a class="active" href="/zh/directory/llm-gateways">API 网关</a>
+            <a href="/zh/pricing">价格对比</a>
+            <a href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/directory/llm-gateways">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API 导航</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 在线检测</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code 算账</span></a>
+        <a class="pa-brand-chip" href="/zh/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>网关选型库</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL 速查</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存计算</span></a>
+        <a class="pa-brand-chip" href="/zh/leaderboard"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>延迟实测榜</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-gw-dir-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Go / Rust / 边缘托管架构横评 · 点击任意行查看 Base URL 抽屉</p>
+            <h1>大模型 API 网关选型库与 LiteLLM 高性能替代方案</h1>
+            <p class="pa-subtitle">按 P99 代理转发损耗（Go/Rust &lt;2 ms vs Python）、是否开源自部署、0% Token 抽成、Anthropic <code>/v1/messages</code> 原生透传与多 Key 容灾能力，筛选 12 款主流生产级 LLM 网关。</p>
+            <div class="pa-sync-meta">
+              <span>基准同步：2026-12-13</span>
+              <span class="pa-meta-dot"></span>
+              <span data-gw-count>已匹配 12 款 AI 网关</span>
+              <span class="pa-meta-dot"></span>
+              <span>点击表格行展开费率与地址详情</span>
+            </div>
+          </div>
+          <a class="pa-btn-dark" href="/zh/load-test">压测你的网关 P95 延迟 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>最快开源网关内核</span><span class="pa-pill pa-pill-emerald">Go / Rust</span></div>
+            <div class="pa-kpi-num">&lt; 1.5 ms</div>
+            <span class="pa-kpi-sub">Bifrost · TensorZero · Helicone</span>
+          </div>
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>零运维免费边缘路由</span><span class="pa-pill pa-pill-emerald">0% 抽成</span></div>
+            <div class="pa-kpi-num">Cloudflare AI</div>
+            <span class="pa-kpi-sub">自带 BYOK 故障切换与边缘缓存</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Python 网关高负载损耗</span><span class="pa-pill pa-pill-amber">200+ RPS</span></div>
+            <div class="pa-kpi-num">+18–45 ms</div>
+            <span class="pa-kpi-sub">高并发流式转发典型 P99 额外开销</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Claude Code 原生兼容</span><span class="pa-pill pa-pill-slate">/v1/messages</span></div>
+            <div class="pa-kpi-num">11 / 12 款</div>
+            <span class="pa-kpi-sub">支持 Anthropic 原生 SSE 事件流透传</span>
+          </div>
+        </div>
+
+        <div class="pa-control-dock">
+          <div class="pa-filter-toolbar" style="margin-bottom:0">
+            <div class="pa-segmented" role="tablist" aria-label="按架构特性筛选 AI 网关">
+              <button type="button" class="pa-seg-btn is-active" data-gw-filter="all">全部网关 (12)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="oss">开源可自部署 (7)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="cloud">托管云服务 (8)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="fast">&lt; 4ms Go/Rust/边缘 (9)</button>
+              <button type="button" class="pa-seg-btn" data-gw-filter="zero">0% Token 抽成 (11)</button>
+            </div>
+            <input type="search" class="pa-search-inline" placeholder="搜索 Rust, Go, MCP, 虚拟 Key, 负载均衡..." data-gw-search aria-label="搜索大模型网关" />
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>AI 网关名称与底层架构</th>
+                  <th class="is-num">P99 代理转发损耗</th>
+                  <th class="is-num">平台抽成 / 费用</th>
+                  <th class="is-num">参数详情</th>
+                </tr>
+              </thead>
+              <tbody data-gw-dir-tbody>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss_no,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Cloudflare AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% 加价（含免费层）&quot;, &quot;badgeText&quot;: &quot;Managed Edge Workers&quot;, &quot;baseUrl&quot;: &quot;https://gateway.ai.cloudflare.com/v1&quot;, &quot;note&quot;: &quot;Global edge caching, rate limiting, and BYOK fallback across 300+ cities with zero token markup.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Cloudflare AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Managed Edge Workers · OpenAI · Anthropic · Workers AI</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 2 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% 加价（含免费层）</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Bifrost (by Maxim AI)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% 自部署开源&quot;, &quot;badgeText&quot;: &quot;Open-Source Go (Apache-2.0)&quot;, &quot;baseUrl&quot;: &quot;http://localhost:8080/v1&quot;, &quot;note&quot;: &quot;High-throughput Go replacement for Python proxies; 11\u201340\u00d7 lower P99 overhead than LiteLLM under load.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Bifrost (by Maxim AI)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go (Apache-2.0) · OpenAI · Anthropic · MCP</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1 ms @ 5k RPS</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% 自部署开源</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Portkey AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / SaaS Tiers&quot;, &quot;badgeText&quot;: &quot;OSS Node/Edge + Enterprise Cloud&quot;, &quot;baseUrl&quot;: &quot;https://api.portkey.ai/v1&quot;, &quot;note&quot;: &quot;SOC2 Type II governance, virtual keys, guardrails, and conditional multi-region failover.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Portkey AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">OSS Node/Edge + Enterprise Cloud · OpenAI · Anthropic · Bedrock</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 3 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / SaaS Tiers</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Helicone AI Gateway (Rust)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Proxy Markup&quot;, &quot;badgeText&quot;: &quot;Open-Source Rust + Cloud&quot;, &quot;baseUrl&quot;: &quot;https://ai-gateway.helicone.ai/v1&quot;, &quot;note&quot;: &quot;Rust-powered LLM router built for prompt observability, cost attribution by tenant, and caching.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Helicone AI Gateway (Rust)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Rust + Cloud · OpenAI · Anthropic · Gemini</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1.5 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Proxy Markup</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;TensorZero Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% 自部署开源&quot;, &quot;badgeText&quot;: &quot;Open-Source Rust (Apache-2.0)&quot;, &quot;baseUrl&quot;: &quot;http://localhost:3000/openai/v1&quot;, &quot;note&quot;: &quot;Unifies sub-millisecond Rust model routing with built-in evaluation loops and fine-tuning recipes.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>TensorZero Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Rust (Apache-2.0) · OpenAI · Anthropic · vLLM</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% 自部署开源</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Kong AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / Enterprise&quot;, &quot;badgeText&quot;: &quot;Open-Source Go/Lua + Konnect&quot;, &quot;baseUrl&quot;: &quot;http://localhost:8000/v1&quot;, &quot;note&quot;: &quot;Extends existing Kong API clusters with semantic caching, PII redaction, and centralized RBAC.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Kong AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go/Lua + Konnect · OpenAI · Anthropic · MCP Proxy</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 2 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / Enterprise</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;9RouterX (Single Go Binary)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% 自部署开源&quot;, &quot;badgeText&quot;: &quot;Open-Source Go Binary&quot;, &quot;baseUrl&quot;: &quot;http://localhost:9000/v1&quot;, &quot;note&quot;: &quot;Lightweight single-binary router built for Claude Code, Cursor, and free-tier API rotation.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>9RouterX (Single Go Binary)</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Go Binary · OpenAI · Anthropic · Claude Code</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">&lt; 1.5 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% 自部署开源</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,fast,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;Vercel AI Gateway&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Markup on BYOK&quot;, &quot;badgeText&quot;: &quot;Managed Edge Network&quot;, &quot;baseUrl&quot;: &quot;https://ai-gateway.vercel.sh/v1&quot;, &quot;note&quot;: &quot;Zero-config provider failover and spend budgets tightly integrated with TypeScript AI SDK.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Vercel AI Gateway</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Managed Edge Network · AI SDK · OpenAI · Anthropic</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">~ 4 ms</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Markup on BYOK</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="oss,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;LiteLLM Proxy (Python Baseline)&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% OSS / Enterprise&quot;, &quot;badgeText&quot;: &quot;Open-Source Python / FastAPI&quot;, &quot;baseUrl&quot;: &quot;http://localhost:4000/v1&quot;, &quot;note&quot;: &quot;Broadest 100+ provider adapter ecosystem, though Python GIL adds tail latency above 200 RPS.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>LiteLLM Proxy (Python Baseline)</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Open-Source Python / FastAPI · 100+ Providers · /v1/messages</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-amber">18–45 ms @ High RPS</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% OSS / Enterprise</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,anthropic" data-drawer-json="{&quot;name&quot;: &quot;OpenRouter Managed Meta-Proxy&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 5.5, &quot;zdr&quot;: false, &quot;ttftMs&quot;: 340, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;+5.5% Credit Top-Up&quot;, &quot;badgeText&quot;: &quot;Managed SaaS Meta-Router&quot;, &quot;baseUrl&quot;: &quot;https://openrouter.ai/api/v1&quot;, &quot;note&quot;: &quot;Single prepaid balance across 300+ models; ideal for rapid prototyping without managing vendor keys.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>OpenRouter Managed Meta-Proxy</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Managed SaaS Meta-Router · OpenAI · Anthropic Skin</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-amber">25–65 ms (+1 Hop)</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-amber">+5.5% Credit Top-Up</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,fast,zero" data-drawer-json="{&quot;name&quot;: &quot;Fireworks AI Direct Endpoint&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Platform Fee&quot;, &quot;badgeText&quot;: &quot;Direct GPU Inference Cloud&quot;, &quot;baseUrl&quot;: &quot;https://api.fireworks.ai/inference/v1&quot;, &quot;note&quot;: &quot;Skip middleman gateways completely on open-weight Qwen 4, DeepSeek V4, and GLM 6 (~190 ms TTFT).&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>Fireworks AI Direct Endpoint</span>
+                          <span class='pa-pill pa-pill-emerald'>Rust/Go/Edge</span>
+                        </div>
+                        <span class="pa-entity-sub">Direct GPU Inference Cloud · OpenAI /v1 · Function Calling</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0 ms Proxy Hop</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Platform Fee</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+                <tr class="is-clickable" data-gw-row data-gw-tags="cloud,zero,anthropic" data-drawer-json="{&quot;name&quot;: &quot;AWS Bedrock / Vertex AI Router&quot;, &quot;inputUsd&quot;: 0.45, &quot;outputUsd&quot;: 1.4, &quot;feePct&quot;: 0, &quot;zdr&quot;: true, &quot;ttftMs&quot;: 195, &quot;tps&quot;: 125, &quot;headlinePrice&quot;: &quot;0% Cloud Invoice&quot;, &quot;badgeText&quot;: &quot;Hyperscaler VPC Managed&quot;, &quot;baseUrl&quot;: &quot;https://us-east5-aiplatform.googleapis.com/v1&quot;, &quot;note&quot;: &quot;Private VPC IAM routing for Claude 5.5 and Gemini 4 using existing enterprise cloud commitments.&quot;, &quot;testUrl&quot;: &quot;/openai-compatible-api-checker&quot;}">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="20" height="20" decoding="async" /></span>
+                      <div class="pa-entity-meta">
+                        <div class="pa-entity-title">
+                          <span>AWS Bedrock / Vertex AI Router</span>
+                          
+                        </div>
+                        <span class="pa-entity-sub">Hyperscaler VPC Managed · Bedrock Converse · Anthropic</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="is-num mono"><span class="pa-pill pa-pill-emerald">0 ms External Hop</span></td>
+                  <td class="is-num"><span class="pa-pill pa-pill-emerald">0% Cloud Invoice</span></td>
+                  <td class="is-num">
+                    <button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px">详情 ›</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">选型决策指南</span>
+          <h2>自建开源网关 vs BYOK 边缘网关 vs 聚合充值网关怎么选？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">已经拥有各家官方 API Key 的研发团队</h3>
+            <div class="pa-qa-a"><p>首选 <strong>BYOK 零加价网关</strong>（不想管服务器直接上 Cloudflare AI Gateway，需要内网私有化审计与分发虚拟子密钥就部署 Bifrost 或 LiteLLM）。这样既没有任何中间商充值手续费，又能在某家上游偶发 503 时毫秒级切到备用厂商。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">没有海外企业卡、只想一把钥匙调百款模型的个人开发者</h3>
+            <div class="pa-qa-a"><p>聚合充值网关（如 OpenRouter，充值含 5.5% 平台费）省去了挨家注册绑卡的麻烦，最适合早期快速对比新模型；一旦某个模型确定进入高吞吐主力生产环节，再切回零加价直连或直连 GPU 云（Fireworks / Together / 百炼）每年可省下可观的通道溢价。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>使用说明与高频排障问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么高并发团队开始从 Python 版 LiteLLM 迁往 Go 或 Rust 编写的 AI 网关？</h3>
+            <div class="pa-qa-a"><p>在单机每秒几十次请求以内，Python 代理完全够用；但当并发上到 200 至 1,000+ RPS 或承载大量长连接 SSE 流时，Python 解释器与序列化开销往往带来 18ms 至 45ms 以上的 P99 尾部延迟和较高内存占用。采用 Go（如 Bifrost）或 Rust（如 TensorZero、Nexus）编写的网关可将单跳代理损耗压在 1.5ms 以内。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">有没有完全免费、不用自己买服务器运维且零 Token 加价的网关？</h3>
+            <div class="pa-qa-a"><p>Cloudflare AI Gateway 是目前最省心的零加价托管方案。你依然使用自己在 OpenAI、Anthropic、Groq 或百炼申请的原生 API Key（BYOK），只需把请求地址切到 Cloudflare 边缘路由，即可白嫖多厂商故障自动切换、日志统计、限流与边缘语义缓存，且平台不抽任何 Token 差价。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">网关列表里的每款产品怎么测真实流式损耗？</h3>
+            <div class="pa-qa-a"><p>点击表格任意一行可拉开右侧参数抽屉查看默认 Base URL 与落地费率公式；部署好你的网关后，直接打开本站的「并发压测」页面跑一轮 1→5→10 阶梯并发，对比直连上游与经过网关的 TTFT P95 差值即可一目了然。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">中转比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/directory/llm-gateways">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/radar-widgets.js"></script>
+    <script type="module" src="/phase2-widgets.js"></script>
+  </body>
+</html>
