@@ -21,7 +21,7 @@ export const AFFILIATE_IDS = {
   siliconflow: "",     // optional SiliconFlow invite code, e.g. "iXXXXXX" -> https://cloud.siliconflow.cn/i/CODE
   aliyun_bailian: "",  // optional Alibaba Cloud Bailian referral URL
   volcengine_ark: "",  // optional Volcengine Ark referral URL
-  zhipu_bigmodel: "",  // optional Zhipu BigModel referral URL
+  zhipu_bigmodel: "https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D", // Live Zhipu BigModel 20M-token invite link
 };
 
 const PROVIDER_TARGETS = {
