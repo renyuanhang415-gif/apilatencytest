@@ -19,7 +19,7 @@ export const AFFILIATE_IDS = {
   fireworks: "",       // optional partner param
   together: "",        // optional partner param
   siliconflow: "https://cloud.siliconflow.cn/i/6HaFhJBg", // Live SiliconFlow recommender link (¥16通用代金券/人)
-  aliyun_bailian: "",  // optional Alibaba Cloud Bailian referral URL
+  aliyun_bailian: "https://www.aliyun.com/minisite/goods?userCode=o74a8uwz", // Live Aliyun Ambassador 9折 Token Plan + 20% cash commission (90-day cookie)
   volcengine_ark: "",  // optional Volcengine Ark referral URL
   zhipu_bigmodel: "https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D", // Live Zhipu BigModel 20M-token invite link
   zhipu_coding: "https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY", // Live Zhipu GLM Coding Plan (-10% discount + 10%-20% rebate)
