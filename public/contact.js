@@ -8,46 +8,185 @@ const locale = (document.body.dataset.locale || document.documentElement.lang ||
   ? "zh"
   : "en";
 
+const catSelect = form?.querySelector('select[name="category"]');
+const noteArea = form?.querySelector('textarea[name="note"]');
+const topicCards = document.querySelectorAll("[data-topic-card]");
+const activeTopicLabel = document.querySelector("[data-active-topic-label]");
+const tplBtn = document.querySelector("[data-insert-template]");
+const charCountEl = document.querySelector("[data-note-count]");
+const keyGuardEl = document.querySelector("[data-key-guard]");
+const maskKeyBtn = document.querySelector("[data-mask-keys]");
+
+const TOPIC_META = {
+  en: {
+    partnership: {
+      label: "Track 01 · Gateway / MCP Listing & Sponsorship",
+      placeholder:
+        "Gateway or MCP server name, public docs URL, base endpoint, pricing model (0% markup / free tier), or preferred Sponsored row placement...",
+      template:
+        "Product / Gateway Name: \nWebsite & Docs URL: \nPublic Endpoint (/v1 or MCP): \nInquiry Type (Directory Listing / Sponsored Pinned Row): \nNotes: ",
+    },
+    bug: {
+      label: "Track 02 · Endpoint Probe Bug / False Positive",
+      placeholder:
+        "Which base URL or provider failed, expected protocol behavior (/v1/models, SSE stream, /v1/messages), and exact HTTP error status...",
+      template:
+        "Provider / Gateway Tested: \nEndpoint Base URL (no API keys!): \nModel ID: \nObserved Error / Latency Behavior: ",
+    },
+    feature: {
+      label: "Track 03 · Pricing Data Correction / New Model Request",
+      placeholder:
+        "Share the model or provider name, updated official token pricing ($ or ¥ per 1M), cache discount, and official pricing page link...",
+      template:
+        "Model / Provider: \nUpdated Rate (Input / Cached / Output per 1M): \nOfficial Pricing Source URL: ",
+    },
+    feedback: {
+      label: "Track 04 · General Engineering Feedback",
+      placeholder:
+        "Share workflow suggestions, UI feedback, or benchmark methodology questions for the maintainer team...",
+      template: "Page URL: \nSuggestion / Question: ",
+    },
+  },
+  zh: {
+    partnership: {
+      label: "通道 01 · 网关 / MCP 收录申请与置顶赞助合作",
+      placeholder:
+        "请填写平台或远程 MCP 名称、官网与文档链接、接口协议特征（如免费额度 / 0加价 / 专票支持），或意向咨询的比价表置顶推荐位...",
+      template:
+        "平台 / 工具名称：\n官网与接口文档地址：\n合作类型（免费导航收录 / 比价表置顶赞助位）：\n补充说明：",
+    },
+    bug: {
+      label: "通道 02 · 接口测速异常 / 误报排障反馈",
+      placeholder:
+        "请说明测试的服务商或网关类型、目标模型 ID、返回的 HTTP 状态码或流式卡顿现象（切勿粘贴真实 API Key）...",
+      template:
+        "测试网关 / 平台名称：\n接口 Base URL（勿填密钥）：\n测试模型 ID：\n报错现象或判定异常说明：",
+    },
+    feature: {
+      label: "通道 03 · 官方价格勘误 / 新模型补充建议",
+      placeholder:
+        "哪个模型或云平台调整了输入/输出单价、缓存折扣或免费限额？欢迎附上官方定价页链接以便我们核实更新...",
+      template:
+        "涉及平台与模型：\n最新单价（输入 / 缓存 / 输出）：\n官方定价公告链接：",
+    },
+    feedback: {
+      label: "通道 04 · 工具体验与综合改进建议",
+      placeholder:
+        "对测速指标、计算器逻辑或页面交互有任何改进想法，都可以直接告诉我们...",
+      template: "相关页面：\n改进建议或问题：",
+    },
+  },
+};
+
+const SECRET_KEY_RE = /\b(sk-(?:proj-|ant-|or-v1-)?[A-Za-z0-9_-]{16,})\b/g;
+
+function syncTopicUI(catValue) {
+  const cat = TOPIC_META[locale][catValue] ? catValue : "bug";
+  if (catSelect && catSelect.value !== cat) {
+    catSelect.value = cat;
+  }
+  topicCards.forEach((btn) => {
+    const active = btn.dataset.topicCard === cat;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const info = TOPIC_META[locale][cat];
+  if (activeTopicLabel && info) {
+    activeTopicLabel.textContent = info.label;
+  }
+  if (noteArea && info) {
+    noteArea.placeholder = info.placeholder;
+  }
+}
+
+function updateNoteTelemetry() {
+  if (!noteArea) return;
+  const val = noteArea.value || "";
+  if (charCountEl) {
+    charCountEl.textContent = `${val.length} / 2000`;
+  }
+  if (keyGuardEl) {
+    SECRET_KEY_RE.lastIndex = 0;
+    keyGuardEl.hidden = !SECRET_KEY_RE.test(val);
+  }
+}
+
+topicCards.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    syncTopicUI(btn.dataset.topicCard || "bug");
+  });
+});
+
+catSelect?.addEventListener("change", () => {
+  syncTopicUI(catSelect.value);
+});
+
+tplBtn?.addEventListener("click", () => {
+  if (!noteArea) return;
+  const cat = catSelect?.value || "bug";
+  const tpl = TOPIC_META[locale]?.[cat]?.template || "";
+  if (!tpl) return;
+  if (!noteArea.value.trim()) {
+    noteArea.value = tpl;
+  } else if (!noteArea.value.includes(tpl.split("\n")[0])) {
+    noteArea.value = `${tpl}\n${noteArea.value}`;
+  }
+  noteArea.focus();
+  updateNoteTelemetry();
+});
+
+noteArea?.addEventListener("input", updateNoteTelemetry);
+
+maskKeyBtn?.addEventListener("click", () => {
+  if (!noteArea) return;
+  noteArea.value = noteArea.value.replace(SECRET_KEY_RE, "sk-[REDACTED]");
+  updateNoteTelemetry();
+});
+
 // Pre-select partnership / sponsor topic when arriving from ?category=partnership&slot=...
 try {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get("category");
   const slot = params.get("slot");
-  const catSelect = form?.querySelector('select[name="category"]');
-  const noteArea = form?.querySelector('textarea[name="note"]');
   if (cat && catSelect && Array.from(catSelect.options).some((o) => o.value === cat)) {
-    catSelect.value = cat;
+    syncTopicUI(cat);
+  } else if (catSelect) {
+    syncTopicUI(catSelect.value);
   }
   if (slot && noteArea && !noteArea.value) {
-    noteArea.value = locale === "zh"
-      ? `合作/赞助位咨询（来源页面：${slot}）：`
-      : `Sponsor / Gateway listing inquiry (Placement: ${slot}): `;
+    noteArea.value =
+      locale === "zh"
+        ? `合作/赞助位咨询（来源页面：${slot}）：\n平台名称：\n官网地址：`
+        : `Sponsor / Gateway listing inquiry (Placement: ${slot}):\nProduct URL: `;
+    updateNoteTelemetry();
   }
-} catch {}
+} catch {
+  if (catSelect) syncTopicUI(catSelect.value);
+}
 
 const copy = {
   zh: {
-    missing: "请把称呼、联系方式和备注内容填写完整。",
-    sending: "正在加密发送至内部后台…",
-    sent: (id) => `留言已送达内部管理后台（编号 #${id.slice(-6)}），我们会尽快查看并联系你。`,
-    failed: "发送失败，请检查网络后稍后再试。",
+    missing: "请把称呼、回复联系方式和具体说明填写完整。",
+    sending: "正在加密直传至内部管理收件箱…",
+    sent: (id) => `留言已直达内部管理后台（回执编号 #${id.slice(-6)}），核实后我们会尽快回复你。`,
+    failed: "发送失败，请检查网络连接后重试。",
     verifyTitle: "请先完成滑动验证",
-    verifySubtitle: "滑到最右侧即可直接送达内部收件箱。",
+    verifySubtitle: "向右滑到底即可防刷直达维护团队内部收件箱。",
     verifyDrag: "按住滑块拖到最右侧",
-    verifySuccess: "验证通过，正在发送",
+    verifySuccess: "验证通过，正在投递",
     verifyCancel: "取消",
     verifyClose: "关闭验证窗口",
     verifyHandle: "拖动滑块完成验证",
   },
   en: {
-    missing: "Please fill in your name, contact handle, and message.",
-    sending: "Sending directly to our private team inbox…",
-    sent: (id) => `Message received in our private team inbox (Ref #${id.slice(-6)}). We will review it shortly.`,
+    missing: "Please complete your name, reply handle, and message details.",
+    sending: "Delivering directly to our private maintainer inbox…",
+    sent: (id) => `Delivered to private maintainer inbox (Ref #${id.slice(-6)}). We typically respond within 24–48h.`,
     failed: "Submission failed. Please check your connection and try again.",
-    verifyTitle: "Complete the slider check",
-    verifySubtitle: "Slide to the right to deliver your message directly to our team.",
-    verifyDrag: "Drag the slider all the way to the right",
-    verifySuccess: "Verified. Sending",
+    verifyTitle: "Quick human check",
+    verifySubtitle: "Slide right to deliver your note directly to our engineering inbox.",
+    verifyDrag: "Drag slider all the way right",
+    verifySuccess: "Verified · Delivering",
     verifyCancel: "Cancel",
     verifyClose: "Close verification dialog",
     verifyHandle: "Drag slider to verify",
@@ -191,6 +330,7 @@ async function submitContact(payload) {
   if (!statusEl) return;
 
   const submitBtn = form.querySelector('button[type="submit"]');
+  const currentCat = catSelect?.value || "bug";
   submitBtn.disabled = true;
   statusEl.className = "contact-status";
   statusEl.textContent = copy[locale].sending;
@@ -205,6 +345,8 @@ async function submitContact(payload) {
     if (!res.ok) throw new Error(data.error || copy[locale].failed);
 
     form.reset();
+    syncTopicUI(currentCat);
+    updateNoteTelemetry();
     statusEl.className = "contact-status is-pass";
     statusEl.textContent = copy[locale].sent(String(data.id || "ok"));
   } catch (error) {

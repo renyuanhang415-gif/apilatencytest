@@ -113,84 +113,147 @@
       <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
         <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
         <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
-        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free APIs</span></a>
         <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
-        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
-        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Router</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Pricing</span></a>
         <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
         <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
         <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
         <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
-        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
       </nav>
 
-      <section class="contact-shell">
-        <div class="contact-hero">
-          <p class="eyebrow">Contact</p>
-          <h1>Get in Touch</h1>
-          <p class="lede">Share bug reports, request new OpenAI-compatible protocol checks, or reach out about partnerships.</p>
-        </div>
-
-        <section class="contact-layout" aria-label="Contact form">
-          <div class="contact-panel">
-            <h2>What to send</h2>
-            <div class="contact-points">
-              <div class="contact-point">
-                <strong>Bug report</strong>
-                <p>If an endpoint check behaves unexpectedly, share the gateway type and error message (never send private API keys).</p>
-              </div>
-              <div class="contact-point">
-                <strong>Feature request</strong>
-                <p>Tell us which model family, protocol signal, or benchmark metric you want added next.</p>
-              </div>
-              <div class="contact-point">
-                <strong>Collaboration</strong>
-                <p>For API gateway listings or technical partnerships, leave a short introduction and reply address.</p>
-              </div>
-            </div>
-            <div class="contact-tip">
-              <strong>Private inbox &amp; security reminder</strong>
-              <p>Messages submitted here are delivered directly to our internal engineering inbox and are never posted publicly. Never paste active secret API keys in support notes.</p>
+      <section class="pa-header-zone">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Private Maintainer Inbox · Gateway &amp; MCP Submissions</p>
+            <h1>Contact &amp; Gateway Listing Desk</h1>
+            <p class="pa-subtitle">Submit a verified 0%-markup LLM gateway or remote MCP server, inquire about pinned <code>Sponsored</code> comparison slots, flag official token pricing updates, or report an <code>/v1</code> streaming probe false positive.</p>
+            <div class="pa-sync-meta">
+              <span>Direct private engineering inbox (never posted publicly)</span>
+              <span class="pa-meta-dot"></span>
+              <span>Typical reply within 24–48h</span>
+              <span class="pa-meta-dot"></span>
+              <span>Client-side API key redaction guard</span>
             </div>
           </div>
+          <a class="pa-btn-soft" href="https://github.com/renyuanhang415-gif/apilatencytest" target="_blank" rel="noopener noreferrer">Open-Source Repo (MIT) ↗</a>
+        </div>
 
-          <section class="contact-form-card">
-            <h2>Your details</h2>
+        <section class="pa-contact-desk" aria-label="Contact and listing submission desk">
+          <aside class="pa-contact-rail">
+            <div>
+              <div class="pa-contact-rail-head">
+                <span>Select Inquiry Track</span>
+                <span class="pa-pill pa-pill-neutral">4 Routes</span>
+              </div>
+              <div class="pa-topic-list" role="tablist" aria-label="Inquiry tracks">
+                <button type="button" class="pa-topic-card" data-topic-card="partnership">
+                  <span class="pa-topic-num">01</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>Gateway Listing &amp; Sponsorship</strong><span class="pa-pill pa-pill-emerald">B2B</span></span>
+                    <small>List a verified LLM gateway or remote MCP endpoint, or request a transparent Sponsored row on high-intent pricing pages.</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card is-active" data-topic-card="bug">
+                  <span class="pa-topic-num">02</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>Endpoint Probe / SSE Bug</strong></span>
+                    <small>Report unexpected HTTP 400/502 errors, Anthropic <code>/v1/messages</code> framing quirks, or TTFT measurement anomalies.</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card" data-topic-card="feature">
+                  <span class="pa-topic-num">03</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>Pricing Correction / New Model</strong></span>
+                    <small>Flag an official $/1M rate drop, cache discount update, free-tier RPM change, or request a new VRAM / cost calculator.</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card" data-topic-card="feedback">
+                  <span class="pa-topic-num">04</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>General Engineering Note</strong></span>
+                    <small>Methodology questions, open radar JSON feed integrations, or UI workflow suggestions.</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pa-contact-meta-box">
+              <div><strong style="color:#202829">Verification &amp; Neutrality Policy:</strong> Directory listings require a working public docs page and transparent billing (no stolen-card relays or hidden model swaps).</div>
+              <div class="pa-contact-quick-links">
+                <a class="pa-btn-soft" style="height:26px;padding:0 10px;font-size:11.5px" href="/llm-price-radar-api.md">Open Radar API Spec ↗</a>
+                <a class="pa-btn-soft" style="height:26px;padding:0 10px;font-size:11.5px" href="/directory/llm-gateways">Gateway Directory →</a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="pa-contact-main">
+            <div class="pa-contact-main-top">
+              <div class="pa-contact-active-tag">
+                <span class="pa-contact-dot"></span>
+                <span data-active-topic-label>Track 02 · Endpoint Probe Bug / False Positive</span>
+              </div>
+              <button type="button" class="pa-btn-soft" style="height:30px;padding:0 12px;font-size:12px" data-insert-template>+ Insert Structured Fields</button>
+            </div>
+
             <form class="contact-form" data-contact-form novalidate>
               <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true" />
-              <div class="field">
-                <label for="contactCategory">Topic</label>
+
+              <div class="pa-cfield">
+                <div class="pa-cfield-head">
+                  <label for="contactCategory">Routing Category</label>
+                  <span class="pa-cfield-hint">Synced with left track</span>
+                </div>
                 <select id="contactCategory" name="category">
-                  <option value="bug">Bug report / endpoint check issue</option>
-                  <option value="feature">Model or protocol feature request</option>
-                  <option value="partnership">Gateway listing &amp; partnership</option>
-                  <option value="feedback">General feedback</option>
+                  <option value="bug">Endpoint probe bug / false positive</option>
+                  <option value="partnership">Gateway / MCP listing &amp; sponsorship</option>
+                  <option value="feature">Pricing data correction / new model request</option>
+                  <option value="feedback">General engineering feedback</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="contactName">Name</label>
-                <input id="contactName" name="name" placeholder="How should we address you?" maxlength="60" />
+
+              <div class="pa-contact-row-2">
+                <div class="pa-cfield">
+                  <div class="pa-cfield-head">
+                    <label for="contactName">Your Name or Team</label>
+                  </div>
+                  <input id="contactName" name="name" placeholder="e.g. Alex / Bifrost Gateway Team" maxlength="60" />
+                </div>
+                <div class="pa-cfield">
+                  <div class="pa-cfield-head">
+                    <label for="contactMethod">Reply Handle</label>
+                    <span class="pa-cfield-hint">Required for reply</span>
+                  </div>
+                  <input id="contactMethod" name="contact" placeholder="Work email, Telegram (@handle), or X" maxlength="140" />
+                </div>
               </div>
-              <div class="field">
-                <label for="contactMethod">Contact</label>
-                <input id="contactMethod" name="contact" placeholder="Email, Telegram, or X handle" maxlength="140" />
-              </div>
-              <div class="field">
-                <label for="contactNote">Note</label>
+
+              <div class="pa-cfield">
+                <div class="pa-cfield-head">
+                  <label for="contactNote">Technical Details / Inquiry Note</label>
+                  <span class="pa-cfield-hint" data-note-count>0 / 2000</span>
+                </div>
                 <textarea
                   id="contactNote"
                   name="note"
-                  placeholder="Briefly describe your feedback, request, or question"
+                  placeholder="Which base URL or provider failed, expected protocol behavior (/v1/models, SSE stream, /v1/messages), and exact HTTP error status..."
                   maxlength="2000"
                 ></textarea>
               </div>
-              <div class="contact-actions">
-                <span class="contact-footnote">Double-check your contact handle so we can reply.</span>
-                <button class="btn btn-primary btn-large" type="submit">Submit</button>
+
+              <div class="pa-key-guard" data-key-guard hidden>
+                <span>⚠ Active secret key pattern (<code>sk-...</code>) detected in your note. Never send live API keys.</span>
+                <button type="button" class="pa-btn-dark" style="height:28px;padding:0 11px;font-size:11.5px" data-mask-keys>Mask Key Now</button>
+              </div>
+
+              <div class="pa-contact-submit-bar">
+                <span class="pa-contact-privacy">🔒 Encrypted delivery to internal inbox — never indexed or posted publicly.</span>
+                <button class="pa-btn-dark" style="height:40px;padding:0 22px;font-size:13px" type="submit">Send to Engineering Inbox →</button>
               </div>
               <div class="contact-status" data-contact-status aria-live="polite"></div>
             </form>
-          </section>
+          </div>
         </section>
       </section>
 

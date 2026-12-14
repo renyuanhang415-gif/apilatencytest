@@ -160,84 +160,153 @@
         <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
       </nav>
 
-      <section class="contact-shell">
-        <div class="contact-hero">
-          <p class="eyebrow">Contact</p>
-          <h1>联系我们</h1>
-          <p class="lede">有接口检测异常反馈、新增模型需求，或者技术合作沟通，都可以在此留言。</p>
-        </div>
-
-        <section class="contact-layout" aria-label="联系我们">
-          <div class="contact-panel">
-            <h2>可以反馈哪些内容</h2>
-            <div class="contact-points">
-              <div class="contact-point">
-                <strong>检测异常反馈</strong>
-                <p>遇到某类网关兼容性报错或流式判定异常时，可说明服务商类型与报错现象（请勿发送真实私钥）。</p>
-              </div>
-              <div class="contact-point">
-                <strong>功能与模型建议</strong>
-                <p>希望补充的新模型快捷项、检测指标或比价样本，都可以直接告诉我们。</p>
-              </div>
-              <div class="contact-point">
-                <strong>合作沟通</strong>
-                <p>如有平台收录或工具联动需求，请留下联系方式与简要说明。</p>
-              </div>
-            </div>
-            <div class="contact-tip">
-              <strong>私密直达与安全提醒</strong>
-              <p>此处提交的留言仅直达团队内部管理后台，不会在任何公开页面展示。留言中请勿粘贴有效的私钥 API Key。</p>
+      <section class="pa-header-zone">
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">内部直达收件箱 · 正规平台收录与测速排障</p>
+            <h1>联系我们 · 渠道收录与排障反馈台</h1>
+            <p class="pa-subtitle">申请收录正规大模型 API 平台或远程 MCP 服务、咨询比价表置顶推荐位（<code>Sponsored</code>）、纠错最新官方 Token 价格，或反馈 <code>/v1</code> 流式检测异常。</p>
+            <div class="pa-sync-meta">
+              <span>加密直达维护团队私有后台（绝不公开展示）</span>
+              <span class="pa-meta-dot"></span>
+              <span>通常 24–48 小时内响应</span>
+              <span class="pa-meta-dot"></span>
+              <span>内置 sk-... 私钥误贴自动脱敏保护</span>
             </div>
           </div>
+          <a class="pa-btn-soft" href="https://github.com/renyuanhang415-gif/apilatencytest" target="_blank" rel="noopener noreferrer">GitHub 开源仓库 (MIT) ↗</a>
+        </div>
 
-          <section class="contact-form-card">
-            <h2>填写留言</h2>
+        <section class="pa-contact-desk" aria-label="联系与收录提交工作台">
+          <aside class="pa-contact-rail">
+            <div>
+              <div class="pa-contact-rail-head">
+                <span>点击选择沟通通道</span>
+                <span class="pa-pill pa-pill-neutral">4 类直达</span>
+              </div>
+              <div class="pa-topic-list" role="tablist" aria-label="沟通通道选择">
+                <button type="button" class="pa-topic-card" data-topic-card="partnership">
+                  <span class="pa-topic-num">01</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>平台收录申请 &amp; 置顶赞助合作</strong><span class="pa-pill pa-pill-emerald">商务</span></span>
+                    <small>提交正规备案/官方云 API 渠道、远程 MCP 节点收录，或咨询中英文比价表置顶赞助推荐位。</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card is-active" data-topic-card="bug">
+                  <span class="pa-topic-num">02</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>接口测速异常 / 误报反馈</strong></span>
+                    <small>反馈特定网关在 <code>/v1/models</code>、Anthropic <code>/v1/messages</code> 或 SSE 流式分片检测中的报错与偏差。</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card" data-topic-card="feature">
+                  <span class="pa-topic-num">03</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>官方价格勘误 / 新模型需求</strong></span>
+                    <small>提示某家模型最新官宣降价、缓存折扣变动、免费限额调整，或建议新增专属算账/显存计算器。</small>
+                  </span>
+                </button>
+                <button type="button" class="pa-topic-card" data-topic-card="feedback">
+                  <span class="pa-topic-num">04</span>
+                  <span class="pa-topic-body">
+                    <span class="pa-topic-title-row"><strong>产品体验与综合建议</strong></span>
+                    <small>关于测速算法口径、开放 JSON 数据接口调用或界面交互的改进建议。</small>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <div class="pa-contact-meta-box">
+              <div><strong style="color:#202829">中立收录红线：</strong>本站仅收录具备公开技术文档与透明计费的正规 API 平台与开源网关，不接黑卡成品号或偷换模型灰产中转推广。</div>
+              <div class="pa-contact-quick-links">
+                <a class="pa-btn-soft" style="height:26px;padding:0 10px;font-size:11.5px" href="/zh/cn-llm-api-pricing">国内人民币比价榜 →</a>
+                <a class="pa-btn-soft" style="height:26px;padding:0 10px;font-size:11.5px" href="/zh/directory/llm-gateways">网关选型目录 →</a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="pa-contact-main">
+            <div class="pa-contact-main-top">
+              <div class="pa-contact-active-tag">
+                <span class="pa-contact-dot"></span>
+                <span data-active-topic-label>通道 02 · 接口测速异常 / 误报排障反馈</span>
+              </div>
+              <button type="button" class="pa-btn-soft" style="height:30px;padding:0 12px;font-size:12px" data-insert-template>+ 一键填入结构化模板</button>
+            </div>
+
             <form class="contact-form" data-contact-form novalidate>
               <input type="text" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;pointer-events:none" aria-hidden="true" />
-              <div class="field">
-                <label for="contactCategory">留言类型</label>
+
+              <div class="pa-cfield">
+                <div class="pa-cfield-head">
+                  <label for="contactCategory">留言分类</label>
+                  <span class="pa-cfield-hint">与左侧通道实时联动</span>
+                </div>
                 <select id="contactCategory" name="category">
-                  <option value="bug">检测异常 / Bug 反馈</option>
-                  <option value="feature">新模型或协议指标建议</option>
-                  <option value="partnership">服务商收录与商务合作</option>
-                  <option value="feedback">其他建议</option>
+                  <option value="bug">接口测速异常 / 误报反馈</option>
+                  <option value="partnership">平台收录申请与置顶赞助合作</option>
+                  <option value="feature">官方价格勘误 / 新模型补充建议</option>
+                  <option value="feedback">其他体验改进建议</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="contactName">称呼</label>
-                <input id="contactName" name="name" placeholder="怎么称呼你" maxlength="60" />
+
+              <div class="pa-contact-row-2">
+                <div class="pa-cfield">
+                  <div class="pa-cfield-head">
+                    <label for="contactName">你的称呼 / 团队名称</label>
+                  </div>
+                  <input id="contactName" name="name" placeholder="例如：张工 / 某云网关团队" maxlength="60" />
+                </div>
+                <div class="pa-cfield">
+                  <div class="pa-cfield-head">
+                    <label for="contactMethod">接收回复的联系方式</label>
+                    <span class="pa-cfield-hint">必填以便回访</span>
+                  </div>
+                  <input id="contactMethod" name="contact" placeholder="企业邮箱、微信号或 Telegram (@handle)" maxlength="140" />
+                </div>
               </div>
-              <div class="field">
-                <label for="contactMethod">联系方式</label>
-                <input id="contactMethod" name="contact" placeholder="邮箱、微信或 Telegram" maxlength="140" />
-              </div>
-              <div class="field">
-                <label for="contactNote">备注内容</label>
+
+              <div class="pa-cfield">
+                <div class="pa-cfield-head">
+                  <label for="contactNote">具体说明</label>
+                  <span class="pa-cfield-hint" data-note-count>0 / 2000</span>
+                </div>
                 <textarea
                   id="contactNote"
                   name="note"
-                  placeholder="简要描述你的反馈、需求或合作说明"
+                  placeholder="请说明测试的服务商或网关类型、目标模型 ID、返回的 HTTP 状态码或流式卡顿现象（切勿粘贴真实 API Key）..."
                   maxlength="2000"
                 ></textarea>
               </div>
-              <div class="contact-actions">
-                <span class="contact-footnote">提交前请确认联系方式可正常接收回复。</span>
-                <button class="btn btn-primary btn-large" type="submit">提交</button>
+
+              <div class="pa-key-guard" data-key-guard hidden>
+                <span>⚠ 检测到文本框中含有疑似真实私钥（<code>sk-...</code>），请勿发送有效密钥！</span>
+                <button type="button" class="pa-btn-dark" style="height:28px;padding:0 11px;font-size:11.5px" data-mask-keys>一键打码隐藏密钥</button>
+              </div>
+
+              <div class="pa-contact-submit-bar">
+                <span class="pa-contact-privacy">🔒 留言仅加密送达内部私有管理后台，绝不在公网展示。</span>
+                <button class="pa-btn-dark" style="height:40px;padding:0 22px;font-size:13px" type="submit">发送至内部收件箱 →</button>
               </div>
               <div class="contact-status" data-contact-status aria-live="polite"></div>
             </form>
-          </section>
+          </div>
         </section>
       </section>
 
       <footer class="footer authority-footer">
         <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
         <div class="footer-links">
-          <a href="/zh">质量检测</a>
-          <a href="/zh/pricing">中转站比价</a>
-          <a href="/zh/leaderboard">模型实测榜单</a>
+          <a href="/zh">接口测速</a>
+          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
+          <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
           <a href="/contact">English</a>
-          <a href="https://github.com/renyuanhang415-gif/apilatencytest" rel="noopener noreferrer" target="_blank">GitHub</a>
           <span>© 2026</span>
         </div>
       </footer>
