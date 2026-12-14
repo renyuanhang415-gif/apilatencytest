@@ -3060,3 +3060,120 @@ body.is-radar-page .content-section {
     min-width: 0;
   }
 }
+
+/* ---------- Grouped Topbar Dropdown Menus for 16-Page /zh/* Suite ---------- */
+@media (min-width: 981px) {
+  .pa-nav-dock.has-zh-menus {
+    overflow: visible;
+  }
+}
+
+.pa-nav-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pa-nav-caret {
+  font-size: 10px;
+  margin-left: 4px;
+  opacity: 0.7;
+  line-height: 1;
+  transition: transform 0.16s ease;
+}
+
+.pa-nav-group:hover .pa-nav-caret,
+.pa-nav-group:focus-within .pa-nav-caret {
+  transform: rotate(180deg);
+}
+
+.pa-nav-dock .pa-nav-dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 268px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.32);
+  box-shadow: 0 20px 48px rgba(32, 40, 41, 0.14);
+  z-index: 120;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Invisible 10px hover bridge so moving cursor from pill to menu never closes it */
+.pa-nav-dock .pa-nav-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
+@media (min-width: 981px) {
+  .pa-nav-group:hover > .pa-nav-dropdown,
+  .pa-nav-group:focus-within > .pa-nav-dropdown {
+    display: flex;
+  }
+}
+
+.pa-nav-dock .pa-nav-dropdown a {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: transparent;
+  color: #202829;
+  box-shadow: none;
+  white-space: normal;
+  text-align: left;
+}
+
+.pa-nav-dock .pa-nav-dropdown a:hover {
+  background: #f2f5f5;
+  color: #202829;
+}
+
+.pa-nav-dock .pa-nav-dropdown a.is-sub-active {
+  background: #eef7f1;
+  color: #166534;
+}
+
+.pa-nav-dd-icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.pa-nav-dd-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pa-nav-dd-copy strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #202829;
+  line-height: 1.25;
+}
+
+.pa-nav-dock .pa-nav-dropdown a.is-sub-active .pa-nav-dd-copy strong {
+  color: #166534;
+}
+
+.pa-nav-dd-copy small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #646e70;
+  line-height: 1.3;
+}

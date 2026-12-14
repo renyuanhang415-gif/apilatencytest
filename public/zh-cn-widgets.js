@@ -605,7 +605,7 @@ const CN_CHANNELS = [
     id: "zhipu_glm6_flash",
     provider: "智谱开放平台 (BigModel)",
     affKey: "zhipu_bigmodel",
-    ctaLabel: "领2000万Token ↗",
+    ctaLabel: "领2000万券 ↗",
     icon: "/icons/zai.svg",
     model: "GLM-6-Flash (完全免费高速版)",
     modelId: "glm-4-flash",
@@ -773,8 +773,8 @@ function initCnPricingWidget() {
           const testHref = `/zh?baseUrl=${encodeURIComponent(r.baseUrl)}&model=${encodeURIComponent(r.modelId)}`;
           const btnText = r.ctaLabel || "官网直达 ↗";
           const openBtn = r.affKey
-            ? `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="${r.affKey}" data-aff-placement="zh_cn_pricing_table">${btnText}</a>`
-            : `<a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="${r.officialUrl}" target="_blank" rel="noopener">${btnText}</a>`;
+            ? `<a class="pa-btn-soft" style="height:28px;min-width:102px;padding:0 10px;font-size:12px;justify-content:center" href="#" data-aff-provider="${r.affKey}" data-aff-placement="zh_cn_pricing_table">${btnText}</a>`
+            : `<a class="pa-btn-soft" style="height:28px;min-width:102px;padding:0 10px;font-size:12px;justify-content:center" href="${r.officialUrl}" target="_blank" rel="noopener">${btnText}</a>`;
 
           return `<tr>
             <td>
@@ -786,7 +786,7 @@ function initCnPricingWidget() {
                 </div>
               </div>
             </td>
-            <td class="is-num" style="font-family:var(--font-mono,monospace)">
+            <td class="is-num" style="font-family:var(--font-mono,monospace);white-space:nowrap">
               <div>¥${r.inCny.toFixed(2)} <span style="color:#059669;font-size:11px">(缓存 ¥${r.cacheInCny.toFixed(2)})</span></div>
               <div style="font-size:12px;color:#5c6668">输出 ¥${r.outCny.toFixed(2)} / 1M</div>
             </td>
@@ -794,16 +794,16 @@ function initCnPricingWidget() {
               <div style="font-size:12.5px;color:#202829;font-weight:600">${r.freeQuota}</div>
               <div style="font-size:11.5px;color:#5c6668">${r.qps}</div>
             </td>
-            <td>
+            <td style="white-space:nowrap">
               <span class="pa-pill ${r.invoice ? "pa-pill-emerald" : "pa-pill-neutral"}">${r.invoice ? "支持国内发票" : "电子账单 (Receipt)"}</span>
               <div style="font-size:11.5px;color:#5c6668;margin-top:3px">${r.pay}</div>
             </td>
-            <td class="is-num" style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:14px">
+            <td class="is-num" style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:14px;white-space:nowrap">
               ${r.bill === 0 ? '<span style="color:#059669">¥0.00 (免费)</span>' : `¥${r.bill.toFixed(2)}/月`}
             </td>
-            <td class="is-num">
-              <div style="display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-                <a class="pa-btn-dark" style="height:28px;padding:0 10px;font-size:12px" href="${testHref}">测速 ↗</a>
+            <td class="is-num" style="white-space:nowrap">
+              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
+                <a class="pa-btn-dark" style="height:28px;min-width:60px;padding:0 10px;font-size:12px;justify-content:center" href="${testHref}">测速 ↗</a>
                 ${openBtn}
               </div>
             </td>

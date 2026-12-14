@@ -93,14 +93,51 @@
         </a>
 
         <div class="pa-nav-center">
-          <nav class="pa-nav-dock" aria-label="主导航">
-            <a href="/zh">接口测速</a>
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
             <a href="/zh/mcp-inspector">MCP 检测</a>
-            <a href="/zh/tools/claude-code-router">Claude Code</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a class="is-sub-active" href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
             <a href="/zh/free-llm-api">免费 API</a>
-            <a href="/zh/directory/llm-gateways">API 网关</a>
-            <a href="/zh/pricing">价格对比</a>
-            <a class="active" href="/zh/calculators/claude-code-pricing">费用/显存计算</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与免翻墙脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连人民币 (¥) 比价与防伪</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球多网关美元 ($/1M) 比价表</strong><small>海外官方与聚合平台费率横向对比</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a class="is-sub-active" href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 包月 vs API 算账</strong><small>5 小时滚动窗口与并行子代理测算</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Anti-ban Calculator icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内防封路线与成品号亏损算账</strong><small>对比灰产封号沉没成本与支付宝直充</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 缓存账单计算器</strong><small>按量 API vs $200 Pro 订阅盈亏线</small></span></a>
+              </div>
+            </div>
           </nav>
         </div>
 
