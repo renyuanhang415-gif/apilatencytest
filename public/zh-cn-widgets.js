@@ -187,7 +187,7 @@ services:
     }
 
     // mode === "cf_worker"
-    if (titleEl) titleEl.textContent = "worker.js（Cloudflare Workers 零服务器免翻墙多模型反代脚本）";
+    if (titleEl) titleEl.textContent = "worker.js（Cloudflare Workers 零服务器边缘 API 路由脚本）";
     if (noteEl) {
       noteEl.innerHTML =
         "<strong>重要安全提醒：</strong>部署到 Cloudflare Workers 后，<strong>必须绑定你自己的自定义域名</strong>（<code>*.workers.dev</code> 默认域名在国内已被 DNS 阻断），同时保留下方路径或自定义鉴权校验，防止裸反代被全网扫描器盗刷封号。";
@@ -445,25 +445,24 @@ export ANTHROPIC_MODEL="glm-6"
 export ANTHROPIC_SMALL_FAST_MODEL="glm-6-flash"`;
       }
     } else if (bestRoute === "vps_max") {
-      if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 B：自购 Vultr 东京/硅谷独享固定 IP（¥43/月）+ 官方 Claude Max 订阅";
+      if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 B：租用东京/硅谷独享云服务器（¥43/月）自建团队私有 HTTPS API 网关";
       if (verdictDescEl) {
         verdictDescEl.innerHTML =
-          `重度全天多 Agent 并发下，按量 API 约需 ¥${orMonthlyCny}/月，而官方 Max 5x 包月更划算。<strong>防封核心只有一条：绝不能顶着万人共用的机场漂移节点登录官方账号</strong>——用一台 <code>$6/月</code> 的 Vultr 独享固定 IP 做专属转发，即可长期稳用不封号。`;
+          `重度全天多 Agent 并发下，团队内部可通过一台 <code>$6/月</code> 的 Vultr 东京独享云服务器部署开源 <strong>New-API / LiteLLM</strong> 私有网关统一管理官方 API 密钥，既避免多人共享动态 IP 触发上游风控，又能在国内开发机通过自有 HTTPS 域名低延迟直连（注：仅限个人或团队内部研发自用）。`;
       }
       if (cmdPreEl) {
-        cmdPreEl.textContent = `# 通过你自购的独享固定 IP VPS (SSH 本地端口转发 1080) 锁定 Claude Code 出口 IP
-# 第 1 步：在本地后台建立加密固定出口隧道
-ssh -CNf -D 127.0.0.1:1080 root@你的独享VPS固定IP
-
-# 第 2 步：让 Claude Code 固定走这台独享干净 IP，彻底告别万人机场跳节点封号
-export HTTPS_PROXY="socks5://127.0.0.1:1080"
-claude`;
+        cmdPreEl.textContent = `# 将 Claude Code 指向你在独享云服务器上自建的私有 New-API / LiteLLM HTTPS 网关域名
+export ANTHROPIC_BASE_URL="https://api.你的自有域名.com"
+export ANTHROPIC_AUTH_TOKEN="sk-填入你私有网关分配的团队内部子密钥"
+export ANTHROPIC_API_KEY=""
+export ANTHROPIC_MODEL="claude-sonnet-5-5"
+export ANTHROPIC_SMALL_FAST_MODEL="claude-haiku-5-5"`;
       }
     } else if (bestRoute === "or_hybrid") {
       if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 A+C 混搭：OpenRouter 支付宝充满血 Claude 主脑 + 国产高速小模型打杂";
       if (verdictDescEl) {
         verdictDescEl.innerHTML =
-          `把架构修改交给 <strong>Claude Sonnet 5.5</strong>，把高频读文件与搜索子代理（<code>ANTHROPIC_SMALL_FAST_MODEL</code>）切成低价高并发模型，预估仅需 <strong>¥${hybridCny}/月</strong>，支持支付宝扫码直充、国内直连免翻墙且 <strong>100% 零封号风险</strong>。`;
+          `把架构修改交给 <strong>Claude Sonnet 5.5</strong>，把高频读文件与搜索子代理（<code>ANTHROPIC_SMALL_FAST_MODEL</code>）切成低价高并发模型，预估仅需 <strong>¥${hybridCny}/月</strong>，支持支付宝扫码直充、国内网络直连免本地代理且 <strong>100% 零封号风险</strong>。`;
       }
       if (cmdPreEl) {
         cmdPreEl.textContent = `# OpenRouter 支付宝直充 + 主副模型高低混搭（立省 55%+ 账单且零封号）
@@ -474,7 +473,7 @@ export ANTHROPIC_MODEL="anthropic/claude-sonnet-5.5"
 export ANTHROPIC_SMALL_FAST_MODEL="qwen/qwen4-35b-a3b"`;
       }
     } else {
-      if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 A：OpenRouter 支付宝 Alipay 正规直充 + Claude Code 免翻墙直连（0 封号首选）";
+      if (verdictTitleEl) verdictTitleEl.textContent = "推荐路线 A：OpenRouter 支付宝 Alipay 正规直充 + Claude Code 国内网络直连（0 封号首选）";
       if (verdictDescEl) {
         verdictDescEl.innerHTML =
           `无需美区外币卡、无需忍受成品号 3~7 天必封的折磨！OpenRouter 官方支持<strong>支付宝扫码充值</strong>与国内网络直连，开启 90% 提示词缓存后当前强度预估约 <strong>¥${orMonthlyCny}/月</strong>，余额永不过期、随用随充。`;
@@ -674,7 +673,7 @@ const CN_CHANNELS = [
     cacheInCny: Number((0.3 * 1.055 * USD_TO_CNY).toFixed(2)),
     outCny: Number((15.0 * 1.055 * USD_TO_CNY).toFixed(2)),
     freeQuota: "提供 25+ 款 :free 免费模型（Claude 需按量充值）",
-    qps: "无封号风险 · 国内直连免翻墙 · 自动多云容灾",
+    qps: "无封号风险 · 国内网络直连 · 自动多云容灾",
     pay: "支付宝 Alipay / 外币卡 / Crypto",
     invoice: false,
     hasFree: false,

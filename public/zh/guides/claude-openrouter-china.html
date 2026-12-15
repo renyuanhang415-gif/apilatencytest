@@ -40,15 +40,15 @@
       "name": "为什么我自己注册或买的 Claude 账号用两三天就被秒封（Your account has been disabled）？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 登录与调用 API 时的出口 IP 是否在短时间内跨国跳动或属于万人共用的机场污染 IP。只要改走 OpenRouter 官方 API，就不存在账号封禁问题；若必须用官方网页/Max 订阅，请务必绑定独享固定海外 VPS IP。"
+        "text": "Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 调用时的网络出口 IP 是否在短时间内跨国漂移或属于多人共用的高风险共享 IP。只要改走 OpenRouter 官方合规聚合 API 或国内已备案大模型平台，就不存在账号封禁问题；重度研发团队也可租用一台独享东京云服务器部署自有 HTTPS API 网关统一调用。"
       }
     },
     {
       "@type": "Question",
-      "name": "OpenRouter 在国内不挂梯子可以直接调 API 吗？",
+      "name": "OpenRouter 在国内网络无需配置本地代理即可直接调用 API 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置 HTTP_PROXY 环境变量，非常适合服务器后台任务与团队统一配置。"
+        "text": "实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置本地代理环境变量，非常适合后端服务与研发团队统一接入。"
       }
     },
     {
@@ -126,7 +126,6 @@
     <script>
       var _hmt = _hmt || [];
       (function() {
-        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
         var hm = document.createElement("script");
         hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
         var s = document.getElementsByTagName("script")[0];
@@ -169,7 +168,7 @@
             <div class="pa-nav-group">
               <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
-                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与免翻墙脚本</small></span></a>
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
                 <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
               </div>
             </div>
@@ -279,9 +278,9 @@
               <div class="pa-kpi-sub" data-cnc-hybrid-sub>Claude 改核心 + Qwen 4 / GLM-6 跑搜索</div>
             </div>
             <div class="pa-kpi-cell" data-cnc-cell="vps">
-              <div class="pa-kpi-top"><span>独享固定 IP + 官方包月</span><span class="pa-pill pa-pill-neutral">重度封顶</span></div>
+              <div class="pa-kpi-top"><span>自建云主机网关 + 官方 API</span><span class="pa-pill pa-pill-neutral">重度团队</span></div>
               <div class="pa-kpi-num" data-cnc-vps-cost>¥769/月</div>
-              <div class="pa-kpi-sub">$6/月 Vultr 固定原生 IP 锁死出口防风控</div>
+              <div class="pa-kpi-sub">$6/月 东京独享云主机部署私有 API 网关</div>
             </div>
           </div>
 
@@ -300,7 +299,7 @@
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
             <a class="pa-btn-dark" style="height:36px" href="/zh/tools/claude-code-router">定制完整 .claude/settings.local.json ↗</a>
-            <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="vultr" data-aff-placement="claude_cn_fixed_ip">获取 $6/月 独享固定 IP (防封) ↗</a>
+            <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="vultr" data-aff-placement="claude_cn_fixed_ip">选配 $6/月 东京独享云服务器 ↗</a>
             <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="aliyun_bailian" data-aff-placement="claude_cn_aliyun_9zhe">阿里云百炼 Token Plan 9折券 ↗</a>
             <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="zhipu_coding" data-aff-placement="claude_cn_glm_coding">智谱 GLM Coding 立减 10% ↗</a>
             <a class="pa-btn-soft" style="height:36px" href="#" data-aff-provider="siliconflow" data-aff-placement="claude_cn_siliconflow">硅基流动领新户赠金 ↗</a>
@@ -370,11 +369,11 @@
                   <td><strong>90% 国内个人开发者首选</strong>，随用随充，同时可调 Claude / GPT-6.3 / Gemini 4</td>
                 </tr>
                 <tr>
-                  <td><strong>自购独享固定 IP VPS + 官方订阅</strong></td>
-                  <td><span class="pa-pill pa-pill-emerald">极低 (独享干净出口)</span></td>
-                  <td>正规外币卡 / PayPal</td>
-                  <td>走自建固定隧道</td>
-                  <td>每天重度跑满 5 小时限额的全职工程师，用 <code>$6/月</code> 固定 IP 保住 <code>$100</code> Max 账号</td>
+                  <td><strong>独享云服务器自建网关 + 官方 API</strong></td>
+                  <td><span class="pa-pill pa-pill-emerald">极低 (固定云主机 IP)</span></td>
+                  <td>正规外币卡 / 企业结算</td>
+                  <td>走自有 HTTPS 网关域名</td>
+                  <td>重度研发团队内部自用，通过 <code>$6/月</code> 东京云服务器统一承载官方 API 请求</td>
                 </tr>
                 <tr>
                   <td><strong>智谱 GLM-6 / 百炼 / 硅基流动</strong></td>
@@ -387,7 +386,7 @@
                   <td><strong>发卡网成品号 / 虚拟黑卡代充</strong></td>
                   <td><span class="pa-pill" style="background:#fee2e2;color:#991b1b">✗ 极高 (平均 3~9 天封禁)</span></td>
                   <td>微信/口令红包无担保</td>
-                  <td>万人机场节点必触发风控</td>
+                  <td>多人共享污染 IP 极易触发风控</td>
                   <td><strong>强烈不建议</strong>：批量机注号 + 拒付黑卡，Anthropic 二次风控扫号一封一片且申诉必败</td>
                 </tr>
               </tbody>
@@ -404,11 +403,11 @@
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">为什么我自己注册或买的 Claude 账号用两三天就被秒封（Your account has been disabled）？</h3>
-            <div class="pa-qa-a"><p>Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 登录与调用 API 时的出口 IP 是否在短时间内跨国跳动或属于万人共用的机场污染 IP。只要改走 OpenRouter 官方 API，就不存在账号封禁问题；若必须用官方网页/Max 订阅，请务必绑定独享固定海外 VPS IP。</p></div>
+            <div class="pa-qa-a"><p>Anthropic 的自动风控同时校验三项强指纹：① 注册手机号是否为批量接码虚拟段；② 支付卡是否为高拒付率虚拟卡段（灰产代充重灾区）；③ 调用时的网络出口 IP 是否在短时间内跨国漂移或属于多人共用的高风险共享 IP。只要改走 OpenRouter 官方合规聚合 API 或国内已备案大模型平台，就不存在账号封禁问题；重度研发团队也可租用一台独享东京云服务器部署自有 HTTPS API 网关统一调用。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">OpenRouter 在国内不挂梯子可以直接调 API 吗？</h3>
-            <div class="pa-qa-a"><p>实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置 HTTP_PROXY 环境变量，非常适合服务器后台任务与团队统一配置。</p></div>
+            <h3 class="pa-qa-q">OpenRouter 在国内网络无需配置本地代理即可直接调用 API 吗？</h3>
+            <div class="pa-qa-a"><p>实测国内绝大多数家庭宽带、云服务器与办公网均可直接 HTTPS 请求 https://openrouter.ai/api/v1 和 https://openrouter.ai/api，无需在本地终端额外配置本地代理环境变量，非常适合后端服务与研发团队统一接入。</p></div>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">为什么有些香港或虚拟信用卡在 OpenRouter 充值会被拒付，怎么解决？</h3>

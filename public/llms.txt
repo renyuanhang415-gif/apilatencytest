@@ -56,7 +56,7 @@
 
 - [AI API 中转站质量与延迟检测（中文首页）](https://apilatencytest.com/zh)
 - [国内直连大模型 API 人民币比价榜与第三方中转防伪检测台](https://apilatencytest.com/zh/cn-llm-api-pricing)
-- [New-API / One-API 自建私有 API 中转站配置生成器与 Cloudflare 免翻墙反代](https://apilatencytest.com/zh/tools/new-api-deploy)
+- [New-API / One-API 自建私有 API 网关配置生成器与 Cloudflare 边缘路由](https://apilatencytest.com/zh/tools/new-api-deploy)
 - [国内免封号使用 Claude Code 与 OpenRouter 支付宝直充指南](https://apilatencytest.com/zh/guides/claude-openrouter-china)
 - [AI API 并发压测与 TPS/TTFT 负载基准](https://apilatencytest.com/zh/load-test)
 - [在线 MCP Inspector 远程服务检测与公开 MCP 导航](https://apilatencytest.com/zh/mcp-inspector)

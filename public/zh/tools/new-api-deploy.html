@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>New-API 与 One-API 部署配置生成器 - 自建 API 中转站与 Cloudflare 免翻墙反代</title>
+    <title>New-API 与 One-API 部署配置生成器 - 自建私有 API 网关与 Cloudflare 边缘路由</title>
     <meta name="description" content="可视化一键生成 New-API、One-API 与 LiteLLM 私有大模型网关 docker-compose.yml、防流式卡顿 Nginx 反代配置及 Cloudflare Workers 零服务器反代脚本，支持在线实测 /v1 接口连通与东京/新加坡低延迟节点选型。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
@@ -126,7 +126,6 @@
     <script>
       var _hmt = _hmt || [];
       (function() {
-        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
         var hm = document.createElement("script");
         hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
         var s = document.getElementsByTagName("script")[0];
@@ -169,7 +168,7 @@
             <div class="pa-nav-group">
               <a class="active" href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
-                <a class="is-sub-active" href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与免翻墙脚本</small></span></a>
+                <a class="is-sub-active" href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
                 <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
               </div>
             </div>
@@ -227,7 +226,7 @@
               <span>内置海外节点锁区避坑表</span>
             </div>
           </div>
-          <a class="pa-btn-dark" href="#" data-aff-provider="vultr" data-aff-placement="new_api_hero">选配 $5/月 东京低延迟 VPS ↗</a>
+          <a class="pa-btn-dark" href="#" data-aff-provider="vultr" data-aff-placement="new_api_hero">选配 $5/月 东京云服务器 ↗</a>
         </div>
 
         <div class="pa-control-dock">
@@ -297,7 +296,7 @@
 
         <div class="pa-ledger-header" style="margin-top:28px">
           <span class="pa-ledger-eyebrow">避开香港 403 锁区大坑 · 国内三网直连实测</span>
-          <h2>自建 New-API / LiteLLM 海外 VPS 机房选型对照表（实测 RTT 与厂商锁区）</h2>
+          <h2>自建 New-API / LiteLLM 海外云服务器机房选型对照表（实测 RTT 与厂商区域支持）</h2>
         </div>
 
         <div class="pa-board-card">
@@ -305,34 +304,34 @@
             <table class="pa-table">
               <thead>
                 <tr>
-                  <th>海外 VPS 机房节点</th>
+                  <th>云服务器数据中心区域</th>
                   <th>国内三网平均 RTT</th>
-                  <th>OpenAI / Claude / Gemini 解锁状态</th>
-                  <th>推荐配置与适用团队</th>
-                  <th class="is-num">实测可用通道</th>
+                  <th>OpenAI / Claude / Gemini 区域支持</th>
+                  <th>推荐规格与内部自用场景</th>
+                  <th class="is-num">云服务器选配</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>日本东京 (Tokyo NRT)</strong><div style="font-size:12px;color:#059669">★ 国内自建 API 中转首选</div></td>
+                  <td><strong>日本东京机房 (Tokyo NRT)</strong><div style="font-size:12px;color:#059669">★ 研发团队自建 API 网关首选</div></td>
                   <td style="font-family:var(--font-mono,monospace)">48 ms – 72 ms</td>
-                  <td><span class="pa-pill pa-pill-emerald">全绿原生支持 (无 403 锁区)</span></td>
-                  <td>1C1G / 1C2G（$5–$6/月），兼顾国内低延迟与三大厂官方直连</td>
-                  <td class="is-num"><a class="pa-btn-dark" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_tokyo">开东京节点 ($10起) ↗</a></td>
+                  <td><span class="pa-pill pa-pill-emerald">官方 API 原生支持区 (无 403)</span></td>
+                  <td>1核1G / 1核2G 云主机（$5–$6/月），兼顾国内低延迟与海外官方 API 连通</td>
+                  <td class="is-num"><a class="pa-btn-dark" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_tokyo">开通东京云服务器 ($10起) ↗</a></td>
                 </tr>
                 <tr>
-                  <td><strong>新加坡 (Singapore SIN)</strong><div style="font-size:12px;color:#5c6668">华南电信/移动极速</div></td>
+                  <td><strong>新加坡机房 (Singapore SIN)</strong><div style="font-size:12px;color:#5c6668">华南电信/移动低延迟</div></td>
                   <td style="font-family:var(--font-mono,monospace)">62 ms – 95 ms</td>
-                  <td><span class="pa-pill pa-pill-emerald">全绿原生支持 (OpenAI/Claude/Gemini)</span></td>
-                  <td>1C2G（$6–$12/月），适合广东/福建/深圳研发团队内部分发</td>
-                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr_gpu" data-aff-placement="new_api_sg">领 $300 新户赠金 ↗</a></td>
+                  <td><span class="pa-pill pa-pill-emerald">官方 API 原生支持区</span></td>
+                  <td>1核2G 云主机（$6–$12/月），适合华南研发团队内部统一管理 API 密钥</td>
+                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr_gpu" data-aff-placement="new_api_sg">领 $300 云主机试用金 ↗</a></td>
                 </tr>
                 <tr>
-                  <td><strong>美西硅谷 / 洛杉矶 (SJC / LAX)</strong><div style="font-size:12px;color:#5c6668">离 AI 官方源站最近</div></td>
+                  <td><strong>美西硅谷 / 洛杉矶机房 (SJC / LAX)</strong><div style="font-size:12px;color:#5c6668">距 AI 官方源站最近</div></td>
                   <td style="font-family:var(--font-mono,monospace)">135 ms – 168 ms</td>
-                  <td><span class="pa-pill pa-pill-emerald">美区本土原生 IP (风控最低)</span></td>
-                  <td>网关到 Anthropic/OpenAI 源站仅 <code>4~8 ms</code>，适合长连接 Agent 批处理</td>
-                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_us">选美西原生 IP ↗</a></td>
+                  <td><span class="pa-pill pa-pill-emerald">北美本土数据中心 (稳定性高)</span></td>
+                  <td>云主机到 Anthropic/OpenAI 源站仅 <code>4~8 ms</code>，适合长连接 Agent 批处理任务</td>
+                  <td class="is-num"><a class="pa-btn-soft" style="height:28px;padding:0 10px;font-size:12px" href="#" data-aff-provider="vultr" data-aff-placement="new_api_us">开通硅谷云服务器 ↗</a></td>
                 </tr>
                 <tr>
                   <td><strong>中国香港 (Hong Kong HKG)</strong><div style="font-size:12px;color:#dc2626">✗ 严重锁区避坑警告</div></td>
@@ -363,7 +362,7 @@
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">什么时候选 Cloudflare Workers，什么时候必须上 VPS 跑 Docker？</h3>
-            <div class="pa-qa-a"><p>如果你只是<strong>个人开发者单人自用</strong>，不想花钱买服务器，用上方第四个标签生成的 <strong>Cloudflare Workers 脚本</strong>绑定一个几块钱的自定义域名即可实现零成本免翻墙直连（免费版每天 10 万次请求足够个人写代码）。但如果你需要<strong>给团队多人分配不同额度子 Key、统计每个人每天花了多少人民币、或者把多个渠道混合负载均衡</strong>，就必须用海外轻量 VPS 跑 Docker 版 New-API。</p></div>
+            <div class="pa-qa-a"><p>如果你只是<strong>个人开发者单人自用</strong>，不想单独维护云服务器，用上方第四个标签生成的 <strong>Cloudflare Workers 脚本</strong>绑定一个自有域名即可实现零服务器成本的国内网络直连（免费版每天 10 万次请求足够个人开发调试）。但如果你需要<strong>给研发团队内部成员分配独立限额子 Key、统计内部项目 Token 成本、或者将阿里云百炼、DeepSeek 与 OpenRouter 多渠道统一负载均衡</strong>（注：仅限个人或企业团队内部自用，请勿违规对外公开售卖），就适合租用一台轻量云服务器运行 Docker 版 New-API。</p></div>
           </div>
         </div>
       </section>
