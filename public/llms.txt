@@ -55,6 +55,7 @@
 ## Chinese Edition (中文版核心工具与算账矩阵)
 
 - [AI API 中转站质量与延迟检测（中文首页）](https://apilatencytest.com/zh)
+- [2026 国内外官方 AI Coding Plan 与 Token Plan 包月套餐比价计算器（百炼9折/智谱立减10%/Kimi/火山/Cursor）](https://apilatencytest.com/zh/calculators/ai-coding-plan-calculator)
 - [国内直连大模型 API 人民币比价榜与第三方中转防伪检测台](https://apilatencytest.com/zh/cn-llm-api-pricing)
 - [New-API / One-API 自建私有 API 网关配置生成器与 Cloudflare 边缘路由](https://apilatencytest.com/zh/tools/new-api-deploy)
 - [国内免封号使用 Claude Code 与 OpenRouter 支付宝直充指南](https://apilatencytest.com/zh/guides/claude-openrouter-china)

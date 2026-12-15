@@ -53,6 +53,7 @@ const pages = {
   "/zh/mcp-inspector": "zh/mcp-inspector.html",
   "/zh/tools/claude-code-router": "zh/tools/claude-code-router.html",
   "/zh/calculators/claude-code-pricing": "zh/calculators/claude-code-pricing.html",
+  "/zh/calculators/ai-coding-plan-calculator": "zh/calculators/ai-coding-plan-calculator.html",
   "/zh/free-llm-api": "zh/free-llm-api.html",
   "/zh/directory/llm-gateways": "zh/directory/llm-gateways.html",
   "/zh/calculators/qwen-4-vram-calculator": "zh/calculators/qwen-4-vram-calculator.html",

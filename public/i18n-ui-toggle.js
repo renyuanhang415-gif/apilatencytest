@@ -14,6 +14,7 @@ const EN_TO_ZH_NAV_HREF = {
   "/mcp-inspector": "/zh/mcp-inspector",
   "/tools/claude-code-router": "/zh/tools/claude-code-router",
   "/calculators/claude-code-pricing": "/zh/calculators/claude-code-pricing",
+  "/calculators/ai-coding-plan-calculator": "/zh/calculators/ai-coding-plan-calculator",
   "/free-llm-api": "/zh/free-llm-api",
   "/directory/llm-gateways": "/zh/directory/llm-gateways",
   "/calculators/qwen-4-vram-calculator": "/zh/calculators/qwen-4-vram-calculator",

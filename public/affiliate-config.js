@@ -128,7 +128,7 @@ export function bindAffiliateLinks(root = document) {
     const resolved = resolveProviderUrl(key, placement);
     a.href = resolved;
     a.target = "_blank";
-    a.rel = "sponsored noopener";
+    a.rel = "sponsored nofollow noopener";
     if (!a.dataset.affBound) {
       a.dataset.affBound = "1";
       a.addEventListener("click", () => {

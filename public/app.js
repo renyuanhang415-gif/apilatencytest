@@ -1,5 +1,6 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
 import { brandSvgFor, brandThemeFor, uiIconSvg } from "/brand-icons.js";
+import { bindAffiliateLinks } from "/affiliate-config.js";
 
 const form = document.querySelector("[data-test-form]");
 const baseUrlInput = document.querySelector("#baseUrl");
@@ -925,9 +926,209 @@ function trackEvent(name, params = {}) {
   });
 }
 
-function renderChecks(checks) {
+function injectDiagnosticAddonStyles() {
+  if (document.querySelector("[data-diag-addon-styles]")) return;
+  const style = document.createElement("style");
+  style.dataset.diagAddonStyles = "";
+  style.textContent = `
+    .report-actions {
+      flex-wrap: wrap;
+    }
+    .check-remediation-note {
+      grid-column: 2 / -1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px dashed rgba(9, 9, 11, 0.14);
+      background: rgba(9, 9, 11, 0.025);
+      color: #52525b;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .check-remediation-copy {
+      min-width: 0;
+    }
+    .check-remediation-copy strong {
+      display: inline !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #27272a !important;
+      margin-right: 4px;
+    }
+    .check-remediation-links {
+      display: inline;
+    }
+    .check-remediation-links a {
+      color: #18181b;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: rgba(24, 24, 27, 0.32);
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    .check-remediation-links a:hover {
+      color: #047857;
+      text-decoration-color: #047857;
+    }
+    .check-remediation-close {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: #71717a;
+      font-size: 14px;
+      line-height: 1;
+      padding: 1px 4px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .check-remediation-close:hover {
+      color: #18181b;
+      background: rgba(9, 9, 11, 0.06);
+    }
+    .share-link-btn.is-verified-btn {
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 700;
+    }
+    .share-link-btn.is-verified-btn:hover {
+      border-color: #059669;
+      background: #d1fae5;
+      color: #064e3b;
+    }
+    .verified-badge-drawer {
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid #a7f3d0;
+      background: #f0fdf4;
+      text-align: left;
+      font-size: 12px;
+      color: #065f46;
+    }
+    .verified-badge-drawer[hidden] {
+      display: none !important;
+    }
+    .verified-badge-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .verified-badge-preview img {
+      height: 22px;
+      width: auto;
+      display: block;
+    }
+    .verified-badge-note {
+      margin: 0 0 8px;
+      color: #047857;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .verified-badge-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .verified-badge-btns button {
+      flex: 1 1 auto;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid #6ee7b7;
+      background: #ffffff;
+      color: #065f46;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .verified-badge-btns button:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function buildRemediationNoteEl(checkKey) {
+  const wrap = document.createElement("div");
+  wrap.className = "check-remediation-note";
+  wrap.dataset.remediationNote = checkKey;
+
+  let lead = "";
+  let linksHtml = "";
+  if (locale === "zh") {
+    if (checkKey === "billing") {
+      lead = "<strong>排查建议：</strong>检测到上游隐藏提示词注入或计费倍率膨胀（常见于第三方逆向号池）。高频编码建议对照计费透明的官方直连源：";
+    } else if (checkKey === "knowledge") {
+      lead = "<strong>排查建议：</strong>动态随机防伪题未全过，存在静默降级小模型或缓存复用风险。生产环境建议对照官方直连基准：";
+    } else {
+      lead = "<strong>排查建议：</strong>流式分片存在反向代理整包缓冲或超时异常。终端编码建议切换至无缓冲官方直连源：";
+    }
+    linksHtml = [
+      `<a href="#" data-aff-provider="aliyun_bailian" data-aff-placement="tester_diag_${checkKey}">阿里云百炼 Coding 套餐（官方9折）↗</a>`,
+      `<a href="#" data-aff-provider="zhipu_coding" data-aff-placement="tester_diag_${checkKey}">智谱 GLM Coding（立减10%）↗</a>`,
+      `<a href="#" data-aff-provider="siliconflow" data-aff-placement="tester_diag_${checkKey}">硅基流动按量源 ↗</a>`,
+      `<a href="/zh/calculators/ai-coding-plan-calculator">官方包月比价计算器</a>`,
+    ].join(" · ");
+  } else {
+    if (checkKey === "billing") {
+      lead = "<strong>Diagnostic note:</strong> Upstream prompt token inflation detected (common on reverse-engineered relay pools). For clean 1:1 token billing, compare verified direct routes: ";
+    } else if (checkKey === "knowledge") {
+      lead = "<strong>Diagnostic note:</strong> Randomized control probe failed (possible silent model downgrade). Compare verified direct endpoints: ";
+    } else {
+      lead = "<strong>Diagnostic note:</strong> Proxy buffering or broken SSE chunks detected. For unbuffered streaming, compare verified gateways or private vLLM: ";
+    }
+    linksHtml = [
+      `<a href="/directory/llm-gateways">Verified LLM Gateways</a>`,
+      `<a href="#" data-aff-provider="runpod" data-aff-placement="tester_diag_${checkKey}">Private vLLM on RunPod ↗</a>`,
+      `<a href="/calculators/ai-coding-plan-calculator">Coding Plan vs BYOK Calculator</a>`,
+    ].join(" · ");
+  }
+
+  const copyDiv = document.createElement("div");
+  copyDiv.className = "check-remediation-copy";
+  copyDiv.innerHTML = `${lead}<span class="check-remediation-links">${linksHtml}</span>`;
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "check-remediation-close";
+  closeBtn.setAttribute("aria-label", locale === "zh" ? "关闭排障提示" : "Dismiss diagnostic note");
+  closeBtn.title = locale === "zh" ? "关闭提示" : "Dismiss";
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", () => {
+    wrap.remove();
+  });
+
+  wrap.append(copyDiv, closeBtn);
+  bindAffiliateLinks(wrap);
+  return wrap;
+}
+
+function renderChecks(checks, reportData = null) {
   if (!checksEl) return;
+  injectDiagnosticAddonStyles();
   checksEl.innerHTML = "";
+  const isLiveRun = Boolean(reportData && reportData.phase !== "demo");
+  const remediationCandidates = ["billing", "knowledge", "stream"];
+  let primaryIssueKey = "";
+  if (isLiveRun) {
+    for (const candidateKey of remediationCandidates) {
+      const hit = checks.find((c) => c.key === candidateKey && c.status !== "pass" && !c.pending);
+      if (hit) {
+        primaryIssueKey = candidateKey;
+        break;
+      }
+    }
+  }
+
   checks.forEach((check) => {
     const row = document.createElement("div");
     row.className = `check-row status-${check.status}`;
@@ -948,6 +1149,9 @@ function renderChecks(checks) {
     result.textContent = statusText(check.status);
 
     row.append(icon, main, result);
+    if (primaryIssueKey && check.key === primaryIssueKey) {
+      row.appendChild(buildRemediationNoteEl(primaryIssueKey));
+    }
     checksEl.appendChild(row);
   });
 }
@@ -1165,10 +1369,11 @@ function renderTestResult(data, options = {}) {
   testedTargetEl.textContent = t.tested(data.input.baseUrl, data.input.model);
   updateShareLink(data.input);
 
-  renderChecks(data.checks || []);
+  renderChecks(data.checks || [], data);
   renderStreamWaterfall(data);
   ensureCopyMarkdownButton();
   lastReportData = data;
+  syncVerifiedBadgeUi(data);
   if (data.phase !== "demo") {
     saveRecentRun(data);
   }
@@ -1252,6 +1457,7 @@ function resetResults() {
     waterfallEl = null;
   }
   lastReportData = null;
+  syncVerifiedBadgeUi(null);
   if (debugPanelEl) debugPanelEl.hidden = true;
   if (debugOutputEl) debugOutputEl.textContent = "{}";
   if (scoreEl) scoreEl.textContent = "-";
@@ -2178,6 +2384,125 @@ function buildMarkdownReport(data) {
     `_Verified via [apilatencytest.com](https://apilatencytest.com)_`,
   ];
   return rows.join("\n");
+}
+
+function isCleanVerifiedReport(data) {
+  if (!data || data.pendingSupplement) return false;
+  const score = Number(data.score || 0);
+  const checks = Array.isArray(data.checks) ? data.checks : [];
+  if (score < 92 || checks.length < 4) return false;
+  return checks.every((c) => c.status === "pass");
+}
+
+function buildVerifiedEmbedSnippets(data) {
+  const baseOrigin = "https://apilatencytest.com";
+  const pathPrefix = locale === "zh" ? "/zh" : "/";
+  const verifyUrlObj = new URL(pathPrefix, baseOrigin);
+  if (data?.input?.baseUrl && data.phase !== "demo") {
+    verifyUrlObj.searchParams.set("baseUrl", data.input.baseUrl);
+  }
+  if (data?.input?.model) {
+    verifyUrlObj.searchParams.set("model", data.input.model);
+  }
+  const verifyUrl = verifyUrlObj.toString();
+  const badgeImgUrl = `${baseOrigin}/verified-badge.svg`;
+  const modelLabel = String(data?.input?.model || "OpenAI-Compatible API").replace(/["<>]/g, "");
+  const altText =
+    locale === "zh"
+      ? `API Latency Test 零隐藏注入与无缓冲真流式实测通过 (${modelLabel})`
+      : `Verified Clean Token Billing & Unbuffered SSE on API Latency Test (${modelLabel})`;
+
+  const markdown = `[![${altText}](${badgeImgUrl})](${verifyUrl})`;
+  const html = `<a href="${verifyUrl}" target="_blank" rel="noopener" title="${altText}"><img src="${badgeImgUrl}" alt="${altText}" width="248" height="24" style="height:24px;width:auto;vertical-align:middle" /></a>`;
+  return { markdown, html, badgeImgUrl };
+}
+
+function syncVerifiedBadgeUi(data) {
+  injectDiagnosticAddonStyles();
+  const head = document.querySelector(".model-score-head");
+  const panel = document.querySelector(".model-score-panel");
+  if (!head || !panel) return;
+
+  let badgeBtn = head.querySelector("[data-toggle-verified-badge]");
+  let drawer = panel.querySelector("[data-verified-badge-drawer]");
+
+  if (!isCleanVerifiedReport(data)) {
+    if (badgeBtn) badgeBtn.hidden = true;
+    if (drawer) drawer.hidden = true;
+    return;
+  }
+
+  let actions = head.querySelector(".report-actions");
+  if (!actions) {
+    ensureCopyMarkdownButton();
+    actions = head.querySelector(".report-actions");
+  }
+  if (!badgeBtn && actions) {
+    badgeBtn = document.createElement("button");
+    badgeBtn.type = "button";
+    badgeBtn.className = "share-link-btn is-verified-btn";
+    badgeBtn.dataset.toggleVerifiedBadge = "";
+    badgeBtn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>${
+      locale === "zh" ? "验真徽章" : "Verified Badge"
+    }</span>`;
+    actions.appendChild(badgeBtn);
+  }
+
+  if (!drawer) {
+    drawer = document.createElement("div");
+    drawer.className = "verified-badge-drawer";
+    drawer.dataset.verifiedBadgeDrawer = "";
+    drawer.hidden = true;
+    drawer.innerHTML = `
+      <div class="verified-badge-preview">
+        <img src="/verified-badge.svg" alt="API Latency Test Verified Clean API badge" width="210" height="20" />
+      </div>
+      <p class="verified-badge-note">${
+        locale === "zh"
+          ? "当前接口全项通过（无隐藏 Token 注入 · 真无缓冲流式）。服务商或开源项目可嵌入官网或 README 供用户一键复测："
+          : "All integrity checks passed (1:1 clean token billing & unbuffered SSE). Embed in your docs or GitHub README for 1-click user verification:"
+      }</p>
+      <div class="verified-badge-btns">
+        <button type="button" data-copy-badge="md">${locale === "zh" ? "复制 Markdown 徽章" : "Copy Markdown"}</button>
+        <button type="button" data-copy-badge="html">${locale === "zh" ? "复制官网 HTML 徽章" : "Copy HTML"}</button>
+      </div>
+    `;
+    panel.appendChild(drawer);
+
+    drawer.querySelectorAll("[data-copy-badge]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        if (!lastReportData) return;
+        const snippets = buildVerifiedEmbedSnippets(lastReportData);
+        const kind = btn.dataset.copyBadge;
+        const val = kind === "html" ? snippets.html : snippets.markdown;
+        try {
+          await copyText(val);
+          showTemporaryNotice(
+            locale === "zh"
+              ? kind === "html"
+                ? "HTML 验真徽章代码已复制。"
+                : "Markdown 验真徽章已复制。"
+              : kind === "html"
+                ? "HTML verified badge copied."
+                : "Markdown verified badge copied.",
+            "success"
+          );
+          trackEvent("verified_badge_copied", { format: kind });
+        } catch {
+          showTemporaryNotice(locale === "zh" ? "复制失败。" : "Copy failed.", "fail");
+        }
+      });
+    });
+
+    badgeBtn?.addEventListener("click", () => {
+      drawer.hidden = !drawer.hidden;
+      if (!drawer.hidden) {
+        trackEvent("verified_badge_opened");
+      }
+    });
+  }
+
+  if (badgeBtn) badgeBtn.hidden = false;
 }
 
 function ensureCopyMarkdownButton() {

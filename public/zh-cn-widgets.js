@@ -836,9 +836,494 @@ function initCnPricingWidget() {
   render();
 }
 
+/* --------------------------------------------------------------------------
+   4. 2026 Domestic & Global Official AI Coding Plan / Token Plan Calculator
+      ([data-zh-coding-plan-widget] -> /zh/calculators/ai-coding-plan-calculator)
+   -------------------------------------------------------------------------- */
+const CODING_PLAN_CONFIG_SNIPPETS = {
+  aliyun_bailian: {
+    label: "阿里云百炼 Token Plan（sk-sp- 订阅专属密钥接入 Claude Code / OpenCode）",
+    note: "注意：百炼 Token Plan 订阅生成的密钥前缀通常为 sk-sp-，与默认按量付费 API Key 额度独立不混用，当月 Credits 不结转。",
+    code: `# 1. 领 9 折券开通百炼 Token Plan 后，在百炼控制台「Token Plan 专区」获取 sk-sp- 开头专属密钥
+# 2. 接入 Claude Code / OpenCode / Cline（OpenAI 兼容端点）：
+export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+export OPENAI_API_KEY="sk-sp-填入你的百炼TokenPlan订阅专属密钥"
+# 推荐主力编码模型：qwen-max-latest / qwen-plus / deepseek-v3 / glm-5`,
+  },
+  zhipu_coding: {
+    label: "智谱 GLM Coding Plan（原生 /api/anthropic 免转译直连 Claude Code）",
+    note: "注意：配置 Claude Code 时必须将 ANTHROPIC_API_KEY 置空，否则客户端会忽略自定义端点回连海外官方导致报错。每日 14:00-18:00 高峰期旗舰模型有额外积分倍率。",
+    code: `# 智谱 GLM Coding 套餐原生支持 Anthropic /v1/messages 协议（国内网络直连、零封号）
+export ANTHROPIC_BASE_URL="https://open.bigmodel.cn/api/anthropic"
+export ANTHROPIC_AUTH_TOKEN="填入你在智谱开放平台开通 GLM Coding 后的 API Key"
+export ANTHROPIC_API_KEY=""
+export ANTHROPIC_MODEL="glm-6"
+export ANTHROPIC_SMALL_FAST_MODEL="glm-6-flash"`,
+  },
+  siliconflow: {
+    label: "硅基流动 SiliconFlow（0 月租按量散装 · 余额永不清零，适合轻度与副模型打杂）",
+    note: "适合周末/间歇开发（避免包月月底清零浪费），或作为 Claude Code 的轻量搜索副模型（ANTHROPIC_SMALL_FAST_MODEL）混搭降本。",
+    code: `# 硅基流动 OpenAI 兼容端点（适合 Cline / Roo Code / Cursor 自定义 Base URL / OpenCode）
+export OPENAI_BASE_URL="https://api.siliconflow.cn/v1"
+export OPENAI_API_KEY="sk-填入你的硅基流动实名密钥"
+# 高性价比编码模型 ID：Qwen/Qwen4-35B-A3B 或 deepseek-ai/DeepSeek-V3`,
+  },
+  volcengine: {
+    label: "字节火山方舟 Coding Plan（Auto 多模型调度接入 Cline / OpenCode）",
+    note: "火山方舟支持在控制台开启 Coding Plan 多模型切换（豆包编码版、DeepSeek、GLM、Kimi），高并发下不易触发 429 限流。",
+    code: `# 字节火山方舟 OpenAI 兼容 V3 端点
+export OPENAI_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
+export OPENAI_API_KEY="填入火山方舟控制台创建的 API Key"`,
+  },
+  kimi_code: {
+    label: "月之暗面 Kimi Coding Plan（长上下文代码库整仓读取配置）",
+    note: "Kimi 强项在于一次性读取数万行历史老代码库与长日志文档（Moderato/Plus 与 Allegretto/Pro 共享统一额度池）。",
+    code: `# Kimi Moonshot 官方 OpenAI 兼容端点
+export OPENAI_BASE_URL="https://api.moonshot.cn/v1"
+export OPENAI_API_KEY="sk-填入你的Moonshot密钥"`,
+  },
+};
+
+function initZhCodingPlanWidget() {
+  const root = document.querySelector("[data-zh-coding-plan-widget]");
+  if (!root) return;
+
+  const runsInp = root.querySelector("[data-zcp-runs]");
+  const ctxInp = root.querySelector("[data-zcp-ctx]");
+  const toolSel = root.querySelector("[data-zcp-tool]");
+  const scopeSel = root.querySelector("[data-zcp-scope]");
+  const runsValEl = root.querySelector("[data-zcp-runs-val]");
+  const ctxValEl = root.querySelector("[data-zcp-ctx-val]");
+  const presetBtns = root.querySelectorAll("[data-zcp-preset]");
+
+  const kpiWinnerEl = root.querySelector("[data-zcp-winner]");
+  const kpiWinnerSubEl = root.querySelector("[data-zcp-winner-sub]");
+  const kpiSaveEl = root.querySelector("[data-zcp-save]");
+  const kpiSaveSubEl = root.querySelector("[data-zcp-save-sub]");
+  const kpiBurstEl = root.querySelector("[data-zcp-burst]");
+  const kpiBurstSubEl = root.querySelector("[data-zcp-burst-sub]");
+  const kpiPaygEl = root.querySelector("[data-zcp-payg]");
+  const tbody = root.querySelector("[data-zcp-tbody]");
+
+  const cfgBox = root.querySelector("[data-zcp-cfg-box]");
+  const cfgTitleEl = root.querySelector("[data-zcp-cfg-title]");
+  const cfgNoteEl = root.querySelector("[data-zcp-cfg-note]");
+  const cfgPreEl = root.querySelector("[data-zcp-cfg-pre]");
+  const cfgCopyBtn = root.querySelector("[data-zcp-cfg-copy]");
+  let activeCfgKey = "aliyun_bailian";
+
+  function applyConfigPreview(cfgKey) {
+    const item = CODING_PLAN_CONFIG_SNIPPETS[cfgKey] || CODING_PLAN_CONFIG_SNIPPETS.aliyun_bailian;
+    activeCfgKey = cfgKey;
+    if (cfgTitleEl) cfgTitleEl.textContent = item.label;
+    if (cfgNoteEl) cfgNoteEl.textContent = item.note;
+    if (cfgPreEl) cfgPreEl.textContent = item.code;
+    root.querySelectorAll("[data-zcp-cfg-tab]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.zcpCfgTab === cfgKey);
+    });
+  }
+
+  function computePlans(runs, ctx, tool, scope) {
+    const monthlyTurns = runs * 22;
+    const monthlyInM = (monthlyTurns * ctx) / 1000;
+    const monthlyOutM = (monthlyTurns * 1.8) / 1000;
+    const peak5hTurns = Math.max(12, Math.round(runs * 1.65));
+
+    // Overseas full-price Claude Sonnet 5.5 PAYG baseline (82% cache hit + 5.5% payment channel fee)
+    const overseasClaudePaygCny = Math.round((monthlyInM * 0.786 + monthlyOutM * 15.0) * 1.055 * USD_TO_CNY);
+
+    // 1. Aliyun Bailian Token Plan (Lite 20K ¥39 / Essential 45K ¥79 / Standard 80K ¥139 / Pro 200K ¥312; 9折 via official link)
+    const estBailianCredits = Math.round(monthlyTurns * (14 + ctx * 0.42));
+    let bailianTier = "Lite 档 (20,000 Credits)";
+    let bailianSticker = 39;
+    let bailianAgents = "1~2 路并发 Agent";
+    if (estBailianCredits > 200000) {
+      const addons = Math.min(5, Math.ceil((estBailianCredits - 200000) / 20000));
+      bailianTier = `Pro 档 + ${addons}个加油包 (${200 + addons * 20}K Credits)`;
+      bailianSticker = 312 + addons * 100;
+      bailianAgents = "6~8 路并发 Agent";
+    } else if (estBailianCredits > 80000) {
+      bailianTier = "Pro 档 (200,000 Credits)";
+      bailianSticker = 312;
+      bailianAgents = "6~8 路并发 Agent";
+    } else if (estBailianCredits > 45000) {
+      bailianTier = "Standard 档 (80,000 Credits)";
+      bailianSticker = 139;
+      bailianAgents = "3~4 路并发 Agent · 赠 Harness";
+    } else if (estBailianCredits > 20000) {
+      bailianTier = "Essential 档 (45,000 Credits)";
+      bailianSticker = 79;
+      bailianAgents = "2~3 路并发 Agent";
+    }
+    const bailianNet = Math.round(bailianSticker * 0.9 * 10) / 10;
+
+    // 2. Zhipu GLM Coding Plan (Lite ¥49 80/5h 10K/wk | Pro ¥149 400/5h 60K/wk | Max ¥469 1600/5h 140K/wk; -10% via拼好模)
+    const estWeeklyZhipuPts = Math.round(runs * 5.5 * (14 + ctx * 0.42));
+    let zhipuTier = "Lite 档 (80次/5h · 周1万积分)";
+    let zhipuSticker = 49;
+    let zhipuFit = "轻度终端/插件够用";
+    if (peak5hTurns > 380 || estWeeklyZhipuPts > 60000) {
+      zhipuTier = "Max 档 (1,600次/5h · 周14万积分)";
+      zhipuSticker = 469;
+      zhipuFit = "重度全天多 Agent 并行";
+    } else if (peak5hTurns > 75 || estWeeklyZhipuPts > 10000 || ctx >= 45) {
+      zhipuTier = "Pro 主力档 (400次/5h · 周6万积分)";
+      zhipuSticker = 149;
+      zhipuFit = "完整解锁 GLM-6 旗舰 · 原生 /v1/messages";
+    }
+    const zhipuNet = Math.round(zhipuSticker * 0.9 * 10) / 10;
+
+    // 3. SiliconFlow 0-monthly PAYG apples-to-apples flagship coding baseline (DeepSeek-V4.1 / Qwen-Max class: ¥2.0/M uncached, ¥1.0/M cached @ 60% hit = ¥1.40/M blended in, ¥8.0/M out)
+    const sfBill = Math.max(5, Math.round((monthlyInM * 1.4 + monthlyOutM * 8.0) * 10) / 10);
+
+    // 4. Volcengine Ark Coding Plan (Lite ¥40 / Pro ¥200)
+    const volcIsLite = runs <= 55 && ctx <= 40;
+    const volcNet = volcIsLite ? 40 : 200;
+    const volcTier = volcIsLite ? "Coding Plan Lite (首月特惠 ¥8.91起)" : "Coding Plan Pro (多模型高并发档)";
+
+    // 5. Kimi Coding Plan (Plus/Moderato ¥99 | Pro/Allegretto ¥199 | Max/Allegro ¥699)
+    let kimiNet = 99;
+    let kimiTier = "Plus / 原 Moderato 档";
+    if (runs > 155 || estBailianCredits > 130000) {
+      kimiNet = 699;
+      kimiTier = "Max / 原 Allegro 重度档";
+    } else if (runs > 75 || ctx >= 60) {
+      kimiNet = 199;
+      kimiTier = "Pro / 原 Allegretto 档";
+    }
+
+    // 6. Baidu Qianfan & Tencent TokenHub Token Plan
+    const qfIsLite = runs <= 48 && ctx <= 40;
+    const qfNet = qfIsLite ? 39 : 159;
+    const qfTier = qfIsLite ? "Token Plan Lite (千帆尝鲜 ¥4.9/¥19.9起)" : "Token Plan Pro 通用积分池";
+
+    // 7. Cursor IDE Official ($8 / $30 / $100 / $200 + overage)
+    const cursorUsageUsd = monthlyInM * 0.52 + monthlyOutM * 6.5;
+    let cursorUsd = 30;
+    let cursorTier = "Standard ($30/月 额度池)";
+    if (cursorUsageUsd <= 10) {
+      cursorUsd = 8;
+      cursorTier = "Starter ($8/月 轻度档)";
+    } else if (cursorUsageUsd <= 36) {
+      cursorUsd = 30 + Math.max(0, cursorUsageUsd - 30);
+      cursorTier = "Standard ($30 + 超额按量)";
+    } else if (cursorUsageUsd <= 115) {
+      cursorUsd = Math.min(30 + Math.max(0, cursorUsageUsd - 30), 100);
+      cursorTier = cursorUsd >= 99 ? "Scale ($100/月 扩容池)" : "Standard ($30 + 按量超额)";
+    } else {
+      cursorUsd = Math.min(100 + Math.max(0, cursorUsageUsd - 110), 200 + Math.max(0, cursorUsageUsd - 230));
+      cursorTier = cursorUsd >= 195 ? "Ultra ($200/月 旗舰池)" : "Scale ($100 + 按量超额)";
+    }
+    const cursorCny = Math.round(cursorUsd * USD_TO_CNY);
+
+    // 8. Claude Code Official (Pro $20 / Max 5x $100 / Max 20x $200)
+    let claudeUsd = 100;
+    let claudeTier = "Claude Max 5x ($100/月 · 5倍窗口)";
+    if (peak5hTurns <= 35 && ctx <= 35) {
+      claudeUsd = 20;
+      claudeTier = "Claude Pro ($20/月 · 易撞5h锁死)";
+    } else if (peak5hTurns > 165 || (runs >= 140 && ctx >= 60)) {
+      claudeUsd = 200;
+      claudeTier = "Claude Max 20x ($200/月 · 20倍重度)";
+    }
+    const claudeCny = Math.round(claudeUsd * USD_TO_CNY);
+
+    const list = [
+      {
+        id: "bailian",
+        name: "阿里云百炼 Token Plan",
+        sub: bailianTier,
+        icon: "/icons/alibabacloud.svg",
+        affKey: "aliyun_bailian",
+        ctaLabel: "领官方9折券 ↗",
+        cfgKey: "aliyun_bailian",
+        stickerCny: bailianSticker,
+        netCny: bailianNet,
+        discountTag: "专属 9 折 · 新客首月低至半价",
+        ruleMain: `预估月耗 ~${(estBailianCredits / 1000).toFixed(1)}K Credits · ${bailianAgents}`,
+        ruleSub: "通调 Qwen4/DeepSeek/GLM/Kimi · 22:00-08:00 夜间4~5折 · sk-sp- 独立密钥",
+        compat: "Claude Code / Cursor / Qoder",
+        invoice: true,
+        isOverseas: false,
+        recommended: true,
+      },
+      {
+        id: "zhipu",
+        name: "智谱 GLM Coding Plan",
+        sub: zhipuTier,
+        icon: "/icons/glm.svg",
+        affKey: "zhipu_coding",
+        ctaLabel: "拼团立减10% ↗",
+        cfgKey: "zhipu_coding",
+        stickerCny: zhipuSticker,
+        netCny: zhipuNet,
+        discountTag: "拼好模立减 10% · 包年低至7折",
+        ruleMain: `峰值约 ${peak5hTurns} 次/5h · ${zhipuFit}`,
+        ruleSub: "原生兼容 /api/anthropic 免转译 · 14:00-18:00 高峰期有倍率消耗",
+        compat: "Claude Code (原生) / Cline / Cursor",
+        invoice: true,
+        isOverseas: false,
+        recommended: true,
+      },
+      {
+        id: "siliconflow",
+        name: "硅基流动 (按量直连)",
+        sub: "0 月租按 Token 扣费 · 余额不清零",
+        icon: "/icons/siliconcloud.svg",
+        affKey: "siliconflow",
+        ctaLabel: "领¥16代金券 ↗",
+        cfgKey: "siliconflow",
+        stickerCny: sfBill,
+        netCny: sfBill,
+        discountTag: runs <= 35 ? "轻度间歇首选 · 无月底清零浪费" : "同级旗舰按量基准 · 适合混搭打杂",
+        ruleMain: `月约 ${monthlyInM.toFixed(1)}M 输入 + ${monthlyOutM.toFixed(1)}M 输出 (旗舰编码模型口径)`,
+        ruleSub: "L1 实名 1,000 RPM · 9B以下小模型永久免费 · 用多少扣多少",
+        compat: "Cline / Roo Code / OpenCode / Cursor",
+        invoice: true,
+        isOverseas: false,
+        recommended: runs <= 35,
+      },
+      {
+        id: "volcengine",
+        name: "字节火山方舟 Coding Plan",
+        sub: volcTier,
+        icon: "/icons/all.svg",
+        affKey: "",
+        officialUrl: "https://www.volcengine.com/product/ark",
+        ctaLabel: "官网查看 ↗",
+        cfgKey: "volcengine",
+        stickerCny: volcNet,
+        netCny: volcNet,
+        discountTag: "支持 Auto 智能路由多模型",
+        ruleMain: "聚合豆包编码版 / DeepSeek / GLM / Kimi 自由切换",
+        ruleSub: "依托火山高并发推理池，团队高频调用不易撞 429 限流",
+        compat: "Cursor / Claude Code / OpenClaw",
+        invoice: true,
+        isOverseas: false,
+      },
+      {
+        id: "kimi",
+        name: "Kimi Coding Plan (Kimi Code)",
+        sub: kimiTier,
+        icon: "/icons/kimi.svg",
+        affKey: "",
+        officialUrl: "https://www.kimi.com/",
+        ctaLabel: "官网查看 ↗",
+        cfgKey: "kimi_code",
+        stickerCny: kimiNet,
+        netCny: kimiNet,
+        discountTag: "长上下文代码库整仓读取强项",
+        ruleMain: "会员与 Kimi Code 共享统一 Token 额度池",
+        ruleSub: "适合一次性投喂数万行历史遗留仓库与复杂排障日志",
+        compat: "Kimi Code / Claude Code / Cline",
+        invoice: true,
+        isOverseas: false,
+      },
+      {
+        id: "qianfan_tencent",
+        name: "百度千帆 / 腾讯云 Token Plan",
+        sub: qfTier,
+        icon: "/icons/byok.svg",
+        affKey: "",
+        officialUrl: "https://cloud.baidu.com/product/wenxinworkshop",
+        ctaLabel: "官网查看 ↗",
+        cfgKey: "aliyun_bailian",
+        stickerCny: qfNet,
+        netCny: qfNet,
+        discountTag: "千帆晚 22:00-08:00 闲时低至 2 折",
+        ruleMain: "通用积分抵扣池（支持 DeepSeek / GLM / 混元 / Kimi）",
+        ruleSub: "适合夜间跑自动化脚本或已有百度云/腾讯云企业账户抵扣",
+        compat: "Cursor / OpenClaw / Claude Code",
+        invoice: true,
+        isOverseas: false,
+      },
+      {
+        id: "cursor",
+        name: "Cursor IDE 官方订阅",
+        sub: cursorTier,
+        icon: "/icons/cursor.svg",
+        affKey: "",
+        officialUrl: "https://www.cursor.com/pricing",
+        ctaLabel: "官方定价 ↗",
+        cfgKey: "",
+        stickerCny: cursorCny,
+        netCny: cursorCny,
+        discountTag: "2026 改版 $8/$30/$100/$200 额度池",
+        ruleMain: "含 Tab 补全与内置 Claude / GPT 额度池，超额转按量计费",
+        ruleSub: "需外币卡/美区支付 · 仅提供英文电子收据（无国内专票）",
+        compat: "Cursor 专属桌面 IDE",
+        invoice: false,
+        isOverseas: true,
+      },
+      {
+        id: "claude_official",
+        name: "Claude Code 官方 (Pro / Max)",
+        sub: claudeTier,
+        icon: "/icons/claudecode.svg",
+        affKey: "",
+        officialUrl: "https://claude.ai/upgrade",
+        ctaLabel: "防封指南 →",
+        internalHref: "/zh/guides/claude-openrouter-china",
+        cfgKey: "",
+        stickerCny: claudeCny,
+        netCny: claudeCny,
+        discountTag: "满血 Opus 5.5 架构重构天花板",
+        ruleMain: `5 小时滚动硬上限（峰值需承受 ~${peak5hTurns} 轮/5h），0 超额账单`,
+        ruleSub: "需海外支付与合规网络环境，国内直连易触发账号风控封禁",
+        compat: "Claude Code CLI / 官方插件",
+        invoice: false,
+        isOverseas: true,
+      },
+    ];
+
+    const filtered = list.filter((item) => {
+      if (scope === "cn_invoice" && !item.invoice) return false;
+      if (scope === "global_cmp" && !["bailian", "zhipu", "siliconflow", "cursor", "claude_official"].includes(item.id)) return false;
+      return true;
+    });
+
+    filtered.sort((a, b) => a.netCny - b.netCny);
+
+    return {
+      filtered,
+      overseasClaudePaygCny,
+      peak5hTurns,
+      estBailianCredits,
+    };
+  }
+
+  function render() {
+    const runs = Math.max(5, Math.min(300, Number(runsInp?.value || 85)));
+    const ctx = Math.max(10, Math.min(120, Number(ctxInp?.value || 45)));
+    const tool = toolSel?.value || "claudecode";
+    const scope = scopeSel?.value || "all";
+
+    if (runsValEl) runsValEl.textContent = `${runs} 轮/天`;
+    if (ctxValEl) ctxValEl.textContent = `${ctx}K Tokens`;
+
+    const { filtered, overseasClaudePaygCny, peak5hTurns, estBailianCredits } = computePlans(runs, ctx, tool, scope);
+    const winner = filtered[0];
+
+    if (winner && kpiWinnerEl) {
+      kpiWinnerEl.textContent = `¥${winner.netCny}/月`;
+    }
+    if (winner && kpiWinnerSubEl) {
+      kpiWinnerSubEl.textContent = `${winner.name} · ${winner.sub.split(" ")[0]}`;
+    }
+
+    const savedCny = winner ? Math.max(0, Math.round(overseasClaudePaygCny - winner.netCny)) : 0;
+    const savedPct = overseasClaudePaygCny > 0 && winner ? Math.max(0, Math.round((1 - winner.netCny / overseasClaudePaygCny) * 100)) : 0;
+    if (kpiSaveEl) kpiSaveEl.textContent = savedCny > 0 ? `省 ¥${savedCny}/月` : "持平按量";
+    if (kpiSaveSubEl) kpiSaveSubEl.textContent = `相比纯按量调海外 API 省 ${savedPct}%`;
+
+    if (kpiBurstEl) kpiBurstEl.textContent = `~${peak5hTurns} 次 / 5h`;
+    if (kpiBurstSubEl) kpiBurstSubEl.textContent = `月折算约 ${(estBailianCredits / 1000).toFixed(0)}K 百炼 Credits`;
+    if (kpiPaygEl) kpiPaygEl.textContent = `¥${overseasClaudePaygCny}/月`;
+
+    if (tbody) {
+      tbody.innerHTML = filtered
+        .map((r, idx) => {
+          const isBest = idx === 0;
+          const priceHtml =
+            r.stickerCny > r.netCny
+              ? `<div style="font-weight:800;color:${isBest ? "#059669" : "#202829"};font-family:var(--font-mono,monospace);font-size:15px">¥${r.netCny}<span style="font-size:11.5px;font-weight:600">/月</span></div>
+                 <div style="font-size:11.5px;color:#71717a;text-decoration:line-through">官网原价 ¥${r.stickerCny}/月</div>`
+              : `<div style="font-weight:800;color:${isBest ? "#059669" : "#202829"};font-family:var(--font-mono,monospace);font-size:15px">¥${r.netCny}<span style="font-size:11.5px;font-weight:600">/月</span></div>`;
+
+          let primaryCta = "";
+          if (r.affKey) {
+            primaryCta = `<a class="pa-btn-dark" style="height:29px;min-width:108px;padding:0 10px;font-size:12px;justify-content:center" href="#" data-aff-provider="${r.affKey}" data-aff-placement="zh_coding_plan_calc">${r.ctaLabel}</a>`;
+          } else if (r.internalHref) {
+            primaryCta = `<a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="${r.internalHref}">${r.ctaLabel}</a>`;
+          } else {
+            primaryCta = `<a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="${r.officialUrl}" target="_blank" rel="noopener">${r.ctaLabel}</a>`;
+          }
+
+          const cfgBtn = r.cfgKey
+            ? `<button type="button" class="pa-btn-soft" data-zcp-show-cfg="${r.cfgKey}" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>`
+            : "";
+
+          return `<tr${isBest ? ' style="background:rgba(16,185,129,0.04)"' : ""}>
+            <td>
+              <div style="display:flex;align-items:center;gap:10px">
+                <img class="brand-icon-img" src="${r.icon}" alt="${r.name} icon" width="22" height="22" decoding="async" />
+                <div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <span style="font-weight:700;color:#202829">${r.name}</span>
+                    ${isBest ? '<span class="pa-pill pa-pill-emerald">当前最省</span>' : r.recommended ? '<span class="pa-pill pa-pill-slate">官方折扣</span>' : ""}
+                  </div>
+                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">${r.sub}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-size:12.5px;color:#202829;font-weight:600">${r.ruleMain}</div>
+              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">${r.ruleSub}</div>
+            </td>
+            <td style="white-space:nowrap">
+              <span class="pa-pill ${r.invoice ? "pa-pill-emerald" : "pa-pill-neutral"}">${r.invoice ? "支持国内专票" : "仅海外电子收据"}</span>
+              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">${r.compat}</div>
+            </td>
+            <td class="is-num" style="white-space:nowrap">
+              ${priceHtml}
+              <div style="font-size:11px;color:#047857;margin-top:2px">${r.discountTag}</div>
+            </td>
+            <td class="is-num" style="white-space:nowrap">
+              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
+                ${cfgBtn}
+                ${primaryCta}
+              </div>
+            </td>
+          </tr>`;
+        })
+        .join("");
+
+      bindAffiliateLinks(tbody);
+      tbody.querySelectorAll("[data-zcp-show-cfg]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.zcpShowCfg || "aliyun_bailian";
+          applyConfigPreview(key);
+          cfgBox?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+    }
+  }
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (runsInp && btn.dataset.runs) runsInp.value = btn.dataset.runs;
+      if (ctxInp && btn.dataset.ctx) ctxInp.value = btn.dataset.ctx;
+      if (toolSel && btn.dataset.tool) toolSel.value = btn.dataset.tool;
+      if (scopeSel && btn.dataset.scope) scopeSel.value = btn.dataset.scope;
+      presetBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      render();
+    });
+  });
+
+  [runsInp, ctxInp, toolSel, scopeSel].forEach((el) => {
+    el?.addEventListener("input", render);
+    el?.addEventListener("change", render);
+  });
+
+  cfgCopyBtn?.addEventListener("click", () => {
+    copyWithFeedback(cfgCopyBtn, cfgPreEl?.textContent || "");
+  });
+
+  root.querySelectorAll("[data-zcp-cfg-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.dataset.zcpCfgTab || "aliyun_bailian";
+      applyConfigPreview(key);
+    });
+  });
+
+  applyConfigPreview(activeCfgKey);
+  render();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   bindAffiliateLinks(document);
   initNewApiDeployWidget();
   initCnClaudeGuideWidget();
   initCnPricingWidget();
+  initZhCodingPlanWidget();
 });
