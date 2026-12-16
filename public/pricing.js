@@ -5,6 +5,7 @@ import {
   PRICE_SYNC_META,
   VOLUME_PRESETS,
   CACHE_PRESETS,
+  CHANNEL_KINDS,
   MODEL_CONFIGS,
   PRICING_COPY,
   buildPricingView,
@@ -16,7 +17,8 @@ const c = PRICING_COPY[locale];
 
 const state = {
   model: "gpt63astra",
-  sort: locale === "zh" ? "verified" : "bill",
+  sort: "bill",
+  kind: "all",
   currency: locale === "en" ? "USD" : "CNY",
   volumeId: "coding",
   cacheId: 65,
@@ -25,7 +27,6 @@ const state = {
   liveShowAll: false,
 };
 
-// Allow deep-linking via ?model=qwen4max or ?q=bedrock
 try {
   const sp = new URLSearchParams(window.location.search);
   const qModel = (sp.get("model") || "").trim().toLowerCase();
@@ -35,6 +36,8 @@ try {
     );
     if (matched) state.model = matched.key;
   }
+  const qKind = (sp.get("kind") || "").trim().toLowerCase();
+  if (qKind === "relay" || qKind === "official") state.kind = qKind;
   const qSearch = (sp.get("q") || "").trim();
   if (qSearch) state.search = qSearch;
 } catch {
@@ -48,7 +51,6 @@ const tableTitle = document.querySelector("[data-table-title]");
 const lowestInput = document.querySelector("[data-lowest-input]");
 const lowestOutput = document.querySelector("[data-lowest-output]");
 const officialRef = document.querySelector("[data-official-ref]");
-const lowestBillStat = document.querySelector("[data-lowest-bill]");
 const sampleCount = document.querySelector("[data-sample-count]");
 const updatedAt = document.querySelector("[data-updated-at]");
 const testModelLink = document.querySelector("[data-test-active-model]");
@@ -77,6 +79,17 @@ function mountWorkbenchControls() {
   const rightGroup = document.createElement("div");
   rightGroup.className = "toolbar-right-group";
 
+  const kindBlock = document.createElement("div");
+  kindBlock.innerHTML = `
+    <div class="toolbar-label">${locale === "zh" ? "渠道类型" : "Channel Type"}</div>
+    <div class="price-sim-pills" data-kind-pills>
+      ${CHANNEL_KINDS.map(
+        (k) =>
+          `<button type="button" class="price-sim-btn ${k.id === state.kind ? "is-active" : ""}" data-kind="${k.id}">${locale === "zh" ? k.labelZh : k.labelEn}</button>`
+      ).join("")}
+    </div>
+  `;
+
   const curBlock = document.createElement("div");
   curBlock.innerHTML = `
     <div class="toolbar-label">${locale === "zh" ? "计价币种" : "Currency"}</div>
@@ -88,6 +101,7 @@ function mountWorkbenchControls() {
 
   toolbar.innerHTML = "";
   topRow.appendChild(modelWrap);
+  rightGroup.appendChild(kindBlock);
   rightGroup.appendChild(sortWrap);
   rightGroup.appendChild(curBlock);
   topRow.appendChild(rightGroup);
@@ -97,7 +111,7 @@ function mountWorkbenchControls() {
   simRow.className = "pricing-wb-sim";
   simRow.innerHTML = `
     <div>
-      <label class="toolbar-label" for="price-channel-search">${locale === "zh" ? "快速筛选渠道 / 标签" : "Filter Providers & Perks"}</label>
+      <label class="toolbar-label" for="price-channel-search">${locale === "zh" ? "搜索中转站 / 大厂 / 分组" : "Search Relays, Clouds & Perks"}</label>
       <div class="price-search-wrap">
         <input
           id="price-channel-search"
@@ -131,6 +145,16 @@ function mountWorkbenchControls() {
     </div>
   `;
   toolbar.appendChild(simRow);
+
+  kindBlock.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-kind]");
+    if (!btn) return;
+    state.kind = btn.dataset.kind;
+    kindBlock.querySelectorAll("[data-kind]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.kind === state.kind);
+    });
+    renderTable();
+  });
 
   curBlock.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-currency]");
@@ -192,10 +216,10 @@ function renderTabs() {
     const sortEntries =
       locale === "zh"
         ? [
-            ["verified", c.sorts.verified],
             ["bill", c.sorts.bill],
             ["price", c.sorts.price],
             ["output", c.sorts.output],
+            ["verified", c.sorts.verified],
             ["name", c.sorts.name],
           ]
         : [
@@ -219,6 +243,7 @@ function renderTable() {
     modelKey: state.model,
     currency: state.currency,
     sort: state.sort,
+    kind: state.kind,
     volumeId: state.volumeId,
     cacheId: state.cacheId,
     search: state.search,
@@ -230,7 +255,6 @@ function renderTable() {
   if (lowestInput) lowestInput.textContent = view.minInputFormatted;
   if (lowestOutput) lowestOutput.textContent = view.minOutputFormatted;
   if (officialRef) officialRef.textContent = view.officialRefFormatted;
-  if (lowestBillStat) lowestBillStat.textContent = `${view.minBillFormatted}/mo`;
 
   const unitLabel = state.currency === "USD" ? c.unitUsd : c.unitCny;
   document.querySelectorAll(".price-summary .price-stat small[data-unit-note]").forEach((el) => {
@@ -254,16 +278,16 @@ function renderTable() {
 
   if (breakevenHeadline) {
     if (locale === "en") {
-      breakevenHeadline.textContent = `${view.volume.labelEn} (${view.cachePreset.labelEn}) on ${view.model.label}: Official API ~${view.officialBillFormatted}/mo vs Lowest Verified ${view.minBillFormatted}/mo`;
+      breakevenHeadline.textContent = `${view.volume.labelEn} (${view.cachePreset.labelEn}) on ${view.model.label}: Official API ~${view.officialBillFormatted}/mo vs Lowest Channel ${view.minBillFormatted}/mo`;
     } else {
-      breakevenHeadline.textContent = `${view.model.label} 月度账单测算（${view.volume.labelZh} · ${view.cachePreset.labelZh}）：官方直连约 ${view.officialBillFormatted}/月 · 最低渠道 ${view.minBillFormatted}/月`;
+      breakevenHeadline.textContent = `${view.model.label} 月账单测算（${view.volume.labelZh} · ${view.cachePreset.labelZh}）：官方直连约 ${view.officialBillFormatted}/月 · 当前最低 ${view.minBillFormatted}/月`;
     }
   }
   if (breakevenSub) {
     breakevenSub.textContent =
       locale === "en"
-        ? `${PRICE_SYNC_META.sourceSummaryEn} (${PRICE_SYNC_META.updatedDate}). Heavy coding or >100M tokens/mo? Compare flat-rate IDE plans or private vLLM GPUs:`
-        : `${PRICE_SYNC_META.sourceSummaryZh}（${PRICE_SYNC_META.updatedDate}）。高频写代码若按量超 ¥130/月，建议直接对比大厂包月 Coding Plan：`;
+        ? `${PRICE_SYNC_META.sourceSummaryEn} (${PRICE_SYNC_META.updatedDate}). Compare flat-rate IDE plans or private vLLM GPUs:`
+        : `${PRICE_SYNC_META.sourceSummaryZh}（${PRICE_SYNC_META.updatedDate}）。不想折腾号池限流，也可直接对比国内大厂包月套餐：`;
   }
 
   if (rowsTarget) {
@@ -285,8 +309,8 @@ function renderLiveFeed() {
   if (liveFeedMeta) {
     liveFeedMeta.textContent =
       locale === "en"
-        ? `Synced ${PRICE_SYNC_META.updatedDate} · ${PRICE_SYNC_META.openRouterModelsCount} OpenRouter & ${PRICE_SYNC_META.litellmModelsCount.toLocaleString("en-US")} LiteLLM endpoints verified`
-        : `最新抓取 ${PRICE_SYNC_META.updatedDate} · 已核验 ${PRICE_SYNC_META.openRouterModelsCount} 个 OpenRouter 与 ${PRICE_SYNC_META.litellmModelsCount} 个 LiteLLM 官方接口`;
+        ? `Synced ${PRICE_SYNC_META.updatedDate} · ${PRICE_SYNC_META.liveRelaysSyncedCount || 7} New-API relays (${PRICE_SYNC_META.liveRelayGroupsCount || 140} groups) + ${PRICE_SYNC_META.openRouterModelsCount} OpenRouter models`
+        : `最新抓取 ${PRICE_SYNC_META.updatedDate} · 已同步 ${PRICE_SYNC_META.liveRelaysSyncedCount || 7} 家中转站 ${PRICE_SYNC_META.liveRelayGroupsCount || 140} 个分组 + ${PRICE_SYNC_META.openRouterModelsCount} 个 OpenRouter 模型`;
   }
   if (liveFeedToggle) {
     if (state.liveQuery || feed.total <= 8) {
@@ -298,8 +322,8 @@ function renderLiveFeed() {
           ? "收起列表"
           : "Show top 8"
         : locale === "zh"
-          ? `展开全部 ${feed.total} 个新同步模型`
-          : `Show all ${feed.total} newly synced endpoints`;
+          ? `展开全部 ${feed.total} 条实时抓取记录`
+          : `Show all ${feed.total} live crawled entries`;
     }
   }
 }

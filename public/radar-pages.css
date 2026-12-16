@@ -3751,6 +3751,27 @@ body.is-radar-page .content-section {
   text-align: center !important;
 }
 
+.pa-ledger-block .price-table-wrap {
+  border: 1px solid rgba(173, 179, 180, 0.22);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 14px 40px rgba(45, 52, 53, 0.03);
+}
+
+.pa-ledger-block .price-table th,
+.pa-ledger-block .price-table td {
+  text-align: left;
+  white-space: normal;
+  font-family: var(--sans);
+  line-height: 1.65;
+  vertical-align: top;
+}
+
+.pa-ledger-block .price-table td:nth-child(1),
+.pa-ledger-block .price-table td:nth-child(2) {
+  white-space: nowrap;
+}
+
 @media (max-width: 900px) {
   .pricing-wb-sim {
     grid-template-columns: 1fr;
