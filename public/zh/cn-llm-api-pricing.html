@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>国内直连大模型 API 人民币价格对比表 (2026) - 硅基流动/百炼/火山与中转防伪检测</title>
-    <meta name="description" content="按人民币（¥/百万 Token）实时对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站偷换模型鉴真入口。" />
+    <title>国内直连大模型 API 价格对比表 (2026) - 硅基流动/百炼/火山与中转防伪检测</title>
+    <meta name="description" content="按每百万 Token 到手价（¥/1M）横向对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站防伪鉴真入口。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -17,7 +17,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "国内直连大模型 API 人民币比价榜与中转防伪检测台",
+  "name": "国内直连大模型 API 价格对比与中转防伪检测台",
   "url": "https://apilatencytest.com/zh/cn-llm-api-pricing",
   "inLanguage": "zh-CN",
   "applicationCategory": "DeveloperApplication",
@@ -27,7 +27,7 @@
     "price": "0",
     "priceCurrency": "CNY"
   },
-  "description": "按人民币（¥/百万 Token）实时对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站偷换模型鉴真入口。"
+  "description": "按每百万 Token 到手价（¥/1M）横向对比硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台与 OpenRouter 的输入输出单价、缓存折扣、免费赠送额度、QPS 并发上限与专票支持，内置第三方 API 中转站防伪鉴真入口。"
 }
     </script>
     <script type="application/ld+json">
@@ -175,8 +175,8 @@
             <div class="pa-nav-group">
               <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
-                <a class="is-sub-active" href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连人民币 (¥) 比价与防伪</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
-                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球多网关美元 ($/1M) 比价表</strong><small>海外官方与聚合平台费率横向对比</small></span></a>
+                <a class="is-sub-active" href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 中转站与全球网关比价榜</strong><small>分层倍率折算、缓存价与在线真伪测速</small></span></a>
                 <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
                 <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
               </div>
@@ -200,28 +200,22 @@
         </div>
       </header>
 
-      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
-        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
-        <a class="pa-brand-chip is-current" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
-        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
-        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
-        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
-        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
-        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      <nav class="hv-subnav" aria-label="中转站与渠道雷达切换">
+        <span class="hv-subnav-root">中转站与渠道雷达 ›</span>
+        <a class="hv-subnav-tab" href="/zh/pricing">渠道价格与倍率榜</a>
+        <a class="hv-subnav-tab" href="/zh/leaderboard">模型实测在线率与掺水榜</a>
+        <a class="hv-subnav-tab is-active" href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
+        <a class="hv-subnav-tab" href="/zh#test-tool">自有 Key 测真伪 ↗</a>
       </nav>
 
       <section class="pa-header-zone" data-cn-pricing-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">全人民币 (¥ / 百万 Token) 实盘口径 · 仅收录正规合规直连渠道</p>
-            <h1>国内直连大模型 API 人民币比价榜与第三方中转防伪检测台</h1>
-            <p class="pa-subtitle">按国内开发者与中小团队真实算账习惯，统一折算为<strong>人民币（¥ / 百万 Token）</strong>对比<strong>硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台、Kimi 与 OpenRouter 支付宝通道</strong>的缓存命中底价、免费赠送额度、实名并发 QPS（RPM/TPM）及增值税发票支持。</p>
+            <p class="eyebrow">按百万 Token 到手价（¥/1M）统一核算 · 仅收录国内正规直连渠道</p>
+            <h1>国内直连大模型 API 价格对比与防伪检测</h1>
+            <p class="pa-subtitle">按国内开发者与中小团队日常算账习惯，统一按<strong>每百万 Token 到手价（¥/1M）</strong>对比<strong>硅基流动、DeepSeek 官方、阿里云百炼、火山方舟、智谱开放平台、Kimi 与 OpenRouter 支付宝通道</strong>的缓存命中底价、免费赠送额度、实名并发 QPS（RPM/TPM）及增值税发票支持。</p>
             <div class="pa-sync-meta">
-              <span>内置月度人民币账单滑块</span>
+              <span>内置月度费用估算滑块</span>
               <span class="pa-meta-dot"></span>
               <span>支持筛选免费额度与国内专票</span>
               <span class="pa-meta-dot"></span>
@@ -265,7 +259,7 @@
                 <thead>
                   <tr>
                     <th>正规直连平台与代表模型</th>
-                    <th class="is-num">人民币单价 (¥ / 百万)</th>
+                    <th class="is-num">输入 / 输出单价 (¥ / 百万)</th>
                     <th>免费赠送额度 &amp; 实名并发上限</th>
                     <th>发票与充值方式</th>
                     <th class="is-num">当前用量预估月费</th>
@@ -623,7 +617,7 @@
             <div class="pa-qa-a"><p>我们在实测上百个社区中转接口后发现三类最高频猫腻：① <strong>偷换模型（降智）</strong>：客户端请求 <code>claude-opus-5-5</code> 或 <code>gpt-6.3-astra</code>，中转后台偷偷改写成单价不到十分之一的 <code>haiku</code> 或开源模型，并注入隐藏 System Prompt 强迫模型自称 Opus；② <strong>吞掉缓存折扣</strong>：官方对重复上下文只收 <code>5%~10%</code> 缓存价，劣质中转站却按 100% 未缓存全价扣你余额，实际比官方还贵 3 倍；③ <strong>倍率虚标与充值沉淀跑路</strong>。建议只用上表列出的官方/大厂直连平台，或<a href="/zh/tools/new-api-deploy">花 5 分钟自建私有 New-API 网关</a>。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">月账单超过多少人民币时，租云端显卡自跑 vLLM 比调 API 更省钱？</h3>
+            <h3 class="pa-qa-q">每月 API 账单超过多少元时，租云端显卡自跑 vLLM 更省钱？</h3>
             <div class="pa-qa-a"><p>以今年最火的开源编程与推理模型 <code>Qwen4-35B-A3B</code> 为例：单张 24GB 显存的 RTX 4090（按时租用约 <code>$0.59/小时 ≈ ¥4.2/小时</code>）即可跑出每秒上百 Token 的高吞吐。如果你的批处理任务或团队研发每月 API 账单超过 <strong>¥800～¥1,200</strong>，或者金融/政企客户严禁代码数据出私有环境，先用 <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算器</a> 算准量化规格，再按需启停云端 GPU 实例可省下 50% 以上成本。</p></div>
           </div>
         </div>
@@ -659,7 +653,7 @@
         <div class="footer-links">
           <a href="/zh">接口测速</a>
           <a href="/zh/calculators/ai-coding-plan-calculator">Coding Plan 包月比价</a>
-          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/cn-llm-api-pricing">国内直连比价</a>
           <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
           <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
           <a href="/zh/tools/claude-code-router">Claude Code 路由</a>

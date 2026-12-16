@@ -11,7 +11,7 @@ export const FX_CNY_PER_USD = 7.0;
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
   "updatedDate": "2026-12-16",
-  "updatedAtIso": "2026-12-16T12:45:22Z",
+  "updatedAtIso": "2026-12-16T13:00:26Z",
   "verifiedStationsCount": 18,
   "verifiedGroupsCount": 162,
   "openRouterModelsCount": 464,
@@ -7903,7 +7903,7 @@ export const ZH_PROVIDER_SETS = {
     { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputCny: 3.6, cachedCny: 0.12, outputCny: 10.8, tags: ["官Key通道"], relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
     { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "国模", tier: "balanced", kind: "relay", inputCny: 1.35, cachedCny: 0.05, outputCny: 4.05, tags: ["可开票"], relaySyncKey: "dragon:deepseekv4pro:国模" },
     { id: "wuyou", name: "Wuyou AI", url: "https://wuyouai.online", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "deepseek-value", tier: "promo", kind: "relay", inputCny: 0.264, cachedCny: 0.264, outputCny: 0.792, tags: ["特惠池 · 防蒸馏"], verifyWarn: true },
-    { id: "deepseek", name: "DeepSeek 官方开放平台", url: "https://platform.deepseek.com", sys: "官方 API", rechargeText: "人民币直充", group: "official-api", tier: "official", kind: "official", inputCny: 4.5, cachedCny: 0.6, outputCny: 13.5, tags: ["86%硬盘缓存"], officialBrand: true },
+    { id: "deepseek", name: "DeepSeek 官方开放平台", url: "https://platform.deepseek.com", sys: "官方 API", rechargeText: "支付宝 / 微信直充", group: "official-api", tier: "official", kind: "official", inputCny: 4.5, cachedCny: 0.6, outputCny: 13.5, tags: ["86%硬盘缓存"], officialBrand: true },
   ],
   qwen4max: [
     { id: "bailian", name: "阿里云百炼 (官方 9 折)", url: "https://bailian.console.aliyun.com/", sys: "阿里云官方", rechargeText: "大使 9折 + 百万体验金", group: "official-dashscope", tier: "official", kind: "official", inputCny: 9.0, cachedCny: 1.8, outputCny: 27.0, tags: ["企业专票", "官方主力"], recommended: true, affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
@@ -7912,7 +7912,7 @@ export const ZH_PROVIDER_SETS = {
     { id: "packy", name: "PackyCode (百炼池)", url: "https://www.packyapi.com", sys: "老牌官转", rechargeText: "3.5:1 (折合5折)", group: "bailian", tier: "enterprise", kind: "relay", inputCny: 5.0, cachedCny: 1.0, outputCny: 15.0, tags: ["百炼折扣组"], recommended: true },
     { id: "rtoc", name: "RTOC AI", url: "https://ai.rtoc.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "qwen-enterprise", tier: "enterprise", kind: "relay", inputCny: 6.0, cachedCny: 2.0, outputCny: 18.0, tags: ["企业云赠金池"] },
     { id: "relaycore", name: "RelayCore", url: "https://relaycore.cn", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "cn-stable", tier: "balanced", kind: "relay", inputCny: 3.9, cachedCny: 3.9, outputCny: 11.7, tags: ["常规均衡"] },
-    { id: "bailian-std", name: "阿里云百炼 (标准原价)", url: "https://bailian.console.aliyun.com/", sys: "官方基准", rechargeText: "人民币直充", group: "dashscope-standard", tier: "official", kind: "official", inputCny: 10.0, cachedCny: 2.0, outputCny: 30.0, tags: ["官方原价基准"], officialBrand: true },
+    { id: "bailian-std", name: "阿里云百炼 (标准原价)", url: "https://bailian.console.aliyun.com/", sys: "官方基准", rechargeText: "支付宝 / 对公直充", group: "dashscope-standard", tier: "official", kind: "official", inputCny: 10.0, cachedCny: 2.0, outputCny: 30.0, tags: ["官方原价基准"], officialBrand: true },
   ],
   glm6: [
     { id: "zhipu-coding", name: "智谱开放平台 (Coding 9折)", url: "https://www.bigmodel.cn/glm-coding", sys: "智谱官方", rechargeText: "拼好模专属立减 10%", group: "official-glm-coding", tier: "official", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票", "立减 10%"], recommended: true, affKey: "zhipu_coding", ctaZh: "9折订套餐 ↗", officialBrand: true },

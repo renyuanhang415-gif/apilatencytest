@@ -56,7 +56,7 @@
       "name": "为什么有些香港或虚拟信用卡在 OpenRouter 充值会被拒付，怎么解决？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走官方跨境人民币通道 100% 一次通过。"
+        "text": "2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走支付宝官方跨境结算通道 100% 一次通过。"
       }
     },
     {
@@ -175,8 +175,8 @@
             <div class="pa-nav-group">
               <a href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
-                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连人民币 (¥) 比价与防伪</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
-                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球多网关美元 ($/1M) 比价表</strong><small>海外官方与聚合平台费率横向对比</small></span></a>
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 中转站与全球网关比价榜</strong><small>分层倍率折算、缓存价与在线真伪测速</small></span></a>
                 <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
                 <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
               </div>
@@ -203,7 +203,7 @@
       <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
         <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
         <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
-        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>国内直连比价</span></a>
         <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
         <a class="pa-brand-chip is-current" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
         <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
@@ -325,7 +325,7 @@
             <span class="gw-step-num">02</span>
             <div class="gw-step-body">
               <h3>在 Stripe 结账页正确调出「支付宝 Alipay」扫码入口</h3>
-              <p>点击跳转至 Stripe 官方收银台后，如果默认只显示银行卡输入框，将账单国家/地区（Country or region）切换为 <strong>中国（China）</strong> 或使用美元默认结算页展开支付方式列表，即可看到原生的 <strong>Alipay（支付宝）</strong> 图标。手机支付宝扫码后按当日实时汇率直接扣人民币，秒级到账（OpenRouter 官方统一收取 <code>5.5%</code> 支付通道手续费，无任何隐形二次扣款）。</p>
+              <p>点击跳转至 Stripe 官方收银台后，如果默认只显示银行卡输入框，将账单国家/地区（Country or region）切换为 <strong>中国（China）</strong> 或使用美元默认结算页展开支付方式列表，即可看到原生的 <strong>Alipay（支付宝）</strong> 图标。手机支付宝扫码后按当日实时汇率直接扣款结算，秒级到账（OpenRouter 官方统一收取 <code>5.5%</code> 支付通道手续费，无任何隐形二次扣款）。</p>
             </div>
           </div>
           <div class="gw-step-item">
@@ -413,7 +413,7 @@
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">为什么有些香港或虚拟信用卡在 OpenRouter 充值会被拒付，怎么解决？</h3>
-            <div class="pa-qa-a"><p>2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走官方跨境人民币通道 100% 一次通过。</p></div>
+            <div class="pa-qa-a"><p>2026 年下半年起 Stripe 加强了外币卡 AVS 账单地址核验，卡段归属地与账单地址不一致就会拦截。最简单的正规绕过办法是不填卡号，直接在 Stripe 收银台选择 Alipay（支付宝）扫码付款，走支付宝官方跨境结算通道 100% 一次通过。</p></div>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">第三方野鸡中转站号称“1 折满血 Claude Opus”，真的能用吗？</h3>
@@ -427,7 +427,7 @@
         <div class="footer-links">
           <a href="/zh">接口测速</a>
           <a href="/zh/calculators/ai-coding-plan-calculator">Coding Plan 包月比价</a>
-          <a href="/zh/cn-llm-api-pricing">国内人民币比价</a>
+          <a href="/zh/cn-llm-api-pricing">国内直连比价</a>
           <a href="/zh/tools/new-api-deploy">自建 New-API 中转</a>
           <a href="/zh/guides/claude-openrouter-china">Claude 防封与支付宝</a>
           <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
