@@ -161,7 +161,7 @@
 
       <section class="pt-hero-band">
         <div class="pt-hero-left">
-          <h1>AI API Relay Leaderboard and Latency Snapshot</h1>
+          <h1>LLM Gateway Latency &amp; Pricing Leaderboard</h1>
           <div class="pt-telemetry-line">
             <span>Last verified: <strong data-updated-at>2026-12-16</strong></span>
             <span class="pa-meta-dot"></span>
@@ -174,7 +174,6 @@
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" href="/#test-tool">Test My Key Live ↗</a>
           <a class="pa-btn-soft" href="/pricing">Monthly Bill Simulator →</a>
-          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Relay</button>
         </div>
       </section>
 
@@ -1165,19 +1164,19 @@
           </article><article class="hv-model-card is-onboard-card">
           <header class="hv-card-head">
             <div class="hv-card-title">
-              <strong>Live Endpoint TTFT Probe & Cloud Gateway Listing</strong>
+              <strong>Live Endpoint TTFT Probe & Coding Cost Calculators</strong>
             </div>
-            <span class="pa-pill pa-pill-emerald">Free Tool</span>
+            <span class="pa-pill pa-pill-emerald">Free Tools</span>
           </header>
-          <p class="hv-card-desc">We strictly index first-party labs, SOC2/enterprise clouds, and verified open-source gateways. Test any OpenAI-compatible endpoint live in 15 seconds:</p>
+          <p class="hv-card-desc">Once you shortlist a cloud provider or gateway, verify unbuffered SSE streaming speed or compare flat-rate coding plans against per-token API spend:</p>
           <ul class="hv-onboard-list">
             <li><strong>Unbuffered SSE TTFT Probe:</strong> Detect buffered reverse-proxies and measure true Time to First Token.</li>
-            <li><strong>Protocol & Identity Check:</strong> Validate /v1/models schema, JSON responses, and model fingerprint.</li>
-            <li><strong>Submit an Official Cloud Gateway:</strong> Licensed inference clouds with public pricing docs are listed free.</li>
+            <li><strong>Protocol & Latency Check:</strong> Validate /v1/models schema, JSON responses, and regional latency.</li>
+            <li><strong>Flat-Rate vs Per-Token Math:</strong> Compare Claude Max, Cursor, and cached API bills across daily agent workloads.</li>
           </ul>
           <div class="hv-onboard-actions">
             <a class="pa-btn-dark" href="/#test-tool">Test My Endpoint Live ↗</a>
-            <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Cloud Gateway</button>
+            <a class="pa-btn-soft" href="/calculators/claude-code-pricing">Claude Code Cost Calculator →</a>
           </div>
         </article></div>
 <!-- __LB_STAGE_END__ -->
@@ -1252,7 +1251,7 @@
       <section class="pa-ledger-block" aria-label="Frequently asked questions">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">FAQ</span>
-          <h2>Spoofing Ratings and Free Gateway Submission Rules</h2>
+          <h2>Routing Tiers &amp; Verification Methodology</h2>
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
@@ -1262,9 +1261,9 @@
             </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Are these rankings paid placements, and how can a gateway apply for listing?</h3>
+            <h3 class="pa-qa-q">How are gateways ordered inside each model card?</h3>
             <div class="pa-qa-a">
-              <p>No paid rows are injected into organic model rankings, and we never sell third-party relay credits. Public pricing endpoints are verified daily while infrastructure cloud credits are explicitly labeled. Gateway operators with a public pricing page or standard JSON pricing endpoint can click "+ Submit Relay" at the top right for free verification.</p>
+              <p>Providers are ordered by live HTTPS reachability and effective input token cost. Use the "Price | % Off" toggle in any card header to switch between per-1M token rates and percentage savings relative to official first-party list pricing.</p>
             </div>
           </div>
         </div>

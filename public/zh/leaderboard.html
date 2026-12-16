@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>大模型 API 网关与合规云实测榜单 - HTTPS 握手延迟、缓存折扣与价格对比</title>
-    <meta name="description" content="双栏横向对比阿里云百炼、硅基流动、智谱、火山方舟、OpenRouter、AWS Bedrock 等正规大模型网关在 Claude Opus 5.5、GPT-6.3、DeepSeek V4、Qwen 4 等 9 款旗舰模型上的 HTTPS 握手耗时、缓存折扣、专票支持与百万 Token 单价。" />
+    <title>大模型 API 延迟与价格排行榜 - 9 款旗舰模型网关测速与单价对比</title>
+    <meta name="description" content="双栏横向对比阿里云百炼、硅基流动、智谱、火山方舟、OpenRouter、AWS Bedrock 等主流大模型平台在 Claude Opus 5.5、GPT-6.3、DeepSeek V4、Qwen 4 等 9 款旗舰模型上的 HTTPS 握手耗时、缓存折扣与百万 Token 单价。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -17,13 +17,13 @@
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "大模型 API 网关与合规云实测榜单",
+        "name": "大模型 API 延迟与价格排行榜",
         "url": "https://apilatencytest.com/zh/leaderboard",
         "dateModified": "2026-12-16",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "description": "按模型双栏对比国内外官方与持牌云计算网关的 HTTPS 握手耗时、渠道类型、发票支持与百万 Token 输入单价。"
+        "description": "按模型双栏对比主流大模型官方与云平台网关的 HTTPS 握手耗时、缓存折扣、发票支持与百万 Token 输入单价。"
       }
     </script>
     <script type="application/ld+json">
@@ -33,26 +33,18 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "这份 AI API 中转站榜单数据如何用来选型？",
+            "name": "这份大模型 API 延迟与价格排行榜如何用来选型？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "建议先在双栏总览中筛出 2 到 3 家连通率稳定、掺水风险低且折扣透明的候选渠道，再开 1 到 5 元最小额度测试 Key，通过本站在线测速台复测流式首字延迟（TTFT）与知识指纹后再作为主力接入。"
+              "text": "建议先在双栏卡片中对比目标模型在各家官方与云平台上的百万 Token 输入价与网关握手延迟，再结合价格对比页模拟 65% 缓存命中下的真实月账单，或使用在线测速台实测自有 API Key 的流式首字延迟（TTFT）。"
             }
           },
           {
             "@type": "Question",
-            "name": "为什么榜单上在线率 100% 的平台在晚高峰仍可能卡顿？",
+            "name": "为什么网关握手延迟低，在编辑器里偶尔还是会卡顿？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "常规 HTTP 状态探针只能确认接口是否返回 200 状态码，无法识别反向代理是否开启了整包缓冲（假流式）或晚高峰并发限速，因此在正式写入 Cursor 或 Claude Code 前需要用流式 SSE 探针实测。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "中转站长或网关服务商如何申请收录？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "点击页面右上角的申请收录按钮，提供站点域名、充值兑换比例以及公开定价页面或标准定价接口地址，即可免费纳入每日自动核验名录。"
+              "text": "网关 HTTPS 握手耗时反映的是网络链路往返速度，而多轮代码生成的体感速度还取决于模型推理队列负载与流式输出（SSE）每秒吐字速度，建议在正式接入 Cursor 或 Claude Code 前用在线流式探针实测。"
             }
           }
         ]
@@ -165,7 +157,7 @@
               <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
                 <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
-                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球与国内合规云比价榜</strong><small>官方5折批跑、缓存价与独享GPU盈亏</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
                 <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
                 <a class="is-sub-active" href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型双栏对比连通率与掺水评估</small></span></a>
               </div>
@@ -189,36 +181,35 @@
         </div>
       </header>
 
-      <nav class="hv-subnav" aria-label="大模型网关与算账雷达">
-        <span class="hv-subnav-root">大模型网关与算账雷达 ›</span>
-        <a class="hv-subnav-tab" href="/zh/pricing">全球与国内合规云比价</a>
-        <a class="hv-subnav-tab is-active" href="/zh/leaderboard">多模型网关握手延迟榜</a>
-        <a class="hv-subnav-tab" href="/zh/cn-llm-api-pricing">国内直连专票选型</a>
+      <nav class="hv-subnav" aria-label="价格与测速导航">
+        <span class="hv-subnav-root">价格与测速 ›</span>
+        <a class="hv-subnav-tab" href="/zh/pricing">大模型 API 价格对比</a>
+        <a class="hv-subnav-tab is-active" href="/zh/leaderboard">延迟与价格排行</a>
+        <a class="hv-subnav-tab" href="/zh/cn-llm-api-pricing">国内直连与专票榜</a>
         <a class="hv-subnav-tab" href="/zh#test-tool">自有接口在线测速 ↗</a>
       </nav>
 
       <section class="pt-hero-band">
         <div class="pt-hero-left">
-          <h1>大模型 API 网关与合规云平台延迟价格榜</h1>
+          <h1>大模型 API 延迟与价格排行榜</h1>
           <div class="pt-telemetry-line">
-            <span>数据核验于 <strong data-updated-at>2026-12-16</strong></span>
+            <span>最近更新：<strong data-updated-at>2026-12-16</strong></span>
             <span class="pa-meta-dot"></span>
             <span>双栏横向对比 9 款旗舰模型</span>
             <span class="pa-meta-dot"></span>
-            <span>仅收录官方与持牌云厂商（每日实测 HTTPS 握手耗时）</span>
+            <span>每日实测各云平台网关 HTTPS 握手耗时</span>
           </div>
-          <p class="pt-hero-desc">按模型并排核对各家模型官方、国内持牌云（阿里云百炼、硅基流动、智谱、火山方舟、腾讯云）、国际企业云（AWS Bedrock、Azure、OpenRouter 支付宝）与独享云 GPU 的当日网关握手延迟及每百万 Token 输入单价。</p>
+          <p class="pt-hero-desc">按模型并排对比各家官方、国内主流云（阿里云百炼、硅基流动、智谱、火山方舟、腾讯云）、国际企业云（AWS Bedrock、Azure、OpenRouter 支付宝）与云 GPU 的网关握手延迟及每百万 Token 输入单价。</p>
         </div>
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" href="/zh#test-tool">在线测接口延迟 ↗</a>
           <a class="pa-btn-soft" href="/zh/pricing">去算月费账单 →</a>
-          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ 申请收录</button>
         </div>
       </section>
 
-      <section class="hv-kpi-strip" aria-label="核验数据概览">
+      <section class="hv-kpi-strip" aria-label="数据概览">
         <div class="hv-kpi-item">
-          <span>核验正规平台</span>
+          <span>覆盖平台节点</span>
           <strong data-lb-stations-count>34 家官方与持牌云</strong>
         </div>
         <div class="hv-kpi-item">
@@ -277,14 +268,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
-                <strong>Claude Opus 5.5 正规渠道对比</strong>
+                <strong>Claude Opus 5.5 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥28/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="opus55">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Anthropic 长程编码与多步 Agent 旗舰；国内团队可通过 OpenRouter 支付宝、AWS Bedrock 或智谱 GLM-6 协议兼容方案合规接入。</p>
             <div class="hv-card-statline">
-              收录 7 家官方与合规云 · 网关握手在线 7/7 · 最低 ¥6.3/M
+              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥6.3/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -311,8 +302,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1980ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -327,7 +318,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">850ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -341,8 +332,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -357,7 +348,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1543ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -372,7 +363,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2173ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -380,14 +371,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
-                <strong>GPT-6.3 Astra 正规渠道对比</strong>
+                <strong>GPT-6.3 Astra 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥56/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gpt63astra">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 顶级推理与跨文件重构旗舰，支持 95% 提示词缓存折扣与 5 折异步 Batch 批跑。</p>
             <div class="hv-card-statline">
-              收录 7 家官方与合规云 · 网关握手在线 7/7 · 最低 ¥9/M
+              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥9/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -414,8 +405,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2101ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -430,7 +421,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1329ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -444,8 +435,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -460,7 +451,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">778ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -475,7 +466,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2255ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -483,14 +474,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
-                <strong>GPT-6.2 Sol 正规渠道对比</strong>
+                <strong>GPT-6.2 Sol 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gpt62sol">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 日常高频编码与工具调用主力，兼顾低首字响应延迟与大规模并发吞吐。</p>
             <div class="hv-card-statline">
-              收录 7 家官方与合规云 · 网关握手在线 7/7 · 最低 ¥6.3/M
+              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥6.3/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -517,8 +508,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1980ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -533,7 +524,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1329ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1329ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -547,8 +538,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -563,7 +554,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">778ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -578,7 +569,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2255ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2255ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -586,14 +577,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
-                <strong>Claude Sonnet 5.5 正规渠道对比</strong>
+                <strong>Claude Sonnet 5.5 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="sonnet55">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Claude Code 与 IDE 编程日常主力，可对比海外合规云网关与国内持牌专票 Coding 套餐方案。</p>
             <div class="hv-card-statline">
-              收录 7 家官方与合规云 · 网关握手在线 7/7 · 最低 ¥2.45/M
+              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥2.45/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -620,8 +611,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2101ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -635,8 +626,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1980ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -651,7 +642,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">850ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -665,8 +656,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -681,7 +672,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1543ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1543ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -689,14 +680,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /></span>
-                <strong>Gemini 4 Carbon 正规渠道对比</strong>
+                <strong>Gemini 4 Carbon 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥28/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gemini4carbon">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Google 百万上下文多模态推理主力，AI Studio 提供免费开发限额，Vertex AI 新户享 $300 试用金。</p>
             <div class="hv-card-statline">
-              收录 6 家官方与合规云 · 网关握手在线 6/6 · 最低 ¥14/M
+              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥14/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -724,7 +715,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2537ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2537ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2537ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2537ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2537ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -739,7 +730,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1533ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1533ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：官方直连）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1533ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1533ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1533ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -753,8 +744,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -769,7 +760,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2173ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2173ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -784,7 +775,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">778ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -792,14 +783,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /></span>
-                <strong>DeepSeek V4 Pro 正规渠道对比</strong>
+                <strong>DeepSeek V4 Pro 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥4.5/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">国产高性价比推理与编码旗舰，全面支持硅基流动、阿里云百炼 9 折、火山方舟、腾讯云及官方直连开具专票。</p>
             <div class="hv-card-statline">
-              收录 8 家官方与合规云 · 网关握手在线 7/8 · 最低 ¥1.12/M
+              对比 8 家主流平台 · 网关握手在线 7/8 · 最低 ¥1.12/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -826,8 +817,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2622ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -841,8 +832,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥4.05</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2056ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -856,8 +847,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1978ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1978ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1978ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1978ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1978ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -872,7 +863,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1316ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1316ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：官方直连）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1316ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1316ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1316ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -887,7 +878,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">796ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (796ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (796ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (796ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (796ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -895,14 +886,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
-                <strong>Qwen 4 Max 正规渠道对比</strong>
+                <strong>Qwen 4 Max 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥10/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="qwen4max">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">阿里通义旗舰多语言与编码模型，国内生产直连百炼享 9 折与百万免费 Token，大流量亦可租云 GPU 自部署。</p>
             <div class="hv-card-statline">
-              收录 7 家官方与合规云 · 网关握手在线 7/7 · 最低 ¥1.26/M
+              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥1.26/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -929,8 +920,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2622ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -944,8 +935,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2056ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -960,7 +951,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2692ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2692ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：官方直连）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2692ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2692ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2692ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -975,7 +966,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">850ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (850ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -990,7 +981,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1536ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1536ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1536ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1536ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1536ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -998,14 +989,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /></span>
-                <strong>GLM 6 正规渠道对比</strong>
+                <strong>GLM 6 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥7/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="glm6">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">智谱新一代编码与 Agent 旗舰，官方提供永久免费 Flash 层与立减 10% 的 Coding 套餐，原生兼容 Claude Code。</p>
             <div class="hv-card-statline">
-              收录 6 家官方与合规云 · 网关握手在线 6/6 · 最低 ¥1.33/M
+              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥1.33/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -1032,8 +1023,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥0</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1982ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1982ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1982ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1982ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1982ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1047,8 +1038,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥1.96</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2622ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2622ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1062,8 +1053,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1980ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1980ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1077,8 +1068,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2056ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2056ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1092,8 +1083,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">3192ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内持牌云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (3192ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (3192ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持正规企业专票/对公账单（渠道类型：国内持牌云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (3192ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (3192ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1101,14 +1092,14 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" decoding="async" /></span>
-                <strong>Grok 4.7 正规渠道对比</strong>
+                <strong>Grok 4.7 平台比价与延迟</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="grok47">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">xAI 高速长上下文推理模型，支持 75% 缓存折扣，可通过 OpenRouter 支付宝、Cloudflare 边缘网关或官方直连调用。</p>
             <div class="hv-card-statline">
-              收录 5 家官方与合规云 · 网关握手在线 5/5 · 最低 ¥14/M
+              对比 5 家主流平台 · 网关握手在线 5/5 · 最低 ¥14/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
@@ -1135,8 +1126,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">296ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1151,7 +1142,7 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">778ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1165,8 +1156,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">782ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1180,8 +1171,8 @@
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">820ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">合规网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (820ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (820ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：合规网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (820ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (820ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1196,26 +1187,26 @@
                 <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">849ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项合规核验：①当日HTTPS网关握手在线 (849ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：官方直连）" aria-label="4项合规核验：①当日HTTPS网关握手在线 (849ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（渠道类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (849ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (849ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
           </article><article class="hv-model-card is-onboard-card">
           <header class="hv-card-head">
             <div class="hv-card-title">
-              <strong>自有接口流式测速 & 正规云网关收录</strong>
+              <strong>自有 API 接口流式测速与包月算账工具</strong>
             </div>
-            <span class="pa-pill pa-pill-emerald">纯白帽工具</span>
+            <span class="pa-pill pa-pill-emerald">免费工具</span>
           </header>
-          <p class="hv-card-desc">本站仅收录具备公开透明标价的模型官方、持牌云厂商与正规开源网关（不收录无资质个人代充与逆向号池）。手头已有任意 OpenAI 兼容接口，可一键实测：</p>
+          <p class="hv-card-desc">选定候选云平台或自建网关后，可直接用站内工具实测真实流式首字延迟（TTFT），或核算包月套餐与按量 API 的盈亏分界线：</p>
           <ul class="hv-onboard-list">
             <li><strong>真假流式（SSE）检测：</strong>识别反向代理整包缓冲，实测真实首字到达耗时（TTFT）与每秒吐字速度。</li>
-            <li><strong>模型响应一致性校验：</strong>验证 /v1/models 协议兼容性、JSON 结构化输出与模型身份指纹。</li>
-            <li><strong>正规云平台免费收录：</strong>具备企业资质与公开定价文档的云推理服务商可免费提交纳入每日核验。</li>
+            <li><strong>协议与模型响应校验：</strong>验证 /v1/models 兼容性、JSON 结构化输出与多区域网络延迟。</li>
+            <li><strong>编程包月 vs 按量算账：</strong>对比阿里云百炼 9 折、智谱 Coding 套餐、Cursor 与按量 API 的真实月支出。</li>
           </ul>
           <div class="hv-onboard-actions">
             <a class="pa-btn-dark" href="/zh#test-tool">在线测我的 API 接口 ↗</a>
-            <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ 申请收录正规平台</button>
+            <a class="pa-btn-soft" href="/zh/calculators/ai-coding-plan-calculator">包月 vs 按量计算器 →</a>
           </div>
         </article></div>
 <!-- __LB_STAGE_END__ -->
@@ -1269,19 +1260,19 @@
       <section class="pa-ledger-block" aria-label="主备双线路配置建议">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">实战选型建议</span>
-          <h2>中转站选型与主备容灾实操指南</h2>
+          <h2>多平台主备路由与容灾配置建议</h2>
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">为什么面板显示 100% 在线，接进 Cursor 或 Claude Code 还是觉得卡？</h3>
+            <h3 class="pa-qa-q">为什么网关握手在线，接进 Cursor 或 Claude Code 偶尔还是觉得慢？</h3>
             <div class="pa-qa-a">
-              <p>多数公开状态面板测的只是普通 HTTP 请求能不能返回 200 状态码，测不出流式输出（SSE）有没有被中间反代层整包缓存。有些低价线路为了省连接开销，会等上游把几百个字全部生成完才一次性吐给客户端，在编辑器里看起来就是长达十几秒的白屏假死。选定候选站点后，建议先开最小额度测试 Key 实测真实首字延迟。</p>
+              <p>网关 HTTPS 握手测的是网络链路到 API 入口的往返耗时，而长上下文编码时的体感响应还受模型推理队列与流式（SSE）吐字速度影响。选定候选平台后，可先用站内测速台实测真实流式首字延迟（TTFT）。</p>
             </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">怎么把「实测榜单」和「渠道比价榜」配合起来配主备双线路？</h3>
+            <h3 class="pa-qa-q">怎么把「延迟排行榜」和「价格对比表」配合起来配主备双线路？</h3>
             <div class="pa-qa-a">
-              <p>日常高频写代码最稳妥的配置是「一主一备」：主力渠道用上方双栏榜挑一家在线率 99% 以上且支持提示词缓存透传的稳定分组，再到 <a href="/zh/pricing">AI API 中转站价格对比页</a> 按每月 50M 调用量核对月账单；备用兜底直接配国内免翻墙、可开企业专票的合规大厂通道（如 <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh_notes">阿里云百炼 9 折特惠</a>、<a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh_notes">智谱 Coding 包月立减 10%</a> 或 <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh_notes">硅基流动注册送 ¥16 额度</a>），主线波动时秒切不断连。</p>
+              <p>日常高频写代码最稳妥的配置是「一主一备」：主力渠道在上方挑一家支持提示词缓存折扣的低延迟云平台，再到 <a href="/zh/pricing">大模型 API 价格对比页</a> 按每月 50M 调用量核算月账单；备用线路配置国内直连大厂通道（如 <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh_notes">阿里云百炼 9 折特惠</a>、<a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh_notes">智谱 Coding 包月立减 10%</a> 或 <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh_notes">硅基流动注册送 ¥16 额度</a>），主线波动时无缝切换。</p>
             </div>
           </div>
         </div>
@@ -1290,19 +1281,19 @@
       <section class="pa-ledger-block" aria-label="常见问题">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">FAQ</span>
-          <h2>榜单核验规则与收录说明</h2>
+          <h2>榜单指标说明</h2>
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">卡片里的「渠道类型」与「4项核验条」分别代表什么？</h3>
+            <h3 class="pa-qa-q">卡片里的「渠道类型」与「4格指标条」分别代表什么？</h3>
             <div class="pa-qa-a">
-              <p>每一行展示四项可客观核实的合规指标（鼠标悬停四格条可看明细）：① 当日网关 HTTPS 端点真实握手状态与毫秒耗时；② 官方公开定价透明度核验；③ 是否支持提示词缓存折扣；④ 是否支持开具国内企业增值税专票或企业合规账单。本站仅收录官方平台、持牌云厂商与正规开源网关，不收录无备案个人代充或逆向号池。</p>
+              <p>每一行展示四项客观指标（鼠标悬停四格条可看明细）：① 当日网关 HTTPS 端点真实握手状态与毫秒耗时；② 官方公开定价同步；③ 是否支持提示词缓存折扣；④ 是否支持开具国内企业增值税专票或对公账单。</p>
             </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">正规云平台或开源网关如何申请收录？</h3>
+            <h3 class="pa-qa-q">榜单排序依据是什么？</h3>
             <div class="pa-qa-a">
-              <p>自然模型卡片内不设付费买榜名次。具备企业主体资质与公开透明定价文档的大模型平台或云计算服务商，点击右上角「+ 申请收录」即可免费提交纳入每日核验名录。</p>
+              <p>各模型卡片按网关当日连通状态、国内直连实用度与输入单价综合排列，点击表头「价格 / 折扣」可一键切换具体单价与相对官方基准价的折扣比例。</p>
             </div>
           </div>
         </div>

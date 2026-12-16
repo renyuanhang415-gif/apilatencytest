@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API Relay Pricing Comparison - GPT-6.3 &amp; Claude 5.5</title>
+    <title>LLM API Pricing Comparison (2026) - Token &amp; Cloud Rates</title>
     <meta
       name="description"
-      content="Compare December 2026 AI API relay and LLM gateway input and output token rates across GPT-6.3, Claude Opus 5.5, Sonnet 5.5, Gemini 4 Carbon, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max."
+      content="Compare per-1M input, cached-read, and output token rates across GPT-6.3, Claude Opus 5.5, Sonnet 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 on official APIs, AWS Bedrock, DeepInfra, OpenRouter, and cloud GPUs."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -23,10 +23,10 @@
         "@graph": [
           {
             "@type": "WebPage",
-            "name": "AI API Relay Pricing Comparison",
+            "name": "LLM API Pricing Comparison",
             "url": "https://apilatencytest.com/pricing",
             "dateModified": "2026-12-16",
-            "description": "Daily-verified AI API relay, 0%-markup inference cloud, official direct, and self-hosted GPU pricing comparison across GPT-6.3 Astra, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Qwen 4 Max, GLM 6, and Grok 4.7."
+            "description": "Daily-verified LLM API, 0%-markup inference cloud, hyperscaler, and dedicated GPU pricing comparison across GPT-6.3 Astra, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Qwen 4 Max, GLM 6, and Grok 4.7."
           },
           {
             "@type": "FAQPage",
@@ -57,10 +57,10 @@
               },
               {
                 "@type": "Question",
-                "name": "How often is this AI API pricing table updated and how can providers apply?",
+                "name": "How often is this LLM API pricing table updated?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Our daily verification pipeline checks public pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours. Gateway and relay operators can click Submit Relay in the header to request free directory onboarding."
+                  "text": "Our daily verification pipeline syncs public pricing catalogs from OpenRouter and LiteLLM alongside official cloud provider pricing pages every 24 hours."
                 }
               }
             ]
@@ -183,7 +183,7 @@
 
       <section class="pt-hero-band">
         <div class="pt-hero-left">
-          <h1>AI API Relay Pricing Comparison</h1>
+          <h1>LLM API Pricing Comparison</h1>
           <div class="pt-telemetry-line">
             <span>Last verified: <strong data-updated-at>2026-12-16</strong></span>
             <span class="pa-meta-dot"></span>
@@ -198,14 +198,13 @@
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" data-test-active-model data-dynamic-label="1" href="/?model=gpt-6.3-astra#test-tool">Verify gpt-6.3-astra Live ↗</a>
           <a class="pa-btn-soft" href="#buyer-notes">Buyer's Guide</a>
-          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Relay</button>
         </div>
       </section>
 
       <div class="pt-notice-strip" data-notice-bar>
         <div class="pt-notice-left">
-          <span class="pa-pill pa-pill-slate">Before You Top Up</span>
-          <span>Test budget relay keys with $1–$2 first; for SOC2 production or &gt;100M tokens/mo compare private cloud GPUs &amp; flat-rate plans:</span>
+          <span class="pa-pill pa-pill-slate">Cost Tip</span>
+          <span>Compare 50%-off async batch tiers &amp; prompt caching; for &gt;100M tokens/mo compare private cloud GPUs &amp; flat-rate coding plans:</span>
           <div class="pt-notice-links">
             <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_notice">Vultr GPU ($300 Free Credit) ↗</a>
             <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="pricing_en_notice">RunPod vLLM Pods ↗</a>
@@ -677,8 +676,8 @@
             <div class="pa-qa-a"><p>For open-weight models such as Qwen 4 (27B/35B), DeepSeek V4, and GLM 6, a dedicated L40S, A100, or H100 running vLLM or SGLang typically breaks even around 80M to 150M tokens per month under steady utilization, dropping effective cost to $0.12–$0.29 per 1M input tokens while keeping prompts inside a private VPC.</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">How often is this AI API pricing table updated and how can providers apply?</h3>
-            <div class="pa-qa-a"><p>Our daily verification pipeline checks public pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours. Gateway and relay operators can click Submit Relay in the header (or visit <a href="/contact">Contact</a>) to request free directory onboarding.</p></div>
+            <h3 class="pa-qa-q">How often is this LLM API pricing table updated?</h3>
+            <div class="pa-qa-a"><p>Our daily verification pipeline syncs public pricing catalogs from OpenRouter and LiteLLM alongside official cloud provider pricing pages every 24 hours, paired with live HTTPS gateway handshake RTT checks.</p></div>
           </div>
         </div>
       </section>
@@ -693,7 +692,7 @@
           <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
           <a href="/calculators/ai-coding-plan-calculator">Coding Cost Calculator</a>
           <a href="/leaderboard">Leaderboard</a>
-          <a href="/contact">Submit Relay / Contact</a>
+          <a href="/contact">Contact</a>
           <a href="/zh/pricing">中文</a>
           <span>© 2026</span>
         </div>
