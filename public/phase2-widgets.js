@@ -1,7 +1,9 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
 import { brandCircleHtml } from "/brand-icons.js";
+import { bindAffiliateLinks } from "/affiliate-config.js";
 
 mountUpstreamStatusStrip();
+bindAffiliateLinks(document);
 
 function isZh() {
   const loc = (document.body?.dataset?.locale || document.documentElement.lang || "").toLowerCase();
@@ -418,6 +420,42 @@ const CC_GATEWAY_PRESETS = {
     note: "Direct first-party Anthropic API with native 5-minute and 1-hour prompt caching.",
     noteZh: "Anthropic 官方直连 API，使用原生 ANTHROPIC_API_KEY 鉴权并支持原厂 5 分钟及 1 小时提示词缓存。",
   },
+  cloudflare: {
+    label: "Cloudflare AI Gateway (Anthropic BYOK)",
+    baseUrl: "https://gateway.ai.cloudflare.com/v1/YOUR_ACCOUNT_ID/YOUR_GATEWAY/anthropic",
+    envKeyName: "ANTHROPIC_API_KEY",
+    placeholderKey: "sk-ant-api03-YOUR_KEY",
+    primaryModel: "claude-sonnet-5-5",
+    fastModel: "claude-haiku-5-5",
+    opusModel: "claude-opus-5-5",
+    authMode: "x-api-key",
+    note: "Cloudflare AI Gateway proxies native Anthropic /v1/messages at 0% token markup with edge caching, rate limits, and cost analytics.",
+    noteZh: "Cloudflare AI Gateway 支持 0% 加价代理原生 Anthropic /v1/messages，提供边缘缓存、限流与统一日志面板。",
+  },
+  bedrock: {
+    label: "AWS Bedrock (Enterprise Claude Code)",
+    baseUrl: "https://bedrock-runtime.us-east-1.amazonaws.com",
+    envKeyName: "AWS_PROFILE",
+    placeholderKey: "your-aws-sso-profile",
+    primaryModel: "us.anthropic.claude-sonnet-5-5-v1:0",
+    fastModel: "us.anthropic.claude-haiku-5-5-v1:0",
+    opusModel: "us.anthropic.claude-opus-5-5-v1:0",
+    authMode: "aws",
+    note: "Enterprise SOC2 / HIPAA setup: Claude Code includes native AWS Bedrock support via CLAUDE_CODE_USE_BEDROCK=1 with cross-region prompt caching.",
+    noteZh: "企业级合规方案：Claude Code 原生支持通过 CLAUDE_CODE_USE_BEDROCK=1 直连 AWS Bedrock，零封号风险且符合海外数据合规。",
+  },
+  vllm_gpu: {
+    label: "Private Cloud GPU (RunPod / Vultr vLLM + LiteLLM)",
+    baseUrl: "https://YOUR_POD_ID-4000.proxy.runpod.net",
+    envKeyName: "PRIVATE_VPC_KEY",
+    placeholderKey: "sk-private-vpc-token",
+    primaryModel: "qwen4-35b-a3b-fp8",
+    fastModel: "qwen4-9b-coder",
+    opusModel: "deepseek-v4-fp8",
+    authMode: "bearer",
+    note: "Zero-log US/EU VPC setup: self-host Qwen 4 or DeepSeek V4 on a dedicated RunPod or Vultr GPU with LiteLLM's native /v1/messages endpoint so code never leaves your instance.",
+    noteZh: "私有云零日志方案：在 RunPod 或 Vultr 独享云 GPU 上部署 Qwen 4 / DeepSeek V4 + LiteLLM 原生 /v1/messages 接口，代码绝不出私有环境。",
+  },
 };
 
 function initClaudeCodeRouter() {
@@ -445,11 +483,51 @@ function initClaudeCodeRouter() {
     if (noteEl) noteEl.textContent = isZh() ? (preset.noteZh || preset.note) : preset.note;
     if (!codePre) return;
 
-    if (gwKey === "anthropic" && activeFormat !== "ccr") {
+    if (gwKey === "bedrock" && activeFormat !== "ccr") {
       if (activeFormat === "settings") {
         codePre.textContent = JSON.stringify(
           {
             env: {
+              CLAUDE_CODE_USE_BEDROCK: "1",
+              AWS_REGION: "us-east-1",
+              AWS_PROFILE: preset.placeholderKey,
+              ANTHROPIC_MODEL: primary,
+              ANTHROPIC_SMALL_FAST_MODEL: fast,
+            },
+          },
+          null,
+          2
+        );
+      } else if (activeFormat === "ps1") {
+        codePre.textContent = [
+          `# Windows PowerShell — AWS Bedrock Enterprise Mode for Claude Code`,
+          `$env:CLAUDE_CODE_USE_BEDROCK = "1"`,
+          `$env:AWS_REGION = "us-east-1"`,
+          `$env:AWS_PROFILE = "${preset.placeholderKey}"`,
+          `$env:ANTHROPIC_MODEL = "${primary}"`,
+          `$env:ANTHROPIC_SMALL_FAST_MODEL = "${fast}"`,
+          `claude`,
+        ].join("\n");
+      } else {
+        codePre.textContent = [
+          `# ~/.zshrc or ~/.bashrc — AWS Bedrock Enterprise Mode for Claude Code`,
+          `export CLAUDE_CODE_USE_BEDROCK="1"`,
+          `export AWS_REGION="us-east-1"`,
+          `export AWS_PROFILE="${preset.placeholderKey}"`,
+          `export ANTHROPIC_MODEL="${primary}"`,
+          `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
+        ].join("\n");
+      }
+      return;
+    }
+
+    if ((gwKey === "anthropic" || gwKey === "cloudflare") && activeFormat !== "ccr") {
+      const includeBase = gwKey === "cloudflare";
+      if (activeFormat === "settings") {
+        codePre.textContent = JSON.stringify(
+          {
+            env: {
+              ...(includeBase ? { ANTHROPIC_BASE_URL: baseUrl } : {}),
               ANTHROPIC_API_KEY: preset.placeholderKey,
               ANTHROPIC_MODEL: primary,
               ANTHROPIC_SMALL_FAST_MODEL: fast,
@@ -460,7 +538,8 @@ function initClaudeCodeRouter() {
         );
       } else if (activeFormat === "ps1") {
         codePre.textContent = [
-          `# Windows PowerShell — Direct Anthropic API for Claude Code`,
+          `# Windows PowerShell — ${includeBase ? "Cloudflare AI Gateway BYOK" : "Direct Anthropic API"} for Claude Code`,
+          ...(includeBase ? [`$env:ANTHROPIC_BASE_URL = "${baseUrl}"`] : []),
           `$env:ANTHROPIC_API_KEY = "${preset.placeholderKey}"`,
           `$env:ANTHROPIC_MODEL = "${primary}"`,
           `$env:ANTHROPIC_SMALL_FAST_MODEL = "${fast}"`,
@@ -468,7 +547,8 @@ function initClaudeCodeRouter() {
         ].join("\n");
       } else {
         codePre.textContent = [
-          `# ~/.zshrc or ~/.bashrc — Direct Anthropic API for Claude Code`,
+          `# ~/.zshrc or ~/.bashrc — ${includeBase ? "Cloudflare AI Gateway BYOK" : "Direct Anthropic API"} for Claude Code`,
+          ...(includeBase ? [`export ANTHROPIC_BASE_URL="${baseUrl}"`] : []),
           `export ANTHROPIC_API_KEY="${preset.placeholderKey}"`,
           `export ANTHROPIC_MODEL="${primary}"`,
           `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
