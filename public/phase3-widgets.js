@@ -960,7 +960,339 @@ function initGpt63AstraCalculator() {
   render();
 }
 
+/* ==========================================================================
+   5. /models/deepseek-v4-1-flash — UTC Off-Peak 50% Clock + 552B MoE VRAM Calc
+   ========================================================================== */
+function initDeepSeekV41FlashWidget() {
+  const root = document.querySelector("[data-ds41-widget]");
+  if (!root) return;
+
+  const zh = isZh();
+  const clockBanner = root.querySelector("[data-ds41-clock-banner]");
+  const localTzNote = root.querySelector("[data-ds41-tz-note]");
+
+  // Peak windows: Mon-Fri 01:00-04:00 UTC and 06:00-10:00 UTC. Everything else + Sat/Sun = 50% Off-Peak.
+  const updateUtcClock = () => {
+    if (!clockBanner) return;
+    const now = new Date();
+    const utcDay = now.getUTCDay(); // 0=Sun, 6=Sat
+    const utcMinOfDay = now.getUTCHours() * 60 + now.getUTCMinutes();
+    const isWeekend = utcDay === 0 || utcDay === 6;
+    const inPeak1 = !isWeekend && utcMinOfDay >= 60 && utcMinOfDay < 240;   // 01:00-04:00 UTC
+    const inPeak2 = !isWeekend && utcMinOfDay >= 360 && utcMinOfDay < 600;  // 06:00-10:00 UTC
+    const isOffPeak = !inPeak1 && !inPeak2;
+
+    let minsLeft = 60;
+    if (inPeak1) minsLeft = 240 - utcMinOfDay;
+    else if (inPeak2) minsLeft = 600 - utcMinOfDay;
+    else if (!isWeekend && utcMinOfDay < 60) minsLeft = 60 - utcMinOfDay;
+    else if (!isWeekend && utcMinOfDay >= 240 && utcMinOfDay < 360) minsLeft = 360 - utcMinOfDay;
+    else {
+      // Until next weekday 01:00 UTC
+      const daysUntilNextWeekday = utcDay === 5 ? 3 : utcDay === 6 ? 2 : 1;
+      minsLeft = (1440 - utcMinOfDay) + (daysUntilNextWeekday - 1) * 1440 + 60;
+    }
+    const hrs = Math.floor(minsLeft / 60);
+    const mins = minsLeft % 60;
+    const durStr = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+
+    const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    const fmtUtcHourInLocal = (utcH) => {
+      const d = new Date(Date.UTC(2026, 11, 16, utcH, 0, 0));
+      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false });
+    };
+    const p1Start = fmtUtcHourInLocal(1);
+    const p1End = fmtUtcHourInLocal(4);
+    const p2Start = fmtUtcHourInLocal(6);
+    const p2End = fmtUtcHourInLocal(10);
+
+    if (isOffPeak) {
+      clockBanner.style.background = "#ecfdf3";
+      clockBanner.style.borderColor = "#a7f3d0";
+      clockBanner.style.color = "#065f46";
+      clockBanner.innerHTML = zh
+        ? `<strong>🟢 当前正处于官方 5 折错峰窗口（Off-Peak Active）</strong> · 输入 <strong>$0.15/1M</strong>（缓存命中 <strong>$0.003/1M</strong>）· 输出 <strong>$0.60/1M</strong> · 距下一原价时段还有 <strong>${durStr}</strong>`
+        : `<strong>🟢 50% OFF Off-Peak Window Active Right Now</strong> · Input <strong>$0.15/1M</strong> (Cache Hit <strong>$0.003/1M</strong>) · Output <strong>$0.60/1M</strong> · Next peak window in <strong>${durStr}</strong>`;
+    } else {
+      clockBanner.style.background = "#fff7e8";
+      clockBanner.style.borderColor = "#efdfbd";
+      clockBanner.style.color = "#7a541b";
+      clockBanner.innerHTML = zh
+        ? `<strong>🟠 当前为工作日峰值原价时段（Peak Window）</strong> · 输入 $0.30/1M（缓存 $0.006）· 输出 $1.20/1M · 再过 <strong>${durStr}</strong> 自动切入 5 折半价（或直接走硅基流动/百炼全天固定价）`
+        : `<strong>🟠 Standard Peak Window Active Now</strong> · Input $0.30/1M ($0.006 cached) · Output $1.20/1M · 50%-off Off-Peak resumes in <strong>${durStr}</strong>`;
+    }
+
+    if (localTzNote) {
+      localTzNote.textContent = zh
+        ? `已按您的本地时区 (${tzName}) 换算：仅工作日 ${p1Start}–${p1End} 与 ${p2Start}–${p2End} 为原价（共7小时），其余 17 小时及周末全天自动享受 5 折。`
+        : `Converted to your local timezone (${tzName}): Peak pricing applies only Mon–Fri ${p1Start}–${p1End} & ${p2Start}–${p2End}; the other 17 hrs/day + all weekend are 50% off.`;
+    }
+  };
+
+  // Part A: API Cost Simulator
+  const inRange = root.querySelector("[data-ds41-in]");
+  const inVal = root.querySelector("[data-ds41-in-val]");
+  const outRange = root.querySelector("[data-ds41-out]");
+  const outVal = root.querySelector("[data-ds41-out-val]");
+  const offpeakRange = root.querySelector("[data-ds41-offpeak]");
+  const offpeakVal = root.querySelector("[data-ds41-offpeak-val]");
+  const cacheChk = root.querySelector("[data-ds41-cache-chk]");
+  const apiTbody = root.querySelector("[data-ds41-api-tbody]");
+
+  const fmtSmallUsd = (n) => (n < 10 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString()}`);
+
+  const renderApiTable = () => {
+    const inM = Number(inRange?.value || 80);
+    const outM = Number(outRange?.value || 15);
+    const offRatio = Number(offpeakRange?.value ?? 75) / 100;
+    const peakRatio = 1 - offRatio;
+    const cacheRatio = cacheChk && !cacheChk.checked ? 0 : 0.8;
+
+    if (inVal) inVal.textContent = zh ? `${inM}M / 月` : `${inM}M tok/mo`;
+    if (outVal) outVal.textContent = zh ? `${outM}M / 月` : `${outM}M tok/mo`;
+    if (offpeakVal) offpeakVal.textContent = zh ? `${Math.round(offRatio * 100)}% 谷时半价` : `${Math.round(offRatio * 100)}% Off-Peak`;
+
+    const offInEff = (1 - cacheRatio) * 0.15 + cacheRatio * 0.003;
+    const peakInEff = (1 - cacheRatio) * 0.30 + cacheRatio * 0.006;
+    const dsBlendedIn = offRatio * offInEff + peakRatio * peakInEff;
+    const dsBlendedOut = offRatio * 0.60 + peakRatio * 1.20;
+    const dsDirectBill = inM * dsBlendedIn + outM * dsBlendedOut;
+
+    const dsPureOffPeakBill = inM * offInEff + outM * 0.60;
+    const openRouterBill = (inM * ((1 - cacheRatio) * 0.28 + cacheRatio * 0.03) + outM * 0.95) * 1.055;
+    const domesticCloudBill = inM * ((1 - cacheRatio) * 0.25 + cacheRatio * 0.04) + outM * 0.90;
+    const gpt62SolBill = inM * ((1 - cacheRatio) * 2.0 + cacheRatio * 0.2) + outM * 10.0;
+
+    if (!apiTbody) return;
+    if (zh) {
+      const sfUrl = resolveProviderUrl("siliconflow", "ds41_zh_table");
+      const blUrl = resolveProviderUrl("aliyun_bailian", "ds41_zh_table");
+      apiTbody.innerHTML = `
+        <tr style="background:#f3faf6">
+          <td><strong>DeepSeek 官方直连 (deepseek-flash 峰谷混合)</strong></td>
+          <td class="mono" style="font-size:12.5px">谷 $0.15 (缓存$0.003) / 峰 $0.30 · 输出 $0.60~$1.20</td>
+          <td><span class="pa-pill pa-pill-emerald">98% 缓存折扣 · 专票</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsDirectBill))} (≈¥${Math.round(dsDirectBill * 7)})</td>
+        </tr>
+        <tr>
+          <td><strong>纯错峰批跑 (18:00 后及周末 100% 5折)</strong></td>
+          <td class="mono" style="font-size:12.5px">$0.15 输入 ($0.003 缓存) · $0.60 输出</td>
+          <td><span class="pa-pill pa-pill-emerald">夜间/周末最低</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsPureOffPeakBill))} (≈¥${Math.round(dsPureOffPeakBill * 7)})</td>
+        </tr>
+        <tr>
+          <td><strong>硅基流动 / 阿里云百炼 (全天固定价不排队)</strong></td>
+          <td class="mono" style="font-size:12.5px">白天高峰不涨价 · 国内高并发免限流</td>
+          <td><a href="${esc(sfUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="ds41_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">硅基送 ¥16 ↗</a> <a href="${esc(blUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="ds41_zh_table" class="pa-pill pa-pill-slate" style="text-decoration:none">百炼 9折 ↗</a></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(domesticCloudBill))} (≈¥${Math.round(domesticCloudBill * 7)})</td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter (deepseek/deepseek-v4.1-flash)</strong></td>
+          <td class="mono" style="font-size:12.5px">支付宝直连 · 多节点自动容灾 (+5.5%)</td>
+          <td><span class="pa-pill pa-pill-slate">海外多云备份</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(openRouterBill))}</td>
+        </tr>
+        <tr>
+          <td><strong>对照：OpenAI GPT-6.2 Sol 同等调用量</strong></td>
+          <td class="mono" style="font-size:12.5px">$2.00 输入 ($0.20 缓存) · $10.00 输出</td>
+          <td><span class="pa-pill pa-pill-amber">贵约 ${Math.max(2, Math.round(gpt62SolBill / Math.max(0.5, dsDirectBill)))} 倍</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(gpt62SolBill))}</td>
+        </tr>`;
+    } else {
+      const vastUrl = resolveProviderUrl("vast", "ds41_en_table");
+      apiTbody.innerHTML = `
+        <tr style="background:#f3faf6">
+          <td><strong>DeepSeek Direct API (deepseek-flash Blended)</strong></td>
+          <td class="mono" style="font-size:12.5px">$0.15–$0.30 in ($0.003–$0.006 cache) · $0.60–$1.20 out</td>
+          <td><span class="pa-pill pa-pill-emerald">98% Cache Off</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsDirectBill))}/mo</td>
+        </tr>
+        <tr>
+          <td><strong>100% Off-Peak Async / Weekend Schedule</strong></td>
+          <td class="mono" style="font-size:12.5px">$0.15 in ($0.003 cache hit) · $0.60 out</td>
+          <td><span class="pa-pill pa-pill-emerald">50% Off Floor</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsPureOffPeakBill))}/mo</td>
+        </tr>
+        <tr>
+          <td><strong>US/EU Serverless Flat-Rate (DeepInfra / Together)</strong></td>
+          <td class="mono" style="font-size:12.5px">~$0.25 in · ~$0.90 out · Zero peak surge</td>
+          <td><span class="pa-pill pa-pill-slate">US/EU ZDR</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(domesticCloudBill))}/mo</td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter (deepseek/deepseek-v4.1-flash)</strong></td>
+          <td class="mono" style="font-size:12.5px">Multi-provider fallback (+5.5% credit fee)</td>
+          <td><span class="pa-pill pa-pill-slate">Unified /v1</span></td>
+          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(openRouterBill))}/mo</td>
+        </tr>
+        <tr>
+          <td><strong>Private Cloud GPU (Vast.ai / RunPod Zero-Log)</strong></td>
+          <td class="mono" style="font-size:12.5px">Dedicated 552B MoE instance · 0 token cap</td>
+          <td><a href="${esc(vastUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="ds41_en_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">Rent GPU ↗</a></td>
+          <td class="is-num mono" style="font-weight:700">From $0.48/hr</td>
+        </tr>`;
+    }
+    bindAffiliateLinks(apiTbody);
+  };
+
+  // Part B: 552B MoE Hybrid GPU + System RAM Offload VRAM Calculator
+  const HW_PROFILES = {
+    rtx4090_64: { label: "RTX 4090 (24G) + 64G PC RAM", vram: 24, ram: 64, unified: false, epyc: false },
+    rtx4090_256: { label: "RTX 4090 (24G) + 256G DDR5", vram: 24, ram: 256, unified: false, epyc: true },
+    mac_192: { label: "Mac Studio Ultra (192G)", vram: 156, ram: 192, unified: true, epyc: false },
+    h100_dual: { label: "2× Cloud H100 / B200 (160G–288G)", vram: 280, ram: 512, unified: false, epyc: true },
+  };
+  const DS_QUANTS = {
+    gsq_iq2: {
+      label: "GSQ-RCO IQ2_XXS (182 GB)",
+      gpuCoreGb: 18.5,
+      cpuExpGb: 163.5,
+      totalGb: 182,
+      tpsHybrid: 78,
+      tpsFull: 195,
+      cmd: `llama-server -hf AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO -ngl 99 -ot ".ffn_.*_exps.=CPU" --mmap -c 32768 -fa --port 8080`,
+    },
+    ud_iq3: {
+      label: "Unsloth UD-IQ3_XXS (228 GB)",
+      gpuCoreGb: 20.8,
+      cpuExpGb: 207.2,
+      totalGb: 228,
+      tpsHybrid: 64,
+      tpsFull: 178,
+      cmd: `llama-server -hf unsloth/DeepSeek-V4.1-Flash-1214-GGUF:UD-IQ3_XXS -ngl 99 -ot ".ffn_.*_exps.=CPU" --mmap -c 32768 -fa --port 8080`,
+    },
+    q4_km: {
+      label: "Standard Q4_K_M (318 GB)",
+      gpuCoreGb: 24.5,
+      cpuExpGb: 293.5,
+      totalGb: 318,
+      tpsHybrid: 42,
+      tpsFull: 155,
+      cmd: `vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1214 --quantization awq --tensor-parallel-size 4 --max-model-len 65536`,
+    },
+    fp8: {
+      label: "vLLM FP8 Lossless (558 GB)",
+      gpuCoreGb: 558,
+      cpuExpGb: 0,
+      totalGb: 558,
+      tpsHybrid: 0,
+      tpsFull: 245,
+      cmd: `vllm serve deepseek-ai/DeepSeek-V4.1-Flash-1214 --tensor-parallel-size 8 --enable-prefix-caching --max-model-len 131072`,
+    },
+  };
+
+  let curHw = "rtx4090_64";
+  let curQ = "gsq_iq2";
+
+  const hwBtns = root.querySelectorAll("[data-ds41-hw]");
+  const qBtns = root.querySelectorAll("[data-ds41-q]");
+  const vramPanel = root.querySelector("[data-ds41-vram-panel]");
+  const vramTitle = root.querySelector("[data-ds41-vram-title]");
+  const vramBadge = root.querySelector("[data-ds41-vram-badge]");
+  const vramRescue = root.querySelector("[data-ds41-rescue]");
+  const vramSpeed = root.querySelector("[data-ds41-speed]");
+  const cmdPre = root.querySelector("[data-ds41-cmd]");
+  const copyBtn = root.querySelector("[data-ds41-copy]");
+
+  const renderVram = () => {
+    const h = HW_PROFILES[curHw] || HW_PROFILES.rtx4090_64;
+    const q = DS_QUANTS[curQ] || DS_QUANTS.gsq_iq2;
+
+    let fits = false;
+    let tps = 0;
+    let summary = "";
+
+    if (h.unified) {
+      fits = q.totalGb <= h.ram - 8;
+      tps = fits ? Math.round(q.tpsHybrid * 0.72) : 0;
+      summary = zh
+        ? `${h.label}：权重共需 ${q.totalGb} GB 统一内存（可用约 ${h.ram - 8} GB）`
+        : `${h.label}: ${q.totalGb} GB total weights vs ~${h.ram - 8} GB usable Unified Memory`;
+    } else if (h.vram >= q.totalGb) {
+      fits = true;
+      tps = q.tpsFull;
+      summary = zh
+        ? `${h.label}：全显存原生装入 ${q.totalGb} GB（零内存卸载损耗）`
+        : `${h.label}: Full ${q.totalGb} GB fits natively in GPU VRAM (zero CPU offload bottleneck)`;
+    } else {
+      // Hybrid GPU + CPU MoE expert offload
+      const gpuOk = q.gpuCoreGb + 2.0 <= h.vram;
+      const ramOk = q.cpuExpGb + 12 <= h.ram;
+      fits = gpuOk && ramOk;
+      tps = fits ? q.tpsHybrid : 0;
+      summary = zh
+        ? `${h.label}：显存需常驻 ${q.gpuCoreGb}G 共享注意力层 + 系统内存需卸载 ${q.cpuExpGb}G 稀疏专家层（当前内存 ${h.ram}G）`
+        : `${h.label}: Needs ${q.gpuCoreGb}G GPU VRAM (attention/KV) + ${q.cpuExpGb}G System RAM (536B cold MoE experts; you have ${h.ram}G RAM)`;
+    }
+
+    if (vramTitle) vramTitle.textContent = summary;
+    if (vramPanel) {
+      vramPanel.classList.toggle("is-ok", fits);
+      vramPanel.classList.toggle("is-oom", !fits);
+    }
+    if (vramBadge) {
+      vramBadge.className = `pa-pill ${fits ? "pa-pill-emerald" : "pa-pill-amber"}`;
+      vramBadge.textContent = fits
+        ? zh
+          ? `✓ 可流畅运行 (~${tps} tok/s)`
+          : `✓ Fits via MoE Offload (~${tps} tok/s)`
+        : zh
+          ? `✗ 内存/显存不足（需 ≥${Math.ceil(q.totalGb + 16)}G 总容量或租云 GPU）`
+          : `✗ OOM — Short by ${Math.max(8, Math.round(q.totalGb - (h.vram + h.ram - 14)))} GB`;
+    }
+    if (vramRescue) vramRescue.hidden = fits;
+    if (vramSpeed) {
+      vramSpeed.innerHTML = fits
+        ? zh
+          ? `<strong style="color:#16884e">⚡ 预估解码吞吐：~${tps} tok/s</strong>（仅激活 8B 输入 / 16B 输出稀疏参数）`
+          : `<strong style="color:#16884e">⚡ Estimated Decode Speed: ~${tps} tok/s</strong> (only 8B input / 16B output active per token)`
+        : zh
+          ? `<strong style="color:#b45309">⚠️ 普通 32G/64G 台式机内存装不下 552B 稀疏专家层</strong> —— 建议直接调 $0.15 错峰 API 或按小时租云端大显存实例`
+          : `<strong style="color:#b45309">⚠️ Standard 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent an on-demand cloud GPU pod or use the $0.15 off-peak API`;
+    }
+    if (cmdPre) cmdPre.textContent = q.cmd;
+  };
+
+  hwBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      hwBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      curHw = btn.dataset.ds41Hw;
+      renderVram();
+    });
+  });
+  qBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      qBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      curQ = btn.dataset.ds41Q;
+      renderVram();
+    });
+  });
+  copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
+
+  [inRange, outRange, offpeakRange, cacheChk].forEach((el) => {
+    el?.addEventListener("input", renderApiTable);
+    el?.addEventListener("change", renderApiTable);
+  });
+  root.querySelectorAll("[data-ds41-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      root.querySelectorAll("[data-ds41-preset]").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      if (inRange && btn.dataset.in) inRange.value = btn.dataset.in;
+      if (outRange && btn.dataset.out) outRange.value = btn.dataset.out;
+      if (offpeakRange && btn.dataset.off) offpeakRange.value = btn.dataset.off;
+      renderApiTable();
+    });
+  });
+
+  updateUtcClock();
+  renderApiTable();
+  renderVram();
+}
+
 initQwen4VramCalculator();
 initClaudeDuetCalculator();
 initMcpTokenCalculator();
 initGpt63AstraCalculator();
+initDeepSeekV41FlashWidget();

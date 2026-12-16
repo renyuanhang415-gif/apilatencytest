@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek V4.1 Flash 价格、5折错峰时钟与 552B 显存计算器</title>
+    <meta name="description" content="实盘测算 DeepSeek V4.1 Flash (1214 / deepseek-flash) 账单与部署显存：自动换算本地时区 5 折错峰窗口（缓存低至 $0.003/百万），对比硅基流动与百炼固定价，并测算 552B 单卡 4090 内存卸载。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/deepseek-v4-1-flash" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DeepSeek V4.1 Flash 价格、5折错峰时钟与 552B 显存计算器",
+  "url": "https://apilatencytest.com/zh/models/deepseek-v4-1-flash",
+  "inLanguage": "zh-CN",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "description": "实时显示 DeepSeek-V4.1-Flash-1214 官方 5 折错峰时段倒计时、98% 缓存折扣月费模拟及 552B 稀疏 MoE 单卡 RTX 4090 + DDR5 内存卸载测算。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "DeepSeek V4.1 Flash 的 API 调用名称和北京时间 5 折错峰时段是怎么规定的？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "官方 API 模型 ID 为 deepseek-flash（对应权重版本 DeepSeek-V4.1-Flash-1214）。按北京时间（UTC+8）换算，仅工作日 09:00–12:00 与 14:00–18:00 共 7 小时执行峰值原价（未命中缓存输入 $0.30/1M、缓存命中 $0.006/1M、输出 $1.20/1M）；其余每日 17 小时（含午休 12:00–14:00 及晚 18:00 至次日早 09:00）、周末全天与法定节假日均自动享受 5 折（输入 $0.15/1M、缓存命中低至 $0.003/1M、输出 $0.60/1M）。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "单张 24GB RTX 4090 真的能本地跑 552B 参数的 DeepSeek-V4.1-Flash-1214 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "必须搭配 192GB 至 256GB 多通道 DDR5 服务器内存才可以。虽然总权重达 552B（GSQ-RCO IQ2_XXS 量化后约 182GB），但它在输入编码时仅激活 8B 参数、输出解码仅激活 16B 参数。将约 18.5GB 共享注意力层与 KV 缓存固定在 24GB 4090 显存内，把冷门稀疏专家层卸载到八通道 EPYC/线程撕裂者 DDR5 内存，实测可达 45～78 tok/s；普通 32GB 或 64GB 家用台式机则会直接爆内存。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "白天工作高峰期不想被限流或按峰值翻倍计费，国内有哪些稳妥替代通道？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工作日白天高并发生产环境可同时配置硅基流动（注册实名送 ¥16 算力金）或阿里云百炼（云大使专属 9 折 + 百万免费体验额度），享受全天固定费率与国内企业增值税专票支持，并与官方错峰接口组成主备双路由。"
+      }
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
+                <a class="is-sub-active" href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 错峰与显存</strong><small>5折时段时钟、$0.003缓存与552B卸载</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/ai-coding-plan-calculator"><img class="pa-nav-dd-icon" src="/icons/alibabacloud.svg" alt="Coding Plan Calc icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内外 AI Coding Plan 包月计算器</strong><small>百炼9折 / 智谱立减10% / Kimi / Cursor 比价</small></span></a>
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 包月 vs API 算账</strong><small>5 小时滚动窗口与并行子代理测算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 552B 显存测算</strong><small>单卡 4090 + DDR5 稀疏专家卸载与错峰</small></span></a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/models/deepseek-v4-1-flash">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip is-current" href="/zh/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding 包月比价</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/pricing"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>中转与API比价</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>国内直连专票</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-ds41-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">权重版本 DeepSeek-V4.1-Flash-1214 · 552B 总参数（8B/16B 稀疏激活）· 1M 视觉多模态上下文</p>
+            <h1>DeepSeek V4.1 Flash 价格、5折错峰时钟与 552B 显存计算器</h1>
+            <p class="pa-subtitle">官方 <code>deepseek-flash</code> 接口在全周 79% 的错峰时段（含每日午休、晚 18:00 后及周末全天）自动打 5 折：未命中输入仅 <strong>$0.15/百万（缓存命中低至 $0.003/百万，折合两分钱）</strong>，输出 <strong>$0.60/百万</strong>。下方实时显示当前是否处于半价窗口，并测算单卡 RTX 4090 + 内存卸载能否跑动 552B 量化权重。</p>
+          </div>
+          <a class="pa-btn-dark" href="/zh?model=deepseek-flash#test-tool">在线测 deepseek-flash 延迟 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>错峰缓存命中价</span><span class="pa-pill pa-pill-emerald">直降 98%</span></div>
+            <div class="pa-kpi-num">$0.003/1M</div>
+            <span class="pa-kpi-sub">约 ¥0.021/百万（工作日峰时 $0.006）</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>5 折错峰标准价</span><span class="pa-pill pa-pill-emerald">每周 133/168 小时</span></div>
+            <div class="pa-kpi-num">$0.15 / $0.60</div>
+            <span class="pa-kpi-sub">工作日峰时 $0.30 输入 / $1.20 输出</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>稀疏架构与上下文</span><span class="pa-pill pa-pill-slate">1M 视觉 + 384K 输出</span></div>
+            <div class="pa-kpi-num">552B (8B/16B)</div>
+            <span class="pa-kpi-sub">GSQ-RCO IQ2_XXS 量化约 182 GB</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>默认并发与兼容</span><span class="pa-pill pa-pill-slate">原生兼容 Claude Code</span></div>
+            <div class="pa-kpi-num">2,500 并发</div>
+            <span class="pa-kpi-sub">支持 /anthropic、视觉输入与 FIM 补全</span>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="pa-amber-note" style="margin:0 0 10px" data-ds41-clock-banner>
+            <strong>🟢 正在检测当前官方 5 折错峰窗口状态...</strong> · 错峰半价：输入 $0.15/1M（缓存 $0.003）· 输出 $0.60/1M。
+          </div>
+          <div style="font-size:12.5px;color:#5a6061;margin-bottom:16px" data-ds41-tz-note>
+            北京时间（UTC+8）仅工作日 09:00–12:00 与 14:00–18:00 为原价，其余每日 17 小时与周末全天自动享受 5 折。
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> 峰谷分时 API 月账单 vs 国内全天固定价云平台对比</span>
+            <div class="pa-segmented" aria-label="DeepSeek V4.1 Flash 调用量预设">
+              <button type="button" class="pa-seg-btn" data-ds41-preset data-in="30" data-out="6" data-off="80">个人日常编码 · 30M</button>
+              <button type="button" class="pa-seg-btn is-active" data-ds41-preset data-in="80" data-out="15" data-off="75">多步 Agent 研发 · 80M</button>
+              <button type="button" class="pa-seg-btn" data-ds41-preset data-in="300" data-out="60" data-off="95">晚间离线批跑 · 300M</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41InZh">每月输入 Token 总量</label><span class="p3-slider-val" data-ds41-in-val>80M / 月</span></div>
+              <input id="ds41InZh" class="p3-range" type="range" min="10" max="500" step="10" value="80" data-ds41-in />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41OutZh">每月输出与思考 Token</label><span class="p3-slider-val" data-ds41-out-val>15M / 月</span></div>
+              <input id="ds41OutZh" class="p3-range" type="range" min="2" max="120" step="2" value="15" data-ds41-out />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41OffZh">落在 5 折错峰时段比例</label><span class="p3-slider-val" data-ds41-offpeak-val>75% 谷时半价</span></div>
+              <input id="ds41OffZh" class="p3-range" type="range" min="0" max="100" step="5" value="75" data-ds41-offpeak />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
+                <input type="checkbox" checked data-ds41-cache-chk style="accent-color:#16884e" />
+                <span>计入 80% 前缀缓存命中 ($0.003~$0.006/1M)</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="pa-board-card" style="margin:14px 0 22px">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>调用渠道 / 对照方案</th>
+                    <th>费率结构说明（每百万 Token）</th>
+                    <th>企业专票与开发者福利</th>
+                    <th class="is-num">当前预估月账单</th>
+                  </tr>
+                </thead>
+                <tbody data-ds41-api-tbody>
+                  <tr style="background:#f3faf6">
+                    <td><strong>DeepSeek 官方直连 (deepseek-flash 峰谷混合)</strong></td>
+                    <td class="mono">谷 $0.15 (缓存$0.003) / 峰 $0.30 · 输出 $0.60~$1.20</td>
+                    <td><span class="pa-pill pa-pill-emerald">98% 缓存折扣 · 专票</span></td>
+                    <td class="is-num mono" style="font-weight:700">$14.37 (≈¥101)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> 552B 稀疏 MoE 本地显卡 + DDR5 内存卸载配置测算</div>
+          <div class="p3-hw-grid" role="group" aria-label="选择本地显卡与内存规格">
+            <button type="button" class="p3-hw-card is-active" data-ds41-hw="rtx4090_64">
+              <span class="p3-hw-vram">24G 显存 + 64G 内存</span>
+              <span class="p3-hw-name">常规 RTX 4090 台式机</span>
+              <span class="p3-hw-tag">主流工作站</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="rtx4090_256">
+              <span class="p3-hw-vram">24G + 256G DDR5</span>
+              <span class="p3-hw-name">单卡 4090 + 服务器内存</span>
+              <span class="p3-hw-tag">78 tok/s 热门神机 ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="mac_192">
+              <span class="p3-hw-vram">192 GB 统一内存</span>
+              <span class="p3-hw-name">Mac Studio M3/M4 Ultra</span>
+              <span class="p3-hw-tag">可装入 IQ2_XXS</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="h100_dual">
+              <span class="p3-hw-vram">160G–288G 云显存</span>
+              <span class="p3-hw-name">云端双卡 H100 / B200</span>
+              <span class="p3-hw-tag">全显存高速 vLLM</span>
+            </button>
+          </div>
+
+          <div class="p3-quant-pills" role="group" aria-label="选择量化精度版本">
+            <button type="button" class="p3-q-pill is-active" data-ds41-q="gsq_iq2">GSQ-RCO IQ2_XXS (182 GB · HF 热榜版)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="ud_iq3">Unsloth UD-IQ3_XXS (228 GB)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="q4_km">标准 Q4_K_M / AWQ (318 GB)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="fp8">vLLM FP8 无损生产版 (558 GB)</button>
+          </div>
+
+          <div class="p3-gauge-panel is-oom" data-ds41-vram-panel>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-ds41-vram-title>RTX 4090 (24G) + 64G PC RAM：显存需常驻 18.5G + 系统内存需卸载 163.5G</span>
+              <span class="pa-pill pa-pill-amber" data-ds41-vram-badge>✗ 内存不足（需 ≥198G 总容量或租云 GPU）</span>
+            </div>
+            <div class="p3-rescue-alert" data-ds41-rescue>
+              <div><strong>64G 台式机内存装不下 552B 权重。</strong> 国内免部署直调可领大厂算力补贴，私有隔离可按秒租云端 H100：</div>
+              <a class="pa-aff-cta" data-aff-provider="siliconflow" data-aff-placement="ds41_zh_rescue" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">硅基流动领 ¥16 算力金直调 ↗</a>
+            </div>
+            <div class="p3-speed-ticker">
+              <span data-ds41-speed><strong style="color:#b45309">⚠️ 普通 32G/64G 台式机内存装不下 552B 稀疏专家层</strong> —— 建议直接调错峰 API、硅基流动/百炼，或按小时租云端大显存实例</span>
+            </div>
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>自动生成的混合专家内存卸载 / vLLM 部署启动命令</span>
+              <button type="button" class="pa-code-copy-btn" data-ds41-copy>复制命令</button>
+            </div>
+            <pre class="pa-code-pre" data-ds41-cmd>llama-server -hf AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO -ngl 99 -ot ".ffn_.*_exps.=CPU" --mmap -c 32768 -fa --port 8080</pre>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="DeepSeek V4.1 Flash 国内云与私有 GPU 方案">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">阿里云百炼 (官方 9 折专票通道)</span><span class="pa-pill pa-pill-emerald">企业首选</span></div>
+              <div class="pa-aff-price">全天固定价 + 9 折</div>
+              <p class="pa-aff-desc">白天上班高峰不翻倍、不排队限流，新户送百万免费体验额度，控制台自助开具国内增值税专用发票，也可搭配百炼 Coding 包月套餐。</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="aliyun_bailian" data-aff-placement="ds41_zh_card_bailian" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" rel="sponsored nofollow noopener" target="_blank">领阿里云百炼 9 折券 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">硅基流动 SiliconFlow</span><span class="pa-pill pa-pill-emerald">实名送 ¥16</span></div>
+              <div class="pa-aff-price">免绑外币卡直连</div>
+              <p class="pa-aff-desc">新账号注册实名即赠 ¥16 通用算力代金券，提供高速 DeepSeek 与 Qwen 4 系列托管接口，适合作为官方接口的白天高峰备份路由。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="siliconflow" data-aff-placement="ds41_zh_card_sf" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">领硅基流动 ¥16 额度 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai / Vultr 私有云 GPU</span><span class="pa-pill pa-pill-amber">代码零出境</span></div>
+              <div class="pa-aff-price">按秒租 H100 / 送$300</div>
+              <p class="pa-aff-desc">严禁核心代码离开私有服务器或需要跑社区无限制量化权重的团队，可按小时租用 256G 内存 EPYC + 4090 或多卡 H100 节点。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="ds41_zh_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">查看 Vast.ai 低价 GPU ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">官方计费与规格对照表</span>
+          <h2>DeepSeek V4.1 Flash (1214) 北京时间峰谷价格与核心参数</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>计费项 / 技术规格</th>
+                  <th>5 折错峰时段（Off-Peak）</th>
+                  <th>工作日峰值时段（Peak）</th>
+                  <th>国内开发者实操备注</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>北京时间（UTC+8）划分</strong></td>
+                  <td>午休 12:00–14:00、晚 18:00–次日 09:00 及周末全天</td>
+                  <td>周一至周五 09:00–12:00 与 14:00–18:00</td>
+                  <td>国家法定节假日全天按 5 折错峰标准计费</td>
+                </tr>
+                <tr>
+                  <td><strong>输入 Token（命中硬盘缓存）</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.003 / 1M (≈¥0.021)</td>
+                  <td class="mono">$0.006 / 1M (≈¥0.042)</td>
+                  <td>自动前缀缓存无需手动埋断点，比未命中省 98%</td>
+                </tr>
+                <tr>
+                  <td><strong>输入 Token（未命中缓存）</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.15 / 1M (≈¥1.05)</td>
+                  <td class="mono">$0.30 / 1M (≈¥2.10)</td>
+                  <td>原生支持图片+文本多模态视觉理解输入</td>
+                </tr>
+                <tr>
+                  <td><strong>输出 Token（含思维链推理）</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.60 / 1M (≈¥4.20)</td>
+                  <td class="mono">$1.20 / 1M (≈¥8.40)</td>
+                  <td>单次最大输出高达 384K；非思考模式支持 FIM 代码补全</td>
+                </tr>
+                <tr>
+                  <td><strong>模型规模与上下文窗口</strong></td>
+                  <td class="mono">552B 稀疏 MoE 总参数</td>
+                  <td class="mono">输入激活 8B / 输出激活 16B</td>
+                  <td>1,000,000（1M）上下文，兼顾长仓库阅读与高吞吐</td>
+                </tr>
+                <tr>
+                  <td><strong>兼容协议与并发限额</strong></td>
+                  <td class="mono">https://api.deepseek.com/v1</td>
+                  <td class="mono">https://api.deepseek.com/anthropic</td>
+                  <td>默认 2,500 并发请求；可免反代直接接入 Claude Code</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">硬件卸载与省钱实战</span>
+          <h2>为什么单卡 4090 能跑 78 tok/s，而普通家用电脑却会直接爆内存？</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">拆解单卡 24G RTX 4090 + 服务器 DDR5 跑 552B 模型的真实门槛</h2>
+            <div class="pa-qa-a">
+              <p>近期海外社区热传“单张 24GB RTX 4090 跑 552B 的 <code>DeepSeek-V4.1-Flash-1214</code> 解码速度高达 78.8 tok/s”，不少开发者在自家 4090 台式机上照搬却立刻卡死报错。核心差异不在显卡，而在<strong>主板内存容量与通道带宽</strong>：该模型采用极高稀疏度的因果编码-解码 MoE 架构，每个输出 Token 实际只激活 <strong>16B 参数</strong>。</p>
+              <p>使用 <code>GSQ-RCO IQ2_XXS</code>（总体积约 182 GB）配合 <code>-ot ".ffn_.*_exps.=CPU"</code> 参数时，只需将约 18.5 GB 的共享注意力层与 KV 缓存锁在 24 GB 显存内，冷门稀疏专家层留在系统内存按需读取，每生成一个字 CPU 只需扫过约 4～5 GB 权重。在<strong>插满 256 GB 八通道 DDR5 的 AMD EPYC 服务器</strong>上（内存带宽 350～460 GB/s）确实能跑到 50～78 tok/s；但常规双通道 32 GB / 64 GB 家用电脑根本放不下 163 GB 的专家权重。如果你没有大内存工作站，想本地跑开源编码模型更适合看 <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 (35B-A3B) 24G 单卡显存计算器</a>。</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">如何在 Claude Code 中零代理直连 DeepSeek V4.1 Flash 并配好白天主备？</h2>
+            <div class="pa-qa-a">
+              <p>由于官方已提供原生 Anthropic <code>/v1/messages</code> 协议入口 <code>https://api.deepseek.com/anthropic</code>，在终端导出 <code>ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"</code>、填入 API Key 并将 <code>ANTHROPIC_MODEL</code> 设为 <code>deepseek-flash</code>（可用 <a href="/zh/tools/claude-code-router">Claude Code 路由配置生成器</a> 一键导出配置文件）即可直接驱动多文件改码。建议晚 18:00 后和周末主力跑官方 5 折窗口，工作日白天 09:00–18:00 搭配阿里云百炼或智谱 Coding 包月套餐分摊峰值开销。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
+          <h2>高频计费与部署问答</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">DeepSeek V4.1 Flash 的 API 调用名称和北京时间 5 折时段是怎么规定的？</h3>
+            <div class="pa-qa-a"><p>官方 API 模型名为 <code>deepseek-flash</code>（指向 <code>DeepSeek-V4.1-Flash-1214</code>）。北京时间周一至周五仅 09:00–12:00 与 14:00–18:00 为原价（输入 $0.30/1M、缓存 $0.006/1M、输出 $1.20/1M）；午休 2 小时、晚 18:00 至次日 09:00、周末全天及国内法定节假日全部自动半价（输入 $0.15/1M、缓存 $0.003/1M、输出 $0.60/1M）。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">单张 24GB RTX 4090 真的能本地跑 552B 参数的 DeepSeek-V4.1-Flash 吗？</h3>
+            <div class="pa-qa-a"><p>显卡 24GB 够放注意力层，但电脑系统内存必须达到 192GB～256GB 以上才能装下卸载到 CPU 的稀疏专家层；普通 32GB 或 64GB 内存台式机会直接触发 OOM 崩溃，建议改调 API 或按需租用云端 GPU。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">白天工作高峰不想按翻倍峰值计费，国内有哪些可开专票的固定价平台？</h3>
+            <div class="pa-qa-a"><p>阿里云百炼（云大使 9 折通道）与硅基流动（注册送 ¥16 额度）均提供全天不涨价的稳定并发接口，并支持在控制台自助开具国内企业增值税专用发票，完整费率对比见 <a href="/zh/cn-llm-api-pricing">国内直连大模型价格对比榜</a>。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/pricing">大模型与中转比价</a>
+          <a href="/zh/cn-llm-api-pricing">国内直连专票</a>
+          <a href="/zh/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/calculators/ai-coding-plan-calculator">Coding 包月计算器</a>
+          <a href="/zh/models/gpt-6-3-astra">GPT-6.3 Astra</a>
+          <a href="/zh/leaderboard">延迟排行榜</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/models/deepseek-v4-1-flash">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

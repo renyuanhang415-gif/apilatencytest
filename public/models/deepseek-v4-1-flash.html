@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DeepSeek V4.1 Flash Pricing, Off-Peak Clock &amp; VRAM Calculator</title>
+    <meta name="description" content="Compare DeepSeek V4.1 Flash (1214) API pricing: live 50%-off UTC off-peak clock ($0.15 in, $0.003 cache), 552B MoE RTX 4090 VRAM offload &amp; cloud GPUs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/deepseek-v4-1-flash" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/deepseek-v4-1-flash" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DeepSeek V4.1 Flash API Pricing, Off-Peak Clock & 552B MoE VRAM Calculator",
+  "url": "https://apilatencytest.com/models/deepseek-v4-1-flash",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Live UTC 50%-off off-peak pricing clock, monthly cached API bill simulator, and 552B MoE GPU + DDR5 RAM offload calculator for DeepSeek-V4.1-Flash-1214."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the official API model ID and token price for DeepSeek V4.1 Flash?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The official API identifier is deepseek-flash, pointing to checkpoint DeepSeek-V4.1-Flash-1214. During off-peak hours (79% of the week, including all weekend hours), pricing drops 50% to $0.15 per 1M uncached input tokens, $0.003 per 1M cache-hit input tokens, and $0.60 per 1M output tokens. Peak weekday windows (01:00–04:00 and 06:00–10:00 UTC) bill $0.30 uncached input, $0.006 cached input, and $1.20 output."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a single 24GB RTX 4090 run the 552B DeepSeek-V4.1-Flash-1214 model locally?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only if paired with 192GB to 256GB of multi-channel DDR5 system RAM. Although total weights span 552B parameters (182GB in GSQ-RCO IQ2_XXS or 228GB in Unsloth UD-IQ3_XXS), its sparse Causal Encoder-Decoder MoE activates only 8B parameters on input and 16B on output. Pinning ~18.5GB of shared attention and KV cache on a 24GB RTX 4090 while streaming cold MoE experts from 8-channel EPYC/Threadripper DDR5 RAM achieves 45–78 tokens/sec, whereas standard 64GB desktop PCs run out of memory."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does DeepSeek V4.1 Flash work natively with Claude Code and vision inputs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. DeepSeek-V4.1-Flash-1214 supports native multimodal image-and-text input across a 1,000,000-token context window (up to 384K output tokens), thinking and non-thinking FIM modes, and exposes a native Anthropic-compatible /v1/messages endpoint at https://api.deepseek.com/anthropic."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When should I use a flat-rate US/EU cloud or private GPU instead of DeepSeek Direct?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use US/EU serverless providers (DeepInfra, Together AI, or OpenRouter) when corporate compliance mandates strict US/EU Zero Data Retention (ZDR), or rent dedicated H100/A100 GPUs on Vast.ai, RunPod, or Vultr when steady volume exceeds 250M tokens per month."
+      }
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ Analytics opt-out enabled for this browser";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "Analytics tracking restored";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a class="active" href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh/models/deepseek-v4-1-flash">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/models/fable-5-1"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Fable 5.2</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="16" height="16" decoding="async" /><span>Claude Duet</span></a>
+        <a class="pa-brand-chip" href="/pricing"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>API Pricing</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-ds41-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Checkpoint DeepSeek-V4.1-Flash-1214 · 552B Total (8B/16B Active) · 1M Vision Context</p>
+            <h1>DeepSeek V4.1 Flash API Pricing, 50%-Off Clock &amp; 552B VRAM Calculator</h1>
+            <p class="pa-subtitle">DeepSeek V4.1 Flash (<code>deepseek-flash</code>) bills <strong>$0.15/1M input ($0.003 cache hit)</strong> and <strong>$0.60/1M output</strong> during 50%-off UTC off-peak hours (79% of the week), while open-weight <code>GSQ-RCO</code> and <code>Unsloth GGUF</code> builds span 552B total parameters with only 8B/16B active per token. Check your local timezone discount window and hardware fit below.</p>
+          </div>
+          <a class="pa-btn-dark" href="/?model=deepseek-flash#test-tool">Test deepseek-flash Live ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Off-Peak Cache Hit</span><span class="pa-pill pa-pill-emerald">-98% Prefix Cache</span></div>
+            <div class="pa-kpi-num">$0.003/1M</div>
+            <span class="pa-kpi-sub">$0.006/1M during weekday peak</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>50% Off-Peak Rate</span><span class="pa-pill pa-pill-emerald">133 of 168 hrs/wk</span></div>
+            <div class="pa-kpi-num">$0.15 / $0.60</div>
+            <span class="pa-kpi-sub">Peak: $0.30 in / $1.20 out</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Sparse MoE Footprint</span><span class="pa-pill pa-pill-slate">1M Vision + 384K Out</span></div>
+            <div class="pa-kpi-num">552B (8B/16B)</div>
+            <span class="pa-kpi-sub">182 GB in GSQ-RCO IQ2_XXS</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Default Concurrency</span><span class="pa-pill pa-pill-slate">Anthropic /v1 Ready</span></div>
+            <div class="pa-kpi-num">2,500 Req</div>
+            <span class="pa-kpi-sub">Native /anthropic &amp; FIM support</span>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="pa-amber-note" style="margin:0 0 10px" data-ds41-clock-banner>
+            <strong>🟢 Checking Live UTC Off-Peak Window...</strong> · Off-Peak (50% off): $0.15/1M input ($0.003 cached) · $0.60/1M output.
+          </div>
+          <div style="font-size:12.5px;color:#5a6061;margin-bottom:16px" data-ds41-tz-note>
+            Peak windows apply only Monday–Friday 01:00–04:00 UTC and 06:00–10:00 UTC (7 hours/weekday). All other hours and weekends are 50% off.
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> Peak / Off-Peak API Bill Simulator (with 80% Prefix Cache)</span>
+            <div class="pa-segmented" aria-label="DeepSeek V4.1 Flash workload presets">
+              <button type="button" class="pa-seg-btn" data-ds41-preset data-in="30" data-out="6" data-off="80">Solo Coding · 30M</button>
+              <button type="button" class="pa-seg-btn is-active" data-ds41-preset data-in="80" data-out="15" data-off="75">Agent Loop · 80M</button>
+              <button type="button" class="pa-seg-btn" data-ds41-preset data-in="300" data-out="60" data-off="95">Async Batch · 300M</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41In">Monthly Input Tokens</label><span class="p3-slider-val" data-ds41-in-val>80M tok/mo</span></div>
+              <input id="ds41In" class="p3-range" type="range" min="10" max="500" step="10" value="80" data-ds41-in />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41Out">Monthly Output Tokens</label><span class="p3-slider-val" data-ds41-out-val>15M tok/mo</span></div>
+              <input id="ds41Out" class="p3-range" type="range" min="2" max="120" step="2" value="15" data-ds41-out />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="ds41Off">Traffic in 50%-Off Window</label><span class="p3-slider-val" data-ds41-offpeak-val>75% Off-Peak</span></div>
+              <input id="ds41Off" class="p3-range" type="range" min="0" max="100" step="5" value="75" data-ds41-offpeak />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
+                <input type="checkbox" checked data-ds41-cache-chk style="accent-color:#16884e" />
+                <span>Enable 80% prefix cache hit ($0.003–$0.006/1M)</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="pa-board-card" style="margin:14px 0 22px">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>DeepSeek V4.1 Flash Channel / Comparison</th>
+                    <th>Effective Rate Structure (Per 1M)</th>
+                    <th>Compliance &amp; Perks</th>
+                    <th class="is-num">Est. Monthly Cost</th>
+                  </tr>
+                </thead>
+                <tbody data-ds41-api-tbody>
+                  <tr style="background:#f3faf6">
+                    <td><strong>DeepSeek Direct API (deepseek-flash Blended)</strong></td>
+                    <td class="mono">$0.15–$0.30 in ($0.003–$0.006 cache) · $0.60–$1.20 out</td>
+                    <td><span class="pa-pill pa-pill-emerald">98% Cache Off</span></td>
+                    <td class="is-num mono" style="font-weight:700">$14.37/mo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> 552B MoE Local Hardware &amp; CPU RAM Offload Fit Checker</div>
+          <div class="p3-hw-grid" role="group" aria-label="Select GPU and System RAM profile">
+            <button type="button" class="p3-hw-card is-active" data-ds41-hw="rtx4090_64">
+              <span class="p3-hw-vram">24G + 64G RAM</span>
+              <span class="p3-hw-name">Desktop RTX 4090 PC</span>
+              <span class="p3-hw-tag">Typical Gaming Rig</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="rtx4090_256">
+              <span class="p3-hw-vram">24G + 256G DDR5</span>
+              <span class="p3-hw-name">RTX 4090 + EPYC/TR</span>
+              <span class="p3-hw-tag">78 tok/s Reddit Build ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="mac_192">
+              <span class="p3-hw-vram">192 GB Unified</span>
+              <span class="p3-hw-name">Mac Studio M3/M4 Ultra</span>
+              <span class="p3-hw-tag">Fits IQ2_XXS</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-ds41-hw="h100_dual">
+              <span class="p3-hw-vram">160G–288G VRAM</span>
+              <span class="p3-hw-name">Cloud Multi-H100 / B200</span>
+              <span class="p3-hw-tag">Full-VRAM vLLM</span>
+            </button>
+          </div>
+
+          <div class="p3-quant-pills" role="group" aria-label="Select DeepSeek V4.1 Flash quantization">
+            <button type="button" class="p3-q-pill is-active" data-ds41-q="gsq_iq2">GSQ-RCO IQ2_XXS (182 GB · HF Trending)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="ud_iq3">Unsloth UD-IQ3_XXS (228 GB)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="q4_km">Standard Q4_K_M / AWQ (318 GB)</button>
+            <button type="button" class="p3-q-pill" data-ds41-q="fp8">vLLM FP8 Lossless (558 GB)</button>
+          </div>
+
+          <div class="p3-gauge-panel is-oom" data-ds41-vram-panel>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-ds41-vram-title>RTX 4090 (24G) + 64G PC RAM: Needs 18.5G GPU VRAM + 163.5G System RAM</span>
+              <span class="pa-pill pa-pill-amber" data-ds41-vram-badge>✗ OOM — Short by 108 GB</span>
+            </div>
+            <div class="p3-rescue-alert" data-ds41-rescue>
+              <div><strong>552B MoE overflows 64GB desktop RAM.</strong> Spin up a multi-GPU cloud pod in 30 seconds or test with $300 free credit:</div>
+              <a class="pa-aff-cta" data-aff-provider="vast" data-aff-placement="ds41_oom_rescue" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Rent Vast.ai H100 / 4090 Cluster ↗</a>
+            </div>
+            <div class="p3-speed-ticker">
+              <span data-ds41-speed><strong style="color:#b45309">⚠️ Standard 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent an on-demand cloud GPU pod or use the $0.15 off-peak API</span>
+            </div>
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Auto-Generated Hybrid MoE Offload / vLLM Serve Command</span>
+              <button type="button" class="pa-code-copy-btn" data-ds41-copy>Copy Command</button>
+            </div>
+            <pre class="pa-code-pre" data-ds41-cmd>llama-server -hf AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO -ngl 99 -ot ".ffn_.*_exps.=CPU" --mmap -c 32768 -fa --port 8080</pre>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Cloud GPU hosting options for DeepSeek V4.1 Flash">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Multi-GPU &amp; EPYC Hosts</span><span class="pa-pill pa-pill-amber">Lowest Hourly Rate</span></div>
+              <div class="pa-aff-price">From $0.48/hr</div>
+              <p class="pa-aff-desc">Filter verified 256GB–512GB DDR5 EPYC + RTX 4090 hybrid nodes or multi-H100 pods for private zero-log <code>DeepSeek-V4.1-Flash-1214</code> serving.</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="vast" data-aff-placement="ds41_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Browse Vast.ai GPU Clusters ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Instant vLLM Pods</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-price">H100 / A100 / L40S</div>
+              <p class="pa-aff-desc">Deploy dedicated US/EU SOC2 GPU pods billed by the second with prebuilt vLLM &amp; SGLang templates and zero token rate limits.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="runpod" data-aff-placement="ds41_card_runpod" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">Deploy on RunPod ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU &amp; Proxy VPC</span><span class="pa-pill pa-pill-emerald">$300 Free Credit</span></div>
+              <div class="pa-aff-price">$300 Trial Credit</div>
+              <p class="pa-aff-desc">New accounts receive $300 in cloud compute &amp; NVIDIA GPU credit across 32 global regions—ideal for self-hosted LiteLLM edge gateways.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vultr_gpu" data-aff-placement="ds41_card_vultr" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Claim $300 Vultr Credit ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Official Rate Sheet</span>
+          <h2>DeepSeek V4.1 Flash (1214) Peak vs. Off-Peak API Pricing &amp; Specs</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Billing Tier / Technical Parameter</th>
+                  <th>Off-Peak Window (50% Off)</th>
+                  <th>Weekday Peak Window</th>
+                  <th>Engineering Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>UTC Time Schedule</strong></td>
+                  <td>133 hrs/week (All weekend + 17 hrs/weekday)</td>
+                  <td>Mon–Fri 01:00–04:00 &amp; 06:00–10:00 UTC</td>
+                  <td>Chinese public holidays also bill at 50%-off Off-Peak rates</td>
+                </tr>
+                <tr>
+                  <td><strong>Input Tokens (Cache Hit)</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.003 / 1M</td>
+                  <td class="mono">$0.006 / 1M</td>
+                  <td>Automatic prefix disk caching (98% discount over uncached list)</td>
+                </tr>
+                <tr>
+                  <td><strong>Input Tokens (Cache Miss)</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.15 / 1M</td>
+                  <td class="mono">$0.30 / 1M</td>
+                  <td>Applies to text and native multimodal vision image tokens</td>
+                </tr>
+                <tr>
+                  <td><strong>Output Tokens (Thinking + Final)</strong></td>
+                  <td class="mono" style="color:#16884e;font-weight:700">$0.60 / 1M</td>
+                  <td class="mono">$1.20 / 1M</td>
+                  <td>Up to 384K max output tokens; supports non-thinking FIM mode</td>
+                </tr>
+                <tr>
+                  <td><strong>Backbone &amp; Active Parameters</strong></td>
+                  <td class="mono">552B Total MoE</td>
+                  <td class="mono">8B In / 16B Out Active</td>
+                  <td>Causal Encoder-Decoder MoE across 1,000,000-token context</td>
+                </tr>
+                <tr>
+                  <td><strong>API Endpoints &amp; Concurrency</strong></td>
+                  <td class="mono">https://api.deepseek.com/v1</td>
+                  <td class="mono">https://api.deepseek.com/anthropic</td>
+                  <td>2,500 concurrent request default; native Claude Code /v1/messages</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Hardware &amp; Cost Engineering</span>
+          <h2>How 552B Sparse MoE Offloading and Off-Peak Caching Work in Practice</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How Do Benchmarks Hit ~78 tok/s on One 24GB RTX 4090 With a 552B Model?</h2>
+            <div class="pa-qa-a">
+              <p>A dense 550B model would read over 275 GB of memory on every single generated token, crawling at under 1 token/sec over PCIe. <code>DeepSeek-V4.1-Flash-1214</code> instead uses an ultra-sparse <strong>Causal Encoder-Decoder Mixture-of-Experts</strong> layout that activates just <strong>8B parameters during prompt encoding and 16B parameters during token decoding</strong>.</p>
+              <p>When you run <code>GSQ-RCO IQ2_XXS</code> (~182 GB total) with <code>-ot ".ffn_.*_exps.=CPU"</code>, shared attention projections and quantized KV cache (~18.5 GB) stay pinned inside the 24 GB RTX 4090 while CPU threads compute only ~4–5 GB of active 2-bit expert weights per token across 8-channel AMD EPYC or Threadripper DDR5 memory (~350–460 GB/s bandwidth). On consumer dual-channel 64 GB desktops, however, the 163.5 GB expert table simply cannot fit in RAM—making either the $0.15 off-peak API or an hourly cloud GPU pod far cheaper than building a workstation.</p>
+            </div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How to Use DeepSeek V4.1 Flash Inside Claude Code Without a Proxy</h2>
+            <div class="pa-qa-a">
+              <p>Because DeepSeek exposes a native Anthropic Messages API skin at <code>https://api.deepseek.com/anthropic</code>, you can route Claude Code background subagents or full sessions to <code>deepseek-flash</code> without installing a local translation proxy. Export <code>ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic"</code>, set <code>ANTHROPIC_AUTH_TOKEN</code> to your key, clear <code>ANTHROPIC_API_KEY=""</code>, and set <code>ANTHROPIC_MODEL="deepseek-flash"</code> (generate exact shell files in our <a href="/tools/claude-code-router">Claude Code Router Config Generator</a>).</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the official API model ID and token price for DeepSeek V4.1 Flash?</h3>
+            <div class="pa-qa-a"><p>The official API identifier is <code>deepseek-flash</code> (mapped to <code>DeepSeek-V4.1-Flash-1214</code>). Off-peak rates (79% of the week) are $0.15/1M uncached input, $0.003/1M cached input, and $0.60/1M output; weekday peak windows (01:00–04:00 and 06:00–10:00 UTC) double to $0.30, $0.006, and $1.20.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Can a single 24GB RTX 4090 run DeepSeek-V4.1-Flash-1214 locally?</h3>
+            <div class="pa-qa-a"><p>Only when paired with 192GB–256GB of multi-channel DDR5 system RAM to hold the ~163.5GB–207GB cold MoE expert layers on CPU while keeping 18.5GB–21GB of attention and KV cache on the 24GB GPU. Standard 32GB or 64GB gaming PCs will trigger immediate out-of-memory errors.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does DeepSeek V4.1 Flash support vision and Fill-in-the-Middle (FIM)?</h3>
+            <div class="pa-qa-a"><p>Yes. Checkpoint 1214 natively accepts image and text inputs up to 1,000,000 context tokens, generates up to 384K output tokens, and supports FIM code completion when called in non-thinking mode.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">When should I choose a US/EU cloud host or private GPU over DeepSeek Direct?</h3>
+            <div class="pa-qa-a"><p>Choose US/EU serverless endpoints (DeepInfra, Together AI, or OpenRouter) when corporate SOC2 policies require US/EU data residency and Zero Data Retention, or deploy on private Vast.ai / RunPod GPUs when sustained throughput crosses 250M+ tokens per month.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Tools</span>
+          <h2>Compare VRAM Requirements, Model Rates &amp; Live Latency</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/qwen-4-vram-calculator"><strong>Qwen 4 35B VRAM Calculator</strong><span>Fits cleanly on 16GB–24GB consumer GPUs via 20.5B N-gram RAM offload.</span></a>
+          <a class="pa-dir-item" href="/models/gpt-6-3-astra"><strong>GPT-6.3 Astra Cache Calculator</strong><span>Compare $0.40/1M cached frontier reasoning vs $200 ChatGPT Pro.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Configs</strong><span>Generate conflict-free /v1/messages setups for OpenRouter, Bedrock &amp; DeepSeek.</span></a>
+          <a class="pa-dir-item" href="/pricing"><strong>LLM API Pricing Comparison</strong><span>Normalized per-1M input, cache, and monthly bills across 34 cloud endpoints.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/pricing">API Pricing</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra</a>
+          <a href="/models/fable-5-1">Claude Fable 5.2</a>
+          <a href="/tools/claude-code-router">Claude Code Router</a>
+          <a href="/contact">Contact</a>
+          <a href="/zh/models/deepseek-v4-1-flash">中文</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

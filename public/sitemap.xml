@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://apilatencytest.com/models/fable-5-1</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8</loc>
@@ -123,6 +123,10 @@
   <url>
     <loc>https://apilatencytest.com/models/gpt-6-3-astra</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/models/deepseek-v4-1-flash</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://apilatencytest.com/load-test</loc>
@@ -178,7 +182,11 @@
   </url>
   <url>
     <loc>https://apilatencytest.com/zh/models/gpt-6-3-astra</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/models/deepseek-v4-1-flash</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://apilatencytest.com/zh/tools/new-api-deploy</loc>

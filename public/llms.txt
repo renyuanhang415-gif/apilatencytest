@@ -23,13 +23,14 @@
 
 ## Multi-Gateway Model Pricing, Free Tiers & Calculators
 
+- [DeepSeek V4.1 Flash Pricing, 50% Off-Peak UTC Clock & 552B VRAM Calculator](https://apilatencytest.com/models/deepseek-v4-1-flash): Live UTC 50%-off off-peak rate tracker ($0.15/$0.60, $0.003 cached vs $0.30/$1.20 peak), 98% cache bill simulator, and 552B MoE (8B/16B active) hybrid GPU + DDR5 RAM offload calculator.
 - [Qwen 4 VRAM & GGUF N-Gram Offload Calculator](https://apilatencytest.com/calculators/qwen-4-vram-calculator): Size GPU VRAM and DDR4/5 host RAM for Qwen4-35B-A3B across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree GGUF, and vLLM FP8.
 - [Claude Duet Pricing & 5-Hour Shared Quota Calculator](https://apilatencytest.com/calculators/claude-duet-pricing): Model background email/calendar/cloud-VM agent quota burn across Claude Pro ($20), Max 5x ($100), Ultra ($200 uncapped 5h), and self-hosted VPS APIs.
 - [MCP Token Calculator & Schema Bloat Minifier](https://apilatencytest.com/tools/mcp-token-calculator): Inspect live remote `tools/list` JSON schemas, audit per-turn context tax across GPT-6.3 Astra and Claude Opus 5.5, and compare 1-click minification vs `openai/mcpfs`.
 - [GPT-6.3 Astra API Pricing & 95% Cache Calculator](https://apilatencytest.com/models/gpt-6-3-astra): Calculate landed `gpt-6.3-astra` bills ($8.00/1M input, $0.40/1M cached input, $40.00/1M output, 50% Batch discount) and test live `/v1` TTFT.
 - [Qwen 4 API Pricing, Free Tiers & Cheapest Providers](https://apilatencytest.com/models/qwen-4): Compare Qwen 4 Max vs 35B/27B across DeepInfra ($0.35/1M), Fireworks (185 ms TTFT), Together AI, Alibaba Model Studio, and OpenRouter.
 - [GLM 6 API Pricing, Free Flash Tier & US ZDR Hosts](https://apilatencytest.com/models/glm-6): Compare free GLM-6 Flash API quota against US/EU Zero-Retention GPU clouds ($0.28–$1.00/1M).
-- [Claude Fable 5.1 Free Tiers, Cloud Credits & API Pricing](https://apilatencytest.com/models/fable-5-1): Legitimate $300 Google Vertex AI / AWS Bedrock credits and 90% prompt-cache billing ($0.80/1M cached input).
+- [Claude Fable 5.2 & 5.1 API Pricing, Cloud Credits & Fast Mode Calculator](https://apilatencytest.com/models/fable-5-1): Compare standard $8/$40 rates, 97.5%-off $0.20/1M prompt cache reads, $16/$80 2.5x Fast Mode, 50% Batch discount, and $300 Vertex AI / AWS Bedrock credits.
 - [Claude Sonnet 5 vs Opus 4.8 Pricing & Agent Speed Simulator](https://apilatencytest.com/compare/sonnet-5-vs-opus-4-8): 80% cost gap and 10-step coding loop completion speed simulation.
 - [Fable 5.1 vs Opus 5.5 Benchmark, Latency & Cost](https://apilatencytest.com/compare/fable-5-1-vs-opus-5-5): Side-by-side token cost and streaming velocity calculator.
 - [7 Best OpenRouter Alternatives (0% Markup & ZDR)](https://apilatencytest.com/compare/openrouter-alternatives): Eliminate 5.5% credit top-up fees and compare direct Zero Data Retention clouds.
@@ -65,6 +66,7 @@
 - [Claude Code 费用计算器（Pro / Max 5x·20x 5小时限额 vs 按量 API）](https://apilatencytest.com/zh/calculators/claude-code-pricing)
 - [免费大模型 API 渠道汇总与 429 拥堵在线实测](https://apilatencytest.com/zh/free-llm-api)
 - [AI API 网关选型目录与 LiteLLM 高性能替代方案](https://apilatencytest.com/zh/directory/llm-gateways)
+- [DeepSeek V4.1 Flash 错峰半价时刻表与 552B 混合显存计算器](https://apilatencytest.com/zh/models/deepseek-v4-1-flash)
 - [Qwen 4 本地部署显存计算器（GGUF 量化与 20.5B N-Gram 内存卸载）](https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator)
 - [GPT-6.3 Astra API 价格与 95% 提示词缓存账单计算器](https://apilatencytest.com/zh/models/gpt-6-3-astra)
 - [OpenAI 兼容 API Base URL 官方接入地址速查表与在线验证](https://apilatencytest.com/zh/guides/openai-api-base-url)
