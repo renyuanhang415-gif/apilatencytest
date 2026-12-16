@@ -26,41 +26,41 @@
             "name": "AI API 中转站价格对比 (2026.12)",
             "url": "https://apilatencytest.com/zh/pricing",
             "dateModified": "2026-12-16",
-            "description": "每日自动同步官方基准的 AI API 中转站与合规直连比价表：对比阿里云百炼 9折、智谱 GLM Coding 9折、硅基流动、OpenRouter 支付宝直充及四档中转号池的百万 Token 单价与月度预估账单。"
+            "description": "每日核验更新的 AI API 中转站与合规云直连比价榜：统一折算各平台充值汇率、模型分组倍率、缓存命中价与预估月账单。"
           },
           {
             "@type": "FAQPage",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "为什么同一个模型在 AI 中转站比价表里差价超过 20 倍？",
+                "name": "为什么同一个模型在中转站比价表里能差 20 多倍？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "中转站背后的上游渠道主要分为四档：特惠订阅号池（约官方 0.02x 至 0.10x）、常规多号均衡池（0.12x 至 0.45x）、独立高稳主力池（0.50x 至 1.60x）以及 Azure、AWS Bedrock、Vertex AI 等云厂商官转直连（2.0x 至官方原价）。价格越低，高峰期限流与缓存失效概率通常越高。"
+                  "text": "货源成本不同：几毛钱的特惠池拼的是订阅号或试用额度，常规与高稳组用多号轮询或云赠金池，官转和云直连走的是 Azure、AWS Bedrock 或官方企业账单，并发上限和稳定性按档递增。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "中转站的充值汇率与模型分组倍率怎么换算真实成本？",
+                "name": "便宜的中转分组一定掺水或降智吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "真实每百万 Token 人民币成本 = 平台充值汇率（充多少元换 1 美元额度）× 分组倍率 × 模型官方美元基准价。只看分组倍率容易踩坑，本页比价表已将两项倍率统一折算为每百万输入与输出 Token 的人民币实付价。"
+                  "text": "不一定，很多低价组确实是真订阅池或云赠金，但号池紧缺时更容易触发限流、丢缓存或静默回退到轻量模型。每次切新分组前用本站在线测速台跑一遍问答指纹最稳妥。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "低价中转 API 会不会偷偷把 Claude Opus 5.5 或 GPT-6.3 降级成小模型？",
+                "name": "个人写代码和公司正式项目分别怎么选？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "部分超低价特惠池在号池枯竭时确实存在静默回退风险。建议大额充值前先开 1 至 5 元测试额度，用本站在线 API 质量检测工具跑一遍模型家族对照题、流式 TTFT 首字延迟与 SSE 协议完整性校验。"
+                  "text": "个人日常写代码选支持缓存命中的均衡组、高稳组或国内大厂百炼/智谱 Coding 包月性价比最高；面向付费客户的正式产品后端直接上官方直连、OpenRouter 或自建独享网关，省得半夜处理断流故障。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "在 Cursor、Claude Code 写代码和上线商业产品分别该选哪一档？",
+                "name": "比价榜数据多久更新一次？中转站如何申请收录？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "个人日常在 Cursor、Cline 或 Claude Code 编码推荐选支持提示词缓存的常规均衡档或高稳主力档；面向付费客户的正式 SaaS 生产后端则应优先选用官转或云厂商直连档。"
+                  "text": "榜单每日核验校准主流渠道公开分组倍率与官方基准价；中转站或网关服务商点击右上角「申请收录」即可 0 费用提交站点与公开价格页纳入比价。"
                 }
               }
             ]
@@ -175,7 +175,7 @@
               <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
                 <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连人民币 (¥) 比价与防伪</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
-                <a class="is-sub-active" href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球多网关美元 ($/1M) 比价表</strong><small>海外官方与聚合平台费率横向对比</small></span></a>
+                <a class="is-sub-active" href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 中转站与全球网关比价榜</strong><small>分层倍率折算、缓存价与在线真伪测速</small></span></a>
                 <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
                 <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
               </div>
@@ -199,721 +199,697 @@
         </div>
       </header>
 
-      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
-        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
-        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
-        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
-        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
-        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
-        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
-        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      <nav class="pt-model-ribbon" aria-label="切换模型家族" data-model-ribbon>
+        <button type="button" class="pt-ribbon-pill is-active" data-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="opus55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Claude Opus 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="sonnet55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Claude Sonnet 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="gemini4carbon"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" /><span>Gemini 4 Carbon</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="deepseekv4pro"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" /><span>DeepSeek V4 Pro</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="qwen4max"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" /><span>Qwen 4 Max</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="glm6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" /><span>GLM 6</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="grok47"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" /><span>Grok 4.7</span></button>
       </nav>
 
-      <section class="pricing-hero">
-        <p class="eyebrow">每日自动抓取 7 家中转站实时倍率 + OpenRouter 官方库</p>
-        <h1>AI API 中转站价格对比</h1>
-        <p class="lede">同屏对比主流 New-API 中转站实时分组报价（特惠池 / 均衡组 / 高稳组 / 官转）与国内大厂合规直连（百炼 9 折、智谱立减 10%、硅基流动送 ¥16、OpenRouter 支付宝）。上方可一键只看中转站或模拟真实月账单。</p>
-      </section>
-
-      <section class="pricing-toolbar" aria-label="价格筛选">
-        <div>
-          <div class="toolbar-label">模型</div>
-          <div class="pricing-tabs" data-price-models></div>
+      <section class="pt-hero-band">
+        <div class="pt-hero-left">
+          <h1>AI API 中转站价格对比</h1>
+          <div class="pt-telemetry-line">
+            <span>最近更新：<strong data-updated-at>2026-12-16</strong></span>
+            <span class="pa-meta-dot"></span>
+            <span data-sample-count>已核验 162 个分组 (14 家在列)</span>
+            <span class="pa-meta-dot"></span>
+            <span data-lowest-mult>GPT-6.3 Astra 最低 0.005x (¥0.28/M)</span>
+            <span class="pa-meta-dot"></span>
+            <span data-official-inline>官方基准 1.00x：输入 / 输出 ¥56 / ¥280</span>
+          </div>
+          <p class="pt-hero-desc">先把主流 API 中转站的充值汇率、模型倍率、缓存命中价和到手单价拉齐比清楚；点击任意站点可展开同站全部分组明细。本站不售卖 API，充值前建议小额试用并用在线测速台核验真伪。</p>
         </div>
-        <div>
-          <div class="toolbar-label">排序</div>
-          <div class="pricing-tabs" data-price-sorts></div>
-        </div>
-      </section>
-
-      <section class="price-summary" aria-label="价格摘要">
-        <div class="price-stat">
-          <span>最低输入价</span>
-          <strong data-lowest-input>¥0.28</strong>
-          <small data-unit-note>¥ / 1M tokens</small>
-        </div>
-        <div class="price-stat">
-          <span>最低输出价</span>
-          <strong data-lowest-output>¥1.4</strong>
-          <small data-unit-note>¥ / 1M tokens</small>
-        </div>
-        <div class="price-stat">
-          <span>官方基准价</span>
-          <strong data-official-ref>¥56 / ¥280</strong>
-          <small data-official-note>输入 / 输出（按 1:7 折算）</small>
-        </div>
-        <div class="price-stat">
-          <span>自动同步日期</span>
-          <strong data-updated-at>2026-12-16</strong>
-          <small data-sample-count>15 条渠道</small>
+        <div class="pt-hero-actions">
+          <a class="pa-btn-soft" data-test-active-model data-dynamic-label="1" href="/zh?model=gpt-6.3-astra#test-tool">在线测 gpt-6.3-astra 真伪 ↗</a>
+          <a class="pa-btn-soft" href="#buyer-notes">使用前说明</a>
+          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ 申请收录</button>
         </div>
       </section>
 
-      <section class="price-breakeven-strip" aria-label="包月与按量省钱对比">
-        <div class="price-breakeven-copy">
-          <strong data-breakeven-headline>gpt-6.3-astra 月账单测算（50M / 月 · 65% 缓存）：官方直连约 ¥3,140/月 · 中转最低 ¥15.7/月</strong>
-          <small data-breakeven-sub>每日自动抓取 7 家中转站 /api/pricing 实时分组倍率（共 162 个分组）+ OpenRouter 官方库（2026-12-16）。不想折腾号池限流，也可直接对比国内大厂包月套餐：</small>
+      <div class="pt-notice-strip" data-notice-bar>
+        <div class="pt-notice-left">
+          <span class="pa-pill pa-pill-slate">使用前先看</span>
+          <span>价格榜仅作购前参考，低折扣分组建议先开 1～5 元小额测试 Key 验真；不想折腾限流或需开企业专票，可直看大厂特惠：</span>
+          <div class="pt-notice-links">
+            <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="pricing_zh_notice">阿里云百炼 9折 ↗</a>
+            <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="pricing_zh_notice">智谱 Coding 立减10% ↗</a>
+            <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="pricing_zh_notice">硅基流动送 ¥16 ↗</a>
+            <a href="/zh/calculators/ai-coding-plan-calculator">包月 vs 按量计算器 →</a>
+          </div>
         </div>
-        <div class="price-breakeven-actions">
-          <a class="pa-btn-soft" href="/zh/calculators/ai-coding-plan-calculator">包月 vs 按量计算器 →</a>
-          <a class="pa-btn-dark" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="pricing_zh_banner">阿里云百炼 9折 ↗</a>
-          <a class="pa-btn-soft" href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="pricing_zh_banner">智谱 Coding 立减10% ↗</a>
-          <a class="pa-btn-soft" href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="pricing_zh_banner">硅基流动送 ¥16 ↗</a>
+        <button type="button" class="pt-notice-close" data-dismiss-notice aria-label="关闭提示">×</button>
+      </div>
+
+      <section class="pt-filter-bar" aria-label="比价筛选与月费模拟">
+        <div class="pt-filter-left">
+          <div class="price-search-wrap">
+            <input
+              class="price-search-input"
+              type="search"
+              data-price-search
+              placeholder="搜索站点名称、分组、发票、支付宝..."
+              aria-label="搜索中转站或标签"
+              autocomplete="off"
+            />
+            <button type="button" class="price-search-clear" data-price-search-clear aria-label="清空">×</button>
+          </div>
+          <div class="pt-seg-group" data-kind-pills>
+            <button type="button" class="pt-seg-pill is-active" data-kind="all">全部渠道</button>
+            <button type="button" class="pt-seg-pill" data-kind="relay">中转站</button>
+            <button type="button" class="pt-seg-pill" data-kind="official">官方 / 合规云</button>
+          </div>
+          <div class="pt-mini-group" data-volume-pills title="模拟每月 Token 调用量"></div>
+          <div class="pt-mini-group" data-cache-pills title="模拟提示词缓存命中率"></div>
+        </div>
+        <div class="pt-filter-right">
+          <select class="pt-sort-select" data-sort-select aria-label="排序方式"></select>
+          <div class="currency-switch" data-currency-switch>
+            <button type="button" class="currency-btn is-active" data-currency="CNY">¥ CNY</button>
+            <button type="button" class="currency-btn" data-currency="USD">$ USD</button>
+          </div>
         </div>
       </section>
+
+      <div class="pt-sort-hint-row">
+        <span data-sort-hint>当前为综合推荐排序：高稳与支持缓存透传的主力渠道优先，未核验超低价特惠池不参与置顶</span>
+        <span>点击任意行可滑出<strong>同站全部分组与官方折算对比</strong></span>
+      </div>
 
       <section class="price-table-panel">
-        <div class="price-table-head">
-          <div>
-            <h2 data-table-title>gpt-6.3-astra 合规直连与分层渠道比价</h2>
-            <p>已折算各渠道实际到手价及缓存命中价（官方美元基准按 1:7 折算对照）；低折扣第三方号池仅作行情参考，大额充值前请务必点击右侧「防伪测速」。</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-small" href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
-            <a class="btn btn-secondary btn-small" href="/zh/leaderboard">在线率与延迟榜单</a>
-            <a class="btn btn-primary btn-small" data-test-active-model href="/zh?model=gpt-6.3-astra#test-tool">实测 gpt-6.3-astra 延迟与真伪</a>
-          </div>
-        </div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table is-pt-unified">
             <thead>
               <tr>
-                <th>服务商与权益</th>
-                <th>渠道架构与档位</th>
-                <th>输入单价 (1M)</th>
-                <th>输出单价 (1M)</th>
+                <th>站点 / 渠道</th>
+                <th>代表分组与综合倍率</th>
+                <th>倍率构成与缓存</th>
+                <th>到手单价 (1M)</th>
                 <th>预估月账单</th>
-                <th>验真 / 领券</th>
+                <th>分组 / 验真</th>
               </tr>
             </thead>
             <tbody data-price-rows>
-<tr>
+<tr class="pt-row" data-row-id="wukong">
         <td>
-          <div class="provider-cell">
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">实时抓取 · 特惠池</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">企业</span><span class="pt-meta-tag is-perk">支持发票</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-promax</span><span class="tier-pill tier-promo">特惠号池</span></td>
-        <td class="is-lowest"><div class="price-cell-stack"><span>¥0.28<small>最低</small></span><span class="price-cache-sub">缓存命中: ¥0.014</span></div></td>
-        <td class="is-lowest">¥1.4<small>最低</small></td>
-        <td class="is-lowest is-bill-win"><div class="price-cell-stack"><strong>¥15.7<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="wukong">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
+              <strong class="pt-mult-num">0.01x</strong>
+              <span class="pt-fold-note">0.14折</span>
+              <span class="pt-group-name">6.3Astra-狂欢分组</span>
+            </div>
+            <div class="pt-sub-line">区间 0.009x–0.04x · 共 5 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.04 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥0.8</strong></span>
+            <span class="pt-out-sub">输出 ¥4</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥44.9<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="wukong">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="zzshu">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://codekey.ai" target="_blank" rel="noopener noreferrer nofollow">CodeKey</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">特惠号池 · 测降级</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">多档号池</span><span class="pt-meta-tag ">含Azure官转</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-promo</span><span class="tier-pill tier-promo">特惠号池</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥0.32</span></div></td>
-        <td class="">¥1.6</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥26.2<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="zzshu">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
+              <strong class="pt-mult-num">0.04x</strong>
+              <span class="pt-fold-note">0.43折</span>
+              <span class="pt-group-name">GPT Pro稳定</span>
+            </div>
+            <div class="pt-sub-line">区间 0.006x–0.04x · 共 8 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.12 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥2.4</strong></span>
+            <span class="pt-out-sub">输出 ¥12</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥135<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="zzshu">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="topapi">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · 均衡池</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">个人</span><span class="pt-meta-tag ">95%缓存透传</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">【GPT 不降智】</span><span class="tier-pill tier-balanced">常规均衡</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥0.72</span><span class="price-cache-sub">缓存命中: ¥0.036</span></div></td>
-        <td class="">¥3.6</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥40.4<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="topapi">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
+              <strong class="pt-mult-num">0.05x</strong>
+              <span class="pt-fold-note">0.50折</span>
+              <span class="pt-group-name">GPT-Pro特惠【不降智】</span>
+            </div>
+            <div class="pt-sub-line">区间 0.01x–0.07x · 共 5 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">7:1 (¥7=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.14 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥2.8</strong></span>
+            <span class="pt-out-sub">输出 ¥14</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥157<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="topapi">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="hubcore">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI (悟空)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · 支持缓存</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Sub2API</span><span class="pt-meta-tag is-perk">支持发票</span><span class="pt-meta-tag ">高稳编码</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">6.3Astra-狂欢分组</span><span class="tier-pill tier-balanced">常规均衡</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥0.8</span><span class="price-cache-sub">缓存命中: ¥0.04</span></div></td>
-        <td class="">¥4</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥44.9<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="hubcore">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
+              <strong class="pt-mult-num">0.05x</strong>
+              <span class="pt-fold-note">0.51折</span>
+              <span class="pt-group-name">codex-pro-stable</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.29 (省90%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥2.88</strong></span>
+            <span class="pt-out-sub">输出 ¥14.4</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥165<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="hubcore">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="heju">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://relaycore.cn" target="_blank" rel="noopener noreferrer nofollow">RelayCore</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">均衡号池</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">高速专线</span><span class="pt-meta-tag ">高并发</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-plus</span><span class="tier-pill tier-balanced">常规均衡</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥0.64</span></div></td>
-        <td class="">¥3.2</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥52.5<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="heju">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
+              <strong class="pt-mult-num">0.06x</strong>
+              <span class="pt-fold-note">0.57折</span>
+              <span class="pt-group-name">GPT Pro Max_fast</span>
+            </div>
+            <div class="pt-sub-line">区间 0.01x–0.23x · 共 5 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.16 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥3.2</strong></span>
+            <span class="pt-out-sub">输出 ¥16</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥179<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="heju">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="sidrune">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · 高稳组</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Sub2API</span><span class="pt-meta-tag ">企业</span><span class="pt-meta-tag is-perk">支持发票</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">GPT Pro稳定</span><span class="tier-pill tier-enterprise">高稳主力</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥2.4</span><span class="price-cache-sub">缓存命中: ¥0.12</span></div></td>
-        <td class="">¥12</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥135<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="sidrune">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
+              <strong class="pt-mult-num">0.1x</strong>
+              <span class="pt-fold-note">1.00折</span>
+              <span class="pt-group-name">gpt-pro-stable</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.56 (省90%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥5.6</strong></span>
+            <span class="pt-out-sub">输出 ¥28</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥322<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="sidrune">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="wcai">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · 编码常用</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">均衡轮询池</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">GPT-Pro特惠【不降智】</span><span class="tier-pill tier-balanced">常规均衡</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥2.8</span><span class="price-cache-sub">缓存命中: ¥0.14</span></div></td>
-        <td class="">¥14</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥157<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="wcai">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
+              <strong class="pt-mult-num">0.01x</strong>
+              <span class="pt-fold-note">0.13折</span>
+              <span class="pt-group-name">【GPT 不降智】</span>
+            </div>
+            <div class="pt-sub-line">区间 0.009x–0.03x · 共 3 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.036 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥0.72</strong></span>
+            <span class="pt-out-sub">输出 ¥3.6</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥40.4<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="wcai">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="relaycore">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · 高稳池</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://relaycore.cn" target="_blank" rel="noopener noreferrer nofollow">RelayCore</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">常规号池</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">GPT Pro Max_fast</span><span class="tier-pill tier-enterprise">高稳主力</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥3.2</span><span class="price-cache-sub">缓存命中: ¥0.16</span></div></td>
-        <td class="">¥16</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥179<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="relaycore">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
+              <strong class="pt-mult-num">0.01x</strong>
+              <span class="pt-fold-note">0.11折</span>
+              <span class="pt-group-name">codex-plus</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-none">标准按量计费</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥0.64</strong></span>
+            <span class="pt-out-sub">输出 ¥3.2</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥52.5<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="relaycore">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="packy">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">高稳主力池</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">老牌官转</span><span class="pt-meta-tag ">Azure 企业直连</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-pro-stable</span><span class="tier-pill tier-enterprise">高稳主力</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥2.88</span><span class="price-cache-sub">缓存命中: ¥1.44</span></div></td>
-        <td class="">¥14.4</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥197<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">高稳主力池</span>
+          <div class="pt-group-cell" data-open-drawer="packy">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">官方</span>
+              <strong class="pt-mult-num">0.71x</strong>
+              <span class="pt-fold-note">7.1折</span>
+              <span class="pt-group-name">azure-officially</span>
             </div>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-pro-stable</span><span class="tier-pill tier-enterprise">高稳主力</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥5.6</span><span class="price-cache-sub">缓存命中: ¥0.56</span></div></td>
-        <td class="">¥28</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥322<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (Azure 官转)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">实时抓取 · Azure 直连</span>
-            </div>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">5:1 (折合7折)</span>
+            <span class="pt-cache-ok">缓存读 ¥4 (省90%)</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">Azure-GPT</span><span class="tier-pill tier-official">官转 / 官方直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥16</span><span class="price-cache-sub">缓存命中: ¥0.8</span></div></td>
-        <td class="">¥80</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥897<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">老牌企业官转</span>
-            </div>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥40</strong></span>
+            <span class="pt-out-sub">输出 ¥200</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">azure-officially</span><span class="tier-pill tier-official">官转 / 官方直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥40</span><span class="price-cache-sub">缓存命中: ¥4</span></div></td>
-        <td class="">¥200</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥2,297<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥2,297<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="packy">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="vultr">
         <td>
-          <div class="provider-cell">
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">自建 New-API 独享网关 (Vultr)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">新号送 $300 赠金 · 零抽成</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">自建独享网关 (Vultr)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">独享 VPS</span><span class="pt-meta-tag ">原生纯净 IP</span><span class="pt-meta-tag is-perk">送 $300</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">self-hosted-vpc</span><span class="tier-pill tier-official">官转 / 官方直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,140<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">领 $300 赠金 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="vultr">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">官方</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">New-API 零抽成反代</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">新号送 $300 赠金</span>
+            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥56</strong></span>
+            <span class="pt-out-sub">输出 ¥280</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥3,140<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">领 $300 赠金 ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openai">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com" target="_blank" rel="noopener noreferrer nofollow">OpenAI 官方直连</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">原生 95% 缓存折扣</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://platform.openai.com" target="_blank" rel="noopener noreferrer nofollow">OpenAI 官方直连</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">官方 API</span><span class="pt-meta-tag ">95%缓存折扣</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">official-api</span><span class="tier-pill tier-official">官转 / 官方直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,140<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="openai">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">官方</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">official-api</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:7 美元基准</span>
+            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥56</strong></span>
+            <span class="pt-out-sub">输出 ¥280</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥3,140<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openai">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openrouter">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝直充)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">支付宝免外币卡</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">全球聚合</span><span class="pt-meta-tag ">支付宝免美卡</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">alipay-global</span><span class="tier-pill tier-official">官转 / 官方直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,312<span class="bill-mo">/月</span></strong><span class="price-cache-sub is-fee">含 +5.5% 充值费</span></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr>
-</span>
-            <div class="provider-name-stack">
-              <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">自建 New-API 独享网关 (Vultr)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">新号送 $300 赠金 · 零抽成</span>
-            </div>
-          </div>
-        </td>
-        <td><span class="mono price-group-code">self-hosted-vpc</span><span class="tier-pill tier-official">官方 / 合规直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,140<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">领 $300 赠金 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com" target="_blank" rel="noopener noreferrer nofollow">OpenAI 官方直连</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">原生 95% 缓存折扣</span>
+          <div class="pt-group-cell" data-open-drawer="openrouter">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">官方</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">alipay-global</span>
             </div>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">official-api</span><span class="tier-pill tier-official">官方 / 合规直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,140<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝直充)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">支付宝免外币卡</span>
-            </div>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">支付宝 (+5.5%费)</span>
+            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">alipay-global</span><span class="tier-pill tier-official">官方 / 合规直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥56</span><span class="price-cache-sub">缓存命中: ¥2.8</span></div></td>
-        <td class="">¥280</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥3,312<span class="bill-mo">/月</span></strong><span class="price-cache-sub is-fee">含 +5.5% 充值费</span></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥56</strong></span>
+            <span class="pt-out-sub">输出 ¥280</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥3,312<span class="bill-mo">/月</span></strong>
+            <span class="price-cache-sub is-fee">+5.5%</span>
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openrouter">分组</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="dragon">
         <td>
-          <div class="provider-cell">
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://codekey.ai" target="_blank" rel="noopener noreferrer nofollow">CodeKey / 特惠池样本</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">⚠ 防静默降级必测</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">可开票</span><span class="pt-meta-tag ">特惠低倍率</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-promo</span><span class="tier-pill tier-promo">特惠 / 免费档</span></td>
-        <td class="is-lowest"><div class="price-cell-stack"><span>¥0.32<small>最低</small></span></div></td>
-        <td class="is-lowest">¥1.6<small>最低</small></td>
-        <td class="is-lowest is-bill-win"><div class="price-cell-stack"><strong>¥26.2<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="dragon">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-amber price-row-badge">特惠</span>
+              <strong class="pt-mult-num">0.005x</strong>
+              <span class="pt-fold-note">0.05折</span>
+              <span class="pt-group-name">gpt-promax</span>
+            </div>
+            <div class="pt-sub-line">区间 0.005x–0.03x · 共 6 个分组 ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-ok">缓存读 ¥0.014 (省95%)</span>
+          </div>
+        </td>
+        <td class="is-lowest">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥0.28</strong><small>最低</small></span>
+            <span class="pt-out-sub">输出 ¥1.4</span>
+          </div>
+        </td>
+        <td class="is-lowest is-bill-win">
+          <div class="price-cell-stack">
+            <strong>¥15.7<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="dragon">分组</button><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
+      </tr><tr class="pt-row" data-row-id="codekey">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://relaycore.cn" target="_blank" rel="noopener noreferrer nofollow">RelayCore (常规号池)</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">⚠ 防高峰限流</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://codekey.ai" target="_blank" rel="noopener noreferrer nofollow">CodeKey</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">特惠池 · 建议先测</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-plus</span><span class="tier-pill tier-balanced">常规均衡池</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥0.64</span></div></td>
-        <td class="">¥3.2</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥52.5<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API (均衡编码池)</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">均衡池 · 测 TTFT</span>
+          <div class="pt-group-cell" data-open-drawer="codekey">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-amber price-row-badge">特惠</span>
+              <strong class="pt-mult-num">0.006x</strong>
+              <span class="pt-fold-note">0.06折</span>
+              <span class="pt-group-name">codex-promo</span>
             </div>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-pro-value</span><span class="tier-pill tier-balanced">常规均衡池</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥2.8</span><span class="price-cache-sub">缓存命中: ¥1.4</span></div></td>
-        <td class="">¥14</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥191<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore (高稳主力池)</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">高稳抽样 · 建议复测</span>
-            </div>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
+            <span class="pt-cache-none">标准按量计费</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">codex-pro-stable</span><span class="tier-pill tier-enterprise">高稳主力池</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥2.88</span><span class="price-cache-sub">缓存命中: ¥1.44</span></div></td>
-        <td class="">¥14.4</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥197<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI (Azure 直连组)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">支持 Cache Read</span>
-            </div>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥0.32</strong></span>
+            <span class="pt-out-sub">输出 ¥1.6</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-azure-direct</span><span class="tier-pill tier-official">官方 / 合规直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥20</span><span class="price-cache-sub">缓存命中: ¥2</span></div></td>
-        <td class="">¥100</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥1,149<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode (Azure 官转)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">企业官转抽样</span>
-            </div>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥26.2<span class="bill-mo">/月</span></strong>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">azure-officially</span><span class="tier-pill tier-official">官方 / 合规直连</span></td>
-        <td class=""><div class="price-cell-stack"><span>¥40</span><span class="price-cache-sub">缓存命中: ¥4</span></div></td>
-        <td class="">¥200</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>¥2,297<span class="bill-mo">/月</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="codekey">分组</button><a class="price-action-btn is-warn" href="/zh?model=gpt-6.3-astra#test-tool">测真伪</a></div></td>
       </tr>
 </tbody>
           </table>
         </div>
       </section>
 
-      <section class="price-table-panel" style="margin-top:16px" aria-label="每日自动抓取中转站与官方实时接口库">
-        <div class="price-table-head">
-          <div>
-            <h2>实时爬虫数据源 (中转站 /api/pricing + OpenRouter 每日抓取)</h2>
-            <p data-live-feed-meta>最新抓取 2026-12-16 · 已同步 7 家中转站 162 个分组 + 464 个 OpenRouter 模型</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input
-              type="search"
-              class="price-search-input"
-              style="width:260px;max-width:100%;height:33px"
-              data-live-feed-search
-              placeholder="搜实时模型 ID（llama, qwen, free）..."
-              aria-label="搜索实时同步官方模型"
-            />
-            <button type="button" class="pa-btn-soft" data-live-feed-toggle>展开全部新同步模型</button>
-          </div>
-        </div>
-        <div class="price-table-wrap">
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>官方上游模型 ID</th>
-                <th>上下文</th>
-                <th>官方输入价 (1M)</th>
-                <th>官方输出价 (1M)</th>
-                <th>在线测速</th>
-              </tr>
-            </thead>
-            <tbody data-live-feed-rows>
-<tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">GPT 官KEY (0.45x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥3.6</td>
-        <td class="">¥18</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">Claude 0注入开透传-可蒸馏 (1.2x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥4.8</td>
-        <td class="">¥24</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=claude-opus-5-5#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · claude-sonnet-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">Claude 0注入开透传 (1.1x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥2.2</td>
-        <td class="">¥11</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=claude-sonnet-5-5#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">GPT-Pro特惠【不降智】 (0.05x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥2.8</td>
-        <td class="">¥14</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">CC福利 (0.07x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥1.96</td>
-        <td class="">¥9.8</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=claude-opus-5-5#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · claude-sonnet-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">CC福利 (0.07x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥0.98</td>
-        <td class="">¥4.9</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=claude-sonnet-5-5#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">DragonAPI · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">gpt-pro-6.3独享 (0.08x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥0.64</td>
-        <td class="">¥3.2</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">DragonAPI · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">claude-cursor (0.45x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">¥1.8</td>
-        <td class="">¥9</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=claude-opus-5-5#test-tool">防伪测速 ↗</a></td>
-      </tr>
-</span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/lyria-4</span>
-              <span class="pa-pill pa-pill-emerald price-row-badge">免费 :free</span>
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="is-lowest">¥0</td>
-        <td class="is-lowest">¥0</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=google%2Flyria-4#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen3.8-flash-next</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>262K</td>
-        <td class="">¥1.05</td>
-        <td class="">¥3.5</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=qwen%2Fqwen3.8-flash-next#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">¥1.05</td>
-        <td class="">¥4.2</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=deepseek%2Fdeepseek-v4.1-flash-1214#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214:batch</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">¥0.35</td>
-        <td class="">¥1.4</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Abatch#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1050K</td>
-        <td class="">¥56</td>
-        <td class="">¥280</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=openai%2Fgpt-6.3-astra#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra:batch</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1050K</td>
-        <td class="">¥28</td>
-        <td class="">¥140</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=openai%2Fgpt-6.3-astra%3Abatch#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/gemini-nano-banana-3</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>131K</td>
-        <td class="">¥10.5</td>
-        <td class="">¥52.5</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=google%2Fgemini-nano-banana-3#test-tool">防伪测速 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen4-35b-a3b</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">¥0.17</td>
-        <td class="">¥1.01</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/zh?model=qwen%2Fqwen4-35b-a3b#test-tool">防伪测速 ↗</a></td>
-      </tr>
-</tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="pa-ledger-block" aria-label="中转站四档货源拆解">
+      <section class="pa-ledger-block" id="buyer-notes" aria-label="中转站四档货源拆解">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">渠道底牌</span>
           <h2>中转站四档货源与适用场景</h2>
@@ -923,7 +899,7 @@
             <thead>
               <tr>
                 <th>渠道档位</th>
-                <th>相当于官方几折</th>
+                <th>相对官方折扣</th>
                 <th>上游真实货源</th>
                 <th>适合干什么 / 常见坑</th>
               </tr>
@@ -967,7 +943,7 @@
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">充值汇率 × 分组倍率怎么防套路？</h3>
             <div class="pa-qa-a">
-              <p>不少中转站把「充值比例」和「分组倍率」拆开写。比如 A 站 1 元充 1 刀额度、分组倍率 0.35；B 站 7 元充 1 刀额度、分组倍率 0.05——两边算下来每百万 Token 实付人民币一分不差。上方比价表已全部折算成人民币实际到手价，直接看「预估月账单」最准。</p>
+              <p>不少中转站把「充值比例」和「分组倍率」拆开写。比如 A 站 1 元充 1 刀额度、分组倍率 0.35；B 站 7 元充 1 刀额度、分组倍率 0.05——两边算下来每百万 Token 实付人民币一分不差。上方比价表已全部折算成人民币实际到手价，点开右侧抽屉还能直接看到每一档的乘法构成。</p>
             </div>
           </div>
           <div class="pa-qa-row">
@@ -979,7 +955,7 @@
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">充值前怎么测有没有偷换小模型？</h3>
             <div class="pa-qa-a">
-              <p>新试一家中转站别上来就充几百块。先充 1～5 元开个测试 Key，点表格右侧的「防伪测速」（或打开 <a href="/zh">API 质量与真伪检测台</a>），8 秒内测完模型列表、问答对照题和流式分片；最好在工作日晚上 8 点到 11 点高峰期再跑一次，首字延迟低于 1.5 秒且不报 429 再留作主力，平时也可参考 <a href="/zh/leaderboard">服务商 7 日实测延迟榜</a> 备一条副线。</p>
+              <p>新试一家中转站别上来就充几百块。先充 1～5 元开个测试 Key，点表格右侧的「测真伪」（或打开 <a href="/zh">API 质量与真伪检测台</a>），8 秒内测完模型列表、问答对照题和流式分片；最好在工作日晚上 8 点到 11 点高峰期再跑一次，首字延迟低于 1.5 秒且不报 429 再留作主力，平时也可参考 <a href="/zh/leaderboard">服务商 7 日实测延迟榜</a> 备一条副线。</p>
             </div>
           </div>
         </div>
@@ -1004,8 +980,8 @@
             <div class="pa-qa-a"><p>个人日常写代码选支持缓存命中的均衡组、高稳组或国内大厂百炼/智谱 Coding 包月性价比最高；面向付费客户的正式产品后端直接上官方直连、OpenRouter 或自建独享网关，省得半夜处理断流故障。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">表里的中转站和官方价格多久更新一次？</h3>
-            <div class="pa-qa-a"><p>我们的定时爬虫每天自动抓取 7 家公开 New-API 中转站的实时分组倍率以及 OpenRouter、LiteLLM 官方价格库并写入页面。若发现某家倍率变动或想提交新站点样本，欢迎在 <a href="/zh/contact">联系我们</a> 留言。</p></div>
+            <h3 class="pa-qa-q">比价榜数据多久更新一次？中转站如何申请收录？</h3>
+            <div class="pa-qa-a"><p>榜单每日核验校准主流渠道公开分组倍率与官方基准价；中转站或网关服务商点击页面右上角「申请收录」即可 0 费用提交站点与公开价格页纳入比价，也可通过 <a href="/zh/contact">联系我们</a> 反馈倍率变更。</p></div>
           </div>
         </div>
       </section>
@@ -1018,7 +994,7 @@
           <a href="/zh/calculators/ai-coding-plan-calculator">Coding 包月计算器</a>
           <a href="/zh/tools/new-api-deploy">自建 New-API</a>
           <a href="/zh/leaderboard">模型实测榜单</a>
-          <a href="/zh/contact">联系我们</a>
+          <a href="/zh/contact">申请收录 / 商业合作</a>
           <a href="/pricing">English</a>
           <span>© 2026</span>
         </div>
@@ -1026,6 +1002,6 @@
     </main>
 
     <script type="module" src="/pricing.js"></script>
-      <script type="module" src="/guide-widgets.js"></script>
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

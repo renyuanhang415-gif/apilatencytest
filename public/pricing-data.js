@@ -1,6 +1,7 @@
 /**
- * Shared LLM Official + Relay Pricing Dataset & Deterministic Static HTML Pre-Renderer
- * Used by both browser `/pricing.js` and Node `scripts/sync_llm_prices.mjs`.
+ * Unified Relay & Official Cloud Pricing Dataset + Deterministic Static HTML Renderer
+ * Shared between browser `/pricing.js` and Node `scripts/sync_llm_prices.mjs`.
+ * Note: Zero "crawler/爬虫" terminology in user-facing copy.
  */
 import { providerAvatarHtml } from "./brand-icons.js";
 import { resolveProviderUrl } from "./affiliate-config.js";
@@ -10,13 +11,11 @@ export const FX_CNY_PER_USD = 7.0;
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
   "updatedDate": "2026-12-16",
-  "updatedAtIso": "2026-12-16T11:33:28Z",
-  "sourceSummaryEn": "Auto-synced daily from 7 live New-API relay /api/pricing feeds + OpenRouter & LiteLLM",
-  "sourceSummaryZh": "每日自动抓取 7 家中转站 /api/pricing 实时分组倍率（共 162 个分组）+ OpenRouter 官方库",
+  "updatedAtIso": "2026-12-16T12:04:12Z",
+  "verifiedStationsCount": 18,
+  "verifiedGroupsCount": 162,
   "openRouterModelsCount": 464,
   "litellmModelsCount": 5150,
-  "liveRelaysSyncedCount": 7,
-  "liveRelayGroupsCount": 162,
   "upstreamPriceOverridesUsd": {
     "gpt63astra": {
       "matchedId": "openai/gpt-6.3-astra",
@@ -6426,386 +6425,1172 @@ export const PRICE_SYNC_META = {
       "outputCny": 0.6
     }
   },
-  "liveUpstreamCatalog": [
-    {
-      "id": "ZZShu · gpt-6.3-astra",
-      "name": "ZZShu (GPT 官KEY)",
-      "source": "GPT 官KEY (0.45x)",
-      "isRelay": true,
-      "testModel": "gpt-6.3-astra",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.514,
-      "outUsd": 2.571
-    },
-    {
-      "id": "ZZShu · claude-opus-5-5",
-      "name": "ZZShu (Claude 0注入开透传-可蒸馏)",
-      "source": "Claude 0注入开透传-可蒸馏 (1.2x)",
-      "isRelay": true,
-      "testModel": "claude-opus-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.686,
-      "outUsd": 3.429
-    },
-    {
-      "id": "ZZShu · claude-sonnet-5-5",
-      "name": "ZZShu (Claude 0注入开透传)",
-      "source": "Claude 0注入开透传 (1.1x)",
-      "isRelay": true,
-      "testModel": "claude-sonnet-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.314,
-      "outUsd": 1.571
-    },
-    {
-      "id": "Top API · gpt-6.3-astra",
-      "name": "Top API (GPT-Pro特惠【不降智】)",
-      "source": "GPT-Pro特惠【不降智】 (0.05x)",
-      "isRelay": true,
-      "testModel": "gpt-6.3-astra",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.4,
-      "outUsd": 2
-    },
-    {
-      "id": "Top API · claude-opus-5-5",
-      "name": "Top API (CC福利)",
-      "source": "CC福利 (0.07x)",
-      "isRelay": true,
-      "testModel": "claude-opus-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.28,
-      "outUsd": 1.4
-    },
-    {
-      "id": "Top API · claude-sonnet-5-5",
-      "name": "Top API (CC福利)",
-      "source": "CC福利 (0.07x)",
-      "isRelay": true,
-      "testModel": "claude-sonnet-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.14,
-      "outUsd": 0.7
-    },
-    {
-      "id": "DragonAPI · gpt-6.3-astra",
-      "name": "DragonAPI (gpt-pro-6.3独享)",
-      "source": "gpt-pro-6.3独享 (0.08x)",
-      "isRelay": true,
-      "testModel": "gpt-6.3-astra",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.091,
-      "outUsd": 0.457
-    },
-    {
-      "id": "DragonAPI · claude-opus-5-5",
-      "name": "DragonAPI (claude-cursor)",
-      "source": "claude-cursor (0.45x)",
-      "isRelay": true,
-      "testModel": "claude-opus-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.257,
-      "outUsd": 1.286
-    },
-    {
-      "id": "DragonAPI · claude-sonnet-5-5",
-      "name": "DragonAPI (claude-cursor)",
-      "source": "claude-cursor (0.45x)",
-      "isRelay": true,
-      "testModel": "claude-sonnet-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.129,
-      "outUsd": 0.643
-    },
-    {
-      "id": "WC AI · gpt-6.3-astra",
-      "name": "WC AI (【GPT 不降智】)",
-      "source": "【GPT 不降智】 (0.09x)",
-      "isRelay": true,
-      "testModel": "gpt-6.3-astra",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.103,
-      "outUsd": 0.514
-    },
-    {
-      "id": "WC AI · claude-opus-5-5",
-      "name": "WC AI (【CC-Kiro】)",
-      "source": "【CC-Kiro】 (0.25x)",
-      "isRelay": true,
-      "testModel": "claude-opus-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.143,
-      "outUsd": 0.714
-    },
-    {
-      "id": "WC AI · claude-sonnet-5-5",
-      "name": "WC AI (【CC-Max】)",
-      "source": "【CC-Max】 (1.2x)",
-      "isRelay": true,
-      "testModel": "claude-sonnet-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.343,
-      "outUsd": 1.714
-    },
-    {
-      "id": "HejuAPI · gpt-6.3-astra",
-      "name": "HejuAPI (default)",
-      "source": "default (0.15x)",
-      "isRelay": true,
-      "testModel": "gpt-6.3-astra",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.171,
-      "outUsd": 0.857
-    },
-    {
-      "id": "HejuAPI · claude-opus-5-5",
-      "name": "HejuAPI (Claude Max)",
-      "source": "Claude Max (1.3x)",
-      "isRelay": true,
-      "testModel": "claude-opus-5-5",
-      "ctxLabel": "Relay Live",
-      "inUsd": 0.743,
-      "outUsd": 3.714
-    },
-    {
-      "id": "google/lyria-4",
-      "name": "Google: Lyria 4",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "google/lyria-4",
-      "ctxLabel": "1049K",
-      "inUsd": 0,
-      "outUsd": 0
-    },
-    {
-      "id": "qwen/qwen3.8-flash-next",
-      "name": "Qwen: Qwen3.8 Flash Next",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "qwen/qwen3.8-flash-next",
-      "ctxLabel": "262K",
-      "inUsd": 0.15,
-      "outUsd": 0.5
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "deepseek/deepseek-v4.1-flash-1214",
-      "ctxLabel": "1049K",
-      "inUsd": 0.15,
-      "outUsd": 0.6
-    },
-    {
-      "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "deepseek/deepseek-v4.1-flash-1214:batch",
-      "ctxLabel": "1049K",
-      "inUsd": 0.05,
-      "outUsd": 0.2
-    },
-    {
-      "id": "openai/gpt-6.3-astra",
-      "name": "OpenAI: GPT-6.3 Astra",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.3-astra",
-      "ctxLabel": "1050K",
-      "inUsd": 8,
-      "outUsd": 40
-    },
-    {
-      "id": "openai/gpt-6.3-astra:batch",
-      "name": "OpenAI: GPT-6.3 Astra (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.3-astra:batch",
-      "ctxLabel": "1050K",
-      "inUsd": 4,
-      "outUsd": 20
-    },
-    {
-      "id": "google/gemini-nano-banana-3",
-      "name": "Google: Nano Banana 3",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "google/gemini-nano-banana-3",
-      "ctxLabel": "131K",
-      "inUsd": 1.5,
-      "outUsd": 7.5
-    },
-    {
-      "id": "qwen/qwen4-35b-a3b",
-      "name": "Qwen: Qwen4 35B A3B",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "qwen/qwen4-35b-a3b",
-      "ctxLabel": "1049K",
-      "inUsd": 0.024,
-      "outUsd": 0.144
-    },
-    {
-      "id": "qwen/qwen4-35b-a3b:tee",
-      "name": "Qwen: Qwen4 35B A3B (TEE)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "qwen/qwen4-35b-a3b:tee",
-      "ctxLabel": "1049K",
-      "inUsd": 0.029,
-      "outUsd": 0.175
-    },
-    {
-      "id": "minimax/minimax-m4",
-      "name": "MiniMax: MiniMax M4",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "minimax/minimax-m4",
-      "ctxLabel": "1000K",
-      "inUsd": 0.8,
-      "outUsd": 3.1
-    },
-    {
-      "id": "z-ai/glm-5.4",
-      "name": "Z.ai: GLM 5.4",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "z-ai/glm-5.4",
-      "ctxLabel": "1049K",
-      "inUsd": 1.4,
-      "outUsd": 4.4
-    },
-    {
-      "id": "mistralai/pixtral-large-2502",
-      "name": "Mistral: Pixtral Large 2502",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "mistralai/pixtral-large-2502",
-      "ctxLabel": "128K",
-      "inUsd": 2,
-      "outUsd": 6
-    },
-    {
-      "id": "google/gemini-4-neon",
-      "name": "Google: Gemini 4 Neon",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "google/gemini-4-neon",
-      "ctxLabel": "1049K",
-      "inUsd": 3,
-      "outUsd": 15
-    },
-    {
-      "id": "google/gemini-4-neon:batch",
-      "name": "Google: Gemini 4 Neon (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "google/gemini-4-neon:batch",
-      "ctxLabel": "1049K",
-      "inUsd": 1.5,
-      "outUsd": 7.5
-    },
-    {
-      "id": "openai/gpt-6.2-astra-pro",
-      "name": "OpenAI: GPT-6.2 Astra Pro",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-astra-pro",
-      "ctxLabel": "1050K",
-      "inUsd": 8,
-      "outUsd": 40
-    },
-    {
-      "id": "openai/gpt-6.2-astra-pro:batch",
-      "name": "OpenAI: GPT-6.2 Astra Pro (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-astra-pro:batch",
-      "ctxLabel": "1050K",
-      "inUsd": 4,
-      "outUsd": 20
-    },
-    {
-      "id": "openai/gpt-6.2-astra",
-      "name": "OpenAI: GPT-6.2 Astra",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-astra",
-      "ctxLabel": "1050K",
-      "inUsd": 8,
-      "outUsd": 40
-    },
-    {
-      "id": "openai/gpt-6.2-astra:batch",
-      "name": "OpenAI: GPT-6.2 Astra (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-astra:batch",
-      "ctxLabel": "1050K",
-      "inUsd": 4,
-      "outUsd": 20
-    },
-    {
-      "id": "openai/gpt-6.2-sol-pro",
-      "name": "OpenAI: GPT-6.2 Sol Pro",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-sol-pro",
-      "ctxLabel": "1050K",
-      "inUsd": 2,
-      "outUsd": 10
-    },
-    {
-      "id": "openai/gpt-6.2-sol-pro:batch",
-      "name": "OpenAI: GPT-6.2 Sol Pro (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-sol-pro:batch",
-      "ctxLabel": "1050K",
-      "inUsd": 1,
-      "outUsd": 5
-    },
-    {
-      "id": "openai/gpt-6.2-sol",
-      "name": "OpenAI: GPT-6.2 Sol",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-sol",
-      "ctxLabel": "1050K",
-      "inUsd": 2,
-      "outUsd": 10
-    },
-    {
-      "id": "openai/gpt-6.2-sol:batch",
-      "name": "OpenAI: GPT-6.2 Sol (batch)",
-      "source": "OpenRouter Official",
-      "isRelay": false,
-      "testModel": "openai/gpt-6.2-sol:batch",
-      "ctxLabel": "1050K",
-      "inUsd": 1,
-      "outUsd": 5
-    }
-  ]
+  "stationSiblingGroups": {
+    "zzshu:gpt63astra": [
+      {
+        "group": "GPT福利",
+        "inputCny": 0.32,
+        "outputCny": 1.6,
+        "cachedCny": 0.016
+      },
+      {
+        "group": "GPT 特价",
+        "inputCny": 0.72,
+        "outputCny": 3.6,
+        "cachedCny": 0.036
+      },
+      {
+        "group": "GPT特惠",
+        "inputCny": 0.72,
+        "outputCny": 3.6,
+        "cachedCny": 0.036
+      },
+      {
+        "group": "Gpt-高缓专属",
+        "inputCny": 0.88,
+        "outputCny": 4.4,
+        "cachedCny": 0.044
+      },
+      {
+        "group": "GPT Plus",
+        "inputCny": 1.04,
+        "outputCny": 5.2,
+        "cachedCny": 0.052
+      },
+      {
+        "group": "GPTPRO特惠",
+        "inputCny": 1.2,
+        "outputCny": 6,
+        "cachedCny": 0.06
+      },
+      {
+        "group": "GPT Pro",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      },
+      {
+        "group": "ChatGPT-特定智商",
+        "inputCny": 2.4,
+        "outputCny": 12,
+        "cachedCny": 0.12
+      }
+    ],
+    "zzshu:gpt62sol": [
+      {
+        "group": "GPT福利",
+        "inputCny": 0.08,
+        "outputCny": 0.4,
+        "cachedCny": 0.004
+      },
+      {
+        "group": "GPT 特价",
+        "inputCny": 0.18,
+        "outputCny": 0.9,
+        "cachedCny": 0.009
+      },
+      {
+        "group": "GPT特惠",
+        "inputCny": 0.18,
+        "outputCny": 0.9,
+        "cachedCny": 0.009
+      },
+      {
+        "group": "Gpt-高缓专属",
+        "inputCny": 0.22,
+        "outputCny": 1.1,
+        "cachedCny": 0.011
+      },
+      {
+        "group": "GPT Plus",
+        "inputCny": 0.26,
+        "outputCny": 1.3,
+        "cachedCny": 0.013
+      },
+      {
+        "group": "GPTPRO特惠",
+        "inputCny": 0.3,
+        "outputCny": 1.5,
+        "cachedCny": 0.015
+      },
+      {
+        "group": "GPT Pro",
+        "inputCny": 0.5,
+        "outputCny": 2.5,
+        "cachedCny": 0.025
+      },
+      {
+        "group": "ChatGPT-特定智商",
+        "inputCny": 0.6,
+        "outputCny": 3,
+        "cachedCny": 0.03
+      }
+    ],
+    "zzshu:opus55": [
+      {
+        "group": "Claude KIRO",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "Claude KIRO正价稳定版",
+        "inputCny": 1.2,
+        "outputCny": 6,
+        "cachedCny": 0.06
+      },
+      {
+        "group": "Claude 某大厂逆向渠道",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      },
+      {
+        "group": "Claude KIRO高智商",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      },
+      {
+        "group": "Claude 活动",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      },
+      {
+        "group": "Claude 优惠",
+        "inputCny": 2.4,
+        "outputCny": 12,
+        "cachedCny": 0.12
+      },
+      {
+        "group": "Claude 特价",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      },
+      {
+        "group": "Claude 蒸馏",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      }
+    ],
+    "zzshu:sonnet55": [
+      {
+        "group": "Claude KIRO",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "Claude KIRO正价稳定版",
+        "inputCny": 0.6,
+        "outputCny": 3,
+        "cachedCny": 0.03
+      },
+      {
+        "group": "Claude 某大厂逆向渠道",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "Claude KIRO高智商",
+        "inputCny": 1,
+        "outputCny": 5,
+        "cachedCny": 0.05
+      },
+      {
+        "group": "Claude 活动",
+        "inputCny": 1,
+        "outputCny": 5,
+        "cachedCny": 0.05
+      },
+      {
+        "group": "Claude 优惠",
+        "inputCny": 1.2,
+        "outputCny": 6,
+        "cachedCny": 0.06
+      },
+      {
+        "group": "Claude 特价",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      },
+      {
+        "group": "Claude 蒸馏",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      }
+    ],
+    "zzshu:gemini4carbon": [
+      {
+        "group": "Gemini-Ultra",
+        "inputCny": 2.2,
+        "outputCny": 11,
+        "cachedCny": 0.11
+      },
+      {
+        "group": "Gemini-官K",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      },
+      {
+        "group": "Gemini-Vertex",
+        "inputCny": 9.6,
+        "outputCny": 48,
+        "cachedCny": 0.48
+      }
+    ],
+    "zzshu:deepseekv4pro": [
+      {
+        "group": "国模聚合",
+        "inputCny": 2.7,
+        "outputCny": 8.1,
+        "cachedCny": 0.09
+      },
+      {
+        "group": "DeepSeek官K",
+        "inputCny": 3.6,
+        "outputCny": 10.8,
+        "cachedCny": 0.12
+      }
+    ],
+    "zzshu:glm6": [
+      {
+        "group": "国模聚合",
+        "inputCny": 2.4,
+        "outputCny": 8.4,
+        "cachedCny": 0.6
+      },
+      {
+        "group": "Glm官K",
+        "inputCny": 3.2,
+        "outputCny": 11.2,
+        "cachedCny": 0.8
+      }
+    ],
+    "zzshu:grok47": [
+      {
+        "group": "Grok Heavy",
+        "inputCny": 0.5,
+        "outputCny": 1.5,
+        "cachedCny": 0.125
+      }
+    ],
+    "topapi:gpt63astra": [
+      {
+        "group": "Codex福利【不降智】",
+        "inputCny": 0.56,
+        "outputCny": 2.8,
+        "cachedCny": 0.028
+      },
+      {
+        "group": "codex特惠【不降智】",
+        "inputCny": 1.12,
+        "outputCny": 5.6,
+        "cachedCny": 0.056
+      },
+      {
+        "group": "GPT-Pro福利【不降智】",
+        "inputCny": 1.68,
+        "outputCny": 8.4,
+        "cachedCny": 0.084
+      },
+      {
+        "group": "GPT-Pro特惠【不降智】",
+        "inputCny": 2.8,
+        "outputCny": 14,
+        "cachedCny": 0.14
+      },
+      {
+        "group": "GPT企业级【不降智】",
+        "inputCny": 3.92,
+        "outputCny": 19.6,
+        "cachedCny": 0.196
+      }
+    ],
+    "topapi:gpt62sol": [
+      {
+        "group": "Codex福利【不降智】",
+        "inputCny": 0.14,
+        "outputCny": 0.7,
+        "cachedCny": 0.007
+      },
+      {
+        "group": "codex特惠【不降智】",
+        "inputCny": 0.28,
+        "outputCny": 1.4,
+        "cachedCny": 0.014
+      },
+      {
+        "group": "GPT-Pro福利【不降智】",
+        "inputCny": 0.42,
+        "outputCny": 2.1,
+        "cachedCny": 0.021
+      },
+      {
+        "group": "GPT-Pro特惠【不降智】",
+        "inputCny": 0.7,
+        "outputCny": 3.5,
+        "cachedCny": 0.035
+      },
+      {
+        "group": "GPT企业级【不降智】",
+        "inputCny": 0.98,
+        "outputCny": 4.9,
+        "cachedCny": 0.049
+      }
+    ],
+    "topapi:opus55": [
+      {
+        "group": "CC kiro",
+        "inputCny": 0.28,
+        "outputCny": 1.4,
+        "cachedCny": 0.014
+      },
+      {
+        "group": "CC福利",
+        "inputCny": 1.96,
+        "outputCny": 9.8,
+        "cachedCny": 0.098
+      },
+      {
+        "group": "CC Max",
+        "inputCny": 4.48,
+        "outputCny": 22.4,
+        "cachedCny": 0.224
+      },
+      {
+        "group": "CC满血",
+        "inputCny": 5.6,
+        "outputCny": 28,
+        "cachedCny": 0.28
+      },
+      {
+        "group": "CC企业级",
+        "inputCny": 8.4,
+        "outputCny": 42,
+        "cachedCny": 0.42
+      }
+    ],
+    "topapi:sonnet55": [
+      {
+        "group": "CC kiro",
+        "inputCny": 0.14,
+        "outputCny": 0.7,
+        "cachedCny": 0.014
+      },
+      {
+        "group": "CC福利",
+        "inputCny": 0.98,
+        "outputCny": 4.9,
+        "cachedCny": 0.098
+      },
+      {
+        "group": "CC Max",
+        "inputCny": 2.24,
+        "outputCny": 11.2,
+        "cachedCny": 0.224
+      },
+      {
+        "group": "CC满血",
+        "inputCny": 2.8,
+        "outputCny": 14,
+        "cachedCny": 0.28
+      },
+      {
+        "group": "CC企业级",
+        "inputCny": 4.2,
+        "outputCny": 21,
+        "cachedCny": 0.42
+      }
+    ],
+    "topapi:gemini4carbon": [
+      {
+        "group": "Gemini福利",
+        "inputCny": 2.8,
+        "outputCny": 14,
+        "cachedCny": 0.14
+      },
+      {
+        "group": "Gemini满血",
+        "inputCny": 4.2,
+        "outputCny": 21,
+        "cachedCny": 0.21
+      }
+    ],
+    "topapi:deepseekv4pro": [
+      {
+        "group": "特价国模",
+        "inputCny": 1.8,
+        "outputCny": 5.4,
+        "cachedCny": 0.147
+      },
+      {
+        "group": "国模",
+        "inputCny": 3.6,
+        "outputCny": 10.8,
+        "cachedCny": 0.294
+      }
+    ],
+    "topapi:glm6": [
+      {
+        "group": "特价国模",
+        "inputCny": 1.6,
+        "outputCny": 5.6,
+        "cachedCny": 0.4
+      },
+      {
+        "group": "国模",
+        "inputCny": 3.2,
+        "outputCny": 11.2,
+        "cachedCny": 0.8
+      }
+    ],
+    "topapi:grok47": [
+      {
+        "group": "Grok畅享",
+        "inputCny": 0.028,
+        "outputCny": 0.084,
+        "cachedCny": 0.007
+      },
+      {
+        "group": "Grok福利",
+        "inputCny": 0.28,
+        "outputCny": 0.84,
+        "cachedCny": 0.07
+      },
+      {
+        "group": "Grok满血",
+        "inputCny": 0.7,
+        "outputCny": 2.1,
+        "cachedCny": 0.175
+      }
+    ],
+    "dragon:gpt63astra": [
+      {
+        "group": "gpt-promax",
+        "inputCny": 0.28,
+        "outputCny": 1.4,
+        "cachedCny": 0.014
+      },
+      {
+        "group": "gpt-特惠",
+        "inputCny": 0.48,
+        "outputCny": 2.4,
+        "cachedCny": 0.024
+      },
+      {
+        "group": "gpt-pro-6.3独享",
+        "inputCny": 0.64,
+        "outputCny": 3.2,
+        "cachedCny": 0.032
+      },
+      {
+        "group": "gpt-plus",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "gpt-promax-6.3独享",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "gpt-pro",
+        "inputCny": 1.84,
+        "outputCny": 9.2,
+        "cachedCny": 0.092
+      }
+    ],
+    "dragon:gpt62sol": [
+      {
+        "group": "gpt-promax",
+        "inputCny": 0.07,
+        "outputCny": 0.35,
+        "cachedCny": 0.0035
+      },
+      {
+        "group": "gpt-特惠",
+        "inputCny": 0.12,
+        "outputCny": 0.6,
+        "cachedCny": 0.006
+      },
+      {
+        "group": "gpt-plus",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "gpt-pro",
+        "inputCny": 0.46,
+        "outputCny": 2.3,
+        "cachedCny": 0.023
+      }
+    ],
+    "dragon:opus55": [
+      {
+        "group": "claude-kiro",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "claude-kiro正价",
+        "inputCny": 1.68,
+        "outputCny": 8.4,
+        "cachedCny": 0.084
+      },
+      {
+        "group": "claude-cursor",
+        "inputCny": 1.8,
+        "outputCny": 9,
+        "cachedCny": 0.09
+      },
+      {
+        "group": "claude-max",
+        "inputCny": 4.4,
+        "outputCny": 22,
+        "cachedCny": 0.22
+      },
+      {
+        "group": "claude-max企业",
+        "inputCny": 6.4,
+        "outputCny": 32,
+        "cachedCny": 0.32
+      }
+    ],
+    "dragon:sonnet55": [
+      {
+        "group": "claude-kiro",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "claude-kiro正价",
+        "inputCny": 0.84,
+        "outputCny": 4.2,
+        "cachedCny": 0.042
+      },
+      {
+        "group": "claude-cursor",
+        "inputCny": 0.9,
+        "outputCny": 4.5,
+        "cachedCny": 0.045
+      },
+      {
+        "group": "claude-max",
+        "inputCny": 2.2,
+        "outputCny": 11,
+        "cachedCny": 0.11
+      },
+      {
+        "group": "claude-max企业",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      }
+    ],
+    "dragon:gemini4carbon": [
+      {
+        "group": "gemini-ultra",
+        "inputCny": 4,
+        "outputCny": 20,
+        "cachedCny": 0.2
+      }
+    ],
+    "dragon:deepseekv4pro": [
+      {
+        "group": "国模",
+        "inputCny": 1.35,
+        "outputCny": 4.05,
+        "cachedCny": 0.045
+      },
+      {
+        "group": "国模-原厂",
+        "inputCny": 3.15,
+        "outputCny": 9.45,
+        "cachedCny": 0.105
+      }
+    ],
+    "dragon:glm6": [
+      {
+        "group": "国模",
+        "inputCny": 1.2,
+        "outputCny": 4.2,
+        "cachedCny": 0.3
+      },
+      {
+        "group": "国模-原厂",
+        "inputCny": 2.8,
+        "outputCny": 9.8,
+        "cachedCny": 0.7
+      }
+    ],
+    "dragon:grok47": [
+      {
+        "group": "grok",
+        "inputCny": 0.4,
+        "outputCny": 1.2,
+        "cachedCny": 0.1
+      }
+    ],
+    "wcai:gpt63astra": [
+      {
+        "group": "【GPT 福利】",
+        "inputCny": 0.48,
+        "outputCny": 2.4,
+        "cachedCny": 0.024
+      },
+      {
+        "group": "【GPT 不降智】",
+        "inputCny": 0.72,
+        "outputCny": 3.6,
+        "cachedCny": 0.036
+      },
+      {
+        "group": "【Pro独享】",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      }
+    ],
+    "wcai:gpt62sol": [
+      {
+        "group": "【GPT 福利】",
+        "inputCny": 0.12,
+        "outputCny": 0.6,
+        "cachedCny": 0.006
+      },
+      {
+        "group": "【GPT 不降智】",
+        "inputCny": 0.18,
+        "outputCny": 0.9,
+        "cachedCny": 0.009
+      },
+      {
+        "group": "【Pro独享】",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "【GPT UltraFast】",
+        "inputCny": 0.5,
+        "outputCny": 2.5,
+        "cachedCny": 0.025
+      }
+    ],
+    "wcai:opus55": [
+      {
+        "group": "【CC-Kiro】",
+        "inputCny": 1,
+        "outputCny": 5,
+        "cachedCny": 0.05
+      },
+      {
+        "group": "【CC-Max专线】",
+        "inputCny": 3.84,
+        "outputCny": 19.2,
+        "cachedCny": 0.192
+      },
+      {
+        "group": "【CC-Max】",
+        "inputCny": 4.8,
+        "outputCny": 24,
+        "cachedCny": 0.24
+      }
+    ],
+    "wcai:sonnet55": [
+      {
+        "group": "【CC-Kiro】",
+        "inputCny": 0.5,
+        "outputCny": 2.5,
+        "cachedCny": 0.05
+      },
+      {
+        "group": "【CC-Max专线】",
+        "inputCny": 1.92,
+        "outputCny": 9.6,
+        "cachedCny": 0.192
+      },
+      {
+        "group": "【CC-Max】",
+        "inputCny": 2.4,
+        "outputCny": 12,
+        "cachedCny": 0.24
+      }
+    ],
+    "wcai:gemini4carbon": [
+      {
+        "group": "【Gemini】",
+        "inputCny": 1.8,
+        "outputCny": 9,
+        "cachedCny": 0.09
+      }
+    ],
+    "wcai:deepseekv4pro": [
+      {
+        "group": "【DeepSeek 官key】",
+        "inputCny": 3.15,
+        "outputCny": 9.45,
+        "cachedCny": 0.105
+      }
+    ],
+    "wcai:glm6": [
+      {
+        "group": "【GLM组】",
+        "inputCny": 0.72,
+        "outputCny": 2.52,
+        "cachedCny": 0.18
+      },
+      {
+        "group": "【GLM 5.3-flash专线组】",
+        "inputCny": 1.92,
+        "outputCny": 6.72,
+        "cachedCny": 0.48
+      }
+    ],
+    "wcai:grok47": [
+      {
+        "group": "【Grok - Heavy】",
+        "inputCny": 0.28,
+        "outputCny": 0.84,
+        "cachedCny": 0.07
+      }
+    ],
+    "heju:gpt63astra": [
+      {
+        "group": "GPT K12",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "default",
+        "inputCny": 1.2,
+        "outputCny": 6,
+        "cachedCny": 0.06
+      },
+      {
+        "group": "GPT Pro Max",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      },
+      {
+        "group": "GPT Pro Max_fast",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      },
+      {
+        "group": "GPT Pro Max_Ultrafast",
+        "inputCny": 12.8,
+        "outputCny": 64,
+        "cachedCny": 0.64
+      }
+    ],
+    "heju:gpt62sol": [
+      {
+        "group": "GPT K12",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "default",
+        "inputCny": 0.3,
+        "outputCny": 1.5,
+        "cachedCny": 0.015
+      },
+      {
+        "group": "GPT Pro Max",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "GPT Pro Max_fast",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "GPT Pro Max_Ultrafast",
+        "inputCny": 3.2,
+        "outputCny": 16,
+        "cachedCny": 0.16
+      }
+    ],
+    "heju:opus55": [
+      {
+        "group": "Claude Max",
+        "inputCny": 5.2,
+        "outputCny": 26,
+        "cachedCny": 0.26
+      }
+    ],
+    "heju:sonnet55": [
+      {
+        "group": "Claude Max",
+        "inputCny": 2.6,
+        "outputCny": 13,
+        "cachedCny": 0.13
+      }
+    ],
+    "heju:deepseekv4pro": [
+      {
+        "group": "DeepSeek",
+        "inputCny": 6.75,
+        "outputCny": 20.25,
+        "cachedCny": 0.225
+      }
+    ],
+    "wukong:gpt63astra": [
+      {
+        "group": "gpt-特价",
+        "inputCny": 0.48,
+        "outputCny": 2.4,
+        "cachedCny": 0.024
+      },
+      {
+        "group": "6.3Astra-狂欢分组",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "gpt-codex",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "gpt-codex-pro",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      },
+      {
+        "group": "gpt-企业分组",
+        "inputCny": 2.4,
+        "outputCny": 12,
+        "cachedCny": 0.12
+      }
+    ],
+    "wukong:gpt62sol": [
+      {
+        "group": "gpt-特价",
+        "inputCny": 0.12,
+        "outputCny": 0.6,
+        "cachedCny": 0.006
+      },
+      {
+        "group": "gpt-codex",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "gpt-codex-pro",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "gpt-企业分组",
+        "inputCny": 0.6,
+        "outputCny": 3,
+        "cachedCny": 0.03
+      }
+    ],
+    "wukong:opus55": [
+      {
+        "group": "claude-满血",
+        "inputCny": 3,
+        "outputCny": 15,
+        "cachedCny": 0.15
+      },
+      {
+        "group": "claude-满血0注入",
+        "inputCny": 4,
+        "outputCny": 20,
+        "cachedCny": 0.2
+      },
+      {
+        "group": "claude-max",
+        "inputCny": 5.2,
+        "outputCny": 26,
+        "cachedCny": 0.26
+      }
+    ],
+    "wukong:sonnet55": [
+      {
+        "group": "claude-满血",
+        "inputCny": 1.5,
+        "outputCny": 7.5,
+        "cachedCny": 0.075
+      },
+      {
+        "group": "claude-满血0注入",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      },
+      {
+        "group": "claude-max",
+        "inputCny": 2.6,
+        "outputCny": 13,
+        "cachedCny": 0.13
+      }
+    ],
+    "wukong:gemini4carbon": [
+      {
+        "group": "Gemini",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      }
+    ],
+    "wukong:deepseekv4pro": [
+      {
+        "group": "国模之光",
+        "inputCny": 1.08,
+        "outputCny": 3.24,
+        "cachedCny": 0.036
+      },
+      {
+        "group": "官转-deepseek",
+        "inputCny": 3.42,
+        "outputCny": 10.26,
+        "cachedCny": 0.114
+      }
+    ],
+    "wukong:qwen4max": [
+      {
+        "group": "国模之光",
+        "inputCny": 1.2,
+        "outputCny": 1.2,
+        "cachedCny": 0.06
+      }
+    ],
+    "wukong:glm6": [
+      {
+        "group": "国模之光",
+        "inputCny": 0.96,
+        "outputCny": 3.36,
+        "cachedCny": 0.24
+      }
+    ],
+    "wukong:grok47": [
+      {
+        "group": "Grok",
+        "inputCny": 0.4,
+        "outputCny": 1.2,
+        "cachedCny": 0.1
+      }
+    ],
+    "rtoc:gpt63astra": [
+      {
+        "group": "00 GPT(随时拉闸)",
+        "inputCny": 0.64,
+        "outputCny": 3.2,
+        "cachedCny": 0.032
+      },
+      {
+        "group": "01 GPT",
+        "inputCny": 0.8,
+        "outputCny": 4,
+        "cachedCny": 0.04
+      },
+      {
+        "group": "02 GPT",
+        "inputCny": 0.96,
+        "outputCny": 4.8,
+        "cachedCny": 0.048
+      },
+      {
+        "group": "03 GPT",
+        "inputCny": 1.2,
+        "outputCny": 6,
+        "cachedCny": 0.06
+      },
+      {
+        "group": "05 GPT Pro",
+        "inputCny": 1.44,
+        "outputCny": 7.2,
+        "cachedCny": 0.072
+      },
+      {
+        "group": "04 GPT",
+        "inputCny": 1.6,
+        "outputCny": 8,
+        "cachedCny": 0.08
+      },
+      {
+        "group": "04-A GPT官key",
+        "inputCny": 4,
+        "outputCny": 20,
+        "cachedCny": 0.2
+      }
+    ],
+    "rtoc:gpt62sol": [
+      {
+        "group": "00 GPT(随时拉闸)",
+        "inputCny": 0.16,
+        "outputCny": 0.8,
+        "cachedCny": 0.008
+      },
+      {
+        "group": "01 GPT",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "02 GPT",
+        "inputCny": 0.24,
+        "outputCny": 1.2,
+        "cachedCny": 0.012
+      },
+      {
+        "group": "03 GPT",
+        "inputCny": 0.3,
+        "outputCny": 1.5,
+        "cachedCny": 0.015
+      },
+      {
+        "group": "05 GPT Pro",
+        "inputCny": 0.36,
+        "outputCny": 1.8,
+        "cachedCny": 0.018
+      },
+      {
+        "group": "04 GPT",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "04-A GPT官key",
+        "inputCny": 1,
+        "outputCny": 5,
+        "cachedCny": 0.05
+      }
+    ],
+    "rtoc:opus55": [
+      {
+        "group": "07-A Kiro Free",
+        "inputCny": 0.32,
+        "outputCny": 1.6,
+        "cachedCny": 0.016
+      },
+      {
+        "group": "17 福利claude",
+        "inputCny": 0.4,
+        "outputCny": 2,
+        "cachedCny": 0.02
+      },
+      {
+        "group": "07 Kiro",
+        "inputCny": 0.88,
+        "outputCny": 4.4,
+        "cachedCny": 0.044
+      },
+      {
+        "group": "06 claude",
+        "inputCny": 4,
+        "outputCny": 20,
+        "cachedCny": 0.2
+      }
+    ],
+    "rtoc:sonnet55": [
+      {
+        "group": "07-A Kiro Free",
+        "inputCny": 0.16,
+        "outputCny": 0.8,
+        "cachedCny": 0.008
+      },
+      {
+        "group": "17 福利claude",
+        "inputCny": 0.2,
+        "outputCny": 1,
+        "cachedCny": 0.01
+      },
+      {
+        "group": "07 Kiro",
+        "inputCny": 0.44,
+        "outputCny": 2.2,
+        "cachedCny": 0.022
+      },
+      {
+        "group": "06 claude",
+        "inputCny": 2,
+        "outputCny": 10,
+        "cachedCny": 0.1
+      }
+    ],
+    "rtoc:gemini4carbon": [
+      {
+        "group": "08 Gemini",
+        "inputCny": 2.4,
+        "outputCny": 12,
+        "cachedCny": 0.12
+      }
+    ],
+    "rtoc:deepseekv4pro": [
+      {
+        "group": "09 Deepseek",
+        "inputCny": 5.4,
+        "outputCny": 16.2,
+        "cachedCny": 0.18
+      }
+    ],
+    "rtoc:glm6": [
+      {
+        "group": "10 GLM",
+        "inputCny": 3.2,
+        "outputCny": 11.2,
+        "cachedCny": 0.8
+      }
+    ],
+    "rtoc:grok47": [
+      {
+        "group": "11 Grok",
+        "inputCny": 0.4,
+        "outputCny": 1.2,
+        "cachedCny": 0.1
+      }
+    ]
+  }
 };
 /* __SYNC_META_END__ */
 
 export const VOLUME_PRESETS = [
-  { id: "indie", inputM: 8.5, outputM: 1.5, labelEn: "10M / mo", subEn: "Solo / Light", labelZh: "10M / 月", subZh: "轻量日常" },
-  { id: "coding", inputM: 42.0, outputM: 8.0, labelEn: "50M / mo", subEn: "Daily Coding", labelZh: "50M / 月", subZh: "主力写代码" },
-  { id: "scale", inputM: 210.0, outputM: 40.0, labelEn: "250M / mo", subEn: "Team / Prod", labelZh: "250M / 月", subZh: "团队生产" },
+  { id: "indie", inputM: 8.5, outputM: 1.5, labelEn: "10M/mo", subEn: "Light", labelZh: "10M/月", subZh: "轻量" },
+  { id: "coding", inputM: 42.0, outputM: 8.0, labelEn: "50M/mo", subEn: "Coding", labelZh: "50M/月", subZh: "主力编码" },
+  { id: "scale", inputM: 210.0, outputM: 40.0, labelEn: "250M/mo", subEn: "Scale", labelZh: "250M/月", subZh: "团队生产" },
 ];
 
 export const CACHE_PRESETS = [
-  { id: 0, ratio: 0, labelEn: "0% Cache", labelZh: "0% 缓存" },
-  { id: 65, ratio: 0.65, labelEn: "65% Cache", labelZh: "65% 缓存" },
-  { id: 90, ratio: 0.9, labelEn: "90% Cache", labelZh: "90% 缓存" },
+  { id: 0, ratio: 0, labelEn: "0% Cache", labelZh: "0%缓存" },
+  { id: 65, ratio: 0.65, labelEn: "65% Cache", labelZh: "65%缓存" },
+  { id: 90, ratio: 0.9, labelEn: "90% Cache", labelZh: "90%缓存" },
 ];
 
 export const CHANNEL_KINDS = [
   { id: "all", labelEn: "All Channels", labelZh: "全部渠道" },
-  { id: "relay", labelEn: "Relay Stations", labelZh: "第三方中转站" },
+  { id: "relay", labelEn: "Relay Stations", labelZh: "中转站" },
   { id: "official", labelEn: "Official & Cloud", labelZh: "官方 / 合规云" },
 ];
 
@@ -6813,6 +7598,7 @@ export const MODEL_CONFIGS = [
   {
     key: "gpt63astra",
     label: "gpt-6.3-astra",
+    shortLabel: "GPT-6.3 Astra",
     maker: "OpenAI",
     officialInUsd: 8.0,
     cachedInUsd: 0.4,
@@ -6826,6 +7612,7 @@ export const MODEL_CONFIGS = [
   {
     key: "gpt62sol",
     label: "gpt-6.2-sol",
+    shortLabel: "GPT-6.2 Sol",
     maker: "OpenAI",
     officialInUsd: 2.0,
     cachedInUsd: 0.2,
@@ -6839,6 +7626,7 @@ export const MODEL_CONFIGS = [
   {
     key: "opus55",
     label: "claude-opus-5-5",
+    shortLabel: "Claude Opus 5.5",
     maker: "Anthropic",
     officialInUsd: 4.0,
     cachedInUsd: 0.4,
@@ -6852,6 +7640,7 @@ export const MODEL_CONFIGS = [
   {
     key: "sonnet55",
     label: "claude-sonnet-5-5",
+    shortLabel: "Claude Sonnet 5.5",
     maker: "Anthropic",
     officialInUsd: 2.0,
     cachedInUsd: 0.2,
@@ -6865,6 +7654,7 @@ export const MODEL_CONFIGS = [
   {
     key: "gemini4carbon",
     label: "gemini-4-carbon",
+    shortLabel: "Gemini 4 Carbon",
     maker: "Google",
     officialInUsd: 4.0,
     cachedInUsd: 0.4,
@@ -6878,6 +7668,7 @@ export const MODEL_CONFIGS = [
   {
     key: "deepseekv4pro",
     label: "deepseek-v4-pro",
+    shortLabel: "DeepSeek V4 Pro",
     maker: "DeepSeek",
     officialInUsd: 0.64,
     cachedInUsd: 0.09,
@@ -6891,6 +7682,7 @@ export const MODEL_CONFIGS = [
   {
     key: "qwen4max",
     label: "qwen4-max",
+    shortLabel: "Qwen 4 Max",
     maker: "Alibaba Qwen",
     officialInUsd: 1.4,
     cachedInUsd: 0.28,
@@ -6904,6 +7696,7 @@ export const MODEL_CONFIGS = [
   {
     key: "glm6",
     label: "glm-6",
+    shortLabel: "GLM 6",
     maker: "Z.ai / Zhipu",
     officialInUsd: 1.0,
     cachedInUsd: 0.2,
@@ -6917,6 +7710,7 @@ export const MODEL_CONFIGS = [
   {
     key: "grok47",
     label: "grok-4.7",
+    shortLabel: "Grok 4.7",
     maker: "xAI",
     officialInUsd: 2.0,
     cachedInUsd: 0.5,
@@ -6930,245 +7724,213 @@ export const MODEL_CONFIGS = [
 ];
 
 /**
- * EN_PROVIDER_SETS: Combines Real Discounted API Relays (live-synced via /api/pricing)
- * + Unified Routers + Official Cloud Direct + Self-Hosted Cloud GPU Baselines.
- * Users can filter `All Channels` | `Relay Stations` | `Official & Cloud`.
+ * EN_PROVIDER_SETS: Unified table combining verified third-party API relays
+ * + 0%-markup inference clouds + official direct APIs + dedicated vLLM GPUs.
  */
 export const EN_PROVIDER_SETS = {
   gpt63astra: [
-    { name: "DragonAPI Relay", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gpt63astra:gpt-promax" },
-    { name: "Top API Relay", url: "https://topapi.io", group: "GPT-Pro特惠", tier: "balanced", kind: "relay", inputUsd: 0.4, cachedUsd: 0.02, outputUsd: 2.0, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:gpt63astra:GPT-Pro特惠【不降智】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "6.3Astra-pro", tier: "balanced", kind: "relay", inputUsd: 0.114, cachedUsd: 0.006, outputUsd: 0.571, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "wukong:gpt63astra:6.3Astra-狂欢分组" },
-    { name: "HejuAPI Relay", url: "https://www.hejuapi.com", group: "gpt-promax-fast", tier: "enterprise", kind: "relay", inputUsd: 0.457, cachedUsd: 0.229, outputUsd: 2.29, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:gpt63astra:GPT Pro Max_fast" },
-    { name: "ZZShu Cloud Relay", url: "https://zzshu.cc", group: "Azure-GPT", tier: "enterprise", kind: "relay", inputUsd: 2.29, cachedUsd: 0.114, outputUsd: 11.43, badge: "Azure Relay Pool", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:gpt63astra:Azure-GPT" },
-    { name: "PackyAPI Relay", url: "https://www.packyapi.com", group: "azure-officially", tier: "enterprise", kind: "relay", inputUsd: 5.71, cachedUsd: 0.57, outputUsd: 28.57, badge: "Enterprise Relay", badgeTone: "neutral" },
-    { name: "OpenAI Batch API (24h)", url: "https://platform.openai.com/docs/guides/batch", group: "async-batch-50%", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 4.0, outputUsd: 20.0, badge: "50% Batch Off", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenAI Direct API", url: "https://platform.openai.com/docs/pricing", group: "official-api", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, badge: "95% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "Azure OpenAI Service", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", group: "azure-enterprise", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, badge: "SOC2 · ZDR", badgeTone: "neutral", officialBrand: true },
-    { name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", group: "byok-0%-fee", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, badge: "0% Markup", badgeTone: "emerald", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "GPT-Pro Value", tier: "balanced", kind: "relay", inputUsd: 0.4, cachedUsd: 0.02, outputUsd: 2.0, tags: ["No-Downgrade Pool", "95% Cache"], relaySyncKey: "topapi:gpt63astra:GPT-Pro特惠【不降智】" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputUsd: 0.457, cachedUsd: 0.229, outputUsd: 2.29, tags: ["Fast Pool", "High Quota"], relaySyncKey: "heju:gpt63astra:GPT Pro Max_fast" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Stable", tier: "enterprise", kind: "relay", inputUsd: 0.343, cachedUsd: 0.017, outputUsd: 1.71, tags: ["Multi-Tier", "Azure Option"], relaySyncKey: "zzshu:gpt63astra:GPT Pro稳定" },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "6.3Astra-Pro", tier: "balanced", kind: "relay", inputUsd: 0.114, cachedUsd: 0.006, outputUsd: 0.571, tags: ["Codex Pool", "Cache Read"], relaySyncKey: "wukong:gpt63astra:6.3Astra-狂欢分组" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT No-Fallback", tier: "balanced", kind: "relay", inputUsd: 0.103, cachedUsd: 0.005, outputUsd: 0.514, tags: ["Balanced Pool"], relaySyncKey: "wcai:gpt63astra:【GPT 不降智】" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, tags: ["Promo Pool", "Test First"], verifyWarn: true, relaySyncKey: "dragon:gpt63astra:gpt-promax" },
+    { id: "packy", name: "PackyAPI", url: "https://www.packyapi.com", sys: "Enterprise Relay", rechargeText: "5:1 (~0.71x)", group: "azure-officially", tier: "enterprise", kind: "relay", inputUsd: 5.71, cachedUsd: 0.57, outputUsd: 28.57, tags: ["Azure Direct Pool"] },
+    { id: "openai-batch", name: "OpenAI Batch API", url: "https://platform.openai.com/docs/guides/batch", sys: "Official Async", rechargeText: "USD Direct", group: "24h-batch-50%", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 4.0, outputUsd: 20.0, tags: ["50% Off", "24h SLA"], officialBrand: true },
+    { id: "openai", name: "OpenAI Direct", url: "https://platform.openai.com/docs/pricing", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["95% Cache Off", "ZDR"], officialBrand: true },
+    { id: "azure", name: "Azure OpenAI", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "azure-enterprise", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["SOC2 / HIPAA"], officialBrand: true },
+    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["$300 Free Credit", "0% Markup"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, feePct: 5.5, tags: ["300+ Models"], officialBrand: true },
   ],
   gpt62sol: [
-    { name: "DragonAPI Relay", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.01, cachedUsd: 0.001, outputUsd: 0.05, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gpt62sol:gpt-promax" },
-    { name: "Top API Relay", url: "https://topapi.io", group: "codex-value", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "topapi:gpt62sol:codex特惠【不降智】" },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "gpt-nofallback", tier: "balanced", kind: "relay", inputUsd: 0.026, cachedUsd: 0.002, outputUsd: 0.129, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:gpt62sol:【GPT 不降智】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "gpt-enterprise", tier: "enterprise", kind: "relay", inputUsd: 0.086, cachedUsd: 0.005, outputUsd: 0.429, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:gpt62sol:gpt-企业分组" },
-    { name: "HejuAPI Relay", url: "https://www.hejuapi.com", group: "gpt-promax-fast", tier: "enterprise", kind: "relay", inputUsd: 0.114, cachedUsd: 0.06, outputUsd: 0.571, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:gpt62sol:GPT Pro Max_fast" },
-    { name: "PackyAPI Relay", url: "https://www.packyapi.com", group: "azure-officially", tier: "enterprise", kind: "relay", inputUsd: 1.43, cachedUsd: 0.143, outputUsd: 7.14, badge: "Azure Relay", badgeTone: "neutral" },
-    { name: "OpenAI Direct API", url: "https://platform.openai.com/docs/pricing", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "90% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "Azure OpenAI Service", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", group: "azure-enterprise", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "Enterprise SLA", badgeTone: "neutral", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "codex-value", tier: "balanced", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, tags: ["Daily Coding", "95% Cache"], relaySyncKey: "topapi:gpt62sol:codex特惠【不降智】" },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-enterprise", tier: "enterprise", kind: "relay", inputUsd: 0.086, cachedUsd: 0.005, outputUsd: 0.429, tags: ["Enterprise Pool"], relaySyncKey: "wukong:gpt62sol:gpt-企业分组" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Stable", tier: "enterprise", kind: "relay", inputUsd: 0.086, cachedUsd: 0.005, outputUsd: 0.429, tags: ["Multi-Tier"], relaySyncKey: "zzshu:gpt62sol:GPT Pro稳定" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputUsd: 0.114, cachedUsd: 0.06, outputUsd: 0.571, tags: ["Low TTFT"], relaySyncKey: "heju:gpt62sol:GPT Pro Max_fast" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT No-Fallback", tier: "balanced", kind: "relay", inputUsd: 0.026, cachedUsd: 0.002, outputUsd: 0.129, tags: ["Balanced Pool"], relaySyncKey: "wcai:gpt62sol:【GPT 不降智】" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.01, cachedUsd: 0.001, outputUsd: 0.05, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:gpt62sol:gpt-promax" },
+    { id: "openai", name: "OpenAI Direct", url: "https://platform.openai.com/docs/pricing", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
+    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
   ],
   opus55: [
-    { name: "DragonAPI Relay", url: "https://newapi.dragon3api.com", group: "claude-kiro", tier: "promo", kind: "relay", inputUsd: 0.057, cachedUsd: 0.003, outputUsd: 0.286, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:opus55:claude-kiro" },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "cc-kiro", tier: "balanced", kind: "relay", inputUsd: 0.143, cachedUsd: 0.014, outputUsd: 0.714, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:opus55:【CC-Kiro】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "claude-full", tier: "enterprise", kind: "relay", inputUsd: 0.429, cachedUsd: 0.022, outputUsd: 2.14, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:opus55:claude-满血" },
-    { name: "Top API Relay", url: "https://topapi.io", group: "cc-enterprise", tier: "enterprise", kind: "relay", inputUsd: 1.2, cachedUsd: 0.06, outputUsd: 6.0, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:opus55:CC企业级" },
-    { name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 1.66, cachedUsd: 0.083, outputUsd: 8.29, badge: "AWS Bedrock Pool", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:opus55:Claude-AWS Bedrock" },
-    { name: "Anthropic Direct API", url: "https://console.anthropic.com", group: "official-api", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "90% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "AWS Bedrock (Claude)", url: "https://aws.amazon.com/bedrock/pricing/", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "0% Fee · HIPAA", badgeTone: "emerald", officialBrand: true },
-    { name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", group: "vertex-claude", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "$300 GCP Credit", badgeTone: "slate", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-full", tier: "enterprise", kind: "relay", inputUsd: 0.429, cachedUsd: 0.022, outputUsd: 2.14, tags: ["Claude Code Pool"], relaySyncKey: "wukong:opus55:claude-满血" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "CC Enterprise", tier: "enterprise", kind: "relay", inputUsd: 1.2, cachedUsd: 0.06, outputUsd: 6.0, tags: ["High Stability"], relaySyncKey: "topapi:opus55:CC企业级" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 1.66, cachedUsd: 0.083, outputUsd: 8.29, tags: ["Bedrock Upstream"], relaySyncKey: "zzshu:opus55:Claude-AWS Bedrock" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "CC-Kiro", tier: "balanced", kind: "relay", inputUsd: 0.143, cachedUsd: 0.014, outputUsd: 0.714, tags: ["Budget Coding"], relaySyncKey: "wcai:opus55:【CC-Kiro】" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-kiro", tier: "promo", kind: "relay", inputUsd: 0.057, cachedUsd: 0.003, outputUsd: 0.286, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:opus55:claude-kiro" },
+    { id: "anthropic", name: "Anthropic Direct", url: "https://console.anthropic.com", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
+    { id: "bedrock", name: "AWS Bedrock", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["0% Markup · HIPAA"], officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "$300 GCP Credit", group: "vertex-claude", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Trial Credit"], officialBrand: true },
+    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Single Key"], officialBrand: true },
   ],
   sonnet55: [
-    { name: "Top API Relay", url: "https://topapi.io", group: "cc-kiro", tier: "promo", kind: "relay", inputUsd: 0.02, cachedUsd: 0.002, outputUsd: 0.1, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "topapi:sonnet55:CC kiro" },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "cc-kiro", tier: "balanced", kind: "relay", inputUsd: 0.071, cachedUsd: 0.007, outputUsd: 0.357, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:sonnet55:【CC-Kiro】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "claude-clean", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:sonnet55:claude-满血0注入" },
-    { name: "Top API Enterprise", url: "https://topapi.io", group: "cc-full", tier: "enterprise", kind: "relay", inputUsd: 0.4, cachedUsd: 0.04, outputUsd: 2.0, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:sonnet55:CC满血" },
-    { name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 0.829, cachedUsd: 0.041, outputUsd: 4.14, badge: "AWS Bedrock Pool", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:sonnet55:Claude-AWS Bedrock" },
-    { name: "Anthropic Direct API", url: "https://console.anthropic.com", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "90% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "AWS Bedrock (Claude)", url: "https://aws.amazon.com/bedrock/pricing/", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "0% Fee · SOC2", badgeTone: "emerald", officialBrand: true },
-    { name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", group: "vertex-claude", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "$300 GCP Credit", badgeTone: "slate", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-clean", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, tags: ["0-Injection Pass"], relaySyncKey: "wukong:sonnet55:claude-满血0注入" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "CC Full", tier: "enterprise", kind: "relay", inputUsd: 0.4, cachedUsd: 0.04, outputUsd: 2.0, tags: ["90% Cache Read"], relaySyncKey: "topapi:sonnet55:CC满血" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 0.829, cachedUsd: 0.041, outputUsd: 4.14, tags: ["Bedrock Pool"], relaySyncKey: "zzshu:sonnet55:Claude-AWS Bedrock" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "CC-Kiro", tier: "balanced", kind: "relay", inputUsd: 0.071, cachedUsd: 0.007, outputUsd: 0.357, tags: ["Balanced Pool"], relaySyncKey: "wcai:sonnet55:【CC-Kiro】" },
+    { id: "anthropic", name: "Anthropic Direct", url: "https://console.anthropic.com", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
+    { id: "bedrock", name: "AWS Bedrock", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["0% Markup · SOC2"], officialBrand: true },
+    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
   ],
   gemini4carbon: [
-    { name: "DragonAPI Relay", url: "https://newapi.dragon3api.com", group: "gemini", tier: "promo", kind: "relay", inputUsd: 0.2, cachedUsd: 0.01, outputUsd: 1.0, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gemini4carbon:gemini" },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "gemini-standard", tier: "balanced", kind: "relay", inputUsd: 0.257, cachedUsd: 0.013, outputUsd: 1.29, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:gemini4carbon:【Gemini】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "gemini-pro", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:gemini4carbon:Gemini" },
-    { name: "Top API Relay", url: "https://topapi.io", group: "gemini-full", tier: "enterprise", kind: "relay", inputUsd: 0.6, cachedUsd: 0.03, outputUsd: 3.0, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:gemini4carbon:Gemini满血" },
-    { name: "ZZShu Vertex Relay", url: "https://zzshu.cc", group: "Gemini-Vertex", tier: "enterprise", kind: "relay", inputUsd: 1.37, cachedUsd: 0.069, outputUsd: 6.86, badge: "Vertex Relay Pool", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:gemini4carbon:Gemini-Vertex" },
-    { name: "Google AI Studio", url: "https://aistudio.google.com", group: "official-openai-compat", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "Free Dev Tier + 90% Cache", badgeTone: "emerald", officialBrand: true },
-    { name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", group: "vertex-enterprise", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "Zero Training · SLA", badgeTone: "neutral", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini", tier: "balanced", kind: "relay", inputUsd: 0.257, cachedUsd: 0.013, outputUsd: 1.29, tags: ["Balanced Pool"], relaySyncKey: "wcai:gemini4carbon:【Gemini】" },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini Pro", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, tags: ["High Stability"], relaySyncKey: "wukong:gemini4carbon:Gemini" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "Gemini Full", tier: "enterprise", kind: "relay", inputUsd: 0.6, cachedUsd: 0.03, outputUsd: 3.0, tags: ["1M Context"], relaySyncKey: "topapi:gemini4carbon:Gemini满血" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Vertex Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini-Vertex", tier: "enterprise", kind: "relay", inputUsd: 1.37, cachedUsd: 0.069, outputUsd: 6.86, tags: ["Vertex Pool"], relaySyncKey: "zzshu:gemini4carbon:Gemini-Vertex" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gemini", tier: "promo", kind: "relay", inputUsd: 0.2, cachedUsd: 0.01, outputUsd: 1.0, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:gemini4carbon:gemini" },
+    { id: "aistudio", name: "Google AI Studio", url: "https://aistudio.google.com", sys: "Official API", rechargeText: "Free Tier + PAYG", group: "openai-compat", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Free Dev Quota"], officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "USD Direct", group: "vertex-enterprise", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Zero Training · SLA"], officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
   ],
   deepseekv4pro: [
-    { name: "Vast.ai Spot H100 (vLLM)", url: "https://cloud.vast.ai/", group: "dedicated-gpu-vllm", tier: "promo", kind: "official", inputUsd: 0.16, cachedUsd: 0.05, outputUsd: 0.48, badge: "Lowest High-Vol GPU", badgeTone: "emerald", affKey: "vast", ctaEn: "Rent H100 ↗", officialBrand: true },
-    { name: "DragonAPI Relay", url: "https://newapi.dragon3api.com", group: "cn-pool", tier: "promo", kind: "relay", inputUsd: 0.193, cachedUsd: 0.02, outputUsd: 0.579, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:deepseekv4pro:国模" },
-    { name: "RunPod Cloud GPU (vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.22, cachedUsd: 0.08, outputUsd: 0.68, badge: "Private VPC · ZDR", badgeTone: "emerald", affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "official-deepseek-pool", tier: "balanced", kind: "relay", inputUsd: 0.244, cachedUsd: 0.02, outputUsd: 0.733, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:deepseekv4pro:官转-deepseek" },
-    { name: "Vultr Cloud GPU (SGLang)", url: "https://www.vultr.com/products/cloud-gpu/", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.29, cachedUsd: 0.1, outputUsd: 0.85, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "DeepInfra Serverless", url: "https://deepinfra.com/models", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.48, cachedUsd: 0.14, outputUsd: 1.45, badge: "0% Markup · ZDR", badgeTone: "emerald", officialBrand: true },
-    { name: "ZZShu Official-Key Relay", url: "https://zzshu.cc", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputUsd: 0.514, cachedUsd: 0.05, outputUsd: 1.54, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
-    { name: "DeepSeek Official API", url: "https://platform.deepseek.com", group: "official-api", tier: "official", kind: "official", inputUsd: 0.64, cachedUsd: 0.09, outputUsd: 1.93, badge: "86% Disk Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "Fireworks AI", url: "https://fireworks.ai/pricing", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, badge: "<190ms TTFT", badgeTone: "slate", officialBrand: true },
-    { name: "Together AI", url: "https://www.together.ai/pricing", group: "us-eu-dedicated", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, badge: "SOC2 · 0% Markup", badgeTone: "neutral", officialBrand: true },
-    { name: "OpenRouter", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 0.64, cachedUsd: 0.16, outputUsd: 1.93, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "vast", name: "Vast.ai Spot H100 (vLLM)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU", group: "self-hosted-vllm", tier: "promo", kind: "official", inputUsd: 0.16, cachedUsd: 0.05, outputUsd: 0.48, tags: ["Lowest >100M/mo", "Private"], affKey: "vast", ctaEn: "Rent H100 ↗", officialBrand: true },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "cn-pool", tier: "promo", kind: "relay", inputUsd: 0.193, cachedUsd: 0.02, outputUsd: 0.579, tags: ["Promo Relay"], verifyWarn: true, relaySyncKey: "dragon:deepseekv4pro:国模" },
+    { id: "runpod", name: "RunPod Cloud GPU (vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-vpc-vllm", tier: "enterprise", kind: "official", inputUsd: 0.22, cachedUsd: 0.08, outputUsd: 0.68, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "official-deepseek", tier: "balanced", kind: "relay", inputUsd: 0.244, cachedUsd: 0.02, outputUsd: 0.733, tags: ["Discount Relay"], relaySyncKey: "wukong:deepseekv4pro:官转-deepseek" },
+    { id: "vultr", name: "Vultr Cloud GPU (SGLang)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "a100-h100-vpc", tier: "enterprise", kind: "official", inputUsd: 0.29, cachedUsd: 0.1, outputUsd: 0.85, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.48, cachedUsd: 0.14, outputUsd: 1.45, tags: ["0% Markup · ZDR"], officialBrand: true },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Official-Key Pool", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputUsd: 0.514, cachedUsd: 0.05, outputUsd: 1.54, tags: ["Direct Key Pool"], relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
+    { id: "deepseek", name: "DeepSeek Official", url: "https://platform.deepseek.com", sys: "Official API", rechargeText: "USD / CNY Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 0.64, cachedUsd: 0.09, outputUsd: 1.93, tags: ["86% Disk Cache"], officialBrand: true },
+    { id: "fireworks", name: "Fireworks AI", url: "https://fireworks.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["<190ms TTFT"], officialBrand: true },
+    { id: "together", name: "Together AI", url: "https://www.together.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-dedicated", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["SOC2 · 0% Fee"], officialBrand: true },
   ],
   qwen4max: [
-    { name: "Vast.ai Spot GPU (Qwen 4 vLLM)", url: "https://cloud.vast.ai/", group: "dedicated-gpu-vllm", tier: "promo", kind: "official", inputUsd: 0.12, cachedUsd: 0.04, outputUsd: 0.36, badge: "Lowest GPU Cost", badgeTone: "emerald", affKey: "vast", ctaEn: "Rent GPU ↗", officialBrand: true },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "cn-flagship", tier: "promo", kind: "relay", inputUsd: 0.171, cachedUsd: 0.02, outputUsd: 0.514, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "wukong:qwen4max:国模之光" },
-    { name: "RunPod Cloud GPU (Qwen 4 vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.18, cachedUsd: 0.06, outputUsd: 0.54, badge: "Private Pod · ZDR", badgeTone: "emerald", affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { name: "Vultr Cloud GPU (Qwen 4 vLLM)", url: "https://www.vultr.com/products/cloud-gpu/", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.24, cachedUsd: 0.08, outputUsd: 0.72, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "DeepInfra (Qwen 4 35B/27B)", url: "https://deepinfra.com/models", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.35, cachedUsd: 0.12, outputUsd: 1.1, badge: "0% Markup · ZDR", badgeTone: "emerald", officialBrand: true },
-    { name: "Fireworks AI (Qwen 4 Fast)", url: "https://fireworks.ai/pricing", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.45, cachedUsd: 0.22, outputUsd: 1.4, badge: "148 tok/s", badgeTone: "slate", officialBrand: true },
-    { name: "Together AI (Qwen 4 Series)", url: "https://www.together.ai/pricing", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.5, cachedUsd: 0.25, outputUsd: 1.5, badge: "SOC2 · 0% Markup", badgeTone: "neutral", officialBrand: true },
-    { name: "PackyAPI Bailian Relay", url: "https://www.packyapi.com", group: "bailian-relay", tier: "enterprise", kind: "relay", inputUsd: 0.714, cachedUsd: 0.2, outputUsd: 2.14, badge: "DashScope Relay", badgeTone: "slate", verifyWarn: true },
-    { name: "Alibaba Model Studio (Max)", url: "https://www.alibabacloud.com/en/product/modelstudio", group: "dashscope-intl", tier: "official", kind: "official", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, badge: "1M Free Trial Tokens", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (Qwen 4 Max)", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "vast", name: "Vast.ai Spot GPU (Qwen 4)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU", group: "vllm-qwen4", tier: "promo", kind: "official", inputUsd: 0.12, cachedUsd: 0.04, outputUsd: 0.36, tags: ["Lowest GPU Cost"], affKey: "vast", ctaEn: "Rent GPU ↗", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "cn-flagship", tier: "balanced", kind: "relay", inputUsd: 0.171, cachedUsd: 0.02, outputUsd: 0.514, tags: ["Qwen Relay Pool"], relaySyncKey: "wukong:qwen4max:国模之光" },
+    { id: "runpod", name: "RunPod Cloud GPU (Qwen 4)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.18, cachedUsd: 0.06, outputUsd: 0.54, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "vultr", name: "Vultr Cloud GPU (Qwen 4)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.24, cachedUsd: 0.08, outputUsd: 0.72, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra (Qwen 4 35B)", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.35, cachedUsd: 0.12, outputUsd: 1.1, tags: ["0% Markup · ZDR"], officialBrand: true },
+    { id: "fireworks", name: "Fireworks AI (Qwen 4)", url: "https://fireworks.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.45, cachedUsd: 0.22, outputUsd: 1.4, tags: ["148 tok/s"], officialBrand: true },
+    { id: "together", name: "Together AI (Qwen 4)", url: "https://www.together.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.5, cachedUsd: 0.25, outputUsd: 1.5, tags: ["SOC2 · 0% Fee"], officialBrand: true },
+    { id: "packy", name: "PackyAPI Bailian Relay", url: "https://www.packyapi.com", sys: "Enterprise Relay", rechargeText: "3.5:1 (~0.5x)", group: "bailian-relay", tier: "enterprise", kind: "relay", inputUsd: 0.714, cachedUsd: 0.2, outputUsd: 2.14, tags: ["DashScope Pool"] },
+    { id: "alibaba", name: "Alibaba Model Studio", url: "https://www.alibabacloud.com/en/product/modelstudio", sys: "Official API", rechargeText: "1M Free Tokens", group: "dashscope-intl", tier: "official", kind: "official", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, tags: ["1M Free Trial"], officialBrand: true },
   ],
   glm6: [
-    { name: "Z.ai Official (GLM-6 Flash)", url: "https://api.z.ai", group: "official-free-flash", tier: "promo", kind: "official", inputUsd: 0.0, cachedUsd: 0.0, outputUsd: 0.0, badge: "Free API Tier", badgeTone: "emerald", officialBrand: true },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "glm-pool", tier: "promo", kind: "relay", inputUsd: 0.09, cachedUsd: 0.02, outputUsd: 0.27, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "wcai:glm6:【GLM组】" },
-    { name: "RunPod Cloud GPU (GLM-6 vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.19, cachedUsd: 0.06, outputUsd: 0.58, badge: "Private Pod · ZDR", badgeTone: "emerald", affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { name: "ZZShu Official-Key Relay", url: "https://zzshu.cc", group: "Glm官K", tier: "balanced", kind: "relay", inputUsd: 0.229, cachedUsd: 0.05, outputUsd: 0.686, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:glm6:Glm官K" },
-    { name: "Vultr Cloud GPU (GLM-6 vLLM)", url: "https://www.vultr.com/products/cloud-gpu/", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.25, cachedUsd: 0.08, outputUsd: 0.75, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "DeepInfra (GLM-6 Open Weights)", url: "https://deepinfra.com/models", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.28, cachedUsd: 0.1, outputUsd: 0.88, badge: "0% Markup", badgeTone: "emerald", officialBrand: true },
-    { name: "Together AI (GLM-6 Serverless)", url: "https://www.together.ai/pricing", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.45, cachedUsd: 0.22, outputUsd: 1.35, badge: "0% Markup · SOC2", badgeTone: "neutral", officialBrand: true },
-    { name: "Z.ai Global API (GLM-6 Pro)", url: "https://api.z.ai", group: "official-global-api", tier: "official", kind: "official", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, badge: "80% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (GLM-6 Pro)", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "zai-free", name: "Z.ai Official (GLM-6 Flash)", url: "https://api.z.ai", sys: "Official Free", rechargeText: "$0 Free Tier", group: "glm-6-flash", tier: "promo", kind: "official", inputUsd: 0.0, cachedUsd: 0.0, outputUsd: 0.0, tags: ["Free API Tier"], officialBrand: true },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GLM Pool", tier: "balanced", kind: "relay", inputUsd: 0.09, cachedUsd: 0.02, outputUsd: 0.27, tags: ["Discount Relay"], relaySyncKey: "wcai:glm6:【GLM组】" },
+    { id: "runpod", name: "RunPod Cloud GPU (GLM-6)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.19, cachedUsd: 0.06, outputUsd: 0.58, tags: ["Private Pod"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu GLM Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Glm官K", tier: "enterprise", kind: "relay", inputUsd: 0.229, cachedUsd: 0.05, outputUsd: 0.686, tags: ["Official-Key Pool"], relaySyncKey: "zzshu:glm6:Glm官K" },
+    { id: "vultr", name: "Vultr Cloud GPU (GLM-6)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.25, cachedUsd: 0.08, outputUsd: 0.75, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra (GLM-6)", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.28, cachedUsd: 0.1, outputUsd: 0.88, tags: ["0% Markup"], officialBrand: true },
+    { id: "zai", name: "Z.ai Global API (GLM-6 Pro)", url: "https://api.z.ai", sys: "Official API", rechargeText: "USD Direct", group: "official-global", tier: "official", kind: "official", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, tags: ["80% Cache Off"], officialBrand: true },
   ],
   grok47: [
-    { name: "Top API Relay", url: "https://topapi.io", group: "grok-promo", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, badge: "Live Synced Relay", badgeTone: "amber", verifyWarn: true, relaySyncKey: "topapi:grok47:Grok福利" },
-    { name: "WC AI Relay", url: "https://wcapis.com", group: "grok-heavy", tier: "balanced", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:grok47:【Grok - Heavy】" },
-    { name: "Wukong AI Relay", url: "https://x.aiwkapi.com", group: "grok-pool", tier: "balanced", kind: "relay", inputUsd: 0.057, cachedUsd: 0.014, outputUsd: 0.171, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:grok47:Grok" },
-    { name: "ZZShu Relay", url: "https://zzshu.cc", group: "Grok Heavy", tier: "enterprise", kind: "relay", inputUsd: 0.071, cachedUsd: 0.018, outputUsd: 0.214, badge: "Live Synced Relay", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:grok47:Grok Heavy" },
-    { name: "PackyAPI Relay", url: "https://www.packyapi.com", group: "grok-officially", tier: "enterprise", kind: "relay", inputUsd: 0.714, cachedUsd: 0.2, outputUsd: 2.14, badge: "Enterprise Relay", badgeTone: "neutral" },
-    { name: "xAI Direct API", url: "https://console.x.ai", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, badge: "75% Cache Off", badgeTone: "emerald", officialBrand: true },
-    { name: "Azure AI Foundry (Grok)", url: "https://ai.azure.com", group: "azure-enterprise", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, badge: "Enterprise SLA", badgeTone: "neutral", officialBrand: true },
-    { name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", group: "private-vpc-router", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, badge: "$300 Free Credit", badgeTone: "emerald", affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { name: "OpenRouter (xAI Grok)", url: "https://openrouter.ai/models", group: "unified-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, feePct: 5.5, badge: "+5.5% Top-Up Fee", badgeTone: "neutral", officialBrand: true },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "Grok Promo", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, tags: ["Low Rate"], relaySyncKey: "topapi:grok47:Grok福利" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok-Heavy", tier: "balanced", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, tags: ["Balanced Pool"], relaySyncKey: "wcai:grok47:【Grok - Heavy】" },
+    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok", tier: "enterprise", kind: "relay", inputUsd: 0.057, cachedUsd: 0.014, outputUsd: 0.171, tags: ["Stable Pool"], relaySyncKey: "wukong:grok47:Grok" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok Heavy", tier: "enterprise", kind: "relay", inputUsd: 0.071, cachedUsd: 0.018, outputUsd: 0.214, tags: ["Multi-Group"], relaySyncKey: "zzshu:grok47:Grok Heavy" },
+    { id: "xai", name: "xAI Direct API", url: "https://console.x.ai", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["75% Cache Off"], officialBrand: true },
+    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
   ],
 };
 
 /**
- * ZH_PROVIDER_SETS: Full Relay Station Comparison (7 Live-Crawled New-API Relays + Classic Relays)
- * alongside Official Licensed Domestic 9-折 / Alipay Direct Channels.
- * Users can toggle `全部渠道` | `第三方中转站` | `官方 / 合规云`.
+ * ZH_PROVIDER_SETS: PriceAI-grade single unified table combining mainstream API relay stations
+ * (with recharge ratios, group multipliers, sibling group counts, and anti-spoofing links)
+ * + compliant licensed domestic 9-折 / Alipay channels.
  */
 export const ZH_PROVIDER_SETS = {
   gpt63astra: [
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", kind: "relay", inputCny: 0.28, cachedCny: 0.014, outputCny: 1.4, badge: "实时抓取 · 特惠池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gpt63astra:gpt-promax" },
-    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", kind: "relay", inputCny: 0.32, cachedCny: 0.32, outputCny: 1.6, badge: "特惠号池 · 测降级", badgeTone: "amber", verifyWarn: true },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "codex-plus", tier: "balanced", kind: "relay", inputCny: 0.64, cachedCny: 0.64, outputCny: 3.2, badge: "均衡号池", badgeTone: "neutral", verifyWarn: true },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "6.3Astra-狂欢分组", tier: "balanced", kind: "relay", inputCny: 0.8, cachedCny: 0.04, outputCny: 4.0, badge: "实时抓取 · 支持缓存", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:gpt63astra:6.3Astra-狂欢分组" },
-    { name: "WC AI", url: "https://wcapis.com", group: "【GPT 不降智】", tier: "balanced", kind: "relay", inputCny: 0.72, cachedCny: 0.036, outputCny: 3.6, badge: "实时抓取 · 均衡池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:gpt63astra:【GPT 不降智】" },
-    { name: "ZZShu (智树)", url: "https://zzshu.cc", group: "GPT Pro稳定", tier: "enterprise", kind: "relay", inputCny: 2.4, cachedCny: 0.12, outputCny: 12.0, badge: "实时抓取 · 高稳组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:gpt63astra:GPT Pro稳定" },
-    { name: "Top API", url: "https://topapi.io", group: "GPT-Pro特惠【不降智】", tier: "balanced", kind: "relay", inputCny: 2.8, cachedCny: 0.14, outputCny: 14.0, badge: "实时抓取 · 编码常用", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:gpt63astra:GPT-Pro特惠【不降智】" },
-    { name: "HubCore", url: "https://hubcore.cn", group: "codex-pro-stable", tier: "enterprise", kind: "relay", inputCny: 2.88, cachedCny: 1.44, outputCny: 14.4, badge: "高稳主力池", badgeTone: "neutral", verifyWarn: true },
-    { name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputCny: 3.2, cachedCny: 1.6, outputCny: 16.0, badge: "实时抓取 · 高稳池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:gpt63astra:GPT Pro Max_fast" },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-pro-stable", tier: "enterprise", kind: "relay", inputCny: 5.6, cachedCny: 0.56, outputCny: 28.0, badge: "高稳主力池", badgeTone: "neutral", verifyWarn: true },
-    { name: "ZZShu (Azure 官转)", url: "https://zzshu.cc", group: "Azure-GPT", tier: "official", kind: "relay", inputCny: 16.0, cachedCny: 0.8, outputCny: 80.0, badge: "实时抓取 · Azure 直连", badgeTone: "slate", relaySyncKey: "zzshu:gpt63astra:Azure-GPT" },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", kind: "relay", inputCny: 40.0, cachedCny: 4.0, outputCny: 200.0, badge: "老牌企业官转", badgeTone: "neutral" },
-    { name: "自建 New-API 独享网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "self-hosted-vpc", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, badge: "新号送 $300 赠金 · 零抽成", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "OpenAI 官方直连", url: "https://platform.openai.com", group: "official-api", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, badge: "原生 95% 缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, feePct: 5.5, badge: "支付宝免外币卡", badgeTone: "emerald", officialBrand: true },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "GPT-Pro特惠【不降智】", tier: "balanced", kind: "relay", inputCny: 2.8, cachedCny: 0.14, outputCny: 14.0, tags: ["个人", "95%缓存透传"], recommended: true, relaySyncKey: "topapi:gpt63astra:GPT-Pro特惠【不降智】" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "GPT Pro稳定", tier: "enterprise", kind: "relay", inputCny: 2.4, cachedCny: 0.12, outputCny: 12.0, tags: ["多档号池", "含Azure官转"], recommended: true, relaySyncKey: "zzshu:gpt63astra:GPT Pro稳定" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputCny: 3.2, cachedCny: 1.6, outputCny: 16.0, tags: ["高速专线", "高并发"], recommended: true, relaySyncKey: "heju:gpt63astra:GPT Pro Max_fast" },
+    { id: "hubcore", name: "HubCore", url: "https://hubcore.cn", sys: "Sub2API", rechargeText: "1:1 (¥1=1刀)", group: "codex-pro-stable", tier: "enterprise", kind: "relay", inputCny: 2.88, cachedCny: 0.29, outputCny: 14.4, tags: ["支持发票", "高稳编码"], recommended: true },
+    { id: "sidrune", name: "Sidrune AI", url: "https://cn.sidrune.ai", sys: "Sub2API", rechargeText: "1:1 (¥1=1刀)", group: "gpt-pro-stable", tier: "enterprise", kind: "relay", inputCny: 5.6, cachedCny: 0.56, outputCny: 28.0, tags: ["企业", "支持发票"], recommended: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "6.3Astra-狂欢分组", tier: "balanced", kind: "relay", inputCny: 0.8, cachedCny: 0.04, outputCny: 4.0, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:gpt63astra:6.3Astra-狂欢分组" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【GPT 不降智】", tier: "balanced", kind: "relay", inputCny: 0.72, cachedCny: 0.036, outputCny: 3.6, tags: ["均衡轮询池"], relaySyncKey: "wcai:gpt63astra:【GPT 不降智】" },
+    { id: "relaycore", name: "RelayCore", url: "https://relaycore.cn", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "codex-plus", tier: "balanced", kind: "relay", inputCny: 0.64, cachedCny: 0.64, outputCny: 3.2, tags: ["常规号池"] },
+    { id: "codekey", name: "CodeKey", url: "https://codekey.ai", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "codex-promo", tier: "promo", kind: "relay", inputCny: 0.32, cachedCny: 0.32, outputCny: 1.6, tags: ["特惠池 · 建议先测"], verifyWarn: true },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "gpt-promax", tier: "promo", kind: "relay", inputCny: 0.28, cachedCny: 0.014, outputCny: 1.4, tags: ["可开票", "特惠低倍率"], verifyWarn: true, relaySyncKey: "dragon:gpt63astra:gpt-promax" },
+    { id: "packy", name: "PackyCode", url: "https://www.packyapi.com", sys: "老牌官转", rechargeText: "5:1 (折合7折)", group: "azure-officially", tier: "official", kind: "relay", inputCny: 40.0, cachedCny: 4.0, outputCny: 200.0, tags: ["Azure 企业直连"] },
+    { id: "vultr", name: "自建独享网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享 VPS", rechargeText: "新号送 $300 赠金", group: "New-API 零抽成反代", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["原生纯净 IP", "送 $300"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai", sys: "全球聚合", rechargeText: "支付宝 (+5.5%费)", group: "alipay-global", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, feePct: 5.5, tags: ["支付宝免美卡"], officialBrand: true },
+    { id: "openai", name: "OpenAI 官方直连", url: "https://platform.openai.com", sys: "官方 API", rechargeText: "1:7 美元基准", group: "official-api", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["95%缓存折扣"], officialBrand: true },
   ],
   gpt62sol: [
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", kind: "relay", inputCny: 0.07, cachedCny: 0.004, outputCny: 0.35, badge: "实时抓取 · 特惠池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gpt62sol:gpt-promax" },
-    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", kind: "relay", inputCny: 0.08, cachedCny: 0.08, outputCny: 0.4, badge: "特惠号池", badgeTone: "amber", verifyWarn: true },
-    { name: "WC AI", url: "https://wcapis.com", group: "【GPT 不降智】", tier: "balanced", kind: "relay", inputCny: 0.18, cachedCny: 0.01, outputCny: 0.9, badge: "实时抓取 · 均衡组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:gpt62sol:【GPT 不降智】" },
-    { name: "Top API", url: "https://topapi.io", group: "codex特惠【不降智】", tier: "balanced", kind: "relay", inputCny: 0.28, cachedCny: 0.014, outputCny: 1.4, badge: "实时抓取 · 编码池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:gpt62sol:codex特惠【不降智】" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "gpt-企业分组", tier: "enterprise", kind: "relay", inputCny: 0.6, cachedCny: 0.03, outputCny: 3.0, badge: "实时抓取 · 企业池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:gpt62sol:gpt-企业分组" },
-    { name: "ZZShu (智树)", url: "https://zzshu.cc", group: "GPT Pro稳定", tier: "enterprise", kind: "relay", inputCny: 0.6, cachedCny: 0.03, outputCny: 3.0, badge: "实时抓取 · 高稳组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:gpt62sol:GPT Pro稳定" },
-    { name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputCny: 0.8, cachedCny: 0.4, outputCny: 4.0, badge: "实时抓取 · 高速池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:gpt62sol:GPT Pro Max_fast" },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-azure-direct", tier: "official", kind: "relay", inputCny: 5.0, cachedCny: 0.5, outputCny: 25.0, badge: "Azure 官转组", badgeTone: "neutral" },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", kind: "relay", inputCny: 10.0, cachedCny: 1.0, outputCny: 50.0, badge: "老牌官转", badgeTone: "neutral" },
-    { name: "自建 New-API 独享网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "self-hosted-vpc", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, badge: "新号送 $300 赠金", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "OpenAI 官方直连", url: "https://platform.openai.com", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, badge: "原生 90% 缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, badge: "支付宝免外币卡", badgeTone: "emerald", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "gpt-企业分组", tier: "enterprise", kind: "relay", inputCny: 0.6, cachedCny: 0.03, outputCny: 3.0, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:gpt62sol:gpt-企业分组" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "GPT Pro稳定", tier: "enterprise", kind: "relay", inputCny: 0.6, cachedCny: 0.03, outputCny: 3.0, tags: ["多档号池"], recommended: true, relaySyncKey: "zzshu:gpt62sol:GPT Pro稳定" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputCny: 0.8, cachedCny: 0.4, outputCny: 4.0, tags: ["低延迟高速"], recommended: true, relaySyncKey: "heju:gpt62sol:GPT Pro Max_fast" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "codex特惠【不降智】", tier: "balanced", kind: "relay", inputCny: 0.28, cachedCny: 0.014, outputCny: 1.4, tags: ["95%缓存透传"], recommended: true, relaySyncKey: "topapi:gpt62sol:codex特惠【不降智】" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【GPT 不降智】", tier: "balanced", kind: "relay", inputCny: 0.18, cachedCny: 0.01, outputCny: 0.9, tags: ["均衡轮询池"], relaySyncKey: "wcai:gpt62sol:【GPT 不降智】" },
+    { id: "sidrune", name: "Sidrune AI", url: "https://cn.sidrune.ai", sys: "Sub2API", rechargeText: "1:1 (¥1=1刀)", group: "gpt-azure-direct", tier: "official", kind: "relay", inputCny: 5.0, cachedCny: 0.5, outputCny: 25.0, tags: ["企业", "支持发票"], recommended: true },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "gpt-promax", tier: "promo", kind: "relay", inputCny: 0.07, cachedCny: 0.004, outputCny: 0.35, tags: ["可开票", "特惠池"], verifyWarn: true, relaySyncKey: "dragon:gpt62sol:gpt-promax" },
+    { id: "packy", name: "PackyCode", url: "https://www.packyapi.com", sys: "老牌官转", rechargeText: "5:1 (折合7折)", group: "azure-officially", tier: "official", kind: "relay", inputCny: 10.0, cachedCny: 1.0, outputCny: 50.0, tags: ["Azure 官转"] },
+    { id: "vultr", name: "自建独享网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享 VPS", rechargeText: "新号送 $300 赠金", group: "New-API 零抽成", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["送 $300 赠金"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "openai", name: "OpenAI 官方直连", url: "https://platform.openai.com", sys: "官方 API", rechargeText: "1:7 美元基准", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["90%缓存折扣"], officialBrand: true },
   ],
   opus55: [
-    { name: "RelayCore", url: "https://relaycore.cn", group: "claude-kiro", tier: "promo", kind: "relay", inputCny: 0.24, cachedCny: 0.24, outputCny: 1.2, badge: "特惠池 · 防偷换必测", badgeTone: "amber", verifyWarn: true },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "claude-kiro", tier: "promo", kind: "relay", inputCny: 0.4, cachedCny: 0.02, outputCny: 2.0, badge: "实时抓取 · Kiro 池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:opus55:claude-kiro" },
-    { name: "WC AI", url: "https://wcapis.com", group: "【CC-Kiro】", tier: "balanced", kind: "relay", inputCny: 1.0, cachedCny: 0.05, outputCny: 5.0, badge: "实时抓取 · 均衡组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:opus55:【CC-Kiro】" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "claude-满血", tier: "enterprise", kind: "relay", inputCny: 3.0, cachedCny: 0.15, outputCny: 15.0, badge: "实时抓取 · 满血池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:opus55:claude-满血" },
-    { name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", group: "Claude Max", tier: "enterprise", kind: "relay", inputCny: 5.2, cachedCny: 0.26, outputCny: 26.0, badge: "实时抓取 · Max 专线", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:opus55:Claude Max" },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-max-clean", tier: "enterprise", kind: "relay", inputCny: 5.6, cachedCny: 0.56, outputCny: 28.0, badge: "Claude Code 常用", badgeTone: "neutral", verifyWarn: true },
-    { name: "Top API", url: "https://topapi.io", group: "CC企业级", tier: "enterprise", kind: "relay", inputCny: 8.4, cachedCny: 0.42, outputCny: 42.0, badge: "实时抓取 · 企业池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:opus55:CC企业级" },
-    { name: "ZZShu (AWS Bedrock)", url: "https://zzshu.cc", group: "Claude-AWS Bedrock", tier: "official", kind: "relay", inputCny: 11.6, cachedCny: 0.58, outputCny: 58.0, badge: "实时抓取 · Bedrock 池", badgeTone: "slate", relaySyncKey: "zzshu:opus55:Claude-AWS Bedrock" },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", kind: "relay", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, badge: "原价官转", badgeTone: "neutral" },
-    { name: "自建 Claude 独享反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "clean-static-ip", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, badge: "原生纯净 IP · 送 $300", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "Anthropic 官方直连", url: "https://console.anthropic.com", group: "official-api", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, badge: "原生 90% 缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, badge: "国内免封号 · 支付宝", badgeTone: "emerald", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "claude-满血", tier: "enterprise", kind: "relay", inputCny: 3.0, cachedCny: 0.15, outputCny: 15.0, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:opus55:claude-满血" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Claude Max", tier: "enterprise", kind: "relay", inputCny: 5.2, cachedCny: 0.26, outputCny: 26.0, tags: ["Max 号池", "95%缓存"], recommended: true, relaySyncKey: "heju:opus55:Claude Max" },
+    { id: "tokenfree", name: "TokenFree", url: "https://tokenfree.dev", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "cc-max-clean", tier: "enterprise", kind: "relay", inputCny: 5.6, cachedCny: 0.56, outputCny: 28.0, tags: ["Claude Code 常用"], recommended: true },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "CC企业级", tier: "enterprise", kind: "relay", inputCny: 8.4, cachedCny: 0.42, outputCny: 42.0, tags: ["企业池", "缓存透传"], recommended: true, relaySyncKey: "topapi:opus55:CC企业级" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Claude-AWS Bedrock", tier: "official", kind: "relay", inputCny: 11.6, cachedCny: 0.58, outputCny: 58.0, tags: ["AWS Bedrock 线路"], recommended: true, relaySyncKey: "zzshu:opus55:Claude-AWS Bedrock" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【CC-Kiro】", tier: "balanced", kind: "relay", inputCny: 1.0, cachedCny: 0.05, outputCny: 5.0, tags: ["均衡 Kiro 池"], relaySyncKey: "wcai:opus55:【CC-Kiro】" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "claude-kiro", tier: "promo", kind: "relay", inputCny: 0.4, cachedCny: 0.02, outputCny: 2.0, tags: ["可开票", "特惠 Kiro"], verifyWarn: true, relaySyncKey: "dragon:opus55:claude-kiro" },
+    { id: "relaycore", name: "RelayCore", url: "https://relaycore.cn", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "claude-kiro", tier: "promo", kind: "relay", inputCny: 0.24, cachedCny: 0.24, outputCny: 1.2, tags: ["特惠池 · 先验指纹"], verifyWarn: true },
+    { id: "openrouter", name: "OpenRouter (支付宝)", url: "https://openrouter.ai", sys: "全球聚合", rechargeText: "支付宝 (+5.5%费)", group: "alipay-anthropic", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, tags: ["国内免封号 · 支付宝"], officialBrand: true },
+    { id: "vultr", name: "自建纯净反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享 VPS", rechargeText: "新号送 $300 赠金", group: "固定海外纯净 IP", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["防封号 IP", "送 $300"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "anthropic", name: "Anthropic 官方直连", url: "https://console.anthropic.com", sys: "官方 API", rechargeText: "1:7 美元基准", group: "official-api", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["90%缓存折扣"], officialBrand: true },
   ],
   sonnet55: [
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-kiro-stable", tier: "promo", kind: "relay", inputCny: 0.12, cachedCny: 0.12, outputCny: 0.6, badge: "特惠 Kiro 池", badgeTone: "amber", verifyWarn: true },
-    { name: "Top API (Kiro 组)", url: "https://topapi.io", group: "CC kiro", tier: "promo", kind: "relay", inputCny: 0.14, cachedCny: 0.014, outputCny: 0.7, badge: "实时抓取 · 特惠池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "topapi:sonnet55:CC kiro" },
-    { name: "ZZShu (快捷组)", url: "https://zzshu.cc", group: "Claude KIRO", tier: "balanced", kind: "relay", inputCny: 0.4, cachedCny: 0.04, outputCny: 2.0, badge: "实时抓取 · 均衡池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:sonnet55:Claude KIRO" },
-    { name: "WC AI", url: "https://wcapis.com", group: "【CC-Kiro】", tier: "balanced", kind: "relay", inputCny: 0.5, cachedCny: 0.05, outputCny: 2.5, badge: "实时抓取 · 均衡池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:sonnet55:【CC-Kiro】" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "claude-满血0注入", tier: "enterprise", kind: "relay", inputCny: 2.0, cachedCny: 0.1, outputCny: 10.0, badge: "实时抓取 · 0注入透传", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:sonnet55:claude-满血0注入" },
-    { name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", group: "Claude Max", tier: "enterprise", kind: "relay", inputCny: 2.6, cachedCny: 0.13, outputCny: 13.0, badge: "实时抓取 · Max 专线", badgeTone: "slate", verifyWarn: true, relaySyncKey: "heju:sonnet55:Claude Max" },
-    { name: "Top API (满血组)", url: "https://topapi.io", group: "CC满血", tier: "enterprise", kind: "relay", inputCny: 2.8, cachedCny: 0.28, outputCny: 14.0, badge: "实时抓取 · 高稳组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:sonnet55:CC满血" },
-    { name: "ZZShu (Bedrock 云直连)", url: "https://zzshu.cc", group: "Claude-AWS Bedrock", tier: "official", kind: "relay", inputCny: 5.8, cachedCny: 0.29, outputCny: 29.0, badge: "实时抓取 · Bedrock 池", badgeTone: "slate", relaySyncKey: "zzshu:sonnet55:Claude-AWS Bedrock" },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", kind: "relay", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, badge: "原价官转", badgeTone: "neutral" },
-    { name: "自建 Claude 独享反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "clean-static-ip", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, badge: "原生纯净 IP · 送 $300", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "Anthropic 官方直连", url: "https://console.anthropic.com", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, badge: "原生 90% 缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, badge: "国内免封号 · 支付宝", badgeTone: "emerald", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "claude-满血0注入", tier: "enterprise", kind: "relay", inputCny: 2.0, cachedCny: 0.1, outputCny: 10.0, tags: ["企业", "0注入透传"], recommended: true, relaySyncKey: "wukong:sonnet55:claude-满血0注入" },
+    { id: "heju", stationKey: "heju", name: "HejuAPI (合聚)", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Claude Max", tier: "enterprise", kind: "relay", inputCny: 2.6, cachedCny: 0.13, outputCny: 13.0, tags: ["Max 专线"], recommended: true, relaySyncKey: "heju:sonnet55:Claude Max" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "CC满血", tier: "enterprise", kind: "relay", inputCny: 2.8, cachedCny: 0.28, outputCny: 14.0, tags: ["90%缓存透传"], recommended: true, relaySyncKey: "topapi:sonnet55:CC满血" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Claude-AWS Bedrock", tier: "official", kind: "relay", inputCny: 5.8, cachedCny: 0.29, outputCny: 29.0, tags: ["Bedrock 直连池"], recommended: true, relaySyncKey: "zzshu:sonnet55:Claude-AWS Bedrock" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【CC-Kiro】", tier: "balanced", kind: "relay", inputCny: 0.5, cachedCny: 0.05, outputCny: 2.5, tags: ["日常编码池"], relaySyncKey: "wcai:sonnet55:【CC-Kiro】" },
+    { id: "tokenfree", name: "TokenFree", url: "https://tokenfree.dev", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "cc-kiro-stable", tier: "promo", kind: "relay", inputCny: 0.12, cachedCny: 0.12, outputCny: 0.6, tags: ["特惠池"], verifyWarn: true },
+    { id: "openrouter", name: "OpenRouter (支付宝)", url: "https://openrouter.ai", sys: "全球聚合", rechargeText: "支付宝 (+5.5%费)", group: "alipay-anthropic", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, tags: ["国内免封号"], officialBrand: true },
+    { id: "vultr", name: "自建纯净反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享 VPS", rechargeText: "新号送 $300 赠金", group: "固定海外纯净 IP", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["送 $300 赠金"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "anthropic", name: "Anthropic 官方直连", url: "https://console.anthropic.com", sys: "官方 API", rechargeText: "1:7 美元基准", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["90%缓存折扣"], officialBrand: true },
   ],
   gemini4carbon: [
-    { name: "CodeKey", url: "https://codekey.ai", group: "gemini-promo", tier: "promo", kind: "relay", inputCny: 1.2, cachedCny: 1.2, outputCny: 6.0, badge: "特惠池 · 防换 Flash", badgeTone: "amber", verifyWarn: true },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gemini", tier: "promo", kind: "relay", inputCny: 1.4, cachedCny: 0.07, outputCny: 7.0, badge: "实时抓取 · 特惠池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "dragon:gemini4carbon:gemini" },
-    { name: "WC AI", url: "https://wcapis.com", group: "【Gemini】", tier: "balanced", kind: "relay", inputCny: 1.8, cachedCny: 0.09, outputCny: 9.0, badge: "实时抓取 · 均衡组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:gemini4carbon:【Gemini】" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "Gemini", tier: "enterprise", kind: "relay", inputCny: 2.0, cachedCny: 0.1, outputCny: 10.0, badge: "实时抓取 · 高稳池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:gemini4carbon:Gemini" },
-    { name: "ZZShu (Ultra 组)", url: "https://zzshu.cc", group: "Gemini-Ultra", tier: "enterprise", kind: "relay", inputCny: 2.2, cachedCny: 0.11, outputCny: 11.0, badge: "实时抓取 · Ultra 池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:gemini4carbon:Gemini-Ultra" },
-    { name: "Top API", url: "https://topapi.io", group: "Gemini满血", tier: "enterprise", kind: "relay", inputCny: 4.2, cachedCny: 0.21, outputCny: 21.0, badge: "实时抓取 · 满血组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:gemini4carbon:Gemini满血" },
-    { name: "ZZShu (Vertex 云直连)", url: "https://zzshu.cc", group: "Gemini-Vertex", tier: "official", kind: "relay", inputCny: 9.6, cachedCny: 0.48, outputCny: 48.0, badge: "实时抓取 · Vertex 直连", badgeTone: "slate", relaySyncKey: "zzshu:gemini4carbon:Gemini-Vertex" },
-    { name: "自建 Gemini 边缘网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "self-hosted-vpc", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, badge: "新号送 $300 赠金", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "Google AI Studio 官方", url: "https://aistudio.google.com", group: "official-openai-compat", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, badge: "含免费开发额度", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, badge: "国内直连 · 支付宝", badgeTone: "emerald", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Gemini", tier: "enterprise", kind: "relay", inputCny: 2.0, cachedCny: 0.1, outputCny: 10.0, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:gemini4carbon:Gemini" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Gemini-Ultra", tier: "enterprise", kind: "relay", inputCny: 2.2, cachedCny: 0.11, outputCny: 11.0, tags: ["含 Vertex 官转"], recommended: true, relaySyncKey: "zzshu:gemini4carbon:Gemini-Ultra" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "Gemini满血", tier: "enterprise", kind: "relay", inputCny: 4.2, cachedCny: 0.21, outputCny: 21.0, tags: ["长上下文稳定"], recommended: true, relaySyncKey: "topapi:gemini4carbon:Gemini满血" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【Gemini】", tier: "balanced", kind: "relay", inputCny: 1.8, cachedCny: 0.09, outputCny: 9.0, tags: ["均衡池"], relaySyncKey: "wcai:gemini4carbon:【Gemini】" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "gemini", tier: "promo", kind: "relay", inputCny: 1.4, cachedCny: 0.07, outputCny: 7.0, tags: ["可开票", "特惠池"], verifyWarn: true, relaySyncKey: "dragon:gemini4carbon:gemini" },
+    { id: "aistudio", name: "Google AI Studio", url: "https://aistudio.google.com", sys: "官方 API", rechargeText: "含免费开发额度", group: "official-openai-compat", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["免费额度 + 90%缓存"], officialBrand: true },
+    { id: "openrouter", name: "OpenRouter (支付宝)", url: "https://openrouter.ai", sys: "全球聚合", rechargeText: "支付宝 (+5.5%费)", group: "alipay-google", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, tags: ["国内直连"], officialBrand: true },
   ],
   deepseekv4pro: [
-    { name: "Wuyou AI", url: "https://wuyouai.online", group: "deepseek-value", tier: "promo", kind: "relay", inputCny: 0.264, cachedCny: 0.264, outputCny: 0.792, badge: "特惠池 · 防蒸馏冒充", badgeTone: "amber", verifyWarn: true },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "deepseek-standard", tier: "balanced", kind: "relay", inputCny: 0.9, cachedCny: 0.9, outputCny: 2.7, badge: "常规均衡池", badgeTone: "neutral", verifyWarn: true },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "国模", tier: "balanced", kind: "relay", inputCny: 1.35, cachedCny: 0.05, outputCny: 4.05, badge: "实时抓取 · 国模组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "dragon:deepseekv4pro:国模" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "官转-deepseek", tier: "enterprise", kind: "relay", inputCny: 1.71, cachedCny: 0.06, outputCny: 5.13, badge: "实时抓取 · 官转池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:deepseekv4pro:官转-deepseek" },
-    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "09 Deepseek", tier: "enterprise", kind: "relay", inputCny: 2.7, cachedCny: 0.2, outputCny: 8.1, badge: "实时抓取 · 云赠金池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "rtoc:deepseekv4pro:09 Deepseek" },
-    { name: "ZZShu (官K组)", url: "https://zzshu.cc", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputCny: 3.6, cachedCny: 0.12, outputCny: 10.8, badge: "实时抓取 · 官Key池", badgeTone: "slate", relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
-    { name: "硅基流动 SiliconFlow", url: "https://cloud.siliconflow.cn/models", group: "cn-licensed-direct", tier: "official", kind: "official", inputCny: 4.0, cachedCny: 0.8, outputCny: 12.0, badge: "官方合规 · 注册送 ¥16", badgeTone: "emerald", affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
-    { name: "阿里云百炼 (官方 9 折)", url: "https://bailian.console.aliyun.com/", group: "official-bailian", tier: "official", kind: "official", inputCny: 4.05, cachedCny: 0.81, outputCny: 12.15, badge: "大使 9折 · 企业专票", badgeTone: "emerald", affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
-    { name: "DeepSeek 官方开放平台", url: "https://platform.deepseek.com", group: "official-api", tier: "official", kind: "official", inputCny: 4.5, cachedCny: 0.6, outputCny: 13.5, badge: "86% 硬盘缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "火山方舟 (字节跳动云)", url: "https://www.volcengine.com/product/ark", group: "volcengine-ark", tier: "official", kind: "official", inputCny: 4.5, cachedCny: 0.9, outputCny: 13.5, badge: "高并发 · 企业备案", badgeTone: "slate", officialBrand: true },
+    { id: "siliconflow", name: "硅基流动 SiliconFlow", url: "https://cloud.siliconflow.cn/models", sys: "国内合规云", rechargeText: "新号送 ¥16 代金券", group: "cn-licensed-direct", tier: "official", kind: "official", inputCny: 4.0, cachedCny: 0.8, outputCny: 12.0, tags: ["企业专票", "送 ¥16"], recommended: true, affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
+    { id: "bailian", name: "阿里云百炼 (官方 9 折)", url: "https://bailian.console.aliyun.com/", sys: "阿里云官方", rechargeText: "大使专属 9 折券", group: "official-bailian", tier: "official", kind: "official", inputCny: 4.05, cachedCny: 0.81, outputCny: 12.15, tags: ["企业专票", "百炼 9折"], recommended: true, affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "官转-deepseek", tier: "enterprise", kind: "relay", inputCny: 1.71, cachedCny: 0.06, outputCny: 5.13, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:deepseekv4pro:官转-deepseek" },
+    { id: "rtoc", stationKey: "rtoc", name: "RTOC AI", url: "https://ai.rtoc.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "09 Deepseek", tier: "enterprise", kind: "relay", inputCny: 2.7, cachedCny: 0.2, outputCny: 8.1, tags: ["云赠金折扣池"], recommended: true, relaySyncKey: "rtoc:deepseekv4pro:09 Deepseek" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputCny: 3.6, cachedCny: 0.12, outputCny: 10.8, tags: ["官Key通道"], relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "国模", tier: "balanced", kind: "relay", inputCny: 1.35, cachedCny: 0.05, outputCny: 4.05, tags: ["可开票"], relaySyncKey: "dragon:deepseekv4pro:国模" },
+    { id: "wuyou", name: "Wuyou AI", url: "https://wuyouai.online", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "deepseek-value", tier: "promo", kind: "relay", inputCny: 0.264, cachedCny: 0.264, outputCny: 0.792, tags: ["特惠池 · 防蒸馏"], verifyWarn: true },
+    { id: "deepseek", name: "DeepSeek 官方开放平台", url: "https://platform.deepseek.com", sys: "官方 API", rechargeText: "人民币直充", group: "official-api", tier: "official", kind: "official", inputCny: 4.5, cachedCny: 0.6, outputCny: 13.5, tags: ["86%硬盘缓存"], officialBrand: true },
   ],
   qwen4max: [
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "国模之光", tier: "promo", kind: "relay", inputCny: 1.2, cachedCny: 0.06, outputCny: 3.6, badge: "实时抓取 · 国模池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "wukong:qwen4max:国模之光" },
-    { name: "硅基流动 (Qwen 4 35B/27B)", url: "https://cloud.siliconflow.cn/models", group: "cn-open-weights", tier: "official", kind: "official", inputCny: 2.45, cachedCny: 0.85, outputCny: 7.7, badge: "官方合规 · 注册送 ¥16", badgeTone: "emerald", affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
-    { name: "Hajimi API", url: "https://hajimi.men", group: "cn-bundle", tier: "promo", kind: "relay", inputCny: 2.5, cachedCny: 2.5, outputCny: 7.5, badge: "特惠号池", badgeTone: "amber", verifyWarn: true },
-    { name: "Tianjige", url: "https://yujianwudi.top", group: "china-max", tier: "balanced", kind: "relay", inputCny: 3.5, cachedCny: 3.5, outputCny: 10.5, badge: "常规均衡池", badgeTone: "neutral", verifyWarn: true },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "cn-stable", tier: "balanced", kind: "relay", inputCny: 3.9, cachedCny: 3.9, outputCny: 11.7, badge: "常规均衡池", badgeTone: "neutral", verifyWarn: true },
-    { name: "PackyCode (百炼官转)", url: "https://www.packyapi.com", group: "bailian", tier: "enterprise", kind: "relay", inputCny: 5.0, cachedCny: 1.0, outputCny: 15.0, badge: "百炼折扣池", badgeTone: "slate" },
-    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "qwen-enterprise", tier: "enterprise", kind: "relay", inputCny: 6.0, cachedCny: 2.0, outputCny: 18.0, badge: "企业云折扣池", badgeTone: "slate", verifyWarn: true },
-    { name: "阿里云百炼 (官方 9 折)", url: "https://bailian.console.aliyun.com/", group: "official-dashscope", tier: "official", kind: "official", inputCny: 9.0, cachedCny: 1.8, outputCny: 27.0, badge: "大使 9折 + 百万免费额度", badgeTone: "emerald", affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
-    { name: "阿里云百炼 (标准原价)", url: "https://bailian.console.aliyun.com/", group: "dashscope-standard", tier: "official", kind: "official", inputCny: 10.0, cachedCny: 2.0, outputCny: 30.0, badge: "官方基准 · 原生缓存", badgeTone: "slate", officialBrand: true },
-    { name: "OpenRouter (Qwen 4 Max)", url: "https://openrouter.ai", group: "global-gateway", tier: "official", kind: "official", inputCny: 10.0, cachedCny: 2.0, outputCny: 30.0, feePct: 5.5, badge: "海外支付宝直充", badgeTone: "neutral", officialBrand: true },
+    { id: "bailian", name: "阿里云百炼 (官方 9 折)", url: "https://bailian.console.aliyun.com/", sys: "阿里云官方", rechargeText: "大使 9折 + 百万体验金", group: "official-dashscope", tier: "official", kind: "official", inputCny: 9.0, cachedCny: 1.8, outputCny: 27.0, tags: ["企业专票", "官方主力"], recommended: true, affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
+    { id: "siliconflow", name: "硅基流动 (Qwen 4 35B)", url: "https://cloud.siliconflow.cn/models", sys: "国内合规云", rechargeText: "注册送 ¥16 代金券", group: "cn-open-weights", tier: "official", kind: "official", inputCny: 2.45, cachedCny: 0.85, outputCny: 7.7, tags: ["企业专票", "高性价比"], recommended: true, affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "国模之光", tier: "balanced", kind: "relay", inputCny: 1.2, cachedCny: 0.06, outputCny: 3.6, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:qwen4max:国模之光" },
+    { id: "packy", name: "PackyCode (百炼池)", url: "https://www.packyapi.com", sys: "老牌官转", rechargeText: "3.5:1 (折合5折)", group: "bailian", tier: "enterprise", kind: "relay", inputCny: 5.0, cachedCny: 1.0, outputCny: 15.0, tags: ["百炼折扣组"], recommended: true },
+    { id: "rtoc", name: "RTOC AI", url: "https://ai.rtoc.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "qwen-enterprise", tier: "enterprise", kind: "relay", inputCny: 6.0, cachedCny: 2.0, outputCny: 18.0, tags: ["企业云赠金池"] },
+    { id: "relaycore", name: "RelayCore", url: "https://relaycore.cn", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "cn-stable", tier: "balanced", kind: "relay", inputCny: 3.9, cachedCny: 3.9, outputCny: 11.7, tags: ["常规均衡"] },
+    { id: "bailian-std", name: "阿里云百炼 (标准原价)", url: "https://bailian.console.aliyun.com/", sys: "官方基准", rechargeText: "人民币直充", group: "dashscope-standard", tier: "official", kind: "official", inputCny: 10.0, cachedCny: 2.0, outputCny: 30.0, tags: ["官方原价基准"], officialBrand: true },
   ],
   glm6: [
-    { name: "智谱开放平台 (GLM-6 Flash)", url: "https://open.bigmodel.cn/", group: "official-free-flash", tier: "promo", kind: "official", inputCny: 0.0, cachedCny: 0.0, outputCny: 0.0, badge: "官方免费 Flash + 送2000万", badgeTone: "emerald", affKey: "zhipu_bigmodel", ctaZh: "领 2000万 ↗", officialBrand: true },
-    { name: "WC AI", url: "https://wcapis.com", group: "【GLM组】", tier: "promo", kind: "relay", inputCny: 0.63, cachedCny: 0.13, outputCny: 1.89, badge: "实时抓取 · 特惠中转", badgeTone: "amber", verifyWarn: true, relaySyncKey: "wcai:glm6:【GLM组】" },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "国模", tier: "balanced", kind: "relay", inputCny: 1.05, cachedCny: 0.21, outputCny: 3.15, badge: "实时抓取 · 国模中转", badgeTone: "slate", verifyWarn: true, relaySyncKey: "dragon:glm6:国模" },
-    { name: "ZZShu (智树)", url: "https://zzshu.cc", group: "GLM", tier: "balanced", kind: "relay", inputCny: 1.4, cachedCny: 0.28, outputCny: 4.2, badge: "实时抓取 · 均衡中转", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:glm6:GLM" },
-    { name: "硅基流动 (GLM-6 开源权重)", url: "https://cloud.siliconflow.cn/models", group: "cn-licensed-direct", tier: "official", kind: "official", inputCny: 1.96, cachedCny: 0.7, outputCny: 6.16, badge: "官方合规 · 注册送 ¥16", badgeTone: "emerald", affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
-    { name: "ZZShu (官K组)", url: "https://zzshu.cc", group: "Glm官K", tier: "enterprise", kind: "relay", inputCny: 2.8, cachedCny: 0.56, outputCny: 8.4, badge: "实时抓取 · 官Key中转", badgeTone: "slate", relaySyncKey: "zzshu:glm6:Glm官K" },
-    { name: "智谱开放平台 (Coding 9折)", url: "https://www.bigmodel.cn/glm-coding", group: "official-glm-coding", tier: "official", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, badge: "拼好模立减 10% · 原生缓存", badgeTone: "emerald", affKey: "zhipu_coding", ctaZh: "立减 10% ↗", officialBrand: true },
-    { name: "阿里云百炼 (GLM 托管 9折)", url: "https://bailian.console.aliyun.com/", group: "bailian-hosted", tier: "official", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, badge: "百炼通用 9折 · 可开专票", badgeTone: "emerald", affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
-    { name: "智谱开放平台 (标准按量)", url: "https://open.bigmodel.cn/", group: "official-standard", tier: "official", kind: "official", inputCny: 7.0, cachedCny: 1.4, outputCny: 21.0, badge: "官方基准 · 支持专票", badgeTone: "slate", officialBrand: true },
+    { id: "zhipu-coding", name: "智谱开放平台 (Coding 9折)", url: "https://www.bigmodel.cn/glm-coding", sys: "智谱官方", rechargeText: "拼好模专属立减 10%", group: "official-glm-coding", tier: "official", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票", "立减 10%"], recommended: true, affKey: "zhipu_coding", ctaZh: "9折订套餐 ↗", officialBrand: true },
+    { id: "zhipu-free", name: "智谱开放平台 (Flash 免费)", url: "https://open.bigmodel.cn/", sys: "智谱官方", rechargeText: "免费 + 送 2000万", group: "glm-6-flash-free", tier: "promo", kind: "official", inputCny: 0.0, cachedCny: 0.0, outputCny: 0.0, tags: ["永久免费层", "送2000万"], recommended: true, affKey: "zhipu_bigmodel", ctaZh: "领 2000万 ↗", officialBrand: true },
+    { id: "siliconflow", name: "硅基流动 (GLM-6 开源版)", url: "https://cloud.siliconflow.cn/models", sys: "国内合规云", rechargeText: "注册送 ¥16 代金券", group: "cn-licensed-direct", tier: "official", kind: "official", inputCny: 1.96, cachedCny: 0.7, outputCny: 6.16, tags: ["企业专票", "送 ¥16"], recommended: true, affKey: "siliconflow", ctaZh: "领 ¥16 额度 ↗", officialBrand: true },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Glm官K", tier: "enterprise", kind: "relay", inputCny: 2.8, cachedCny: 0.56, outputCny: 8.4, tags: ["官Key折扣池"], recommended: true, relaySyncKey: "zzshu:glm6:Glm官K" },
+    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "国模", tier: "balanced", kind: "relay", inputCny: 1.05, cachedCny: 0.21, outputCny: 3.15, tags: ["可开票", "国模池"], relaySyncKey: "dragon:glm6:国模" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【GLM组】", tier: "promo", kind: "relay", inputCny: 0.63, cachedCny: 0.13, outputCny: 1.89, tags: ["特惠中转"], verifyWarn: true, relaySyncKey: "wcai:glm6:【GLM组】" },
+    { id: "bailian", name: "阿里云百炼 (GLM 托管 9折)", url: "https://bailian.console.aliyun.com/", sys: "阿里云官方", rechargeText: "百炼通用 9 折", group: "bailian-glm", tier: "official", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票"], affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
   ],
   grok47: [
-    { name: "Wuyou AI", url: "https://wuyouai.online", group: "grok-promo", tier: "promo", kind: "relay", inputCny: 0.06, cachedCny: 0.06, outputCny: 0.18, badge: "特惠逆向池 · 必测", badgeTone: "amber", verifyWarn: true },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "grok-ultra", tier: "balanced", kind: "relay", inputCny: 0.26, cachedCny: 0.26, outputCny: 0.78, badge: "均衡号池", badgeTone: "neutral", verifyWarn: true },
-    { name: "Top API", url: "https://topapi.io", group: "Grok福利", tier: "promo", kind: "relay", inputCny: 0.28, cachedCny: 0.07, outputCny: 0.84, badge: "实时抓取 · 特惠池", badgeTone: "amber", verifyWarn: true, relaySyncKey: "topapi:grok47:Grok福利" },
-    { name: "WC AI", url: "https://wcapis.com", group: "【Grok - Heavy】", tier: "balanced", kind: "relay", inputCny: 0.28, cachedCny: 0.07, outputCny: 0.84, badge: "实时抓取 · Heavy 池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wcai:grok47:【Grok - Heavy】" },
-    { name: "Wukong AI (悟空)", url: "https://x.aiwkapi.com", group: "Grok", tier: "enterprise", kind: "relay", inputCny: 0.4, cachedCny: 0.1, outputCny: 1.2, badge: "实时抓取 · 主力组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "wukong:grok47:Grok" },
-    { name: "ZZShu (智树)", url: "https://zzshu.cc", group: "Grok Heavy", tier: "enterprise", kind: "relay", inputCny: 0.5, cachedCny: 0.125, outputCny: 1.5, badge: "实时抓取 · 高稳组", badgeTone: "slate", verifyWarn: true, relaySyncKey: "zzshu:grok47:Grok Heavy" },
-    { name: "Top API (满血组)", url: "https://topapi.io", group: "Grok满血", tier: "enterprise", kind: "relay", inputCny: 0.7, cachedCny: 0.175, outputCny: 2.1, badge: "实时抓取 · 满血池", badgeTone: "slate", verifyWarn: true, relaySyncKey: "topapi:grok47:Grok满血" },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "grok-officially", tier: "official", kind: "relay", inputCny: 5.0, cachedCny: 1.25, outputCny: 15.0, badge: "官转直连", badgeTone: "neutral" },
-    { name: "自建 New-API 独享网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", group: "self-hosted-vpc", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, badge: "新号送 $300 赠金", badgeTone: "emerald", affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { name: "xAI 官方直连", url: "https://console.x.ai", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, badge: "原生 75% 缓存折扣", badgeTone: "emerald", officialBrand: true },
-    { name: "OpenRouter (支付宝直充)", url: "https://openrouter.ai", group: "alipay-global", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, feePct: 5.5, badge: "支付宝免绑美卡", badgeTone: "emerald", officialBrand: true },
+    { id: "wukong", stationKey: "wukong", name: "悟空 AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Grok", tier: "enterprise", kind: "relay", inputCny: 0.4, cachedCny: 0.1, outputCny: 1.2, tags: ["企业", "支持发票"], recommended: true, relaySyncKey: "wukong:grok47:Grok" },
+    { id: "zzshu", stationKey: "zzshu", name: "ZZShu (智树)", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "Grok Heavy", tier: "enterprise", kind: "relay", inputCny: 0.5, cachedCny: 0.125, outputCny: 1.5, tags: ["高稳号池"], recommended: true, relaySyncKey: "zzshu:grok47:Grok Heavy" },
+    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 (¥7=1刀)", group: "Grok满血", tier: "enterprise", kind: "relay", inputCny: 0.7, cachedCny: 0.175, outputCny: 2.1, tags: ["满血不截断"], recommended: true, relaySyncKey: "topapi:grok47:Grok满血" },
+    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "【Grok - Heavy】", tier: "balanced", kind: "relay", inputCny: 0.28, cachedCny: 0.07, outputCny: 0.84, tags: ["均衡池"], relaySyncKey: "wcai:grok47:【Grok - Heavy】" },
+    { id: "wuyou", name: "Wuyou AI", url: "https://wuyouai.online", sys: "New API", rechargeText: "1:1 (¥1=1刀)", group: "grok-promo", tier: "promo", kind: "relay", inputCny: 0.06, cachedCny: 0.06, outputCny: 0.18, tags: ["特惠池 · 先验真"], verifyWarn: true },
+    { id: "openrouter", name: "OpenRouter (支付宝)", url: "https://openrouter.ai", sys: "全球聚合", rechargeText: "支付宝 (+5.5%费)", group: "alipay-xai", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, feePct: 5.5, tags: ["支付宝免绑卡"], officialBrand: true },
+    { id: "xai", name: "xAI 官方直连", url: "https://console.x.ai", sys: "官方 API", rechargeText: "1:7 美元基准", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["75%缓存折扣"], officialBrand: true },
   ],
 };
 
@@ -7176,60 +7938,43 @@ export const PRICING_COPY = {
   en: {
     lowest: "Lowest",
     empty: "—",
-    free: "Free ($0)",
-    titleSuffix: "relay station & official cloud pricing",
-    countSuffix: "channels",
-    testBtn: (id) => `Test ${id} live`,
-    rowTestBtn: "Test Live ↗",
+    rowDetailsBtn: "Groups",
+    rowTestBtn: "Verify ↗",
     testHref: (id) => `/?model=${encodeURIComponent(id)}#test-tool`,
-    unitUsd: "$ / 1M tokens",
-    unitCny: "¥ / 1M tokens",
-    officialNoteUsd: "Uncached In / Out list rate",
-    officialNoteCny: "Converted at 1:7 CNY",
-    cacheSubPrefix: "Cached:",
-    searchPlaceholder: "Search relay, cloud, or perk (e.g. Top API, ZZShu, Bedrock, 0% Markup, $300)...",
-    noMatch: "No matching channels for this filter. Switch Channel Type to 'All Channels' or clear the search box.",
+    searchPlaceholder: "Search station, group, or feature (e.g. Top API, Bedrock, 0% Markup, $300)...",
+    noMatch: "No channels match this filter. Switch to 'All Channels' or clear the search input.",
     tiers: {
-      promo: "Promo Pool",
-      balanced: "Balanced Relay",
-      enterprise: "High-Stability",
-      official: "Official / Cloud Direct",
+      promo: "Promo",
+      balanced: "Balanced",
+      enterprise: "Preferred",
+      official: "Official",
     },
     sorts: {
-      bill: "Lowest monthly bill",
-      price: "Lowest input",
-      output: "Lowest output",
-      name: "Provider A–Z",
+      recommended: "Recommended (Verified First)",
+      bill: "Lowest Monthly Bill",
+      price: "Lowest Input Rate",
+      official: "Official & High-Stability First",
     },
   },
   zh: {
     lowest: "最低",
     empty: "—",
-    free: "免费 (¥0)",
-    titleSuffix: "中转站与官方渠道实时比价",
-    countSuffix: "条渠道",
-    testBtn: (id) => `实测 ${id} 延迟与真伪`,
-    rowTestBtn: "防伪测速 ↗",
+    rowDetailsBtn: "分组",
+    rowTestBtn: "测真伪",
     testHref: (id) => `/zh?model=${encodeURIComponent(id)}#test-tool`,
-    unitUsd: "$ / 1M tokens",
-    unitCny: "¥ / 1M tokens",
-    officialNoteUsd: "官方美元基准价",
-    officialNoteCny: "输入 / 输出（按 1:7 折算）",
-    cacheSubPrefix: "缓存命中:",
-    searchPlaceholder: "搜中转站、大厂或标签（如 智树、Top API、百炼9折、支付宝、Kiro）...",
-    noMatch: "当前筛选下没有匹配渠道，切回「全部渠道」或清空搜索框即可恢复。",
+    searchPlaceholder: "搜索中转站、分组或标签（如 智树、Top API、支持发票、百炼9折、支付宝）...",
+    noMatch: "当前筛选下暂无匹配渠道，切回「全部渠道」或清空搜索框即可查看。",
     tiers: {
-      promo: "特惠号池",
-      balanced: "常规均衡",
-      enterprise: "高稳主力",
-      official: "官转 / 官方直连",
+      promo: "特惠",
+      balanced: "均衡",
+      enterprise: "优选",
+      official: "官方",
     },
     sorts: {
-      bill: "月账单最低",
-      price: "输入最低",
-      output: "输出最低",
-      verified: "官方合规优先",
-      name: "按名称",
+      recommended: "综合推荐（实测高稳优先）",
+      bill: "最低月账单优先",
+      price: "最低输入单价优先",
+      official: "官方与合规直连优先",
     },
   },
 };
@@ -7255,9 +8000,9 @@ export function getNormalizedRowRates(row, locale, displayCurrency) {
   const outCny = rowIsUsdBase ? row.outputUsd * FX_CNY_PER_USD : row.outputCny;
 
   if (displayCurrency === "USD") {
-    return { input: inUsd, cached: cachedUsd, output: outUsd, symbol: "$" };
+    return { input: inUsd, cached: cachedUsd, output: outUsd, inUsd, outUsd, inCny, outCny, symbol: "$" };
   }
-  return { input: inCny, cached: cachedCny, output: outCny, symbol: "¥" };
+  return { input: inCny, cached: cachedCny, output: outCny, inUsd, outUsd, inCny, outCny, symbol: "¥" };
 }
 
 export function computeMonthlyBill(rates, volumePreset, cacheRatio, feePct = 0) {
@@ -7281,6 +8026,14 @@ export function formatMoney(val, currency, locale = "en", isMonthly = false) {
   return `${symbol}${formatted}`;
 }
 
+export function formatMultiplierVsOfficial(inUsd, officialInUsd) {
+  if (!officialInUsd || inUsd == null) return "1.00x";
+  if (inUsd === 0) return "0.00x";
+  const mult = inUsd / officialInUsd;
+  if (mult < 0.01) return `${mult.toFixed(3)}x`;
+  return `${mult.toFixed(2).replace(/0$/, "")}x`;
+}
+
 function escapeHtml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -7290,13 +8043,13 @@ function escapeHtml(str = "") {
 }
 
 /**
- * Pure deterministic renderer for both browser DOM updates and Node static HTML pre-rendering.
+ * Pure deterministic renderer for the single unified PriceAI-style table.
  */
 export function buildPricingView({
   locale = "en",
   modelKey = "gpt63astra",
   currency = locale === "en" ? "USD" : "CNY",
-  sort = "bill",
+  sort = locale === "zh" ? "recommended" : "bill",
   kind = "all",
   volumeId = "coding",
   cacheId = 65,
@@ -7307,6 +8060,7 @@ export function buildPricingView({
   const model = MODEL_CONFIGS.find((m) => m.key === modelKey) || MODEL_CONFIGS[0];
   const override = PRICE_SYNC_META.upstreamPriceOverridesUsd?.[model.key] || null;
   const relayOverrides = PRICE_SYNC_META.liveRelayOverridesCny || {};
+  const siblingGroupsMap = PRICE_SYNC_META.stationSiblingGroups || {};
 
   const officialInUsd = override?.inputUsd ?? model.officialInUsd;
   const officialOutUsd = override?.outputUsd ?? model.officialOutUsd;
@@ -7317,7 +8071,7 @@ export function buildPricingView({
   const cachePreset = CACHE_PRESETS.find((p) => p.id === Number(cacheId)) || CACHE_PRESETS[1];
   const q = String(search || "").trim().toLowerCase();
 
-  const rawRows = (dataset[model.key] || []).map((row) => {
+  const rawRows = (dataset[model.key] || []).map((row, index) => {
     let adjustedRow = row;
     if (row.relaySyncKey && relayOverrides[row.relaySyncKey]) {
       const liveRelay = relayOverrides[row.relaySyncKey];
@@ -7330,7 +8084,7 @@ export function buildPricingView({
         cachedUsd: Number((liveRelay.cachedCny / FX_CNY_PER_USD).toFixed(4)),
         outputUsd: Number((liveRelay.outputCny / FX_CNY_PER_USD).toFixed(4)),
       };
-    } else if (override && (row.group === "official-api" || row.group === "unified-router")) {
+    } else if (override && (row.group === "official-api" || row.group === "global-router")) {
       adjustedRow = {
         ...row,
         inputUsd: override.inputUsd,
@@ -7341,7 +8095,11 @@ export function buildPricingView({
     }
     const rates = getNormalizedRowRates(adjustedRow, locale, currency);
     const monthlyBill = computeMonthlyBill(rates, volume, cachePreset.ratio, adjustedRow.feePct || 0);
-    return { row: adjustedRow, rates, monthlyBill };
+    const effMult = officialInUsd > 0 ? rates.inUsd / officialInUsd : 1;
+    const siblings = adjustedRow.stationKey
+      ? siblingGroupsMap[`${adjustedRow.stationKey}:${model.key}`] || []
+      : [];
+    return { row: adjustedRow, rates, monthlyBill, effMult, siblings, index };
   });
 
   const kindFiltered =
@@ -7351,24 +8109,26 @@ export function buildPricingView({
 
   const filtered = q
     ? kindFiltered.filter(({ row }) => {
-        const hay = `${row.name} ${row.group} ${row.badge || ""} ${c.tiers[row.tier] || ""}`.toLowerCase();
+        const hay = `${row.name} ${row.sys || ""} ${row.group} ${(row.tags || []).join(" ")} ${row.rechargeText || ""}`.toLowerCase();
         return hay.includes(q);
       })
     : kindFiltered;
 
   const sorted = [...filtered].sort((a, b) => {
-    if (sort === "verified") {
-      const aPin = a.row.officialBrand ? 0 : 1;
-      const bPin = b.row.officialBrand ? 0 : 1;
-      if (aPin !== bPin) return aPin - bPin;
-      const aAff = a.row.affKey ? 0 : 1;
-      const bAff = b.row.affKey ? 0 : 1;
-      if (aPin === 0 && aAff !== bAff) return aAff - bAff;
-      return a.monthlyBill - b.monthlyBill || a.rates.input - b.rates.input;
+    if (sort === "recommended") {
+      // PriceAI style: curated/verified non-bait channels first, promo bait pools below
+      const aRank = a.row.recommended ? 0 : a.row.verifyWarn ? 2 : 1;
+      const bRank = b.row.recommended ? 0 : b.row.verifyWarn ? 2 : 1;
+      if (aRank !== bRank) return aRank - bRank;
+      return a.monthlyBill - b.monthlyBill || a.index - b.index;
     }
-    if (sort === "output") return a.rates.output - b.rates.output || a.monthlyBill - b.monthlyBill;
+    if (sort === "official") {
+      const aOff = a.row.kind === "official" ? 0 : 1;
+      const bOff = b.row.kind === "official" ? 0 : 1;
+      if (aOff !== bOff) return aOff - bOff;
+      return a.monthlyBill - b.monthlyBill;
+    }
     if (sort === "price") return a.rates.input - b.rates.input || a.monthlyBill - b.monthlyBill;
-    if (sort === "name") return a.row.name.localeCompare(b.row.name, locale === "zh" ? "zh-Hans-CN" : "en");
     return a.monthlyBill - b.monthlyBill || a.rates.input - b.rates.input;
   });
 
@@ -7376,39 +8136,53 @@ export function buildPricingView({
   const minInput = Math.min(...baseForMin.map((x) => x.rates.input));
   const minOutput = Math.min(...baseForMin.map((x) => x.rates.output));
   const minBill = Math.min(...baseForMin.map((x) => x.monthlyBill));
-  const officialBill = computeMonthlyBill(
-    {
-      input: officialInVal,
-      cached: currency === "USD" ? model.cachedInUsd : model.cachedInCny,
-      output: officialOutVal,
-    },
-    volume,
-    cachePreset.ratio,
-    0
-  );
+  const minMult = Math.min(...baseForMin.filter((x) => x.effMult > 0).map((x) => x.effMult));
 
   const placement = locale === "en" ? "pricing_en_table" : "pricing_zh_table";
+  const billUnit = locale === "zh" ? "/月" : "/mo";
 
   const rowsHtml = sorted.length
     ? sorted
-        .map(({ row, rates, monthlyBill }) => {
+        .map(({ row, rates, monthlyBill, effMult, siblings }) => {
           const isMinIn = rates.input === minInput;
-          const isMinOut = rates.output === minOutput;
           const isMinBill = monthlyBill === minBill;
-          const tierLabel = c.tiers[row.tier] || row.group;
-          const tierClass = `tier-pill tier-${row.tier || "balanced"}`;
-          const badgeTone = row.badgeTone || "neutral";
-          const badgeHtml = row.badge
-            ? `<span class="pa-pill pa-pill-${escapeHtml(badgeTone)} price-row-badge">${escapeHtml(row.badge)}</span>`
-            : "";
-          const hasCacheDiscount = rates.cached < rates.input * 0.99;
-          const cacheNoteHtml = hasCacheDiscount
-            ? `<span class="price-cache-sub">${c.cacheSubPrefix} ${formatMoney(rates.cached, currency, locale)}</span>`
-            : "";
-          const feeNoteHtml = row.feePct
-            ? `<span class="price-cache-sub is-fee">${locale === "zh" ? `含 +${row.feePct}% 充值费` : `+${row.feePct}% fee incl.`}</span>`
-            : "";
-          const billUnit = locale === "zh" ? "/月" : "/mo";
+          const tierLabel = c.tiers[row.tier] || "均衡";
+          const tierTone =
+            row.tier === "official" || row.tier === "enterprise"
+              ? "emerald"
+              : row.tier === "promo"
+                ? "amber"
+                : "slate";
+
+          const sysTag = row.sys ? `<span class="pt-meta-tag">${escapeHtml(row.sys)}</span>` : "";
+          const extraTags = (row.tags || [])
+            .slice(0, 2)
+            .map(
+              (t) =>
+                `<span class="pt-meta-tag ${/发票|专票|9折|立减|送|Free|\$300|0%/i.test(t) ? "is-perk" : ""}">${escapeHtml(t)}</span>`
+            )
+            .join("");
+
+          const multStr = formatMultiplierVsOfficial(rates.inUsd, officialInUsd);
+          const discountFold =
+            locale === "zh" && effMult > 0 && effMult < 0.99
+              ? `<span class="pt-fold-note">${(effMult * 10).toFixed(effMult * 10 < 1 ? 2 : 1).replace(/\.0$/, "")}折</span>`
+              : "";
+
+          let siblingLine = "";
+          if (siblings.length > 1) {
+            const minSib = siblings[0];
+            const maxSib = siblings[siblings.length - 1];
+            const minM = formatMultiplierVsOfficial(minSib.inputCny / FX_CNY_PER_USD, officialInUsd);
+            const maxM = formatMultiplierVsOfficial(maxSib.inputCny / FX_CNY_PER_USD, officialInUsd);
+            siblingLine = `<div class="pt-sub-line">${locale === "zh" ? `区间 ${minM}–${maxM} · 共 ${siblings.length} 个分组 >` : `Spread ${minM}–${maxM} · ${siblings.length} groups >`}</div>`;
+          }
+
+          const hasCache = rates.cached < rates.input * 0.98;
+          const cachePct = hasCache ? Math.round((1 - rates.cached / rates.input) * 100) : 0;
+          const cacheLine = hasCache
+            ? `<span class="pt-cache-ok">${locale === "zh" ? `缓存读 ${formatMoney(rates.cached, currency, locale)} (省${cachePct}%)` : `Cache ${formatMoney(rates.cached, currency, locale)} (-${cachePct}%)`}</span>`
+            : `<span class="pt-cache-none">${locale === "zh" ? "标准按量计费" : "Standard PAYG"}</span>`;
 
           let providerHref = row.url;
           let providerRel = "noopener noreferrer nofollow";
@@ -7421,27 +8195,55 @@ export function buildPricingView({
 
           let actionHtml = "";
           if (row.affKey) {
-            const ctaText = locale === "zh" ? row.ctaZh || "领优惠 ↗" : row.ctaEn || "Claim Offer ↗";
-            actionHtml = `<a class="price-action-btn is-aff" href="${escapeHtml(providerHref)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}">${escapeHtml(ctaText)}</a>`;
+            const ctaText = locale === "zh" ? row.ctaZh || "领优惠 ↗" : row.ctaEn || "Claim ↗";
+            actionHtml = `<div class="pt-actions"><a class="price-action-btn is-aff" href="${escapeHtml(providerHref)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}">${escapeHtml(ctaText)}</a></div>`;
           } else {
+            const drawerBtn = `<button type="button" class="price-action-btn is-ghost" data-open-drawer="${escapeHtml(row.id)}">${c.rowDetailsBtn}</button>`;
             const verifyCls = row.verifyWarn ? "price-action-btn is-warn" : "price-action-btn";
-            actionHtml = `<a class="${verifyCls}" href="${escapeHtml(c.testHref(model.label))}">${escapeHtml(c.rowTestBtn)}</a>`;
+            actionHtml = `<div class="pt-actions">${drawerBtn}<a class="${verifyCls}" href="${escapeHtml(c.testHref(model.label))}">${escapeHtml(c.rowTestBtn)}</a></div>`;
           }
 
-          return `<tr>
+          return `<tr class="pt-row" data-row-id="${escapeHtml(row.id)}">
         <td>
-          <div class="provider-cell">
+          <div class="pt-station-cell">
             ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
-            <div class="provider-name-stack">
-              <a href="${escapeHtml(providerHref)}" target="_blank" rel="${providerRel}"${providerAffAttrs}>${escapeHtml(row.name)}</a>
-              ${badgeHtml}
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="${escapeHtml(providerHref)}" target="_blank" rel="${providerRel}"${providerAffAttrs}>${escapeHtml(row.name)}</a>
+              </div>
+              <div class="pt-station-tags">${sysTag}${extraTags}</div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">${escapeHtml(row.group)}</span><span class="${tierClass}">${escapeHtml(tierLabel)}</span></td>
-        <td class="${isMinIn ? "is-lowest" : ""}"><div class="price-cell-stack"><span>${formatMoney(rates.input, currency, locale)}${isMinIn ? `<small>${c.lowest}</small>` : ""}</span>${cacheNoteHtml}</div></td>
-        <td class="${isMinOut ? "is-lowest" : ""}">${formatMoney(rates.output, currency, locale)}${isMinOut ? `<small>${c.lowest}</small>` : ""}</td>
-        <td class="${isMinBill ? "is-lowest is-bill-win" : "is-bill-col"}"><div class="price-cell-stack"><strong>${formatMoney(monthlyBill, currency, locale, true)}<span class="bill-mo">${billUnit}</span></strong>${feeNoteHtml}</div></td>
+        <td>
+          <div class="pt-group-cell" data-open-drawer="${escapeHtml(row.id)}">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-${tierTone} price-row-badge">${escapeHtml(tierLabel)}</span>
+              <strong class="pt-mult-num">${multStr}</strong>
+              ${discountFold}
+              <span class="pt-group-name">${escapeHtml(row.group)}</span>
+            </div>
+            ${siblingLine}
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">${escapeHtml(row.rechargeText || "1:1")}</span>
+            ${cacheLine}
+          </div>
+        </td>
+        <td class="${isMinIn ? "is-lowest" : ""}">
+          <div class="pt-rate-cell">
+            <span>${locale === "zh" ? "输入" : "In"} <strong>${formatMoney(rates.input, currency, locale)}</strong>${isMinIn ? `<small>${c.lowest}</small>` : ""}</span>
+            <span class="pt-out-sub">${locale === "zh" ? "输出" : "Out"} ${formatMoney(rates.output, currency, locale)}</span>
+          </div>
+        </td>
+        <td class="${isMinBill ? "is-lowest is-bill-win" : "is-bill-col"}">
+          <div class="price-cell-stack">
+            <strong>${formatMoney(monthlyBill, currency, locale, true)}<span class="bill-mo">${billUnit}</span></strong>
+            ${row.feePct ? `<span class="price-cache-sub is-fee">+${row.feePct}%</span>` : ""}
+          </div>
+        </td>
         <td class="price-action-cell">${actionHtml}</td>
       </tr>`;
         })
@@ -7452,67 +8254,19 @@ export function buildPricingView({
     model,
     volume,
     cachePreset,
+    sortedRows: sorted,
     rowsCount: sorted.length,
     totalCount: rawRows.length,
+    officialInVal,
+    officialOutVal,
+    officialCachedVal: currency === "USD" ? model.cachedInUsd : model.cachedInCny,
+    minMultFormatted: Number.isFinite(minMult) ? `${minMult.toFixed(minMult < 0.05 ? 3 : 2)}x` : "0.04x",
     minInputFormatted: formatMoney(minInput, currency, locale),
     minOutputFormatted: formatMoney(minOutput, currency, locale),
     minBillFormatted: formatMoney(minBill, currency, locale, true),
-    officialBillFormatted: formatMoney(officialBill, currency, locale, true),
     officialRefFormatted: `${formatMoney(officialInVal, currency, locale)} / ${formatMoney(officialOutVal, currency, locale)}`,
     updatedDate: PRICE_SYNC_META.updatedDate,
+    verifiedGroupsCount: PRICE_SYNC_META.verifiedGroupsCount || 162,
     rowsHtml,
   };
-}
-
-export function buildLiveFeedRowsHtml({
-  locale = "en",
-  currency = locale === "en" ? "USD" : "CNY",
-  query = "",
-  showAll = false,
-} = {}) {
-  const c = PRICING_COPY[locale] || PRICING_COPY.en;
-  const list = Array.isArray(PRICE_SYNC_META.liveUpstreamCatalog)
-    ? PRICE_SYNC_META.liveUpstreamCatalog
-    : [];
-  const q = String(query || "").trim().toLowerCase();
-  const filtered = q
-    ? list.filter((item) => `${item.id} ${item.name} ${item.source || ""}`.toLowerCase().includes(q))
-    : list;
-  const shown = showAll || q ? filtered : filtered.slice(0, 8);
-  if (!shown.length) {
-    return {
-      total: filtered.length,
-      shownCount: 0,
-      html: `<tr><td colspan="5" class="price-empty-cell">${escapeHtml(c.noMatch)}</td></tr>`,
-    };
-  }
-  const html = shown
-    .map((item) => {
-      const inVal = currency === "USD" ? item.inUsd : item.inUsd * FX_CNY_PER_USD;
-      const outVal = currency === "USD" ? item.outUsd : item.outUsd * FX_CNY_PER_USD;
-      const isFree = item.inUsd === 0 && item.outUsd === 0;
-      const srcPill = item.source
-        ? `<span class="pa-pill ${item.isRelay ? "pa-pill-amber" : "pa-pill-slate"} price-row-badge">${escapeHtml(item.source)}</span>`
-        : "";
-      const freePill = isFree
-        ? `<span class="pa-pill pa-pill-emerald price-row-badge">${locale === "zh" ? "免费 :free" : "Free :free"}</span>`
-        : "";
-      return `<tr>
-        <td>
-          <div class="provider-cell">
-            ${providerAvatarHtml(item.id, !item.isRelay)}
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">${escapeHtml(item.id)}</span>
-              ${srcPill}${freePill}
-            </div>
-          </div>
-        </td>
-        <td>${escapeHtml(item.ctxLabel || `${item.ctxK || 128}K`)}</td>
-        <td class="${isFree ? "is-lowest" : ""}">${formatMoney(inVal, currency, locale)}</td>
-        <td class="${isFree ? "is-lowest" : ""}">${formatMoney(outVal, currency, locale)}</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="${escapeHtml(c.testHref(item.testModel || item.id))}">${escapeHtml(c.rowTestBtn)}</a></td>
-      </tr>`;
-    })
-    .join("");
-  return { total: filtered.length, shownCount: shown.length, html };
 }

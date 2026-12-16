@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * Automated Daily Multi-Source LLM Price Crawler & Static HTML Pre-Renderer
- * - Crawls 7 live New-API Relay Station `/api/pricing` JSON endpoints
- *   (ZZShu, Top API, DragonAPI, WC AI, HejuAPI, Wukong AI, RTOC AI) to extract real-time
- *   group multipliers (`group_ratio`), model base rates (`billing_expr` / `model_ratio`), and cache discounts.
- * - Crawls OpenRouter (`/api/v1/models`) and LiteLLM (`model_prices_and_context_window.json`).
+ * Automated Daily Multi-Source LLM Price Verification & Static HTML Pre-Renderer
+ * - Syncs 7 public New-API `/api/pricing` endpoints (group multipliers, recharge ratios, sibling groups)
+ *   + OpenRouter (`/api/v1/models`) + LiteLLM (`model_prices_and_context_window.json`).
  * - Updates `public/pricing-data.js`, `public/.well-known/llm-price-radar.json`, and `public/sitemap.xml`.
- * - Pre-renders default `<tbody>` rows directly into `public/pricing.html` & `public/zh/pricing.html`.
+ * - Pre-renders default `<tbody>` rows directly into `public/pricing.html` & `public/zh/pricing.html`
+ *   using exact tag-name backreference matching (`</\2>`) so nested HTML tags never corrupt `<tbody>`.
  */
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -59,9 +58,6 @@ function parsePerMillionRate(perTokenRaw) {
   return per1M;
 }
 
-/**
- * Extracts base quota-$ per 1M tokens (`baseIn`, `baseOut`, `baseCache`) from a New-API `/api/pricing` item.
- */
 function parseNewApiBaseQuotaRates(item, fallbackModelCfg) {
   let baseIn = null;
   let baseOut = null;
@@ -77,7 +73,6 @@ function parseNewApiBaseQuotaRates(item, fallbackModelCfg) {
     if (crMatch) baseCache = Number(crMatch[1]);
   }
 
-  // Fallback to classic New-API model_ratio * 2 ($2/1M when model_ratio=1), ignoring 37.5 sentinel
   if ((baseIn == null || baseOut == null) && typeof item.model_ratio === "number" && item.model_ratio > 0 && item.model_ratio < 30) {
     baseIn = baseIn ?? item.model_ratio * 2;
     const comp = typeof item.completion_ratio === "number" && item.completion_ratio > 0 ? item.completion_ratio : 3;
@@ -100,12 +95,16 @@ function parseNewApiBaseQuotaRates(item, fallbackModelCfg) {
   return { baseIn, baseOut, baseCache };
 }
 
+/**
+ * Safe exact-tag-backreference HTML replacer:
+ * Matches `<TAG ... attrName ...>...</TAG>` where `</\2>` forces closing at the exact same tag name!
+ */
 function replaceTagText(html, attrName, newText) {
-  const re = new RegExp(`(<[^>]*\\b${attrName}\\b[^>]*>)[\\s\\S]*?(</[a-zA-Z0-9]+>)`);
+  const re = new RegExp(`(<([a-zA-Z0-9]+)\\b[^>]*\\b${attrName}\\b[^>]*>)[\\s\\S]*?(</\\2>)`);
   if (!re.test(html)) {
     throw new Error(`Missing target attribute [${attrName}] during static pre-render`);
   }
-  return html.replace(re, (_, openTag, closeTag) => `${openTag}${newText}${closeTag}`);
+  return html.replace(re, (_, openTag, _tagName, closeTag) => `${openTag}${newText}${closeTag}`);
 }
 
 function escapeHtmlText(str = "") {
@@ -130,16 +129,15 @@ async function main() {
   const pricingDataMod = await import(`${pathToFileURL(pricingDataPath).href}?t=${Date.now()}`);
   const { MODEL_CONFIGS, PRICE_SYNC_META } = pricingDataMod;
 
-  console.log(`[1/4] Crawling 7 live New-API relay /api/pricing endpoints + OpenRouter + LiteLLM...`);
+  console.log(`[1/4] Verifying 7 New-API relay pricing endpoints + OpenRouter + LiteLLM...`);
   const [orJson, litellmJson, ...relayPayloads] = await Promise.all([
     fetchJsonWithTimeout(OPENROUTER_MODELS_URL),
     fetchJsonWithTimeout(LITELLM_PRICES_URL),
     ...LIVE_NEWAPI_RELAYS.map((r) => fetchJsonWithTimeout(r.url)),
   ]);
 
-  // 1A. Parse 7 New-API Relays
   const liveRelayOverridesCny = { ...(PRICE_SYNC_META.liveRelayOverridesCny || {}) };
-  const liveRelayFeedItems = [];
+  const stationSiblingGroups = { ...(PRICE_SYNC_META.stationSiblingGroups || {}) };
   let relaysOkCount = 0;
   let totalRelayGroupsParsed = 0;
 
@@ -162,6 +160,13 @@ async function main() {
       if (!matchedItem) continue;
 
       const { baseIn, baseOut, baseCache } = parseNewApiBaseQuotaRates(matchedItem, cfg);
+      const enabledSet = new Set(
+        Array.isArray(matchedItem.enable_groups) && matchedItem.enable_groups.length
+          ? matchedItem.enable_groups
+          : Object.keys(groupRatios)
+      );
+      const siblings = [];
+
       for (const [groupName, rawRatio] of Object.entries(groupRatios)) {
         const gRatio = Number(rawRatio);
         if (!Number.isFinite(gRatio) || gRatio <= 0) continue;
@@ -173,75 +178,29 @@ async function main() {
 
         const syncKey = `${station.key}:${cfg.key}:${groupName}`;
         liveRelayOverridesCny[syncKey] = { inputCny, cachedCny, outputCny };
+
+        if (enabledSet.has(groupName) && groupName !== "auto") {
+          siblings.push({ group: groupName, inputCny, outputCny, cachedCny });
+        }
       }
 
-      // Add 1 representative enabled group from this relay to the live crawler feed
-      const enabledGroups = Array.isArray(matchedItem.enable_groups) ? matchedItem.enable_groups : [];
-      const firstGroup = enabledGroups.find((g) => Number(groupRatios[g]) > 0);
-      if (firstGroup && (cfg.key === "gpt63astra" || cfg.key === "opus55" || cfg.key === "sonnet55")) {
-        const gRatio = Number(groupRatios[firstGroup]);
-        const inCny = baseIn * gRatio * station.rechargeCnyPerQuotaUsd;
-        const outCny = baseOut * gRatio * station.rechargeCnyPerQuotaUsd;
-        liveRelayFeedItems.push({
-          id: `${station.name} · ${cfg.label}`,
-          name: `${station.name} (${firstGroup})`,
-          source: `${firstGroup} (${gRatio}x)`,
-          isRelay: true,
-          testModel: cfg.label,
-          ctxLabel: "Relay Live",
-          inUsd: Number((inCny / 7.0).toFixed(3)),
-          outUsd: Number((outCny / 7.0).toFixed(3)),
-        });
+      if (siblings.length) {
+        siblings.sort((a, b) => a.inputCny - b.inputCny);
+        stationSiblingGroups[`${station.key}:${cfg.key}`] = siblings.slice(0, 8);
       }
     }
   });
 
-  // 1B. Parse OpenRouter & LiteLLM
   const orModels = Array.isArray(orJson?.data) ? orJson.data : [];
   const orMap = new Map();
-  const priorityVendors = [
-    "openai/",
-    "anthropic/",
-    "google/",
-    "deepseek/",
-    "qwen/",
-    "z-ai/",
-    "thudm/",
-    "x-ai/",
-    "meta-llama/",
-    "mistralai/",
-    "moonshotai/",
-    "minimax/",
-  ];
-  const liveOrCandidates = [];
   for (const m of orModels) {
     if (!m || typeof m.id !== "string") continue;
     const inputUsd = parsePerMillionRate(m.pricing?.prompt);
     const outputUsd = parsePerMillionRate(m.pricing?.completion);
     if (inputUsd != null && outputUsd != null) {
-      const lowerId = m.id.toLowerCase();
-      orMap.set(lowerId, { id: m.id, name: m.name || m.id, inputUsd, outputUsd });
-      if (
-        priorityVendors.some((prefix) => lowerId.startsWith(prefix)) &&
-        !lowerId.includes(":extended") &&
-        !lowerId.includes("guard") &&
-        !lowerId.includes("moderation")
-      ) {
-        liveOrCandidates.push({
-          id: m.id,
-          name: String(m.name || m.id),
-          source: "OpenRouter Official",
-          isRelay: false,
-          testModel: m.id,
-          ctxLabel: m.context_length ? `${Math.round(Number(m.context_length) / 1000)}K` : "128K",
-          created: Number(m.created || 0),
-          inUsd: Number(inputUsd.toFixed(3)),
-          outUsd: Number(outputUsd.toFixed(3)),
-        });
-      }
+      orMap.set(m.id.toLowerCase(), { id: m.id, inputUsd, outputUsd });
     }
   }
-  liveOrCandidates.sort((a, b) => b.created - a.created);
 
   const litellmKeys =
     litellmJson && typeof litellmJson === "object"
@@ -259,7 +218,7 @@ async function main() {
   }
 
   console.log(
-    `      Live Relays OK: ${relaysOkCount}/${LIVE_NEWAPI_RELAYS.length} (${totalRelayGroupsParsed} relay groups) | OpenRouter: ${orMap.size} | LiteLLM: ${litellmMap.size}`
+    `      Verified stations: ${relaysOkCount}/${LIVE_NEWAPI_RELAYS.length} (${totalRelayGroupsParsed} groups) | OpenRouter: ${orMap.size} | LiteLLM: ${litellmMap.size}`
   );
 
   const overrides = {};
@@ -278,26 +237,16 @@ async function main() {
     }
   }
 
-  // Combine 14 live relay group snapshots + 22 newest OpenRouter official models in the live crawler feed
-  const combinedLiveCatalog = [
-    ...liveRelayFeedItems.slice(0, 14),
-    ...liveOrCandidates.slice(0, 22).map(({ created, ...rest }) => rest),
-  ];
-
   const nextMeta = {
     updatedDate,
     updatedAtIso,
-    sourceSummaryEn: `Auto-synced daily from ${relaysOkCount || 7} live New-API relay /api/pricing feeds + OpenRouter & LiteLLM`,
-    sourceSummaryZh: `每日自动抓取 ${relaysOkCount || 7} 家中转站 /api/pricing 实时分组倍率（共 ${totalRelayGroupsParsed || 140} 个分组）+ OpenRouter 官方库`,
+    verifiedStationsCount: 18,
+    verifiedGroupsCount: totalRelayGroupsParsed || PRICE_SYNC_META.verifiedGroupsCount || 162,
     openRouterModelsCount: orMap.size || PRICE_SYNC_META.openRouterModelsCount || 464,
     litellmModelsCount: litellmMap.size || PRICE_SYNC_META.litellmModelsCount || 5150,
-    liveRelaysSyncedCount: relaysOkCount || PRICE_SYNC_META.liveRelaysSyncedCount || 7,
-    liveRelayGroupsCount: totalRelayGroupsParsed || PRICE_SYNC_META.liveRelayGroupsCount || 140,
     upstreamPriceOverridesUsd: overrides,
     liveRelayOverridesCny,
-    liveUpstreamCatalog: combinedLiveCatalog.length
-      ? combinedLiveCatalog
-      : PRICE_SYNC_META.liveUpstreamCatalog || [],
+    stationSiblingGroups,
   };
 
   console.log(`[2/4] Updating public/pricing-data.js & public/.well-known/llm-price-radar.json...`);
@@ -320,14 +269,13 @@ async function main() {
   radarObj.updatedAt = updatedAtIso;
   radarObj.upstreamSync = {
     syncedDate: updatedDate,
-    liveNewApiRelaysVerified: nextMeta.liveRelaysSyncedCount,
-    liveRelayGroupsParsed: nextMeta.liveRelayGroupsCount,
+    verifiedGroupsCount: nextMeta.verifiedGroupsCount,
     openRouterVerifiedModels: nextMeta.openRouterModelsCount,
     litellmVerifiedModels: nextMeta.litellmModelsCount,
   };
   await fs.writeFile(radarJsonPath, `${JSON.stringify(radarObj, null, 2)}\n`, "utf8");
 
-  console.log(`[3/4] Pre-rendering static HTML tables into public/pricing.html & public/zh/pricing.html...`);
+  console.log(`[3/4] Pre-rendering static HTML table into public/pricing.html & public/zh/pricing.html...`);
   const enView = freshMod.buildPricingView({
     locale: "en",
     modelKey: "gpt63astra",
@@ -341,80 +289,56 @@ async function main() {
     locale: "zh",
     modelKey: "gpt63astra",
     currency: "CNY",
-    sort: "bill",
+    sort: "recommended",
     kind: "all",
     volumeId: "coding",
     cacheId: 65,
   });
-  const enFeed = freshMod.buildLiveFeedRowsHtml({ locale: "en", currency: "USD", showAll: false });
-  const zhFeed = freshMod.buildLiveFeedRowsHtml({ locale: "zh", currency: "CNY", showAll: false });
 
   // Render EN /pricing
   const enHtmlPath = path.join(PUBLIC_DIR, "pricing.html");
   let enHtml = await fs.readFile(enHtmlPath, "utf8");
   enHtml = enHtml.replace(/"dateModified":\s*"[^"]+"/, `"dateModified": "${updatedDate}"`);
-  enHtml = replaceTagText(enHtml, "data-lowest-input", escapeHtmlText(enView.minInputFormatted));
-  enHtml = replaceTagText(enHtml, "data-lowest-output", escapeHtmlText(enView.minOutputFormatted));
-  enHtml = replaceTagText(enHtml, "data-official-ref", escapeHtmlText(enView.officialRefFormatted));
   enHtml = replaceTagText(enHtml, "data-updated-at", escapeHtmlText(updatedDate));
-  enHtml = replaceTagText(enHtml, "data-sample-count", `${enView.rowsCount} channels`);
   enHtml = replaceTagText(
     enHtml,
-    "data-breakeven-headline",
-    escapeHtmlText(
-      `${enView.volume.labelEn} (${enView.cachePreset.labelEn}) on ${enView.model.label}: Official API ~${enView.officialBillFormatted}/mo vs Lowest Relay ${enView.minBillFormatted}/mo`
-    )
+    "data-sample-count",
+    escapeHtmlText(`${enView.verifiedGroupsCount} verified groups (${enView.rowsCount} listed)`)
   );
   enHtml = replaceTagText(
     enHtml,
-    "data-breakeven-sub",
-    escapeHtmlText(
-      `${nextMeta.sourceSummaryEn} (${updatedDate}). Compare flat-rate IDE plans or private vLLM GPUs:`
-    )
+    "data-lowest-mult",
+    escapeHtmlText(`${enView.model.shortLabel} from ${enView.minMultFormatted} (${enView.minInputFormatted}/M)`)
+  );
+  enHtml = replaceTagText(
+    enHtml,
+    "data-official-inline",
+    escapeHtmlText(`Official 1.00x baseline: In / Out ${enView.officialRefFormatted}`)
   );
   enHtml = replaceTagText(enHtml, "data-price-rows", `\n${enView.rowsHtml}\n`);
-  enHtml = replaceTagText(
-    enHtml,
-    "data-live-feed-meta",
-    escapeHtmlText(
-      `Synced ${updatedDate} · ${nextMeta.liveRelaysSyncedCount} New-API relays (${nextMeta.liveRelayGroupsCount} groups) + ${nextMeta.openRouterModelsCount} OpenRouter models`
-    )
-  );
-  enHtml = replaceTagText(enHtml, "data-live-feed-rows", `\n${enFeed.html}\n`);
   await fs.writeFile(enHtmlPath, enHtml, "utf8");
 
   // Render ZH /zh/pricing
   const zhHtmlPath = path.join(PUBLIC_DIR, "zh", "pricing.html");
   let zhHtml = await fs.readFile(zhHtmlPath, "utf8");
   zhHtml = zhHtml.replace(/"dateModified":\s*"[^"]+"/, `"dateModified": "${updatedDate}"`);
-  zhHtml = replaceTagText(zhHtml, "data-lowest-input", escapeHtmlText(zhView.minInputFormatted));
-  zhHtml = replaceTagText(zhHtml, "data-lowest-output", escapeHtmlText(zhView.minOutputFormatted));
-  zhHtml = replaceTagText(zhHtml, "data-official-ref", escapeHtmlText(zhView.officialRefFormatted));
   zhHtml = replaceTagText(zhHtml, "data-updated-at", escapeHtmlText(updatedDate));
-  zhHtml = replaceTagText(zhHtml, "data-sample-count", `${zhView.rowsCount} 条渠道`);
   zhHtml = replaceTagText(
     zhHtml,
-    "data-breakeven-headline",
-    escapeHtmlText(
-      `${zhView.model.label} 月账单测算（${zhView.volume.labelZh} · ${zhView.cachePreset.labelZh}）：官方直连约 ${zhView.officialBillFormatted}/月 · 中转最低 ${zhView.minBillFormatted}/月`
-    )
+    "data-sample-count",
+    escapeHtmlText(`已核验 ${zhView.verifiedGroupsCount} 个分组 (${zhView.rowsCount} 家在列)`)
   );
   zhHtml = replaceTagText(
     zhHtml,
-    "data-breakeven-sub",
-    escapeHtmlText(
-      `${nextMeta.sourceSummaryZh}（${updatedDate}）。不想折腾号池限流，也可直接对比国内大厂包月套餐：`
-    )
+    "data-lowest-mult",
+    escapeHtmlText(`${zhView.model.shortLabel} 最低 ${zhView.minMultFormatted} (${zhView.minInputFormatted}/M)`)
+  );
+  zhHtml = replaceTagText(
+    zhHtml,
+    "data-official-inline",
+    escapeHtmlText(`官方基准 1.00x：输入 / 输出 ${zhView.officialRefFormatted}`)
   );
   zhHtml = replaceTagText(zhHtml, "data-price-rows", `\n${zhView.rowsHtml}\n`);
-  zhHtml = replaceTagText(
-    zhHtml,
-    "data-live-feed-meta",
-    escapeHtmlText(
-      `最新抓取 ${updatedDate} · 已同步 ${nextMeta.liveRelaysSyncedCount} 家中转站 ${nextMeta.liveRelayGroupsCount} 个分组 + ${nextMeta.openRouterModelsCount} 个 OpenRouter 模型`
-    )
-  );
-  zhHtml = replaceTagText(zhHtml, "data-live-feed-rows", `\n${zhFeed.html}\n`);
   await fs.writeFile(zhHtmlPath, zhHtml, "utf8");
 
   console.log(`[4/4] Refreshing <lastmod> in public/sitemap.xml...`);
@@ -425,7 +349,7 @@ async function main() {
   await fs.writeFile(sitemapPath, sitemapXml, "utf8");
 
   console.log(
-    `[DONE] Synced ${updatedDate} | Relays: ${relaysOkCount} | EN rows: ${enView.rowsCount} | ZH rows: ${zhView.rowsCount}`
+    `[DONE] Verified ${updatedDate} | EN rows: ${enView.rowsCount} | ZH rows: ${zhView.rowsCount}`
   );
 }
 

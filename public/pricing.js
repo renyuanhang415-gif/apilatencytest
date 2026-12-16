@@ -1,6 +1,6 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
-import { brandSvgFor } from "/brand-icons.js";
-import { bindAffiliateLinks } from "/affiliate-config.js";
+import { brandSvgFor, providerAvatarHtml } from "/brand-icons.js";
+import { bindAffiliateLinks, resolveProviderUrl } from "/affiliate-config.js";
 import {
   PRICE_SYNC_META,
   VOLUME_PRESETS,
@@ -8,8 +8,10 @@ import {
   CHANNEL_KINDS,
   MODEL_CONFIGS,
   PRICING_COPY,
+  FX_CNY_PER_USD,
+  formatMoney,
+  formatMultiplierVsOfficial,
   buildPricingView,
-  buildLiveFeedRowsHtml,
 } from "/pricing-data.js";
 
 const locale = document.body.dataset.locale === "en" ? "en" : "zh";
@@ -17,14 +19,12 @@ const c = PRICING_COPY[locale];
 
 const state = {
   model: "gpt63astra",
-  sort: "bill",
+  sort: locale === "zh" ? "recommended" : "bill",
   kind: "all",
   currency: locale === "en" ? "USD" : "CNY",
   volumeId: "coding",
   cacheId: 65,
   search: "",
-  liveQuery: "",
-  liveShowAll: false,
 };
 
 try {
@@ -44,196 +44,97 @@ try {
   // ignore URL parsing errors
 }
 
-const modelTabs = document.querySelector("[data-price-models]");
-const sortTabs = document.querySelector("[data-price-sorts]");
+const modelRibbon = document.querySelector("[data-model-ribbon]");
+const searchInput = document.querySelector("[data-price-search]");
+const clearSearchBtn = document.querySelector("[data-price-search-clear]");
+const kindPills = document.querySelector("[data-kind-pills]");
+const volumePills = document.querySelector("[data-volume-pills]");
+const cachePills = document.querySelector("[data-cache-pills]");
+const sortSelect = document.querySelector("[data-sort-select]");
+const currencySwitch = document.querySelector("[data-currency-switch]");
 const rowsTarget = document.querySelector("[data-price-rows]");
-const tableTitle = document.querySelector("[data-table-title]");
-const lowestInput = document.querySelector("[data-lowest-input]");
-const lowestOutput = document.querySelector("[data-lowest-output]");
-const officialRef = document.querySelector("[data-official-ref]");
-const sampleCount = document.querySelector("[data-sample-count]");
-const updatedAt = document.querySelector("[data-updated-at]");
-const testModelLink = document.querySelector("[data-test-active-model]");
-const breakevenHeadline = document.querySelector("[data-breakeven-headline]");
-const breakevenSub = document.querySelector("[data-breakeven-sub]");
-const liveFeedRows = document.querySelector("[data-live-feed-rows]");
-const liveFeedMeta = document.querySelector("[data-live-feed-meta]");
-const liveFeedSearch = document.querySelector("[data-live-feed-search]");
-const liveFeedToggle = document.querySelector("[data-live-feed-toggle]");
+const updatedAtEls = document.querySelectorAll("[data-updated-at]");
+const sampleCountEl = document.querySelector("[data-sample-count]");
+const lowestMultEl = document.querySelector("[data-lowest-mult]");
+const officialInlineEl = document.querySelector("[data-official-inline]");
+const testModelLinks = document.querySelectorAll("[data-test-active-model]");
+const sortHintEl = document.querySelector("[data-sort-hint]");
 
-function mountWorkbenchControls() {
-  const toolbar = document.querySelector(".pricing-toolbar");
-  if (!toolbar || toolbar.dataset.wbMounted === "1") return;
-  toolbar.dataset.wbMounted = "1";
-  toolbar.classList.add("is-v2-workbench");
+let latestView = null;
 
-  const modelWrap = modelTabs?.parentElement;
-  const sortWrap = sortTabs?.parentElement;
-  if (!modelWrap || !sortWrap) return;
-
-  modelWrap.classList.add("pricing-wb-models");
-
-  const topRow = document.createElement("div");
-  topRow.className = "pricing-wb-top";
-
-  const rightGroup = document.createElement("div");
-  rightGroup.className = "toolbar-right-group";
-
-  const kindBlock = document.createElement("div");
-  kindBlock.innerHTML = `
-    <div class="toolbar-label">${locale === "zh" ? "渠道类型" : "Channel Type"}</div>
-    <div class="price-sim-pills" data-kind-pills>
-      ${CHANNEL_KINDS.map(
-        (k) =>
-          `<button type="button" class="price-sim-btn ${k.id === state.kind ? "is-active" : ""}" data-kind="${k.id}">${locale === "zh" ? k.labelZh : k.labelEn}</button>`
-      ).join("")}
-    </div>
-  `;
-
-  const curBlock = document.createElement("div");
-  curBlock.innerHTML = `
-    <div class="toolbar-label">${locale === "zh" ? "计价币种" : "Currency"}</div>
-    <div class="currency-switch" data-currency-switch>
-      <button type="button" class="currency-btn ${state.currency === "USD" ? "is-active" : ""}" data-currency="USD">$ USD</button>
-      <button type="button" class="currency-btn ${state.currency === "CNY" ? "is-active" : ""}" data-currency="CNY">¥ CNY</button>
-    </div>
-  `;
-
-  toolbar.innerHTML = "";
-  topRow.appendChild(modelWrap);
-  rightGroup.appendChild(kindBlock);
-  rightGroup.appendChild(sortWrap);
-  rightGroup.appendChild(curBlock);
-  topRow.appendChild(rightGroup);
-  toolbar.appendChild(topRow);
-
-  const simRow = document.createElement("div");
-  simRow.className = "pricing-wb-sim";
-  simRow.innerHTML = `
-    <div>
-      <label class="toolbar-label" for="price-channel-search">${locale === "zh" ? "搜索中转站 / 大厂 / 分组" : "Search Relays, Clouds & Perks"}</label>
-      <div class="price-search-wrap">
-        <input
-          id="price-channel-search"
-          class="price-search-input"
-          type="search"
-          data-price-search
-          placeholder="${c.searchPlaceholder}"
-          value="${state.search.replace(/"/g, "&quot;")}"
-          autocomplete="off"
-        />
-        <button type="button" class="price-search-clear ${state.search ? "is-visible" : ""}" data-price-search-clear aria-label="Clear filter">×</button>
-      </div>
-    </div>
-    <div>
-      <div class="toolbar-label">${locale === "zh" ? "月调用量模拟 (算月费)" : "Monthly Token Volume"}</div>
-      <div class="price-sim-pills" data-volume-pills>
-        ${VOLUME_PRESETS.map(
-          (v) =>
-            `<button type="button" class="price-sim-btn ${v.id === state.volumeId ? "is-active" : ""}" data-volume="${v.id}" title="${locale === "zh" ? v.subZh : v.subEn}">${locale === "zh" ? v.labelZh : v.labelEn}</button>`
-        ).join("")}
-      </div>
-    </div>
-    <div>
-      <div class="toolbar-label">${locale === "zh" ? "Prompt 缓存命中率" : "Prompt Cache Hit"}</div>
-      <div class="price-sim-pills" data-cache-pills>
-        ${CACHE_PRESETS.map(
-          (p) =>
-            `<button type="button" class="price-sim-btn ${p.id === state.cacheId ? "is-active" : ""}" data-cache="${p.id}">${locale === "zh" ? p.labelZh : p.labelEn}</button>`
-        ).join("")}
-      </div>
-    </div>
-  `;
-  toolbar.appendChild(simRow);
-
-  kindBlock.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-kind]");
-    if (!btn) return;
-    state.kind = btn.dataset.kind;
-    kindBlock.querySelectorAll("[data-kind]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.kind === state.kind);
-    });
-    renderTable();
-  });
-
-  curBlock.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-currency]");
-    if (!btn) return;
-    state.currency = btn.dataset.currency === "CNY" ? "CNY" : "USD";
-    curBlock.querySelectorAll("[data-currency]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.currency === state.currency);
-    });
-    renderTable();
-  });
-
-  const searchInput = simRow.querySelector("[data-price-search]");
-  const clearBtn = simRow.querySelector("[data-price-search-clear]");
-  searchInput?.addEventListener("input", () => {
-    state.search = searchInput.value || "";
-    clearBtn?.classList.toggle("is-visible", Boolean(state.search.trim()));
-    renderTable();
-  });
-  clearBtn?.addEventListener("click", () => {
-    state.search = "";
-    if (searchInput) {
-      searchInput.value = "";
-      searchInput.focus();
-    }
-    clearBtn.classList.remove("is-visible");
-    renderTable();
-  });
-
-  simRow.querySelector("[data-volume-pills]")?.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-volume]");
-    if (!btn) return;
-    state.volumeId = btn.dataset.volume;
-    simRow.querySelectorAll("[data-volume]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.volume === state.volumeId);
-    });
-    renderTable();
-  });
-
-  simRow.querySelector("[data-cache-pills]")?.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-cache]");
-    if (!btn) return;
-    state.cacheId = Number(btn.dataset.cache);
-    simRow.querySelectorAll("[data-cache]").forEach((b) => {
-      b.classList.toggle("is-active", Number(b.dataset.cache) === state.cacheId);
-    });
-    renderTable();
-  });
+function formatSiblingGroupLabel(groupName = "") {
+  if (locale !== "en") return groupName;
+  return String(groupName)
+    .replace(/【|】/g, " ")
+    .replace(/不降智/g, "No-Fallback")
+    .replace(/特惠|特价/g, "Promo")
+    .replace(/福利/g, "Bonus")
+    .replace(/独享/g, "Dedicated")
+    .replace(/满血/g, "Full")
+    .replace(/企业级|企业分组|企业/g, "Enterprise")
+    .replace(/官转|官K|官key/gi, "Official-Key")
+    .replace(/稳定版|稳定/g, "Stable")
+    .replace(/国模之光|国模聚合|国模/g, "CN-Flagship")
+    .replace(/真0注入开透传|0注入透传|0注入/g, "0-Inject-Pass")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
-function renderTabs() {
-  if (modelTabs) {
-    modelTabs.innerHTML = MODEL_CONFIGS.map(
-      (model) =>
-        `<button class="filter-chip ${model.key === state.model ? "is-active" : ""}" type="button" data-model="${model.key}"><span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(model.label)}</span><span>${model.label}</span></button>`
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderControls() {
+  if (modelRibbon) {
+    modelRibbon.innerHTML = MODEL_CONFIGS.map(
+      (m) =>
+        `<button type="button" class="pt-ribbon-pill ${m.key === state.model ? "is-active" : ""}" data-model="${m.key}"><span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(m.label)}</span><span>${m.shortLabel || m.label}</span></button>`
     ).join("");
   }
 
-  if (sortTabs) {
-    const sortEntries =
-      locale === "zh"
-        ? [
-            ["bill", c.sorts.bill],
-            ["price", c.sorts.price],
-            ["output", c.sorts.output],
-            ["verified", c.sorts.verified],
-            ["name", c.sorts.name],
-          ]
-        : [
-            ["bill", c.sorts.bill],
-            ["price", c.sorts.price],
-            ["output", c.sorts.output],
-            ["name", c.sorts.name],
-          ];
-    sortTabs.innerHTML = sortEntries
-      .map(
-        ([value, label]) =>
-          `<button class="filter-chip ${value === state.sort ? "is-active" : ""}" type="button" data-sort="${value}">${label}</button>`
-      )
+  if (kindPills) {
+    kindPills.innerHTML = CHANNEL_KINDS.map(
+      (k) =>
+        `<button type="button" class="pt-seg-pill ${k.id === state.kind ? "is-active" : ""}" data-kind="${k.id}">${locale === "zh" ? k.labelZh : k.labelEn}</button>`
+    ).join("");
+  }
+
+  if (volumePills) {
+    volumePills.innerHTML = VOLUME_PRESETS.map(
+      (v) =>
+        `<button type="button" class="pt-mini-pill ${v.id === state.volumeId ? "is-active" : ""}" data-volume="${v.id}" title="${locale === "zh" ? v.subZh : v.subEn}">${locale === "zh" ? v.labelZh : v.labelEn}</button>`
+    ).join("");
+  }
+
+  if (cachePills) {
+    cachePills.innerHTML = CACHE_PRESETS.map(
+      (p) =>
+        `<button type="button" class="pt-mini-pill ${p.id === state.cacheId ? "is-active" : ""}" data-cache="${p.id}">${locale === "zh" ? p.labelZh : p.labelEn}</button>`
+    ).join("");
+  }
+
+  if (sortSelect && !sortSelect.options.length) {
+    const entries = [
+      ["recommended", c.sorts.recommended],
+      ["bill", c.sorts.bill],
+      ["price", c.sorts.price],
+      ["official", c.sorts.official],
+    ];
+    sortSelect.innerHTML = entries
+      .map(([val, label]) => `<option value="${val}" ${val === state.sort ? "selected" : ""}>${label}</option>`)
       .join("");
+  } else if (sortSelect) {
+    sortSelect.value = state.sort;
+  }
+
+  if (currencySwitch) {
+    currencySwitch.querySelectorAll("[data-currency]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.currency === state.currency);
+    });
   }
 }
 
@@ -248,114 +149,362 @@ function renderTable() {
     cacheId: state.cacheId,
     search: state.search,
   });
+  latestView = view;
 
-  if (tableTitle) {
-    tableTitle.textContent = `${view.model.label} ${c.titleSuffix}`;
-  }
-  if (lowestInput) lowestInput.textContent = view.minInputFormatted;
-  if (lowestOutput) lowestOutput.textContent = view.minOutputFormatted;
-  if (officialRef) officialRef.textContent = view.officialRefFormatted;
-
-  const unitLabel = state.currency === "USD" ? c.unitUsd : c.unitCny;
-  document.querySelectorAll(".price-summary .price-stat small[data-unit-note]").forEach((el) => {
-    el.textContent = unitLabel;
+  updatedAtEls.forEach((el) => {
+    el.textContent = view.updatedDate;
   });
-  const officialNoteEl = document.querySelector("[data-official-note]");
-  if (officialNoteEl) {
-    officialNoteEl.textContent = state.currency === "USD" ? c.officialNoteUsd : c.officialNoteCny;
+  if (sampleCountEl) {
+    sampleCountEl.textContent =
+      locale === "zh"
+        ? `已核验 ${view.verifiedGroupsCount} 个分组 (${view.rowsCount} 家在列)`
+        : `${view.verifiedGroupsCount} verified groups (${view.rowsCount} listed)`;
   }
-
-  if (sampleCount) {
-    sampleCount.textContent = `${view.rowsCount} ${c.countSuffix}`;
+  if (lowestMultEl) {
+    lowestMultEl.textContent =
+      locale === "zh"
+        ? `${view.model.shortLabel} 最低 ${view.minMultFormatted} (${view.minInputFormatted}/M)`
+        : `${view.model.shortLabel} from ${view.minMultFormatted} (${view.minInputFormatted}/M)`;
   }
-  if (updatedAt) {
-    updatedAt.textContent = view.updatedDate;
+  if (officialInlineEl) {
+    officialInlineEl.textContent =
+      locale === "zh"
+        ? `官方基准 1.00x：输入 / 输出 ${view.officialRefFormatted}`
+        : `Official 1.00x baseline: In / Out ${view.officialRefFormatted}`;
   }
-  if (testModelLink) {
-    testModelLink.textContent = c.testBtn(view.model.label);
-    testModelLink.setAttribute("href", c.testHref(view.model.label));
-  }
-
-  if (breakevenHeadline) {
-    if (locale === "en") {
-      breakevenHeadline.textContent = `${view.volume.labelEn} (${view.cachePreset.labelEn}) on ${view.model.label}: Official API ~${view.officialBillFormatted}/mo vs Lowest Channel ${view.minBillFormatted}/mo`;
-    } else {
-      breakevenHeadline.textContent = `${view.model.label} 月账单测算（${view.volume.labelZh} · ${view.cachePreset.labelZh}）：官方直连约 ${view.officialBillFormatted}/月 · 当前最低 ${view.minBillFormatted}/月`;
+  testModelLinks.forEach((a) => {
+    a.setAttribute("href", c.testHref(view.model.label));
+    if (a.dataset.dynamicLabel === "1") {
+      a.textContent = locale === "zh" ? `在线测 ${view.model.label} 真伪 ↗` : `Verify ${view.model.label} Live ↗`;
     }
-  }
-  if (breakevenSub) {
-    breakevenSub.textContent =
-      locale === "en"
-        ? `${PRICE_SYNC_META.sourceSummaryEn} (${PRICE_SYNC_META.updatedDate}). Compare flat-rate IDE plans or private vLLM GPUs:`
-        : `${PRICE_SYNC_META.sourceSummaryZh}（${PRICE_SYNC_META.updatedDate}）。不想折腾号池限流，也可直接对比国内大厂包月套餐：`;
+  });
+  if (sortHintEl) {
+    if (locale === "zh") {
+      sortHintEl.textContent =
+        state.sort === "recommended"
+          ? `当前为综合推荐排序：高稳与支持缓存透传的主力渠道优先，未核验超低价特惠池不参与置顶（月费按 ${view.volume.labelZh} · ${view.cachePreset.labelZh} 实时估算）`
+          : `当前按 ${c.sorts[state.sort]} 排序 · 月费按 ${view.volume.labelZh} + ${view.cachePreset.labelZh} 命中率实时估算`;
+    } else {
+      sortHintEl.textContent = `Sorted by ${c.sorts[state.sort]} · Est. monthly bill simulated at ${view.volume.labelEn} (${view.cachePreset.labelEn})`;
+    }
   }
 
   if (rowsTarget) {
     rowsTarget.innerHTML = view.rowsHtml;
     bindAffiliateLinks(rowsTarget);
   }
-  renderLiveFeed();
 }
 
-function renderLiveFeed() {
-  if (!liveFeedRows) return;
-  const feed = buildLiveFeedRowsHtml({
-    locale,
-    currency: state.currency,
-    query: state.liveQuery,
-    showAll: state.liveShowAll,
-  });
-  liveFeedRows.innerHTML = feed.html;
-  if (liveFeedMeta) {
-    liveFeedMeta.textContent =
-      locale === "en"
-        ? `Synced ${PRICE_SYNC_META.updatedDate} · ${PRICE_SYNC_META.liveRelaysSyncedCount || 7} New-API relays (${PRICE_SYNC_META.liveRelayGroupsCount || 140} groups) + ${PRICE_SYNC_META.openRouterModelsCount} OpenRouter models`
-        : `最新抓取 ${PRICE_SYNC_META.updatedDate} · 已同步 ${PRICE_SYNC_META.liveRelaysSyncedCount || 7} 家中转站 ${PRICE_SYNC_META.liveRelayGroupsCount || 140} 个分组 + ${PRICE_SYNC_META.openRouterModelsCount} 个 OpenRouter 模型`;
-  }
-  if (liveFeedToggle) {
-    if (state.liveQuery || feed.total <= 8) {
-      liveFeedToggle.style.display = "none";
-    } else {
-      liveFeedToggle.style.display = "inline-flex";
-      liveFeedToggle.textContent = state.liveShowAll
-        ? locale === "zh"
-          ? "收起列表"
-          : "Show top 8"
-        : locale === "zh"
-          ? `展开全部 ${feed.total} 条实时抓取记录`
-          : `Show all ${feed.total} live crawled entries`;
+/* ---------- PriceAI-Style Right-Side Station Detail & Sibling Groups Drawer ---------- */
+function ensureDrawerDom() {
+  let backdrop = document.querySelector("[data-pt-drawer-backdrop]");
+  if (backdrop) return backdrop;
+  backdrop = document.createElement("div");
+  backdrop.className = "pt-drawer-backdrop";
+  backdrop.setAttribute("data-pt-drawer-backdrop", "1");
+  backdrop.innerHTML = `
+    <aside class="pt-drawer" role="dialog" aria-modal="true" aria-label="Channel details" data-pt-drawer-panel></aside>
+  `;
+  document.body.appendChild(backdrop);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop || e.target.closest("[data-close-drawer]")) {
+      backdrop.classList.remove("is-open");
     }
-  }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      backdrop.classList.remove("is-open");
+      document.querySelector("[data-pt-submit-backdrop]")?.classList.remove("is-open");
+    }
+  });
+  return backdrop;
 }
 
-liveFeedSearch?.addEventListener("input", () => {
-  state.liveQuery = liveFeedSearch.value || "";
-  renderLiveFeed();
-});
+function openStationDrawer(rowId) {
+  if (!latestView) return;
+  const hit = latestView.sortedRows.find((x) => x.row.id === rowId);
+  if (!hit) return;
 
-liveFeedToggle?.addEventListener("click", () => {
-  state.liveShowAll = !state.liveShowAll;
-  renderLiveFeed();
-});
+  const { row, rates, monthlyBill, effMult, siblings } = hit;
+  const m = latestView.model;
+  const cur = state.currency;
+  const offIn = latestView.officialInVal;
+  const offOut = latestView.officialOutVal;
+  const offCache = latestView.officialCachedVal;
+  const multStr = formatMultiplierVsOfficial(rates.inUsd, m.officialInUsd);
+  const foldText =
+    locale === "zh"
+      ? effMult >= 0.99
+        ? "官方原价"
+        : `${(effMult * 10).toFixed(effMult * 10 < 1 ? 2 : 1).replace(/\.0$/, "")} 折`
+      : `${Math.round(effMult * 100)}% of list`;
 
-modelTabs?.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-model]");
-  if (!button) return;
-  state.model = button.dataset.model;
-  renderTabs();
+  const placement = locale === "en" ? "pricing_en_drawer" : "pricing_zh_drawer";
+  const siteUrl = row.affKey ? resolveProviderUrl(row.affKey, placement) : row.url;
+  const siteRel = row.affKey ? "sponsored nofollow noopener" : "noopener noreferrer nofollow";
+  const siteAffAttr = row.affKey
+    ? ` data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}"`
+    : "";
+
+  const is7to1 = /7:1/.test(row.rechargeText || "");
+  const rawGroupMult = is7to1 ? (effMult / 1).toFixed(3).replace(/0+$/, "").replace(/\.$/, "") : multStr.replace("x", "");
+  const rechargeShort = is7to1 ? "7:1 (1x)" : /^1:1/.test(row.rechargeText || "") ? "1:1 (0.143x)" : row.rechargeText || "Direct";
+
+  const siblingsHtml =
+    siblings.length > 0
+      ? `
+      <div class="pt-drawer-section">
+        <h4>${locale === "zh" ? `同站全部可用分组 (${m.shortLabel} · 共 ${siblings.length} 个)` : `All Active Groups on ${row.name} (${siblings.length})`}</h4>
+        <div class="pt-sibling-list">
+          ${siblings
+            .map((g) => {
+              const gValIn = cur === "USD" ? g.inputCny / FX_CNY_PER_USD : g.inputCny;
+              const gValOut = cur === "USD" ? g.outputCny / FX_CNY_PER_USD : g.outputCny;
+              const gMult = formatMultiplierVsOfficial(g.inputCny / FX_CNY_PER_USD, m.officialInUsd);
+              return `<div class="pt-sibling-item">
+                <div>
+                  <strong>${escapeHtml(formatSiblingGroupLabel(g.group))}</strong>
+                  <small>${locale === "zh" ? "输入" : "In"} ${formatMoney(gValIn, cur, locale)} · ${locale === "zh" ? "输出" : "Out"} ${formatMoney(gValOut, cur, locale)}</small>
+                </div>
+                <span class="pa-pill pa-pill-emerald">${gMult}</span>
+              </div>`;
+            })
+            .join("")}
+        </div>
+      </div>`
+      : "";
+
+  const backdrop = ensureDrawerDom();
+  const panel = backdrop.querySelector("[data-pt-drawer-panel]");
+  panel.innerHTML = `
+    <div class="pt-drawer-head">
+      <div class="pt-station-cell">
+        ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
+        <div>
+          <strong style="font-size:16px;color:#202829">${escapeHtml(row.name)}</strong>
+          <div class="pt-station-tags" style="margin-top:3px">
+            <span class="pt-meta-tag">${escapeHtml(row.sys || "API")}</span>
+            <span class="pt-meta-tag">${escapeHtml(row.group)}</span>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="pt-drawer-close" data-close-drawer aria-label="Close">×</button>
+    </div>
+
+    <div class="pt-drawer-body">
+      <div class="pt-drawer-hero-mult">
+        <div>
+          <span class="pt-drawer-big">${multStr}</span>
+          <span class="pa-pill pa-pill-emerald">${escapeHtml(foldText)}</span>
+        </div>
+        <small>${escapeHtml(m.label)} · ${cur} / 1M Tokens</small>
+      </div>
+
+      <table class="pt-compare-micro">
+        <thead>
+          <tr>
+            <th>${cur} / 1M Token</th>
+            <th>${locale === "zh" ? "本线路" : "This Channel"}</th>
+            <th>${locale === "zh" ? "官方基准" : "Official List"}</th>
+            <th>${locale === "zh" ? "相对" : "Relative"}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>${locale === "zh" ? "输入单价" : "Input"}</td>
+            <td><strong>${formatMoney(rates.input, cur, locale)}</strong></td>
+            <td>${formatMoney(offIn, cur, locale)}</td>
+            <td><span class="pa-pill pa-pill-emerald">${escapeHtml(foldText)}</span></td>
+          </tr>
+          <tr>
+            <td>${locale === "zh" ? "输出单价" : "Output"}</td>
+            <td><strong>${formatMoney(rates.output, cur, locale)}</strong></td>
+            <td>${formatMoney(offOut, cur, locale)}</td>
+            <td><span class="pa-pill pa-pill-emerald">${escapeHtml(foldText)}</span></td>
+          </tr>
+          <tr>
+            <td>${locale === "zh" ? "缓存命中读" : "Cache Read"}</td>
+            <td><strong>${formatMoney(rates.cached, cur, locale)}</strong></td>
+            <td>${formatMoney(offCache, cur, locale)}</td>
+            <td>${rates.cached < rates.input * 0.98 ? `<span class="pa-pill pa-pill-emerald">-${Math.round((1 - rates.cached / rates.input) * 100)}%</span>` : "—"}</td>
+          </tr>
+          <tr>
+            <td>${locale === "zh" ? `模拟月费 (${latestView.volume.labelZh})` : `Est. Bill (${latestView.volume.labelEn})`}</td>
+            <td><strong>${formatMoney(monthlyBill, cur, locale, true)}</strong></td>
+            <td>${formatMoney(latestView.officialInVal * 15 + latestView.officialOutVal * 8, cur, locale, true)}</td>
+            <td>${latestView.cachePreset.labelZh && locale === "zh" ? latestView.cachePreset.labelZh : latestView.cachePreset.labelEn}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="pt-drawer-section">
+        <h4>${locale === "zh" ? "价格构成换算" : "Multiplier Breakdown"}</h4>
+        <div class="pt-formula-row">
+          <div class="pt-formula-box"><small>${locale === "zh" ? "充值规则" : "Recharge"}</small><strong>${escapeHtml(rechargeShort)}</strong></div>
+          <span>×</span>
+          <div class="pt-formula-box"><small>${locale === "zh" ? "分组系数" : "Group Rate"}</small><strong>${escapeHtml(String(rawGroupMult))}</strong></div>
+          <span>=</span>
+          <div class="pt-formula-box is-res"><small>${locale === "zh" ? "综合相对官方" : "Effective vs Official"}</small><strong>${multStr}</strong></div>
+        </div>
+      </div>
+
+      ${siblingsHtml}
+
+      <div class="pt-drawer-note">
+        ${
+          locale === "zh"
+            ? "提示：本站仅做第三方客观比价与协议测速，不代售任何中转额度。首次接入建议先开 1～5 元最小测试 Key，用下方测速台核验问答指纹与首字延迟。"
+            : "Note: Independent price benchmark only. Before committing production traffic to third-party pools, verify Knowledge QA fingerprint and streaming TTFT with a minimal test key."
+        }
+      </div>
+    </div>
+
+    <div class="pt-drawer-foot">
+      <a class="pa-btn-soft" href="${escapeHtml(c.testHref(m.label))}">${locale === "zh" ? "在线测真伪与延迟" : "Verify Fingerprint Live"}</a>
+      <a class="pa-btn-emerald" href="${escapeHtml(siteUrl)}" target="_blank" rel="${siteRel}"${siteAffAttr}>${locale === "zh" ? "去官网 ↗" : "Visit Website ↗"}</a>
+    </div>
+  `;
+  bindAffiliateLinks(panel);
+  backdrop.classList.add("is-open");
+}
+
+/* ---------- "申请收录 / Submit Relay" B2B Onboarding Modal ---------- */
+function openSubmitModal() {
+  let backdrop = document.querySelector("[data-pt-submit-backdrop]");
+  if (!backdrop) {
+    backdrop = document.createElement("div");
+    backdrop.className = "pt-modal-backdrop";
+    backdrop.setAttribute("data-pt-submit-backdrop", "1");
+    const templateText =
+      locale === "zh"
+        ? `【申请收录 API 中转站 / 网关】\n1. 站点名称：\n2. 官网链接：\n3. 系统架构（New API / Sub2API / 自研）：\n4. 充值汇率（如 ¥1=1刀 或 ¥7=1刀）与是否支持开票：\n5. 公开定价页或 /api/pricing 接口地址：\n6. 供实测验真的小额测试 Key（可选，实测达标带验真标识）：\n7. 邀请返佣或赞助合作意向（可选）：`
+        : `[Submit API Relay / LLM Gateway]\n1. Provider Name:\n2. Website URL:\n3. Base URL (/v1) & Public Pricing URL:\n4. Top-up Fee / Markup % & ZDR Policy:\n5. Optional $1 Test API Key (for Verified QA badge):\n6. Affiliate / Partner Program Details (optional):`;
+
+    backdrop.innerHTML = `
+      <div class="pt-modal-card" role="dialog" aria-modal="true">
+        <div class="pt-drawer-head">
+          <div>
+            <strong style="font-size:17px;color:#202829">${locale === "zh" ? "申请收录合作 · API 中转站 / 网关" : "Submit API Relay or LLM Gateway"}</strong>
+            <div style="font-size:12px;color:#5a6061;margin-top:2px">${locale === "zh" ? "0 费用免费收录 · 客观呈现倍率与实测连通率" : "Free directory listing · Verified rate & latency benchmarking"}</div>
+          </div>
+          <button type="button" class="pt-drawer-close" data-close-submit aria-label="Close">×</button>
+        </div>
+        <div class="pt-modal-body">
+          <ul class="pt-submit-rules">
+            <li>${locale === "zh" ? "<strong>免费收录与每日同步：</strong>提供公开价格页或标准定价接口即可免费纳入比价榜，每日自动核验最新倍率。" : "<strong>Free daily price verification:</strong> Public pricing endpoints are verified daily at zero listing cost."}</li>
+            <li>${locale === "zh" ? "<strong>实测优先、拒绝虚假引流：</strong>提供小额测试 Key 通过模型指纹与流式 TTFT 核验后可获优选排序；限量 0.001x 噱头福利组不参与默认排序。" : "<strong>Verified quality first:</strong> Endpoints passing our live Knowledge QA & streaming TTFT check earn verified status."}</li>
+            <li>${locale === "zh" ? "<strong>返佣与推广合作：</strong>支持常规邀请返佣接入（不影响自然实测得分），站长复制下方资料清单即可一键提交。" : "<strong>Affiliate & sponsor onboarding:</strong> Optional referral link integration without altering organic benchmark scores."}</li>
+          </ul>
+          <pre class="pt-template-pre" data-submit-template>${escapeHtml(templateText)}</pre>
+        </div>
+        <div class="pt-drawer-foot">
+          <button type="button" class="pa-btn-soft" data-copy-submit-tpl>${locale === "zh" ? "复制资料清单" : "Copy Checklist"}</button>
+          <a class="pa-btn-emerald" href="${locale === "zh" ? "/zh/contact" : "/contact"}">${locale === "zh" ? "前往提交页面 →" : "Open Submission Form →"}</a>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop || e.target.closest("[data-close-submit]")) {
+        backdrop.classList.remove("is-open");
+      }
+      const copyBtn = e.target.closest("[data-copy-submit-tpl]");
+      if (copyBtn) {
+        navigator.clipboard?.writeText(templateText);
+        copyBtn.textContent = locale === "zh" ? "✓ 已复制清单" : "✓ Copied";
+        setTimeout(() => {
+          copyBtn.textContent = locale === "zh" ? "复制资料清单" : "Copy Checklist";
+        }, 2000);
+      }
+    });
+  }
+  backdrop.classList.add("is-open");
+}
+
+/* ---------- Event Wiring ---------- */
+modelRibbon?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-model]");
+  if (!btn) return;
+  state.model = btn.dataset.model;
+  renderControls();
   renderTable();
 });
 
-sortTabs?.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-sort]");
-  if (!button) return;
-  state.sort = button.dataset.sort;
-  renderTabs();
+kindPills?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-kind]");
+  if (!btn) return;
+  state.kind = btn.dataset.kind;
+  renderControls();
   renderTable();
+});
+
+volumePills?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-volume]");
+  if (!btn) return;
+  state.volumeId = btn.dataset.volume;
+  renderControls();
+  renderTable();
+});
+
+cachePills?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-cache]");
+  if (!btn) return;
+  state.cacheId = Number(btn.dataset.cache);
+  renderControls();
+  renderTable();
+});
+
+sortSelect?.addEventListener("change", () => {
+  state.sort = sortSelect.value;
+  renderTable();
+});
+
+currencySwitch?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-currency]");
+  if (!btn) return;
+  state.currency = btn.dataset.currency === "CNY" ? "CNY" : "USD";
+  renderControls();
+  renderTable();
+});
+
+searchInput?.addEventListener("input", () => {
+  state.search = searchInput.value || "";
+  clearSearchBtn?.classList.toggle("is-visible", Boolean(state.search.trim()));
+  renderTable();
+});
+
+clearSearchBtn?.addEventListener("click", () => {
+  state.search = "";
+  if (searchInput) {
+    searchInput.value = "";
+    searchInput.focus();
+  }
+  clearSearchBtn.classList.remove("is-visible");
+  renderTable();
+});
+
+rowsTarget?.addEventListener("click", (e) => {
+  if (e.target.closest("a")) return;
+  const trigger = e.target.closest("[data-open-drawer]") || e.target.closest("tr[data-row-id]");
+  if (!trigger) return;
+  const rowId = trigger.dataset.openDrawer || trigger.dataset.rowId;
+  if (rowId) openStationDrawer(rowId);
+});
+
+document.querySelectorAll("[data-open-submit-modal]").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    openSubmitModal();
+  });
+});
+
+document.querySelectorAll("[data-dismiss-notice]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    btn.closest("[data-notice-bar]")?.remove();
+  });
 });
 
 mountUpstreamStatusStrip();
-mountWorkbenchControls();
 bindAffiliateLinks(document);
-renderTabs();
+renderControls();
 renderTable();

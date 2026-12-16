@@ -26,7 +26,7 @@
             "name": "AI API Relay Pricing Comparison",
             "url": "https://apilatencytest.com/pricing",
             "dateModified": "2026-12-16",
-            "description": "Daily-synced LLM API gateway, official direct, 0%-markup inference cloud, and self-hosted GPU pricing comparison across GPT-6.3 Astra, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Qwen 4 Max, GLM 6, and Grok 4.7."
+            "description": "Daily-verified AI API relay, 0%-markup inference cloud, official direct, and self-hosted GPU pricing comparison across GPT-6.3 Astra, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Qwen 4 Max, GLM 6, and Grok 4.7."
           },
           {
             "@type": "FAQPage",
@@ -57,10 +57,10 @@
               },
               {
                 "@type": "Question",
-                "name": "How often is this AI API pricing table updated?",
+                "name": "How often is this AI API pricing table updated and how can providers apply?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Our automated crawler checks public New-API relay pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours, pre-rendering verified USD and CNY rates directly into static HTML and refreshing live TTFT and Knowledge QA verification links."
+                  "text": "Our daily verification pipeline checks public pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours. Gateway and relay operators can click Submit Relay in the header to request free directory onboarding."
                 }
               }
             ]
@@ -161,630 +161,612 @@
         </div>
       </header>
 
-      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
-        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
-        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
-        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
-        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
-        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
-        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
-        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
-        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
-        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
-        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
-        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      <nav class="pt-model-ribbon" aria-label="Select model family" data-model-ribbon>
+        <button type="button" class="pt-ribbon-pill is-active" data-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="opus55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Claude Opus 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="sonnet55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Claude Sonnet 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="gemini4carbon"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" /><span>Gemini 4 Carbon</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="deepseekv4pro"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" /><span>DeepSeek V4 Pro</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="qwen4max"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" /><span>Qwen 4 Max</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="glm6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" /><span>GLM 6</span></button>
+        <button type="button" class="pt-ribbon-pill" data-model="grok47"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" /><span>Grok 4.7</span></button>
       </nav>
 
-      <section class="pricing-hero">
-        <p class="eyebrow">Daily-crawled API Relay &amp; Official Cloud Price Radar</p>
-        <h1>AI API Relay Pricing Comparison</h1>
-        <p class="lede">Compare daily-crawled third-party API relay pools alongside official first-party APIs, 0%-markup inference clouds (DeepInfra, Fireworks, Together, Bedrock, Vertex), OpenRouter, and dedicated vLLM GPUs. Filter by Relay Stations vs Official Cloud or simulate your monthly bill below.</p>
-      </section>
-
-      <section class="pricing-toolbar" aria-label="Pricing filters">
-        <div>
-          <div class="toolbar-label">Model</div>
-          <div class="pricing-tabs" data-price-models></div>
+      <section class="pt-hero-band">
+        <div class="pt-hero-left">
+          <h1>AI API Relay Pricing Comparison</h1>
+          <div class="pt-telemetry-line">
+            <span>Last verified: <strong data-updated-at>2026-12-16</strong></span>
+            <span class="pa-meta-dot"></span>
+            <span data-sample-count>162 verified groups (12 listed)</span>
+            <span class="pa-meta-dot"></span>
+            <span data-lowest-mult>GPT-6.3 Astra from 0.005x ($0.04/M)</span>
+            <span class="pa-meta-dot"></span>
+            <span data-official-inline>Official 1.00x baseline: In / Out $8 / $40</span>
+          </div>
+          <p class="pt-hero-desc">Normalized per-1M input, prompt-cached read, and output rates across third-party API relays, 0%-markup inference clouds (DeepInfra, Fireworks, Together, Bedrock, Vertex), OpenRouter, and dedicated vLLM GPUs. Click any row to inspect full group breakdowns.</p>
         </div>
-        <div>
-          <div class="toolbar-label">Sort</div>
-          <div class="pricing-tabs" data-price-sorts></div>
-        </div>
-      </section>
-
-      <section class="price-summary" aria-label="Pricing summary">
-        <div class="price-stat">
-          <span>Lowest input</span>
-          <strong data-lowest-input>$0.04</strong>
-          <small data-unit-note>$ / 1M tokens</small>
-        </div>
-        <div class="price-stat">
-          <span>Lowest output</span>
-          <strong data-lowest-output>$0.2</strong>
-          <small data-unit-note>$ / 1M tokens</small>
-        </div>
-        <div class="price-stat">
-          <span>Official list rate</span>
-          <strong data-official-ref>$8 / $40</strong>
-          <small data-official-note>Uncached In / Out list rate</small>
-        </div>
-        <div class="price-stat">
-          <span>Auto-synced</span>
-          <strong data-updated-at>2026-12-16</strong>
-          <small data-sample-count>12 channels</small>
+        <div class="pt-hero-actions">
+          <a class="pa-btn-soft" data-test-active-model data-dynamic-label="1" href="/?model=gpt-6.3-astra#test-tool">Verify gpt-6.3-astra Live ↗</a>
+          <a class="pa-btn-soft" href="#buyer-notes">Buyer's Guide</a>
+          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Relay</button>
         </div>
       </section>
 
-      <section class="price-breakeven-strip" aria-label="Monthly bill break-even comparison">
-        <div class="price-breakeven-copy">
-          <strong data-breakeven-headline>50M / mo (65% Cache) on gpt-6.3-astra: Official API ~$449/mo vs Lowest Relay $2.24/mo</strong>
-          <small data-breakeven-sub>Auto-synced daily from 7 live New-API relay /api/pricing feeds + OpenRouter &amp; LiteLLM (2026-12-16). Compare flat-rate IDE plans or private vLLM GPUs:</small>
+      <div class="pt-notice-strip" data-notice-bar>
+        <div class="pt-notice-left">
+          <span class="pa-pill pa-pill-slate">Before You Top Up</span>
+          <span>Test budget relay keys with $1–$2 first; for SOC2 production or &gt;100M tokens/mo compare private cloud GPUs &amp; flat-rate plans:</span>
+          <div class="pt-notice-links">
+            <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_notice">Vultr GPU ($300 Free Credit) ↗</a>
+            <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="pricing_en_notice">RunPod vLLM Pods ↗</a>
+            <a href="/calculators/ai-coding-plan-calculator">Flat-Rate Coding Plans →</a>
+          </div>
         </div>
-        <div class="price-breakeven-actions">
-          <a class="pa-btn-soft" href="/calculators/ai-coding-plan-calculator">Flat-Rate Coding Plans →</a>
-          <a class="pa-btn-soft" href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="pricing_en_banner">RunPod vLLM GPU ↗</a>
-          <a class="pa-btn-dark" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_banner">Vultr GPU ($300 Free Credit) ↗</a>
+        <button type="button" class="pt-notice-close" data-dismiss-notice aria-label="Dismiss notice">×</button>
+      </div>
+
+      <section class="pt-filter-bar" aria-label="Pricing filters and monthly bill simulator">
+        <div class="pt-filter-left">
+          <div class="price-search-wrap">
+            <input
+              class="price-search-input"
+              type="search"
+              data-price-search
+              placeholder="Search station, group, or perk (e.g. Top API, Bedrock, 0% Markup)..."
+              aria-label="Search providers or features"
+              autocomplete="off"
+            />
+            <button type="button" class="price-search-clear" data-price-search-clear aria-label="Clear">×</button>
+          </div>
+          <div class="pt-seg-group" data-kind-pills>
+            <button type="button" class="pt-seg-pill is-active" data-kind="all">All Channels</button>
+            <button type="button" class="pt-seg-pill" data-kind="relay">Relay Stations</button>
+            <button type="button" class="pt-seg-pill" data-kind="official">Official &amp; Cloud</button>
+          </div>
+          <div class="pt-mini-group" data-volume-pills title="Simulate monthly token volume"></div>
+          <div class="pt-mini-group" data-cache-pills title="Simulate prompt cache hit rate"></div>
+        </div>
+        <div class="pt-filter-right">
+          <select class="pt-sort-select" data-sort-select aria-label="Sort order"></select>
+          <div class="currency-switch" data-currency-switch>
+            <button type="button" class="currency-btn is-active" data-currency="USD">$ USD</button>
+            <button type="button" class="currency-btn" data-currency="CNY">¥ CNY</button>
+          </div>
         </div>
       </section>
+
+      <div class="pt-sort-hint-row">
+        <span data-sort-hint>Sorted by Lowest Monthly Bill · Est. monthly bill simulated at 50M/mo (65% Cache)</span>
+        <span>Click any row to open <strong>full group breakdown &amp; official rate comparison</strong></span>
+      </div>
 
       <section class="price-table-panel">
-        <div class="price-table-head">
-          <div>
-            <h2 data-table-title>gpt-6.3-astra verified channel &amp; cloud GPU pricing</h2>
-            <p>Includes standard input, prompt-cached read rates, output per 1M tokens, and live monthly bill simulation (including credit top-up fees where applicable).</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-small" href="/directory/llm-gateways">0%-Fee Gateways</a>
-            <a class="btn btn-secondary btn-small" href="/leaderboard">Latency Board</a>
-            <a class="btn btn-primary btn-small" data-test-active-model href="/?model=gpt-6.3-astra#test-tool">Test gpt-6.3-astra live</a>
-          </div>
-        </div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table is-pt-unified">
             <thead>
               <tr>
-                <th>Provider &amp; Perk</th>
-                <th>Architecture &amp; Tier</th>
-                <th>Input (1M)</th>
-                <th>Output (1M)</th>
-                <th>Est. Monthly Bill</th>
-                <th>Action</th>
+                <th>Provider / Station</th>
+                <th>Representative Group &amp; Ratio</th>
+                <th>Recharge &amp; Cache</th>
+                <th>Effective Rate (1M)</th>
+                <th>Est. Monthly</th>
+                <th>Groups / Verify</th>
               </tr>
             </thead>
             <tbody data-price-rows>
-<tr>
+<tr class="pt-row" data-row-id="dragon">
         <td>
-          <div class="provider-cell">
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI Relay</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">Live Synced Relay</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">Promo Pool</span><span class="pt-meta-tag ">Test First</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-promax</span><span class="tier-pill tier-promo">Promo Pool</span></td>
-        <td class="is-lowest"><div class="price-cell-stack"><span>$0.04<small>Lowest</small></span><span class="price-cache-sub">Cached: $0.002</span></div></td>
-        <td class="is-lowest">$0.2<small>Lowest</small></td>
-        <td class="is-lowest is-bill-win"><div class="price-cell-stack"><strong>$2.24<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="dragon">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-amber price-row-badge">Promo</span>
+              <strong class="pt-mult-num">0.005x</strong>
+              
+              <span class="pt-group-name">gpt-promax</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.005x–0.03x · 6 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
+            <span class="pt-cache-ok">Cache $0.002 (-95%)</span>
+          </div>
+        </td>
+        <td class="is-lowest">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.04</strong><small>Lowest</small></span>
+            <span class="pt-out-sub">Out $0.2</span>
+          </div>
+        </td>
+        <td class="is-lowest is-bill-win">
+          <div class="price-cell-stack">
+            <strong>$2.24<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="dragon">Groups</button><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="wcai">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI Relay</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">Live Synced Relay</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">Balanced Pool</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">6.3Astra-pro</span><span class="tier-pill tier-balanced">Balanced Relay</span></td>
-        <td class=""><div class="price-cell-stack"><span>$0.11</span><span class="price-cache-sub">Cached: $0.006</span></div></td>
-        <td class="">$0.57</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$6.41<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="wcai">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">Balanced</span>
+              <strong class="pt-mult-num">0.01x</strong>
+              
+              <span class="pt-group-name">GPT No-Fallback</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.009x–0.03x · 3 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
+            <span class="pt-cache-ok">Cache $0.005 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.1</strong></span>
+            <span class="pt-out-sub">Out $0.51</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$5.77<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="wcai">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="wukong">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API Relay</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">Live Synced Relay</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">Codex Pool</span><span class="pt-meta-tag ">Cache Read</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">GPT-Pro特惠</span><span class="tier-pill tier-balanced">Balanced Relay</span></td>
-        <td class=""><div class="price-cell-stack"><span>$0.4</span><span class="price-cache-sub">Cached: $0.02</span></div></td>
-        <td class="">$2</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$22.4<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="wukong">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">Balanced</span>
+              <strong class="pt-mult-num">0.01x</strong>
+              
+              <span class="pt-group-name">6.3Astra-Pro</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.009x–0.04x · 5 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
+            <span class="pt-cache-ok">Cache $0.006 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.11</strong></span>
+            <span class="pt-out-sub">Out $0.57</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$6.41<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="wukong">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="zzshu">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI Relay</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">Live Synced Relay</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Relay</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">Multi-Tier</span><span class="pt-meta-tag ">Azure Option</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">gpt-promax-fast</span><span class="tier-pill tier-enterprise">High-Stability</span></td>
-        <td class=""><div class="price-cell-stack"><span>$0.46</span><span class="price-cache-sub">Cached: $0.023</span></div></td>
-        <td class="">$2.29</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$25.6<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="zzshu">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Preferred</span>
+              <strong class="pt-mult-num">0.04x</strong>
+              
+              <span class="pt-group-name">GPT Pro Stable</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.006x–0.04x · 8 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
+            <span class="pt-cache-ok">Cache $0.017 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.34</strong></span>
+            <span class="pt-out-sub">Out $1.71</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$19.2<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="zzshu">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="topapi">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Cloud Relay</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">Azure Relay Pool</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">No-Downgrade Pool</span><span class="pt-meta-tag ">95% Cache</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">Azure-GPT</span><span class="tier-pill tier-enterprise">High-Stability</span></td>
-        <td class=""><div class="price-cell-stack"><span>$2.29</span><span class="price-cache-sub">Cached: $0.11</span></div></td>
-        <td class="">$11.43</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$128<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-warn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="topapi">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">Balanced</span>
+              <strong class="pt-mult-num">0.05x</strong>
+              
+              <span class="pt-group-name">GPT-Pro Value</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.01x–0.07x · 5 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">7:1 ($1=$1)</span>
+            <span class="pt-cache-ok">Cache $0.02 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.4</strong></span>
+            <span class="pt-out-sub">Out $2</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$22.4<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="topapi">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="heju">
+        <td>
+          <div class="pt-station-cell">
+            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">New API</span><span class="pt-meta-tag ">Fast Pool</span><span class="pt-meta-tag ">High Quota</span></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-group-cell" data-open-drawer="heju">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Preferred</span>
+              <strong class="pt-mult-num">0.06x</strong>
+              
+              <span class="pt-group-name">GPT Pro Max_fast</span>
+            </div>
+            <div class="pt-sub-line">Spread 0.01x–0.23x · 5 groups ></div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
+            <span class="pt-cache-ok">Cache $0.023 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$0.46</strong></span>
+            <span class="pt-out-sub">Out $2.29</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$25.6<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="heju">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openai-batch">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API (24h)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">50% Batch Off</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Official Async</span><span class="pt-meta-tag is-perk">50% Off</span><span class="pt-meta-tag ">24h SLA</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">async-batch-50%</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$4</span></div></td>
-        <td class="">$20</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$328<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="openai-batch">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Official</span>
+              <strong class="pt-mult-num">0.5x</strong>
+              
+              <span class="pt-group-name">24h-batch-50%</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">USD Direct</span>
+            <span class="pt-cache-none">Standard PAYG</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$4</strong></span>
+            <span class="pt-out-sub">Out $20</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$328<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openai-batch">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="packy">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyAPI Relay</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">Enterprise Relay</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyAPI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Enterprise Relay</span><span class="pt-meta-tag ">Azure Direct Pool</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">azure-officially</span><span class="tier-pill tier-enterprise">High-Stability</span></td>
-        <td class=""><div class="price-cell-stack"><span>$5.71</span><span class="price-cache-sub">Cached: $0.57</span></div></td>
-        <td class="">$28.57</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$328<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="packy">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Preferred</span>
+              <strong class="pt-mult-num">0.71x</strong>
+              
+              <span class="pt-group-name">azure-officially</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">5:1 (~0.71x)</span>
+            <span class="pt-cache-ok">Cache $0.57 (-90%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$5.71</strong></span>
+            <span class="pt-out-sub">Out $28.57</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$328<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="packy">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openai">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">95% Cache Off</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Official API</span><span class="pt-meta-tag ">95% Cache Off</span><span class="pt-meta-tag ">ZDR</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">official-api</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="openai">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Official</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">official-api</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">USD Direct</span>
+            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$8</strong></span>
+            <span class="pt-out-sub">Out $40</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$449<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openai">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="azure">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">SOC2 · ZDR</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Hyperscaler</span><span class="pt-meta-tag ">SOC2 / HIPAA</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">azure-enterprise</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">0% Markup</span>
+          <div class="pt-group-cell" data-open-drawer="azure">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Official</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">azure-enterprise</span>
             </div>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">byok-0%-fee</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">USD Direct</span>
+            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$8</strong></span>
+            <span class="pt-out-sub">Out $40</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$449<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="azure">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="vultr">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Self-Hosted LiteLLM (Vultr)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">$300 Free Credit</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Self-Hosted Gateway (Vultr)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Private VPC</span><span class="pt-meta-tag is-perk">$300 Free Credit</span><span class="pt-meta-tag is-perk">0% Markup</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">private-vpc-router</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Claim $300 ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
+          <div class="pt-group-cell" data-open-drawer="vultr">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Official</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">litellm-vpc-0%-fee</span>
+            </div>
+            
+          </div>
+        </td>
+        <td>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">$300 Free Credit</span>
+            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$8</strong></span>
+            <span class="pt-out-sub">Out $40</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$449<span class="bill-mo">/mo</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Claim $300 ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openrouter">
+        <td>
+          <div class="pt-station-cell">
             <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">+5.5% Top-Up Fee</span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">Unified Router</span><span class="pt-meta-tag ">300+ Models</span></div>
             </div>
           </div>
         </td>
-        <td><span class="mono price-group-code">unified-router</span><span class="tier-pill tier-official">Official / Cloud Direct</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$473<span class="bill-mo">/mo</span></strong><span class="price-cache-sub is-fee">+5.5% fee incl.</span></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr>
-</span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API (24h)</a>
-              <span class="pa-pill pa-pill-slate price-row-badge">50% Batch Off</span>
-            </div>
-          </div>
-        </td>
-        <td><span class="mono price-group-code">async-batch-50%</span><span class="tier-pill tier-promo">Batch / Spot</span></td>
-        <td class="is-lowest"><div class="price-cell-stack"><span>$4<small>Lowest</small></span></div></td>
-        <td class="is-lowest">$20<small>Lowest</small></td>
-        <td class="is-lowest is-bill-win"><div class="price-cell-stack"><strong>$328<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">95% Cache Off</span>
+          <div class="pt-group-cell" data-open-drawer="openrouter">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">Official</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">global-router</span>
             </div>
+            
           </div>
         </td>
-        <td><span class="mono price-group-code">official-api</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
         <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
-              <span class="pa-pill pa-pill-neutral price-row-badge">SOC2 · ZDR</span>
-            </div>
+          <div class="pt-breakdown-cell">
+            <span class="pt-recharge-line">+5.5% Credit Fee</span>
+            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">azure-enterprise</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">0% Markup</span>
-            </div>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>In <strong>$8</strong></span>
+            <span class="pt-out-sub">Out $40</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">byok-edge-proxy</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Self-Hosted LiteLLM (Vultr)</a>
-              <span class="pa-pill pa-pill-emerald price-row-badge">$300 Free Credit</span>
-            </div>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>$473<span class="bill-mo">/mo</span></strong>
+            <span class="price-cache-sub is-fee">+5.5%</span>
           </div>
         </td>
-        <td><span class="mono price-group-code">private-vpc-router</span><span class="tier-pill tier-enterprise">Dedicated VPC / GPU</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
-        <td class="price-action-cell"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Claim $300 ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (Unified API)</a>
-              <span class="pa-pill pa-pill-amber price-row-badge">+5.5% Top-Up Fee</span>
-            </div>
-          </div>
-        </td>
-        <td><span class="mono price-group-code">managed-router</span><span class="tier-pill tier-balanced">Managed Router</span></td>
-        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
-        <td class="">$40</td>
-        <td class="is-bill-col"><div class="price-cell-stack"><strong>$473<span class="bill-mo">/mo</span></strong><span class="price-cache-sub is-fee">+5.5% fee incl.</span></div></td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openrouter">Groups</button><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Verify ↗</a></div></td>
       </tr>
 </tbody>
           </table>
         </div>
       </section>
 
-      <section class="price-table-panel" style="margin-top:16px" aria-label="Live auto-synced relay and official upstream model catalog">
-        <div class="price-table-head">
-          <div>
-            <h2>Live Crawler Feed (New-API Relays + OpenRouter Official)</h2>
-            <p data-live-feed-meta>Synced 2026-12-16 · 7 New-API relays (162 groups) + 464 OpenRouter models</p>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input
-              type="search"
-              class="price-search-input"
-              style="width:270px;max-width:100%;height:33px"
-              data-live-feed-search
-              placeholder="Search model ID (llama, qwen, free)..."
-              aria-label="Search live upstream endpoints"
-            />
-            <button type="button" class="pa-btn-soft" data-live-feed-toggle>Show all newly synced endpoints</button>
-          </div>
-        </div>
-        <div class="price-table-wrap">
-          <table class="price-table">
-            <thead>
-              <tr>
-                <th>Upstream Model ID</th>
-                <th>Context</th>
-                <th>Official Input (1M)</th>
-                <th>Official Output (1M)</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody data-live-feed-rows>
-<tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">GPT 官KEY (0.45x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.51</td>
-        <td class="">$2.57</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">Claude 0注入开透传-可蒸馏 (1.2x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.69</td>
-        <td class="">$3.43</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=claude-opus-5-5#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">ZZShu · claude-sonnet-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">Claude 0注入开透传 (1.1x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.31</td>
-        <td class="">$1.57</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=claude-sonnet-5-5#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">GPT-Pro特惠【不降智】 (0.05x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.4</td>
-        <td class="">$2</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">CC福利 (0.07x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.28</td>
-        <td class="">$1.4</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=claude-opus-5-5#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">Top API · claude-sonnet-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">CC福利 (0.07x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.14</td>
-        <td class="">$0.7</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=claude-sonnet-5-5#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">DragonAPI · gpt-6.3-astra</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">gpt-pro-6.3独享 (0.08x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.091</td>
-        <td class="">$0.46</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">DragonAPI · claude-opus-5-5</span>
-              <span class="pa-pill pa-pill-amber price-row-badge">claude-cursor (0.45x)</span>
-            </div>
-          </div>
-        </td>
-        <td>Relay Live</td>
-        <td class="">$0.26</td>
-        <td class="">$1.29</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=claude-opus-5-5#test-tool">Test Live ↗</a></td>
-      </tr>
-</span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/lyria-4</span>
-              <span class="pa-pill pa-pill-emerald price-row-badge">Free :free</span>
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="is-lowest">$0</td>
-        <td class="is-lowest">$0</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=google%2Flyria-4#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen3.8-flash-next</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>262K</td>
-        <td class="">$0.15</td>
-        <td class="">$0.5</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=qwen%2Fqwen3.8-flash-next#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">$0.15</td>
-        <td class="">$0.6</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=deepseek%2Fdeepseek-v4.1-flash-1214#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214:batch</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">$0.05</td>
-        <td class="">$0.2</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Abatch#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1050K</td>
-        <td class="">$8</td>
-        <td class="">$40</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=openai%2Fgpt-6.3-astra#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra:batch</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1050K</td>
-        <td class="">$4</td>
-        <td class="">$20</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=openai%2Fgpt-6.3-astra%3Abatch#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/gemini-nano-banana-3</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>131K</td>
-        <td class="">$1.5</td>
-        <td class="">$7.5</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=google%2Fgemini-nano-banana-3#test-tool">Test Live ↗</a></td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
-            <div class="provider-name-stack">
-              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen4-35b-a3b</span>
-              
-            </div>
-          </div>
-        </td>
-        <td>1049K</td>
-        <td class="">$0.024</td>
-        <td class="">$0.14</td>
-        <td class="price-action-cell"><a class="price-action-btn" href="/?model=qwen%2Fqwen4-35b-a3b#test-tool">Test Live ↗</a></td>
-      </tr>
-</tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="pa-ledger-block" aria-label="Relay and cloud routing architectures">
+      <section class="pa-ledger-block" id="buyer-notes" aria-label="Relay and cloud routing architectures">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">Architecture Matrix</span>
           <h2>Relay Tiers vs Official Cloud Gateways</h2>
@@ -850,7 +832,7 @@
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">3-step verification before topping up a relay</h3>
             <div class="pa-qa-a">
-              <p>Start with a $1–$2 test balance rather than bulk prepaid credits. Click Test Live in any row above (or open our <a href="/">OpenAI-Compatible API Tester</a> and <a href="/directory/llm-gateways">Verified LLM Gateways Directory</a>) to audit model fingerprint QA, hidden token inflation, and streaming chunk delivery, then run a concurrent burst in our <a href="/load-test">Browser LLM Load Benchmark</a> during peak traffic hours.</p>
+              <p>Start with a $1–$2 test balance rather than bulk prepaid credits. Click Verify in any row above (or open our <a href="/">OpenAI-Compatible API Tester</a> and <a href="/directory/llm-gateways">Verified LLM Gateways Directory</a>) to audit model fingerprint QA, hidden token inflation, and streaming chunk delivery, then run a concurrent burst in our <a href="/load-test">Browser LLM Load Benchmark</a> during peak traffic hours.</p>
             </div>
           </div>
         </div>
@@ -875,8 +857,8 @@
             <div class="pa-qa-a"><p>For open-weight models such as Qwen 4 (27B/35B), DeepSeek V4, and GLM 6, a dedicated L40S, A100, or H100 running vLLM or SGLang typically breaks even around 80M to 150M tokens per month under steady utilization, dropping effective cost to $0.12–$0.29 per 1M input tokens while keeping prompts inside a private VPC.</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">How often is this AI API pricing table updated?</h3>
-            <div class="pa-qa-a"><p>Our automated crawler checks public New-API relay pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours, pre-rendering verified USD and CNY rates directly into static HTML and refreshing live TTFT and Knowledge QA verification links.</p></div>
+            <h3 class="pa-qa-q">How often is this AI API pricing table updated and how can providers apply?</h3>
+            <div class="pa-qa-a"><p>Our daily verification pipeline checks public pricing endpoints alongside official catalogs from OpenRouter and LiteLLM every 24 hours. Gateway and relay operators can click Submit Relay in the header (or visit <a href="/contact">Contact</a>) to request free directory onboarding.</p></div>
           </div>
         </div>
       </section>
@@ -891,7 +873,7 @@
           <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a>
           <a href="/calculators/ai-coding-plan-calculator">Coding Cost Calculator</a>
           <a href="/leaderboard">Leaderboard</a>
-          <a href="/contact">Contact</a>
+          <a href="/contact">Submit Relay / Contact</a>
           <a href="/zh/pricing">中文</a>
           <span>© 2026</span>
         </div>
@@ -899,6 +881,6 @@
     </main>
 
     <script type="module" src="/pricing.js"></script>
-      <script type="module" src="/guide-widgets.js"></script>
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>
