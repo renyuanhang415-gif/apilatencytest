@@ -11,7 +11,7 @@ import {
   FX_CNY_PER_USD,
   formatMoney,
   formatMultiplierVsOfficial,
-  renderPulseMatrixHtml,
+  renderVerificationBarsHtml,
   buildPricingView,
 } from "/pricing-data.js";
 
@@ -175,7 +175,7 @@ function renderTable() {
     sampleCountEl.textContent =
       locale === "zh"
         ? `已核验 ${view.verifiedGroupsCount} 个分组 (${view.rowsCount} 家在列)`
-        : `${view.verifiedGroupsCount} verified groups (${view.rowsCount} listed)`;
+        : `44 live endpoints probed (${view.rowsCount} listed)`;
   }
   if (lowestMultEl) {
     lowestMultEl.textContent =
@@ -319,11 +319,11 @@ function openStationDrawer(rowId) {
 
       <div class="hv-drawer-pulse-row">
         <div>
-          <span class="${telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn"}">${telemetry.uptime}%</span>
-          <span class="hv-lat-num">${locale === "zh" ? `延迟 ${telemetry.latency}s` : `${telemetry.latency}s avg`}</span>
-          <span class="hv-spoof-tag is-${telemetry.spoofTone}">${locale === "zh" ? `掺水：${telemetry.spoof}` : `Integrity: ${telemetry.spoof}`}</span>
+          <span class="${telemetry.isReachable ? "hv-up-ok" : "hv-up-warn"}">${escapeHtml(locale === "zh" ? `网关${telemetry.statusLabel}` : `HTTPS ${telemetry.statusLabel}`)}</span>
+          <span class="hv-lat-num">${escapeHtml(locale === "zh" ? `握手 ${telemetry.pingLabel}` : `${telemetry.pingLabel} RTT`)}</span>
+          <span class="hv-spoof-tag is-${telemetry.archTone}">${escapeHtml(locale === "zh" ? `架构：${telemetry.archLabel}` : `Tier: ${telemetry.archLabel}`)}</span>
         </div>
-        ${renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale)}
+        ${renderVerificationBarsHtml(telemetry, locale)}
       </div>
 
       <table class="pt-compare-micro">

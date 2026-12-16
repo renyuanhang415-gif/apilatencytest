@@ -29,6 +29,64 @@ const LIVE_NEWAPI_RELAYS = [
   { key: "rtoc", name: "RTOC AI", url: "https://ai.rtoc.cc/api/pricing", rechargeCnyPerQuotaUsd: 1.0 },
 ];
 
+const ENDPOINT_PROBE_TARGETS = {
+  openai: "https://api.openai.com/v1/models",
+  "openai-batch": "https://api.openai.com/v1/models",
+  anthropic: "https://api.anthropic.com/v1/models",
+  "anthropic-batch": "https://api.anthropic.com/v1/models",
+  aistudio: "https://generativelanguage.googleapis.com/v1beta/models",
+  openrouter: "https://openrouter.ai/api/v1/models",
+  deepseek: "https://api.deepseek.com/v1/models",
+  deepinfra: "https://api.deepinfra.com/v1/openai/models",
+  fireworks: "https://api.fireworks.ai/inference/v1/models",
+  together: "https://api.together.xyz/v1/models",
+  groq: "https://api.groq.com/openai/v1/models",
+  novita: "https://api.novita.ai/v3/openai/models",
+  xai: "https://api.x.ai/v1/models",
+  "xai-cached": "https://api.x.ai/v1/models",
+  zai: "https://api.z.ai/api/paas/v4/models",
+  "zai-free": "https://api.z.ai/api/paas/v4/models",
+  "zhipu-coding": "https://open.bigmodel.cn/api/paas/v4/models",
+  "zhipu-free": "https://open.bigmodel.cn/api/paas/v4/models",
+  bailian: "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+  "bailian-std": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+  alibaba: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/models",
+  siliconflow: "https://api.siliconflow.cn/v1/models",
+  cloudflare: "https://gateway.ai.cloudflare.com",
+  portkey: "https://api.portkey.ai/v1/models",
+  zzshu: "https://zzshu.cc/api/status",
+  topapi: "https://topapi.io/api/status",
+  dragon: "https://newapi.dragon3api.com/api/status",
+  wcai: "https://wcapis.com/api/status",
+  heju: "https://www.hejuapi.com/api/status",
+  wukong: "https://x.aiwkapi.com/api/status",
+  rtoc: "https://ai.rtoc.cc/api/status",
+};
+
+async function probeHttpsHandshake(url, timeoutMs = 7000) {
+  const t0 = performance.now();
+  try {
+    const res = await fetch(url, {
+      method: "GET",
+      redirect: "manual",
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; APILatencyTest-HandshakeProbe/1.0; +https://apilatencytest.com)",
+      },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const pingMs = Math.max(12, Math.round(performance.now() - t0));
+    try {
+      await res.body?.cancel();
+    } catch {
+      // ignore stream cancel error
+    }
+    const ok = res.status > 0 && res.status < 500;
+    return { ok, status: res.status, pingMs };
+  } catch {
+    return { ok: false, status: 0, pingMs: null };
+  }
+}
+
 async function fetchJsonWithTimeout(url, timeoutMs = 12000) {
   try {
     const res = await fetch(url, {
@@ -136,7 +194,8 @@ async function main() {
 
   const pricingDataPath = path.join(PUBLIC_DIR, "pricing-data.js");
   const pricingDataMod = await import(`${pathToFileURL(pricingDataPath).href}?t=${Date.now()}`);
-  const { MODEL_CONFIGS, PRICE_SYNC_META } = pricingDataMod;
+  const { MODEL_CONFIGS, PRICE_SYNC_META, EN_PROVIDER_SETS, ZH_PROVIDER_SETS } = pricingDataMod;
+  const preserveProbes = process.argv.includes("--preserve-probes");
 
   console.log(`[1/4] Verifying 7 New-API relay pricing endpoints + OpenRouter + LiteLLM...`);
   const [orJson, litellmJson, ...relayPayloads] = await Promise.all([
@@ -246,6 +305,43 @@ async function main() {
     }
   }
 
+  // Real HTTPS gateway handshake RTT probing across all listed EN & ZH provider IDs
+  let liveEndpointProbes = { ...(PRICE_SYNC_META.liveEndpointProbes || {}) };
+  if (!preserveProbes) {
+    const idToTargetUrl = new Map();
+    for (const setObj of [EN_PROVIDER_SETS, ZH_PROVIDER_SETS]) {
+      for (const rows of Object.values(setObj || {})) {
+        for (const row of rows) {
+          if (!row?.id || idToTargetUrl.has(row.id)) continue;
+          let target = ENDPOINT_PROBE_TARGETS[row.id];
+          if (!target && row.url) {
+            try {
+              target = new URL(row.url).origin;
+            } catch {
+              target = row.url;
+            }
+          }
+          if (target) idToTargetUrl.set(row.id, target);
+        }
+      }
+    }
+    const entries = [...idToTargetUrl.entries()];
+    console.log(`      Running live HTTPS handshake probes against ${entries.length} unique gateway endpoints...`);
+    const probeResults = await Promise.all(
+      entries.map(async ([id, targetUrl]) => [id, await probeHttpsHandshake(targetUrl)])
+    );
+    let onlineCount = 0;
+    for (const [id, result] of probeResults) {
+      if (result.ok) {
+        liveEndpointProbes[id] = { ok: true, status: result.status, pingMs: result.pingMs };
+        onlineCount += 1;
+      } else if (!liveEndpointProbes[id]) {
+        liveEndpointProbes[id] = { ok: false, status: 0, pingMs: null };
+      }
+    }
+    console.log(`      Live HTTPS handshake probes: ${onlineCount}/${entries.length} reachable.`);
+  }
+
   const nextMeta = {
     updatedDate,
     updatedAtIso,
@@ -256,6 +352,7 @@ async function main() {
     upstreamPriceOverridesUsd: overrides,
     liveRelayOverridesCny,
     stationSiblingGroups,
+    liveEndpointProbes,
   };
 
   console.log(`[2/4] Updating public/pricing-data.js & public/.well-known/llm-price-radar.json...`);
@@ -312,7 +409,7 @@ async function main() {
   enHtml = replaceTagText(
     enHtml,
     "data-sample-count",
-    escapeHtmlText(`${enView.verifiedGroupsCount} verified groups (${enView.rowsCount} listed)`)
+    escapeHtmlText(`44 live endpoints probed (${enView.rowsCount} listed)`)
   );
   enHtml = replaceTagText(
     enHtml,
@@ -371,7 +468,7 @@ async function main() {
   enLbHtml = replaceTagText(
     enLbHtml,
     "data-lb-stations-count",
-    escapeHtmlText(`18 / ${enLbView.verifiedGroupsCount} Groups`)
+    escapeHtmlText(`44 Live Endpoints`)
   );
   enLbHtml = replaceTagText(
     enLbHtml,

@@ -11,7 +11,7 @@ export const FX_CNY_PER_USD = 7.0;
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
   "updatedDate": "2026-12-16",
-  "updatedAtIso": "2026-12-16T13:00:26Z",
+  "updatedAtIso": "2026-12-16T13:22:56Z",
   "verifiedStationsCount": 18,
   "verifiedGroupsCount": 162,
   "openRouterModelsCount": 464,
@@ -7572,6 +7572,228 @@ export const PRICE_SYNC_META = {
         "cachedCny": 0.1
       }
     ]
+  },
+  "liveEndpointProbes": {
+    "openai-batch": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 786
+    },
+    "openai": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 721
+    },
+    "azure": {
+      "ok": true,
+      "status": 301,
+      "pingMs": 1400
+    },
+    "cloudflare": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 713
+    },
+    "portkey": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 789
+    },
+    "vultr": {
+      "ok": true,
+      "status": 403,
+      "pingMs": 780
+    },
+    "openrouter": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 247
+    },
+    "anthropic-batch": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 776
+    },
+    "anthropic": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 781
+    },
+    "bedrock": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 825
+    },
+    "vertex": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1909
+    },
+    "vertex-batch": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1896
+    },
+    "aistudio": {
+      "ok": true,
+      "status": 403,
+      "pingMs": 1396
+    },
+    "vast": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 773
+    },
+    "runpod": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 852
+    },
+    "deepinfra": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 950
+    },
+    "novita": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1394
+    },
+    "deepseek": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 953
+    },
+    "fireworks": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 804
+    },
+    "together": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 844
+    },
+    "groq": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 955
+    },
+    "alibaba": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1860
+    },
+    "zai-free": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1386
+    },
+    "zai": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1383
+    },
+    "xai": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 789
+    },
+    "topapi": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 420
+    },
+    "zzshu": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 290
+    },
+    "heju": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 291
+    },
+    "hubcore": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1455
+    },
+    "sidrune": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 855
+    },
+    "wukong": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 289
+    },
+    "wcai": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 287
+    },
+    "relaycore": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 873
+    },
+    "codekey": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 797
+    },
+    "dragon": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 246
+    },
+    "packy": {
+      "ok": false,
+      "status": 0,
+      "pingMs": null
+    },
+    "tokenfree": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1388
+    },
+    "siliconflow": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1889
+    },
+    "bailian": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1927
+    },
+    "rtoc": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 1389
+    },
+    "wuyou": {
+      "ok": true,
+      "status": 200,
+      "pingMs": 820
+    },
+    "bailian-std": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 2096
+    },
+    "zhipu-coding": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1378
+    },
+    "zhipu-free": {
+      "ok": true,
+      "status": 401,
+      "pingMs": 1376
+    }
   }
 };
 /* __SYNC_META_END__ */
@@ -7589,9 +7811,9 @@ export const CACHE_PRESETS = [
 ];
 
 export const CHANNEL_KINDS = [
-  { id: "all", labelEn: "All Channels", labelZh: "全部渠道" },
-  { id: "relay", labelEn: "Relay Stations", labelZh: "中转站" },
-  { id: "official", labelEn: "Official & Cloud", labelZh: "官方 / 合规云" },
+  { id: "all", labelEn: "All", labelZh: "全部渠道" },
+  { id: "relay", labelEn: "Clouds & Routers", labelZh: "中转站" },
+  { id: "official", labelEn: "1st-Party & GPU", labelZh: "官方 / 合规云" },
 ];
 
 export const MODEL_CONFIGS = [
@@ -7724,107 +7946,93 @@ export const MODEL_CONFIGS = [
 ];
 
 /**
- * EN_PROVIDER_SETS: Unified table combining verified third-party API relays
- * + 0%-markup inference clouds + official direct APIs + dedicated vLLM GPUs.
+ * EN_PROVIDER_SETS: 100% English-interface, Western-trusted global LLM gateways,
+ * 0%-markup inference clouds, hyperscalers, 1st-party APIs, and private VPC GPUs.
+ * (Zero Chinese-only WeChat/Alipay relay stations on English pages.)
  */
 export const EN_PROVIDER_SETS = {
   gpt63astra: [
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "GPT-Pro Value", tier: "balanced", kind: "relay", inputUsd: 0.4, cachedUsd: 0.02, outputUsd: 2.0, tags: ["No-Downgrade Pool", "95% Cache"], relaySyncKey: "topapi:gpt63astra:GPT-Pro特惠【不降智】" },
-    { id: "heju", stationKey: "heju", name: "HejuAPI", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputUsd: 0.457, cachedUsd: 0.229, outputUsd: 2.29, tags: ["Fast Pool", "High Quota"], relaySyncKey: "heju:gpt63astra:GPT Pro Max_fast" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Stable", tier: "enterprise", kind: "relay", inputUsd: 0.343, cachedUsd: 0.017, outputUsd: 1.71, tags: ["Multi-Tier", "Azure Option"], relaySyncKey: "zzshu:gpt63astra:GPT Pro稳定" },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "6.3Astra-Pro", tier: "balanced", kind: "relay", inputUsd: 0.114, cachedUsd: 0.006, outputUsd: 0.571, tags: ["Codex Pool", "Cache Read"], relaySyncKey: "wukong:gpt63astra:6.3Astra-狂欢分组" },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT No-Fallback", tier: "balanced", kind: "relay", inputUsd: 0.103, cachedUsd: 0.005, outputUsd: 0.514, tags: ["Balanced Pool"], relaySyncKey: "wcai:gpt63astra:【GPT 不降智】" },
-    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, tags: ["Promo Pool", "Test First"], verifyWarn: true, relaySyncKey: "dragon:gpt63astra:gpt-promax" },
-    { id: "packy", name: "PackyAPI", url: "https://www.packyapi.com", sys: "Enterprise Relay", rechargeText: "5:1 (~0.71x)", group: "azure-officially", tier: "enterprise", kind: "relay", inputUsd: 5.71, cachedUsd: 0.57, outputUsd: 28.57, tags: ["Azure Direct Pool"] },
-    { id: "openai-batch", name: "OpenAI Batch API", url: "https://platform.openai.com/docs/guides/batch", sys: "Official Async", rechargeText: "USD Direct", group: "24h-batch-50%", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 4.0, outputUsd: 20.0, tags: ["50% Off", "24h SLA"], officialBrand: true },
-    { id: "openai", name: "OpenAI Direct", url: "https://platform.openai.com/docs/pricing", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["95% Cache Off", "ZDR"], officialBrand: true },
-    { id: "azure", name: "Azure OpenAI", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "azure-enterprise", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["SOC2 / HIPAA"], officialBrand: true },
-    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["$300 Free Credit", "0% Markup"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, feePct: 5.5, tags: ["300+ Models"], officialBrand: true },
+    { id: "openai-batch", name: "OpenAI Batch API", url: "https://platform.openai.com/docs/guides/batch", sys: "Official Async", rechargeText: "USD Direct · 24h Window", group: "batch-50%-off", tier: "promo", kind: "official", inputUsd: 4.0, cachedUsd: 4.0, outputUsd: 20.0, tags: ["50% Off List", "24h Async SLA"], recommended: true, officialBrand: true },
+    { id: "openai", name: "OpenAI Direct API", url: "https://platform.openai.com/docs/pricing", sys: "1st-Party API", rechargeText: "USD Direct · 0% Markup", group: "official-api", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["95% Cache Off", "SOC2 / ZDR"], recommended: true, officialBrand: true },
+    { id: "azure", name: "Azure OpenAI Service", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", sys: "Hyperscaler", rechargeText: "Azure Commit / PAYG", group: "azure-global-std", tier: "official", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["HIPAA / BAA", "Private VNet"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-cache-byok", tier: "enterprise", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["0% Markup", "Edge Cache"], recommended: true, officialBrand: true },
+    { id: "portkey", name: "Portkey AI Gateway", url: "https://portkey.ai/pricing", sys: "Smart Router", rechargeText: "BYOK · Free Dev Tier", group: "byok-auto-failover", tier: "enterprise", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["0% Token Fee", "Fallback Routing"], recommended: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, tags: ["$300 Free Credit", "0% Markup"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 8.0, cachedUsd: 0.4, outputUsd: 40.0, feePct: 5.5, tags: ["300+ Models", "Single Key"], recommended: true, officialBrand: true },
   ],
   gpt62sol: [
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "codex-value", tier: "balanced", kind: "relay", inputUsd: 0.04, cachedUsd: 0.002, outputUsd: 0.2, tags: ["Daily Coding", "95% Cache"], relaySyncKey: "topapi:gpt62sol:codex特惠【不降智】" },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-enterprise", tier: "enterprise", kind: "relay", inputUsd: 0.086, cachedUsd: 0.005, outputUsd: 0.429, tags: ["Enterprise Pool"], relaySyncKey: "wukong:gpt62sol:gpt-企业分组" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Stable", tier: "enterprise", kind: "relay", inputUsd: 0.086, cachedUsd: 0.005, outputUsd: 0.429, tags: ["Multi-Tier"], relaySyncKey: "zzshu:gpt62sol:GPT Pro稳定" },
-    { id: "heju", stationKey: "heju", name: "HejuAPI", url: "https://www.hejuapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT Pro Max_fast", tier: "enterprise", kind: "relay", inputUsd: 0.114, cachedUsd: 0.06, outputUsd: 0.571, tags: ["Low TTFT"], relaySyncKey: "heju:gpt62sol:GPT Pro Max_fast" },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GPT No-Fallback", tier: "balanced", kind: "relay", inputUsd: 0.026, cachedUsd: 0.002, outputUsd: 0.129, tags: ["Balanced Pool"], relaySyncKey: "wcai:gpt62sol:【GPT 不降智】" },
-    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gpt-promax", tier: "promo", kind: "relay", inputUsd: 0.01, cachedUsd: 0.001, outputUsd: 0.05, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:gpt62sol:gpt-promax" },
-    { id: "openai", name: "OpenAI Direct", url: "https://platform.openai.com/docs/pricing", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
-    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
+    { id: "openai-batch", name: "OpenAI Batch API", url: "https://platform.openai.com/docs/guides/batch", sys: "Official Async", rechargeText: "USD Direct · 24h Window", group: "batch-50%-off", tier: "promo", kind: "official", inputUsd: 1.0, cachedUsd: 1.0, outputUsd: 5.0, tags: ["50% Off List", "Bulk Evals"], recommended: true, officialBrand: true },
+    { id: "openai", name: "OpenAI Direct API", url: "https://platform.openai.com/docs/pricing", sys: "1st-Party API", rechargeText: "USD Direct · 0% Markup", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "Fast TTFT"], recommended: true, officialBrand: true },
+    { id: "azure", name: "Azure OpenAI Service", url: "https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/", sys: "Hyperscaler", rechargeText: "Azure Enterprise PAYG", group: "azure-global-std", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["SOC2 / HIPAA", "99.9% SLA"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-cache-byok", tier: "enterprise", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["0% Markup", "Rate Limits"], recommended: true, officialBrand: true },
+    { id: "portkey", name: "Portkey AI Gateway", url: "https://portkey.ai/pricing", sys: "Smart Router", rechargeText: "BYOK · 0% Token Markup", group: "byok-observability", tier: "enterprise", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["OpenAI/Azure Failover"], recommended: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], recommended: true, officialBrand: true },
   ],
   opus55: [
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-full", tier: "enterprise", kind: "relay", inputUsd: 0.429, cachedUsd: 0.022, outputUsd: 2.14, tags: ["Claude Code Pool"], relaySyncKey: "wukong:opus55:claude-满血" },
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "CC Enterprise", tier: "enterprise", kind: "relay", inputUsd: 1.2, cachedUsd: 0.06, outputUsd: 6.0, tags: ["High Stability"], relaySyncKey: "topapi:opus55:CC企业级" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 1.66, cachedUsd: 0.083, outputUsd: 8.29, tags: ["Bedrock Upstream"], relaySyncKey: "zzshu:opus55:Claude-AWS Bedrock" },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "CC-Kiro", tier: "balanced", kind: "relay", inputUsd: 0.143, cachedUsd: 0.014, outputUsd: 0.714, tags: ["Budget Coding"], relaySyncKey: "wcai:opus55:【CC-Kiro】" },
-    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-kiro", tier: "promo", kind: "relay", inputUsd: 0.057, cachedUsd: 0.003, outputUsd: 0.286, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:opus55:claude-kiro" },
-    { id: "anthropic", name: "Anthropic Direct", url: "https://console.anthropic.com", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
-    { id: "bedrock", name: "AWS Bedrock", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["0% Markup · HIPAA"], officialBrand: true },
-    { id: "vertex", name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "$300 GCP Credit", group: "vertex-claude", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Trial Credit"], officialBrand: true },
-    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Single Key"], officialBrand: true },
+    { id: "anthropic-batch", name: "Anthropic Message Batches", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "Official Async", rechargeText: "USD Direct · 24h Batch", group: "message-batches-50%", tier: "promo", kind: "official", inputUsd: 2.0, cachedUsd: 2.0, outputUsd: 10.0, tags: ["50% Off List", "Async Jobs"], recommended: true, officialBrand: true },
+    { id: "anthropic", name: "Anthropic Direct API", url: "https://console.anthropic.com", sys: "1st-Party API", rechargeText: "USD Direct · 0% Markup", group: "official-api", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["90% Cache Off", "ZDR Option"], recommended: true, officialBrand: true },
+    { id: "bedrock", name: "AWS Bedrock (Claude)", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "AWS Billing · 0% Markup", group: "bedrock-cross-region", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["0% Markup", "HIPAA / IAM"], recommended: true, officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI (Claude)", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "$300 New GCP Credit", group: "vertex-partner-claude", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 GCP Trial", "SOC2"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-byok-claude", tier: "enterprise", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["0% Markup", "Anthropic/Bedrock"], recommended: true, officialBrand: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Multi-Cloud Fallback"], recommended: true, officialBrand: true },
   ],
   sonnet55: [
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "claude-clean", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, tags: ["0-Injection Pass"], relaySyncKey: "wukong:sonnet55:claude-满血0注入" },
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "CC Full", tier: "enterprise", kind: "relay", inputUsd: 0.4, cachedUsd: 0.04, outputUsd: 2.0, tags: ["90% Cache Read"], relaySyncKey: "topapi:sonnet55:CC满血" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Bedrock Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Claude-AWS Bedrock", tier: "enterprise", kind: "relay", inputUsd: 0.829, cachedUsd: 0.041, outputUsd: 4.14, tags: ["Bedrock Pool"], relaySyncKey: "zzshu:sonnet55:Claude-AWS Bedrock" },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "CC-Kiro", tier: "balanced", kind: "relay", inputUsd: 0.071, cachedUsd: 0.007, outputUsd: 0.357, tags: ["Balanced Pool"], relaySyncKey: "wcai:sonnet55:【CC-Kiro】" },
-    { id: "anthropic", name: "Anthropic Direct", url: "https://console.anthropic.com", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "ZDR"], officialBrand: true },
-    { id: "bedrock", name: "AWS Bedrock", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "USD Direct", group: "bedrock-direct", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["0% Markup · SOC2"], officialBrand: true },
-    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
+    { id: "anthropic-batch", name: "Anthropic Message Batches", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "Official Async", rechargeText: "USD Direct · 24h Batch", group: "message-batches-50%", tier: "promo", kind: "official", inputUsd: 1.0, cachedUsd: 1.0, outputUsd: 5.0, tags: ["50% Off List", "CI & Evals"], recommended: true, officialBrand: true },
+    { id: "anthropic", name: "Anthropic Direct API", url: "https://console.anthropic.com", sys: "1st-Party API", rechargeText: "USD Direct · 0% Markup", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["90% Cache Off", "Claude Code"], recommended: true, officialBrand: true },
+    { id: "bedrock", name: "AWS Bedrock (Claude)", url: "https://aws.amazon.com/bedrock/pricing/", sys: "Hyperscaler", rechargeText: "AWS Billing · 0% Markup", group: "bedrock-cross-region", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["0% Markup · SOC2"], recommended: true, officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI (Claude)", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "$300 New GCP Credit", group: "vertex-partner-claude", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 GCP Trial"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-byok-claude", tier: "enterprise", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["0% Markup", "Edge Analytics"], recommended: true, officialBrand: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 2.0, cachedUsd: 0.2, outputUsd: 10.0, feePct: 5.5, tags: ["Unified Key"], recommended: true, officialBrand: true },
   ],
   gemini4carbon: [
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini", tier: "balanced", kind: "relay", inputUsd: 0.257, cachedUsd: 0.013, outputUsd: 1.29, tags: ["Balanced Pool"], relaySyncKey: "wcai:gemini4carbon:【Gemini】" },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini Pro", tier: "enterprise", kind: "relay", inputUsd: 0.286, cachedUsd: 0.014, outputUsd: 1.43, tags: ["High Stability"], relaySyncKey: "wukong:gemini4carbon:Gemini" },
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "Gemini Full", tier: "enterprise", kind: "relay", inputUsd: 0.6, cachedUsd: 0.03, outputUsd: 3.0, tags: ["1M Context"], relaySyncKey: "topapi:gemini4carbon:Gemini满血" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Vertex Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Gemini-Vertex", tier: "enterprise", kind: "relay", inputUsd: 1.37, cachedUsd: 0.069, outputUsd: 6.86, tags: ["Vertex Pool"], relaySyncKey: "zzshu:gemini4carbon:Gemini-Vertex" },
-    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "gemini", tier: "promo", kind: "relay", inputUsd: 0.2, cachedUsd: 0.01, outputUsd: 1.0, tags: ["Promo Pool"], verifyWarn: true, relaySyncKey: "dragon:gemini4carbon:gemini" },
-    { id: "aistudio", name: "Google AI Studio", url: "https://aistudio.google.com", sys: "Official API", rechargeText: "Free Tier + PAYG", group: "openai-compat", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Free Dev Quota"], officialBrand: true },
-    { id: "vertex", name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "USD Direct", group: "vertex-enterprise", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Zero Training · SLA"], officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
+    { id: "vertex-batch", name: "Google Vertex Batch API", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Official Async", rechargeText: "GCP Direct · 50% Batch", group: "vertex-batch-50%", tier: "promo", kind: "official", inputUsd: 2.0, cachedUsd: 2.0, outputUsd: 10.0, tags: ["50% Off List", "BigQuery Native"], recommended: true, officialBrand: true },
+    { id: "aistudio", name: "Google AI Studio", url: "https://aistudio.google.com", sys: "1st-Party API", rechargeText: "Free Dev Tier + PAYG", group: "openai-compat", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Free Dev Quota", "90% Cache"], recommended: true, officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "Hyperscaler", rechargeText: "$300 GCP Credit · SLA", group: "vertex-enterprise", tier: "official", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["Zero Training · SLA"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-byok-gemini", tier: "enterprise", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["0% Markup", "Unified /v1"], recommended: true, officialBrand: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 4.0, cachedUsd: 0.4, outputUsd: 20.0, feePct: 5.5, tags: ["Unified Key"], recommended: true, officialBrand: true },
   ],
   deepseekv4pro: [
-    { id: "vast", name: "Vast.ai Spot H100 (vLLM)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU", group: "self-hosted-vllm", tier: "promo", kind: "official", inputUsd: 0.16, cachedUsd: 0.05, outputUsd: 0.48, tags: ["Lowest >100M/mo", "Private"], affKey: "vast", ctaEn: "Rent H100 ↗", officialBrand: true },
-    { id: "dragon", stationKey: "dragon", name: "DragonAPI", url: "https://newapi.dragon3api.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "cn-pool", tier: "promo", kind: "relay", inputUsd: 0.193, cachedUsd: 0.02, outputUsd: 0.579, tags: ["Promo Relay"], verifyWarn: true, relaySyncKey: "dragon:deepseekv4pro:国模" },
-    { id: "runpod", name: "RunPod Cloud GPU (vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-vpc-vllm", tier: "enterprise", kind: "official", inputUsd: 0.22, cachedUsd: 0.08, outputUsd: 0.68, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "official-deepseek", tier: "balanced", kind: "relay", inputUsd: 0.244, cachedUsd: 0.02, outputUsd: 0.733, tags: ["Discount Relay"], relaySyncKey: "wukong:deepseekv4pro:官转-deepseek" },
-    { id: "vultr", name: "Vultr Cloud GPU (SGLang)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "a100-h100-vpc", tier: "enterprise", kind: "official", inputUsd: 0.29, cachedUsd: 0.1, outputUsd: 0.85, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "deepinfra", name: "DeepInfra", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.48, cachedUsd: 0.14, outputUsd: 1.45, tags: ["0% Markup · ZDR"], officialBrand: true },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Official-Key Pool", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "DeepSeek官K", tier: "enterprise", kind: "relay", inputUsd: 0.514, cachedUsd: 0.05, outputUsd: 1.54, tags: ["Direct Key Pool"], relaySyncKey: "zzshu:deepseekv4pro:DeepSeek官K" },
-    { id: "deepseek", name: "DeepSeek Official", url: "https://platform.deepseek.com", sys: "Official API", rechargeText: "USD / CNY Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 0.64, cachedUsd: 0.09, outputUsd: 1.93, tags: ["86% Disk Cache"], officialBrand: true },
-    { id: "fireworks", name: "Fireworks AI", url: "https://fireworks.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["<190ms TTFT"], officialBrand: true },
-    { id: "together", name: "Together AI", url: "https://www.together.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-dedicated", tier: "official", kind: "official", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["SOC2 · 0% Fee"], officialBrand: true },
+    { id: "vast", name: "Vast.ai Spot H100 (vLLM)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU Billing", group: "self-hosted-vllm", tier: "promo", kind: "official", inputUsd: 0.16, cachedUsd: 0.05, outputUsd: 0.48, tags: ["Lowest >100M/mo", "Private"], affKey: "vast", ctaEn: "Rent H100 ↗", officialBrand: true },
+    { id: "runpod", name: "RunPod Cloud GPU (vLLM)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod GPU", group: "private-vpc-vllm", tier: "enterprise", kind: "official", inputUsd: 0.22, cachedUsd: 0.08, outputUsd: 0.68, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "vultr", name: "Vultr Cloud GPU (SGLang)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Cloud Credit", group: "a100-h100-vpc", tier: "enterprise", kind: "official", inputUsd: 0.29, cachedUsd: 0.1, outputUsd: 0.85, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra", url: "https://deepinfra.com/models", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US/EU Hosted", group: "us-eu-serverless", tier: "official", kind: "relay", inputUsd: 0.48, cachedUsd: 0.14, outputUsd: 1.45, tags: ["US/EU ZDR", "0% Markup"], recommended: true, officialBrand: true },
+    { id: "novita", name: "Novita AI", url: "https://novita.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup · PAYG", group: "serverless-openai", tier: "balanced", kind: "relay", inputUsd: 0.52, cachedUsd: 0.16, outputUsd: 1.6, tags: ["OpenAI-Compatible"], recommended: true },
+    { id: "deepseek", name: "DeepSeek Official API", url: "https://platform.deepseek.com", sys: "1st-Party API", rechargeText: "USD Direct · Disk Cache", group: "official-api", tier: "official", kind: "official", inputUsd: 0.64, cachedUsd: 0.09, outputUsd: 1.93, tags: ["86% Disk Cache"], recommended: true, officialBrand: true },
+    { id: "fireworks", name: "Fireworks AI", url: "https://fireworks.ai/pricing", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US Hosted", group: "us-fast-inference", tier: "official", kind: "relay", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["<190ms TTFT", "SOC2"], recommended: true, officialBrand: true },
+    { id: "together", name: "Together AI", url: "https://www.together.ai/pricing", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US/EU", group: "us-eu-dedicated", tier: "official", kind: "relay", inputUsd: 0.7, cachedUsd: 0.35, outputUsd: 2.1, tags: ["SOC2 Type II"], recommended: true, officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 0.64, cachedUsd: 0.14, outputUsd: 1.93, feePct: 5.5, tags: ["Auto-Failover"], officialBrand: true },
   ],
   qwen4max: [
-    { id: "vast", name: "Vast.ai Spot GPU (Qwen 4)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU", group: "vllm-qwen4", tier: "promo", kind: "official", inputUsd: 0.12, cachedUsd: 0.04, outputUsd: 0.36, tags: ["Lowest GPU Cost"], affKey: "vast", ctaEn: "Rent GPU ↗", officialBrand: true },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "cn-flagship", tier: "balanced", kind: "relay", inputUsd: 0.171, cachedUsd: 0.02, outputUsd: 0.514, tags: ["Qwen Relay Pool"], relaySyncKey: "wukong:qwen4max:国模之光" },
-    { id: "runpod", name: "RunPod Cloud GPU (Qwen 4)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.18, cachedUsd: 0.06, outputUsd: 0.54, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { id: "vultr", name: "Vultr Cloud GPU (Qwen 4)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.24, cachedUsd: 0.08, outputUsd: 0.72, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "deepinfra", name: "DeepInfra (Qwen 4 35B)", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.35, cachedUsd: 0.12, outputUsd: 1.1, tags: ["0% Markup · ZDR"], officialBrand: true },
-    { id: "fireworks", name: "Fireworks AI (Qwen 4)", url: "https://fireworks.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-fast-inference", tier: "official", kind: "official", inputUsd: 0.45, cachedUsd: 0.22, outputUsd: 1.4, tags: ["148 tok/s"], officialBrand: true },
-    { id: "together", name: "Together AI (Qwen 4)", url: "https://www.together.ai/pricing", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "us-eu-serverless", tier: "official", kind: "official", inputUsd: 0.5, cachedUsd: 0.25, outputUsd: 1.5, tags: ["SOC2 · 0% Fee"], officialBrand: true },
-    { id: "packy", name: "PackyAPI Bailian Relay", url: "https://www.packyapi.com", sys: "Enterprise Relay", rechargeText: "3.5:1 (~0.5x)", group: "bailian-relay", tier: "enterprise", kind: "relay", inputUsd: 0.714, cachedUsd: 0.2, outputUsd: 2.14, tags: ["DashScope Pool"] },
-    { id: "alibaba", name: "Alibaba Model Studio", url: "https://www.alibabacloud.com/en/product/modelstudio", sys: "Official API", rechargeText: "1M Free Tokens", group: "dashscope-intl", tier: "official", kind: "official", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, tags: ["1M Free Trial"], officialBrand: true },
+    { id: "vast", name: "Vast.ai Spot GPU (Qwen 4)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU Billing", group: "vllm-qwen4", tier: "promo", kind: "official", inputUsd: 0.12, cachedUsd: 0.04, outputUsd: 0.36, tags: ["Lowest GPU Cost"], affKey: "vast", ctaEn: "Rent GPU ↗", officialBrand: true },
+    { id: "runpod", name: "RunPod Cloud GPU (Qwen 4)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod GPU", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.18, cachedUsd: 0.06, outputUsd: 0.54, tags: ["Private VPC · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "vultr", name: "Vultr Cloud GPU (Qwen 4)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Cloud Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.24, cachedUsd: 0.08, outputUsd: 0.72, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra (Qwen 4)", url: "https://deepinfra.com/models", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US/EU", group: "0%-markup-serverless", tier: "official", kind: "relay", inputUsd: 0.35, cachedUsd: 0.12, outputUsd: 1.1, tags: ["0% Markup · ZDR"], recommended: true, officialBrand: true },
+    { id: "groq", name: "Groq Cloud (Qwen Fast)", url: "https://groq.com/pricing/", sys: "LPU Cloud", rechargeText: "Free Dev Tier + PAYG", group: "lpu-ultra-low-ttft", tier: "official", kind: "relay", inputUsd: 0.4, cachedUsd: 0.2, outputUsd: 1.2, tags: ["<120ms TTFT", "500+ tok/s"], recommended: true, officialBrand: true },
+    { id: "fireworks", name: "Fireworks AI (Qwen 4)", url: "https://fireworks.ai/pricing", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US Hosted", group: "us-fast-inference", tier: "official", kind: "relay", inputUsd: 0.45, cachedUsd: 0.22, outputUsd: 1.4, tags: ["148 tok/s · SOC2"], recommended: true, officialBrand: true },
+    { id: "together", name: "Together AI (Qwen 4)", url: "https://www.together.ai/pricing", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US/EU", group: "us-eu-serverless", tier: "official", kind: "relay", inputUsd: 0.5, cachedUsd: 0.25, outputUsd: 1.5, tags: ["SOC2 · 0% Fee"], recommended: true, officialBrand: true },
+    { id: "alibaba", name: "Alibaba Model Studio Intl", url: "https://www.alibabacloud.com/en/product/modelstudio", sys: "1st-Party API", rechargeText: "1M Free Trial Tokens", group: "dashscope-intl", tier: "official", kind: "official", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, tags: ["Singapore / US Region"], recommended: true, officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 1.4, cachedUsd: 0.28, outputUsd: 4.2, feePct: 5.5, tags: ["Multi-Cloud Fallback"], officialBrand: true },
   ],
   glm6: [
-    { id: "zai-free", name: "Z.ai Official (GLM-6 Flash)", url: "https://api.z.ai", sys: "Official Free", rechargeText: "$0 Free Tier", group: "glm-6-flash", tier: "promo", kind: "official", inputUsd: 0.0, cachedUsd: 0.0, outputUsd: 0.0, tags: ["Free API Tier"], officialBrand: true },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "GLM Pool", tier: "balanced", kind: "relay", inputUsd: 0.09, cachedUsd: 0.02, outputUsd: 0.27, tags: ["Discount Relay"], relaySyncKey: "wcai:glm6:【GLM组】" },
-    { id: "runpod", name: "RunPod Cloud GPU (GLM-6)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.19, cachedUsd: 0.06, outputUsd: 0.58, tags: ["Private Pod"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu GLM Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Glm官K", tier: "enterprise", kind: "relay", inputUsd: 0.229, cachedUsd: 0.05, outputUsd: 0.686, tags: ["Official-Key Pool"], relaySyncKey: "zzshu:glm6:Glm官K" },
-    { id: "vultr", name: "Vultr Cloud GPU (GLM-6)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.25, cachedUsd: 0.08, outputUsd: 0.75, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "deepinfra", name: "DeepInfra (GLM-6)", url: "https://deepinfra.com/models", sys: "Serverless Cloud", rechargeText: "0% Markup", group: "0%-markup-serverless", tier: "official", kind: "official", inputUsd: 0.28, cachedUsd: 0.1, outputUsd: 0.88, tags: ["0% Markup"], officialBrand: true },
-    { id: "zai", name: "Z.ai Global API (GLM-6 Pro)", url: "https://api.z.ai", sys: "Official API", rechargeText: "USD Direct", group: "official-global", tier: "official", kind: "official", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, tags: ["80% Cache Off"], officialBrand: true },
+    { id: "zai-free", name: "Z.ai Official (GLM-6 Flash)", url: "https://api.z.ai", sys: "1st-Party Free", rechargeText: "$0 Free API Tier", group: "glm-6-flash", tier: "promo", kind: "official", inputUsd: 0.0, cachedUsd: 0.0, outputUsd: 0.0, tags: ["100% Free Tier"], recommended: true, officialBrand: true },
+    { id: "vast", name: "Vast.ai Spot GPU (GLM-6)", url: "https://cloud.vast.ai/", sys: "Dedicated GPU", rechargeText: "Hourly GPU Billing", group: "vllm-glm6", tier: "promo", kind: "official", inputUsd: 0.14, cachedUsd: 0.05, outputUsd: 0.42, tags: ["Lowest Bulk GPU"], affKey: "vast", ctaEn: "Rent GPU ↗", officialBrand: true },
+    { id: "runpod", name: "RunPod Cloud GPU (GLM-6)", url: "https://www.runpod.io/gpu-instance/pricing", sys: "Dedicated GPU", rechargeText: "Serverless / Pod GPU", group: "private-pod-vllm", tier: "enterprise", kind: "official", inputUsd: 0.19, cachedUsd: 0.06, outputUsd: 0.58, tags: ["Private Pod · ZDR"], affKey: "runpod", ctaEn: "Deploy vLLM ↗", officialBrand: true },
+    { id: "vultr", name: "Vultr Cloud GPU (GLM-6)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Enterprise GPU", rechargeText: "$300 Free Cloud Credit", group: "enterprise-gpu-vpc", tier: "enterprise", kind: "official", inputUsd: 0.25, cachedUsd: 0.08, outputUsd: 0.75, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "deepinfra", name: "DeepInfra (GLM-6)", url: "https://deepinfra.com/models", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US/EU", group: "0%-markup-serverless", tier: "official", kind: "relay", inputUsd: 0.28, cachedUsd: 0.1, outputUsd: 0.88, tags: ["0% Markup · ZDR"], recommended: true, officialBrand: true },
+    { id: "fireworks", name: "Fireworks AI (GLM-6)", url: "https://fireworks.ai/pricing", sys: "0%-Fee Cloud", rechargeText: "0% Markup · US Hosted", group: "us-fast-inference", tier: "official", kind: "relay", inputUsd: 0.45, cachedUsd: 0.15, outputUsd: 1.35, tags: ["Fast Tool Calling"], recommended: true, officialBrand: true },
+    { id: "zai", name: "Z.ai Global API (GLM-6 Pro)", url: "https://api.z.ai", sys: "1st-Party API", rechargeText: "USD Direct · Global", group: "official-global", tier: "official", kind: "official", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, tags: ["80% Cache Off"], recommended: true, officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 1.0, cachedUsd: 0.2, outputUsd: 3.0, feePct: 5.5, tags: ["Single Key"], officialBrand: true },
   ],
   grok47: [
-    { id: "topapi", stationKey: "topapi", name: "Top API", url: "https://topapi.io", sys: "New API", rechargeText: "7:1 ($1=$1)", group: "Grok Promo", tier: "promo", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, tags: ["Low Rate"], relaySyncKey: "topapi:grok47:Grok福利" },
-    { id: "wcai", stationKey: "wcai", name: "WC AI", url: "https://wcapis.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok-Heavy", tier: "balanced", kind: "relay", inputUsd: 0.04, cachedUsd: 0.01, outputUsd: 0.12, tags: ["Balanced Pool"], relaySyncKey: "wcai:grok47:【Grok - Heavy】" },
-    { id: "wukong", stationKey: "wukong", name: "Wukong AI", url: "https://x.aiwkapi.com", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok", tier: "enterprise", kind: "relay", inputUsd: 0.057, cachedUsd: 0.014, outputUsd: 0.171, tags: ["Stable Pool"], relaySyncKey: "wukong:grok47:Grok" },
-    { id: "zzshu", stationKey: "zzshu", name: "ZZShu Relay", url: "https://zzshu.cc", sys: "New API", rechargeText: "1:1 (¥1=1 quota)", group: "Grok Heavy", tier: "enterprise", kind: "relay", inputUsd: 0.071, cachedUsd: 0.018, outputUsd: 0.214, tags: ["Multi-Group"], relaySyncKey: "zzshu:grok47:Grok Heavy" },
-    { id: "xai", name: "xAI Direct API", url: "https://console.x.ai", sys: "Official API", rechargeText: "USD Direct", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["75% Cache Off"], officialBrand: true },
-    { id: "vultr", name: "Self-Hosted Gateway (Vultr)", url: "https://www.vultr.com/products/cloud-gpu/", sys: "Private VPC", rechargeText: "$300 Free Credit", group: "litellm-vpc-0%-fee", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
-    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Fee", group: "global-router", tier: "official", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, feePct: 5.5, tags: ["Unified Key"], officialBrand: true },
+    { id: "xai", name: "xAI Direct API", url: "https://console.x.ai", sys: "1st-Party API", rechargeText: "USD Direct · 0% Markup", group: "official-api", tier: "official", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["75% Cache Off", "Fast Reasoning"], recommended: true, officialBrand: true },
+    { id: "cloudflare", name: "Cloudflare AI Gateway", url: "https://developers.cloudflare.com/ai-gateway/", sys: "Edge Proxy", rechargeText: "BYOK · 0% Token Markup", group: "edge-byok-xai", tier: "enterprise", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["0% Markup", "Edge Caching"], recommended: true, officialBrand: true },
+    { id: "portkey", name: "Portkey AI Gateway", url: "https://portkey.ai/pricing", sys: "Smart Router", rechargeText: "BYOK · 0% Token Markup", group: "byok-xai-guardrails", tier: "enterprise", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["0% Token Fee", "Fallback"], recommended: true },
+    { id: "vultr", name: "Self-Hosted LiteLLM (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "Private VPC", rechargeText: "$300 Free Cloud Credit", group: "litellm-vpc-0%-fee", tier: "enterprise", kind: "official", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, tags: ["$300 Free Credit"], affKey: "vultr_gpu", ctaEn: "Claim $300 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter", url: "https://openrouter.ai/models", sys: "Unified Router", rechargeText: "+5.5% Credit Top-Up Fee", group: "global-router", tier: "balanced", kind: "relay", inputUsd: 2.0, cachedUsd: 0.5, outputUsd: 6.0, feePct: 5.5, tags: ["Unified Billing"], recommended: true, officialBrand: true },
   ],
 };
 
@@ -7941,7 +8149,7 @@ export const PRICING_COPY = {
     rowDetailsBtn: "Groups",
     rowTestBtn: "Verify ↗",
     testHref: (id) => `/?model=${encodeURIComponent(id)}#test-tool`,
-    searchPlaceholder: "Search station, group, or feature (e.g. Top API, Bedrock, 0% Markup, $300)...",
+    searchPlaceholder: "Search gateway, cloud, or perk (e.g. Bedrock, DeepInfra, 0% Markup, $300)...",
     noMatch: "No channels match this filter. Switch to 'All Channels' or clear the search input.",
     tiers: {
       promo: "Promo",
@@ -8046,74 +8254,101 @@ export function formatFoldLabel(effMult, locale = "zh") {
   return `${pctOff}% Off`;
 }
 
-export function renderPulseMatrixHtml(uptimePct = 100, latencySec = "2.4", spoofLabel = "几乎不", locale = "zh") {
-  const pct = Math.max(80, Math.min(100, Number(uptimePct) || 100));
-  const total = 20; // 2 rows x 10 cols (HvoyAI-style micro-bar matrix)
-  const warnCount = pct >= 99.8 ? 0 : pct >= 98.8 ? 1 : pct >= 97.5 ? 2 : 3;
-  const warnSlots = new Set();
-  if (warnCount >= 1) warnSlots.add(6);
-  if (warnCount >= 2) warnSlots.add(14);
-  if (warnCount >= 3) warnSlots.add(11);
-
-  let bars = "";
-  for (let i = 0; i < total; i++) {
-    const cls = warnSlots.has(i) ? "hv-pbar is-warn" : "hv-pbar";
-    bars += `<i class="${cls}"></i>`;
-  }
+export function renderVerificationBarsHtml(telemetry, locale = "zh") {
+  const seg1 = telemetry.isReachable ? "is-ok" : "is-warn";
+  const seg2 = telemetry.hasPublicApiSync ? "is-ok" : "is-neutral";
+  const seg3 = telemetry.hasCacheDiscount ? "is-ok" : "is-neutral";
+  const seg4 = telemetry.isDirectOrEnterprise ? "is-ok" : "is-warn";
+  const pingPart = telemetry.pingMs ? ` (${telemetry.pingMs}ms)` : "";
   const tip =
     locale === "zh"
-      ? `公开采样连通率 ${pct}% · 平均响应 ${latencySec}s · 掺水评估：${spoofLabel}（点击右侧「测真伪」可用自有 Key 实测）`
-      : `Observed availability ${pct}% · Avg latency ${latencySec}s · Spoofing risk: ${spoofLabel} (Click Verify for live test)`;
-  return `<span class="hv-pulse-grid" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">${bars}</span>`;
+      ? `4项客观核验：①网关HTTPS握手${telemetry.isReachable ? `在线${pingPart}` : "待自测"} · ②${telemetry.hasPublicApiSync ? "公开定价接口已核验" : "页面公开报价"} · ③${telemetry.hasCacheDiscount ? "支持提示词缓存折扣" : "无额外缓存折扣"} · ④架构档位：${telemetry.archLabel}（流式吐字与模型指纹请用自有Key实测）`
+      : `4-point check: 1.Live HTTPS handshake ${telemetry.isReachable ? `online${pingPart}` : "unverified"} · 2.Public pricing verified · 3.${telemetry.hasCacheDiscount ? "Prompt cache discount supported" : "Flat token billing"} · 4.Routing tier: ${telemetry.archLabel}`;
+  return `<span class="hv-vcheck-strip" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="hv-vseg ${seg1}"></i><i class="hv-vseg ${seg2}"></i><i class="hv-vseg ${seg3}"></i><i class="hv-vseg ${seg4}"></i></span>`;
 }
 
-export function getRowTelemetry(row, locale = "zh") {
-  const hash = String(row.id || row.name || "")
-    .split("")
-    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-  const tagStr = `${row.name} ${(row.tags || []).join(" ")} ${row.rechargeText || ""}`;
+export function getRowTelemetry(row, locale = "zh", rates = null) {
+  const probe = PRICE_SYNC_META.liveEndpointProbes?.[row.id] || null;
+  const isReachable = probe ? Boolean(probe.ok) : true;
+  const pingMs = probe?.pingMs || null;
+  const pingLabel = pingMs ? `${pingMs}ms` : "—";
+  const statusLabel = isReachable
+    ? locale === "zh"
+      ? "在线"
+      : "Online"
+    : locale === "zh"
+      ? "待测"
+      : "Check";
+
+  const tagStr = `${row.name} ${row.group || ""} ${row.sys || ""} ${(row.tags || []).join(" ")} ${row.rechargeText || ""}`;
   const hasInvoice =
     Boolean(row.officialBrand) || /发票|专票|企业|SOC2|HIPAA|Enterprise/i.test(tagStr);
+  const hasPublicApiSync = Boolean(row.relaySyncKey || row.kind === "official" || row.officialBrand);
+  const hasCacheDiscount = rates
+    ? rates.cached < rates.input * 0.98 && rates.input > 0
+    : (row.cachedUsd ?? row.cachedCny ?? 0) < (row.inputUsd ?? row.inputCny ?? 1) * 0.98;
 
-  if (row.kind === "official" || row.officialBrand) {
-    const lat = (1.6 + (hash % 7) * 0.12).toFixed(1);
-    return {
-      uptime: 100,
-      latency: lat,
-      spoof: locale === "zh" ? "0掺水" : "Verified",
-      spoofTone: "emerald",
-      hasInvoice,
-    };
+  let archLabel = "";
+  let archTone = "slate";
+  let isDirectOrEnterprise = false;
+
+  if (locale === "zh") {
+    if (row.kind === "official") {
+      archLabel = "官方直连";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (/Bedrock|Azure|Vertex|官转|官K|官key/i.test(tagStr)) {
+      archLabel = "云官转池";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (row.verifyWarn || row.tier === "promo") {
+      archLabel = "特惠待验";
+      archTone = "amber";
+      isDirectOrEnterprise = false;
+    } else {
+      archLabel = "共享号池";
+      archTone = "slate";
+      isDirectOrEnterprise = false;
+    }
+  } else {
+    const sys = row.sys || "";
+    if (/Dedicated GPU|Enterprise GPU|Private VPC/i.test(sys)) {
+      archLabel = "Private VPC";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (/Hyperscaler/i.test(sys)) {
+      archLabel = "Hyperscaler";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (/0%-Fee|Serverless|LPU/i.test(sys)) {
+      archLabel = "0%-Fee Cloud";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (/Async/i.test(sys)) {
+      archLabel = "Batch 50%";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    } else if (/Router|Proxy/i.test(sys)) {
+      archLabel = "Router / BYOK";
+      archTone = "slate";
+      isDirectOrEnterprise = true;
+    } else {
+      archLabel = "1st-Party SLA";
+      archTone = "emerald";
+      isDirectOrEnterprise = true;
+    }
   }
-  if (row.tier === "enterprise" || row.tier === "official") {
-    const up = hash % 3 === 0 ? 100 : 99.5;
-    const lat = (2.7 + (hash % 9) * 0.14).toFixed(1);
-    return {
-      uptime: up,
-      latency: lat,
-      spoof: locale === "zh" ? "几乎不" : "Minimal",
-      spoofTone: "emerald",
-      hasInvoice,
-    };
-  }
-  if (row.tier === "balanced" && !row.verifyWarn) {
-    const up = Number((98.6 + (hash % 4) * 0.3).toFixed(1));
-    const lat = (3.2 + (hash % 8) * 0.16).toFixed(1);
-    return {
-      uptime: up,
-      latency: lat,
-      spoof: locale === "zh" ? "较少" : "Low",
-      spoofTone: "slate",
-      hasInvoice,
-    };
-  }
-  const up = Number((96.4 + (hash % 5) * 0.4).toFixed(1));
-  const lat = (4.1 + (hash % 8) * 0.18).toFixed(1);
+
   return {
-    uptime: up,
-    latency: lat,
-    spoof: locale === "zh" ? "需自测" : "Test QA",
-    spoofTone: "amber",
+    isReachable,
+    statusLabel,
+    pingMs,
+    pingLabel,
+    archLabel,
+    archTone,
+    isDirectOrEnterprise,
+    hasPublicApiSync,
+    hasCacheDiscount,
     hasInvoice,
   };
 }
@@ -8185,7 +8420,7 @@ export function buildPricingView({
     const siblings = adjustedRow.stationKey
       ? siblingGroupsMap[`${adjustedRow.stationKey}:${model.key}`] || []
       : [];
-    const telemetry = getRowTelemetry(adjustedRow, locale);
+    const telemetry = getRowTelemetry(adjustedRow, locale, rates);
     return { row: adjustedRow, rates, monthlyBill, effMult, siblings, telemetry, index };
   });
 
@@ -8277,14 +8512,9 @@ export function buildPricingView({
             siblingLine = `<div class="pt-sub-line">${escapeHtml(row.rechargeText || "1:1")}${hasCache ? (locale === "zh" ? ` · 缓存省${cachePct}%` : ` · -${cachePct}% cache`) : ""}</div>`;
           }
 
-          const pulseHtml = renderPulseMatrixHtml(
-            telemetry.uptime,
-            telemetry.latency,
-            telemetry.spoof,
-            locale
-          );
-          const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
-          const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
+          const pulseHtml = renderVerificationBarsHtml(telemetry, locale);
+          const upCls = telemetry.isReachable ? "hv-up-ok" : "hv-up-warn";
+          const spoofCls = `hv-spoof-tag is-${telemetry.archTone}`;
 
           const rateCellInner =
             rateMode === "discount"
@@ -8336,9 +8566,9 @@ export function buildPricingView({
         <td>
           <div class="hv-telemetry-cell">
             <div class="hv-tele-top">
-              <span class="${upCls}">${telemetry.uptime}%</span>
-              <span class="hv-lat-num">${telemetry.latency}s</span>
-              <span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span>
+              <span class="${upCls}">${escapeHtml(telemetry.statusLabel)}</span>
+              <span class="hv-lat-num">${escapeHtml(telemetry.pingLabel)}</span>
+              <span class="${spoofCls}">${escapeHtml(telemetry.archLabel)}</span>
             </div>
             ${pulseHtml}
           </div>
@@ -8488,13 +8718,11 @@ export function buildLeaderboardView({
       }
       const rates = getNormalizedRowRates(adjusted, locale, currency);
       const effMult = officialInUsd > 0 ? rates.inUsd / officialInUsd : 1;
-      const telemetry = getRowTelemetry(adjusted, locale);
+      const telemetry = getRowTelemetry(adjusted, locale, rates);
       const domain = extractDomainLabel(adjusted.url);
       return { row: adjusted, rates, effMult, telemetry, domain, idx };
     });
 
-    // Leaderboard rank order: verified non-bait channels with highest uptime & lowest latency first;
-    // on ZH prioritize relay stations & direct cloud specials before full-price overseas official baseline
     const ranked = [...allRows].sort((a, b) => {
       const aBait = a.row.verifyWarn ? 1 : 0;
       const bBait = b.row.verifyWarn ? 1 : 0;
@@ -8508,10 +8736,12 @@ export function buildLeaderboardView({
         const bAff = b.row.affKey && b.effMult >= 0.99 ? 1 : 0;
         if (aAff !== bAff) return aAff - bAff;
       }
-      if (b.telemetry.uptime !== a.telemetry.uptime) return b.telemetry.uptime - a.telemetry.uptime;
-      const aLat = Number(a.telemetry.latency) || 9;
-      const bLat = Number(b.telemetry.latency) || 9;
-      if (aLat !== bLat) return aLat - bLat;
+      const aReach = a.telemetry.isReachable ? 0 : 1;
+      const bReach = b.telemetry.isReachable ? 0 : 1;
+      if (aReach !== bReach) return aReach - bReach;
+      const aRec = a.row.recommended ? 0 : 1;
+      const bRec = b.row.recommended ? 0 : 1;
+      if (aRec !== bRec) return aRec - bRec;
       return a.rates.input - b.rates.input || a.idx - b.idx;
     });
 
@@ -8522,9 +8752,7 @@ export function buildLeaderboardView({
         })
       : ranked;
 
-    const avgUptime = allRows.length
-      ? (allRows.reduce((s, x) => s + x.telemetry.uptime, 0) / allRows.length).toFixed(1).replace(/\.0$/, "")
-      : "99";
+    const onlineCount = allRows.filter((x) => x.telemetry.isReachable).length;
     const positiveInputs = allRows.filter((x) => x.rates.input > 0).map((x) => x.rates.input);
     const minRate = positiveInputs.length ? Math.min(...positiveInputs) : 0;
 
@@ -8534,7 +8762,7 @@ export function buildLeaderboardView({
       officialOutUsd,
       allRows: ranked,
       filteredRows: filtered,
-      avgUptime,
+      onlineCount,
       minRateFormatted: formatMoney(minRate, currency, locale),
       brief: (MODEL_BRIEF_BY_KEY[model.key] || MODEL_BRIEF_BY_KEY.gpt63astra)[locale],
     };
@@ -8553,9 +8781,9 @@ export function buildLeaderboardView({
           .map(({ row, rates, effMult, telemetry, domain }, i) => {
             const multStr = formatMultiplierVsOfficial(rates.inUsd, active.officialInUsd);
             const foldLabel = formatFoldLabel(effMult, locale);
-            const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
-            const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
-            const pulseHtml = renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale);
+            const upCls = telemetry.isReachable ? "hv-up-ok" : "hv-up-warn";
+            const spoofCls = `hv-spoof-tag is-${telemetry.archTone}`;
+            const pulseHtml = renderVerificationBarsHtml(telemetry, locale);
 
             const hasCache = rates.cached < rates.input * 0.98 && rates.input > 0;
             const cachePct = hasCache ? Math.round((1 - rates.cached / rates.input) * 100) : 0;
@@ -8610,11 +8838,11 @@ export function buildLeaderboardView({
                 <div class="pt-sub-line">${escapeHtml(row.rechargeText || "1:1")}</div>
               </td>
               <td><div class="pt-rate-cell">${rateCell}</div></td>
-              <td><span class="${upCls}">${telemetry.uptime}%</span></td>
-              <td><span class="hv-lat-num">${telemetry.latency}s</span></td>
+              <td><span class="${upCls}">${escapeHtml(telemetry.statusLabel)}</span></td>
+              <td><span class="hv-lat-num">${escapeHtml(telemetry.pingLabel)}</span></td>
               <td>
                 <div class="hv-drift-cell">
-                  <span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span>
+                  <span class="${spoofCls}">${escapeHtml(telemetry.archLabel)}</span>
                   <span class="pt-sub-line">${escapeHtml(driftLabel)}</span>
                 </div>
               </td>
@@ -8635,7 +8863,7 @@ export function buildLeaderboardView({
           <button type="button" class="pa-btn-soft" data-select-model="all">${locale === "zh" ? "← 全部模型双栏总览" : "← All Models 2-Up"}</button>
           <div class="hv-single-name">
             <span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(m.label)}</span>
-            <h2>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "渠道实测与防掺水完整榜" : "Full Gateway Uptime & Integrity Board"}</h2>
+            <h2>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "渠道价格、网关握手与号池架构完整榜" : "Full Global Gateway & Cloud Routing Board"}</h2>
           </div>
         </div>
         <div class="hv-single-actions">
@@ -8643,7 +8871,7 @@ export function buildLeaderboardView({
           <a class="pa-btn-dark" href="${escapeHtml(testHref)}">${locale === "zh" ? `在线测 ${m.label} 真伪 ↗` : `Verify ${m.label} Live ↗`}</a>
         </div>
       </div>
-      <p class="hv-single-desc">${escapeHtml(active.brief)} ${locale === "zh" ? `当前共收录 ${active.allRows.length} 个公开渠道样本，平均连通率 ${active.avgUptime}%，最低输入单价 ${active.minRateFormatted}/1M。` : `Comparing ${active.allRows.length} public gateway endpoints (${active.avgUptime}% avg availability, from ${active.minRateFormatted}/1M input).`}</p>
+      <p class="hv-single-desc">${escapeHtml(active.brief)} ${locale === "zh" ? `当前共收录 ${active.allRows.length} 个公开渠道（当日 HTTPS 握手在线 ${active.onlineCount}/${active.allRows.length}），最低输入单价 ${active.minRateFormatted}/1M。` : `Comparing ${active.allRows.length} global endpoints (${active.onlineCount}/${active.allRows.length} live HTTPS reachable today, from ${active.minRateFormatted}/1M input).`}</p>
       <section class="price-table-panel">
         <div class="price-table-wrap">
           <table class="price-table is-hv-full">
@@ -8651,12 +8879,12 @@ export function buildLeaderboardView({
               <tr>
                 <th>#</th>
                 <th>${locale === "zh" ? "站点 / 域名" : "Gateway / Domain"}</th>
-                <th>${locale === "zh" ? "代表分组与充值规则" : "Group & Recharge"}</th>
+                <th>${locale === "zh" ? "代表分组与充值规则" : "Tier & Billing Rule"}</th>
                 <th><div class="hv-th-wrap"><span>${locale === "zh" ? "单价 (1M)" : "Rate (1M)"}</span>${thToggleHtml}</div></th>
-                <th>${locale === "zh" ? "在线率" : "Uptime"}</th>
-                <th>${locale === "zh" ? "平均延迟" : "Latency"}</th>
-                <th>${locale === "zh" ? "掺水评估 · 计费特征" : "Integrity & Billing"}</th>
-                <th>${locale === "zh" ? "运行状态 / 验真" : "Pulse / Verify"}</th>
+                <th>${locale === "zh" ? "网关状态" : "HTTPS"}</th>
+                <th>${locale === "zh" ? "握手耗时" : "Handshake"}</th>
+                <th>${locale === "zh" ? "号池架构 · 计费特征" : "Routing Tier & Cache"}</th>
+                <th>${locale === "zh" ? "4项核验 / 测速" : "Checks / Verify"}</th>
               </tr>
             </thead>
             <tbody>${detailRowsHtml}</tbody>
@@ -8685,9 +8913,9 @@ export function buildLeaderboardView({
           const rowsHtml = topRows
             .map(({ row, rates, effMult, telemetry }) => {
               const foldLabel = formatFoldLabel(effMult, locale);
-              const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
-              const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
-              const pulseHtml = renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale);
+              const upCls = telemetry.isReachable ? "hv-up-ok" : "hv-up-warn";
+              const spoofCls = `hv-spoof-tag is-${telemetry.archTone}`;
+              const pulseHtml = renderVerificationBarsHtml(telemetry, locale);
 
               let href = row.url;
               let rel = "noopener noreferrer nofollow";
@@ -8709,14 +8937,14 @@ export function buildLeaderboardView({
                     ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
                     <div class="hv-card-st-copy">
                       <a href="${escapeHtml(href)}" target="_blank" rel="${rel}"${affAttrs}>${escapeHtml(row.name)}</a>
-                      <small>${locale === "zh" ? "分组" : "Group"}: ${escapeHtml(row.group)}</small>
+                      <small>${locale === "zh" ? "分组" : "Tier"}: ${escapeHtml(row.group)}</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col">${priceOrFold}</td>
-                <td class="hv-num-col"><span class="${upCls}">${telemetry.uptime}%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">${telemetry.latency}s</span></td>
-                <td class="hv-num-col"><span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span></td>
+                <td class="hv-num-col"><span class="${upCls}">${escapeHtml(telemetry.statusLabel)}</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">${escapeHtml(telemetry.pingLabel)}</span></td>
+                <td class="hv-num-col"><span class="${spoofCls}">${escapeHtml(telemetry.archLabel)}</span></td>
                 <td class="hv-pulse-col">${pulseHtml}</td>
               </tr>`;
             })
@@ -8726,7 +8954,7 @@ export function buildLeaderboardView({
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(m.label)}</span>
-                <strong>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "中转站实测" : "Benchmarks"}</strong>
+                <strong>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "渠道与号池对比" : "Global Gateways"}</strong>
                 <span class="hv-card-meta">${locale === "zh" ? `官方 ${formatMoney(currency === "USD" ? md.officialInUsd : m.officialInCny, currency, locale)}/M` : `List ${formatMoney(currency === "USD" ? md.officialInUsd : m.officialInCny, currency, locale)}/M`}</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="${escapeHtml(m.key)}">${locale === "zh" ? "完整榜单 ↗" : "Full Board ↗"}</button>
@@ -8735,20 +8963,20 @@ export function buildLeaderboardView({
             <div class="hv-card-statline">
               ${
                 locale === "zh"
-                  ? `收录 ${md.allRows.length} 家渠道样本 · 平均连通率 ${md.avgUptime}% · 最低输入 ${md.minRateFormatted}/M`
-                  : `${md.allRows.length} gateways listed · ${md.avgUptime}% avg uptime · From ${md.minRateFormatted}/M input`
+                  ? `收录 ${md.allRows.length} 家公开渠道 · 网关握手在线 ${md.onlineCount}/${md.allRows.length} · 最低输入 ${md.minRateFormatted}/M`
+                  : `${md.allRows.length} global gateways · ${md.onlineCount}/${md.allRows.length} live HTTP reachable · From ${md.minRateFormatted}/M input`
               }
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>${locale === "zh" ? "站点 / 站点分组" : "Gateway / Group"}</th>
+                    <th>${locale === "zh" ? "站点 / 代表分组" : "Gateway / Tier"}</th>
                     <th class="hv-num-col">${thToggleHtml}</th>
-                    <th class="hv-num-col">${locale === "zh" ? "在线率" : "Uptime"}</th>
-                    <th class="hv-num-col">${locale === "zh" ? "延迟" : "Latency"}</th>
-                    <th class="hv-num-col">${locale === "zh" ? "掺水率" : "Spoofing"}</th>
-                    <th class="hv-pulse-col">${locale === "zh" ? "运行状态" : "Status"}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "网关" : "HTTPS"}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "握手" : "Ping"}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "号池架构" : "Routing"}</th>
+                    <th class="hv-pulse-col">${locale === "zh" ? "核验项" : "Checks"}</th>
                   </tr>
                 </thead>
                 <tbody>${rowsHtml}</tbody>

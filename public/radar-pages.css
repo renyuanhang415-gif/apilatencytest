@@ -4632,24 +4632,31 @@ body.is-radar-page .content-section {
   color: #8a5613;
 }
 
-.hv-pulse-grid {
-  display: inline-grid;
-  grid-template-columns: repeat(10, 2.5px);
-  grid-template-rows: repeat(2, 7px);
-  gap: 2px;
+.hv-vcheck-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   vertical-align: middle;
   cursor: help;
 }
 
-.hv-pbar {
-  display: block;
-  width: 2.5px;
-  height: 7px;
-  border-radius: 1.5px;
+.hv-vseg {
+  display: inline-block;
+  width: 11px;
+  height: 5.5px;
+  border-radius: 3px;
+  background: #d7dfe0;
+}
+
+.hv-vseg.is-ok {
   background: #22b365;
 }
 
-.hv-pbar.is-warn {
+.hv-vseg.is-neutral {
+  background: #9fb0b3;
+}
+
+.hv-vseg.is-warn {
   background: #f0a92e;
 }
 
@@ -4892,8 +4899,8 @@ body.is-radar-page .content-section {
 }
 
 .hv-card-table th {
-  padding: 9px 6px 8px;
-  font-size: 11.5px;
+  padding: 9px 4.5px 8px;
+  font-size: 11.25px;
   font-weight: 600;
   color: #6e7778;
   text-align: left;
@@ -4902,9 +4909,14 @@ body.is-radar-page .content-section {
 }
 
 .hv-card-table td {
-  padding: 9px 6px;
+  padding: 9px 4.5px;
   border-bottom: 1px solid #f1f4f4;
   vertical-align: middle;
+}
+
+.hv-card-table .hv-vseg {
+  width: 8px;
+  height: 5px;
 }
 
 .hv-card-table tbody tr:last-child td {

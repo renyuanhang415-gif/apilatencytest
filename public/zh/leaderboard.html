@@ -192,7 +192,7 @@
       <nav class="hv-subnav" aria-label="中转站与渠道雷达切换">
         <span class="hv-subnav-root">中转站与渠道雷达 ›</span>
         <a class="hv-subnav-tab" href="/zh/pricing">渠道价格与倍率榜</a>
-        <a class="hv-subnav-tab is-active" href="/zh/leaderboard">模型实测在线率与掺水榜</a>
+        <a class="hv-subnav-tab is-active" href="/zh/leaderboard">模型网关握手与号池榜</a>
         <a class="hv-subnav-tab" href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
         <a class="hv-subnav-tab" href="/zh#test-tool">自有 Key 测真伪 ↗</a>
       </nav>
@@ -205,9 +205,9 @@
             <span class="pa-meta-dot"></span>
             <span>双栏横向对比 9 款旗舰模型</span>
             <span class="pa-meta-dot"></span>
-            <span>点击表头「价格 / 折扣」可全局切换显示</span>
+            <span>每日实测网关 HTTPS 握手与公开倍率（零模拟跑分）</span>
           </div>
-          <p class="pt-hero-desc">按模型并排比较各家 API 中转站与合规云网关的在线连通率、平均响应耗时、掺水风险评估及每百万 Token 输入到手价。点击任一模型卡片右上角「完整榜单」可展开该模型全量分组明细与缓存计费特征。</p>
+          <p class="pt-hero-desc">按模型并排核对各家 API 中转站与合规云网关的当日 HTTPS 网关握手耗时、号池来源架构（官方直连 / 云官转池 / 共享号池 / 特惠待验）及每百万 Token 输入到手价。流式吐字与模型指纹支持一键带参跳转在线测速台用自有测试 Key 实测。</p>
         </div>
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" href="/zh#test-tool">在线测真伪 ↗</a>
@@ -226,8 +226,8 @@
           <strong data-lb-models-count>9 款旗舰</strong>
         </div>
         <div class="hv-kpi-item">
-          <span>横向核验维度</span>
-          <strong>连通 · 延迟 · 掺水</strong>
+          <span>客观核验维度</span>
+          <strong>HTTPS握手 · 价格 · 架构</strong>
         </div>
         <div class="hv-kpi-item">
           <span>高频旗舰一键钻取</span>
@@ -277,43 +277,28 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
-                <strong>Claude Opus 5.5 中转站实测</strong>
+                <strong>Claude Opus 5.5 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥28/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="opus55">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Anthropic 长程编码与多步 Agent 旗舰，对提示词缓存透传与防降级敏感度最高。</p>
             <div class="hv-card-statline">
-              收录 11 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.24/M
+              收录 11 家公开渠道 · 网关握手在线 11/11 · 最低输入 ¥0.24/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://tokenfree.dev" target="_blank" rel="noopener noreferrer nofollow">TokenFree</a>
-                      <small>分组: cc-max-clean</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥5.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.7s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.7s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
@@ -324,25 +309,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
-                      <small>分组: Claude-AWS Bedrock</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥11.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -354,10 +324,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥5.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">291ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://tokenfree.dev" target="_blank" rel="noopener noreferrer nofollow">TokenFree</a>
+                      <small>分组: cc-max-clean</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1388ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1388ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1388ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -369,10 +354,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥8.4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Claude-AWS Bedrock</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥11.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -380,25 +380,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
-                <strong>GPT-6.3 Astra 中转站实测</strong>
+                <strong>GPT-6.3 Astra 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥56/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gpt63astra">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 顶级复杂推理与跨文件重构旗舰，多轮编码工作流高度依赖 95% 缓存命中。</p>
             <div class="hv-card-statline">
-              收录 14 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.28/M
+              收录 14 家公开渠道 · 网关握手在线 13/14 · 最低输入 ¥0.28/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -406,31 +406,16 @@
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
-                      <small>分组: codex-pro-stable</small>
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: 6.3Astra-狂欢分组</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥2.88</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
-                      <small>分组: gpt-pro-stable</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥5.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -442,10 +427,40 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: GPT-Pro特惠【不降智】</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
+                      <small>分组: codex-pro-stable</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.88</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1455ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1455ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1455ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -457,25 +472,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥3.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
-                      <small>分组: azure-officially</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥40</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">291ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -483,25 +483,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
-                <strong>GPT-6.2 Sol 中转站实测</strong>
+                <strong>GPT-6.2 Sol 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gpt62sol">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 日常高频编码与工具调用主力，兼顾低首字响应延迟与并发吞吐。</p>
             <div class="hv-card-statline">
-              收录 10 家渠道样本 · 平均连通率 99.2% · 最低输入 ¥0.07/M
+              收录 10 家公开渠道 · 网关握手在线 9/10 · 最低输入 ¥0.07/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -509,16 +509,16 @@
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
-                      <small>分组: gpt-azure-direct</small>
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: codex特惠【不降智】</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥5</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -530,10 +530,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -545,10 +545,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -560,25 +560,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">291ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
-                      <small>分组: azure-officially</small>
+                      <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
+                      <small>分组: gpt-azure-direct</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥10</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">855ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (855ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (855ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -586,25 +586,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
-                <strong>Claude Sonnet 5.5 中转站实测</strong>
+                <strong>Claude Sonnet 5.5 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="sonnet55">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Claude Code 与 IDE 编程日常主力，建议优先挑选无系统提示词注入的纯净分组。</p>
             <div class="hv-card-statline">
-              收录 9 家渠道样本 · 平均连通率 99.4% · 最低输入 ¥0.12/M
+              收录 9 家公开渠道 · 网关握手在线 9/9 · 最低输入 ¥0.12/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -618,25 +618,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
-                      <small>分组: Claude-AWS Bedrock</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥5.8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -648,10 +633,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">291ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (291ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -663,10 +648,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Claude-AWS Bedrock</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -678,10 +678,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.5</strong></td>
-                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">287ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -689,25 +689,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /></span>
-                <strong>Gemini 4 Carbon 中转站实测</strong>
+                <strong>Gemini 4 Carbon 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥28/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="gemini4carbon">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Google 百万上下文多模态推理主力，适合整仓代码检索与超长文档解析。</p>
             <div class="hv-card-statline">
-              收录 7 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥1.4/M
+              收录 7 家公开渠道 · 网关握手在线 7/7 · 最低输入 ¥1.4/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -721,10 +721,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -736,10 +736,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -751,10 +751,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥4.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -766,25 +766,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥1.8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">287ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝)</a>
-                      <small>分组: alipay-google</small>
+                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a>
+                      <small>分组: official-openai-compat</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1396ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1396ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1396ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -792,28 +792,43 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /></span>
-                <strong>DeepSeek V4 Pro 中转站实测</strong>
+                <strong>DeepSeek V4 Pro 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥4.5/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">国产高性价比推理与编码主力，可横向对比国内合规专票云与第三方折扣渠道。</p>
             <div class="hv-card-statline">
-              收录 8 家渠道样本 · 平均连通率 99.3% · 最低输入 ¥0.26/M
+              收录 8 家公开渠道 · 网关握手在线 8/8 · 最低输入 ¥0.26/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: 官转-deepseek</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.42</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
@@ -824,10 +839,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1889ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -839,40 +854,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥4.05</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1927ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1927ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1927ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
-                      <small>分组: 官转-deepseek</small>
+                      <a href="https://ai.rtoc.cc" target="_blank" rel="noopener noreferrer nofollow">RTOC AI</a>
+                      <small>分组: 09 Deepseek</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥3.42</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
-                      <small>分组: DeepSeek官K</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥3.6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1389ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1389ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1389ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -884,10 +884,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥1.35</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">246ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (246ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (246ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -895,28 +895,43 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
-                <strong>Qwen 4 Max 中转站实测</strong>
+                <strong>Qwen 4 Max 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥10/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="qwen4max">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">阿里通义旗舰多语言与商业模型，国内直连延迟低，企业生产可直对百炼 9 折通道。</p>
             <div class="hv-card-statline">
-              收录 7 家渠道样本 · 平均连通率 99.7% · 最低输入 ¥1.2/M
+              收录 7 家公开渠道 · 网关握手在线 6/7 · 最低输入 ¥1.2/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: 国模之光</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
+              </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
@@ -927,10 +942,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1889ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -942,40 +957,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode (百炼池)</a>
-                      <small>分组: bailian</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥5</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1927ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1927ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1927ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
-                      <small>分组: 国模之光</small>
+                      <a href="https://relaycore.cn" target="_blank" rel="noopener noreferrer nofollow">RelayCore</a>
+                      <small>分组: cn-stable</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥1.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.9</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">873ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (873ms) · ②页面公开报价 · ③无额外缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (873ms) · ②页面公开报价 · ③无额外缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -987,10 +987,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥6</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1389ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1389ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1389ms) · ②页面公开报价 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -998,25 +998,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /></span>
-                <strong>GLM 6 中转站实测</strong>
+                <strong>GLM 6 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥7/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="glm6">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">智谱新一代编码与 Agent 旗舰，官方含免费 Flash 层与 Coding 包月套餐。</p>
             <div class="hv-card-statline">
-              收录 7 家渠道样本 · 平均连通率 99.3% · 最低输入 ¥0.72/M
+              收录 7 家公开渠道 · 网关握手在线 7/7 · 最低输入 ¥0.72/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -1030,25 +1030,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱开放平台 (Coding 9折)</a>
-                      <small>分组: official-glm-coding</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1376ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1376ms) · ②公开定价接口已核验 · ③无额外缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1376ms) · ②公开定价接口已核验 · ③无额外缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1060,25 +1045,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥1.96</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (GLM 托管 9折)</a>
-                      <small>分组: bailian-glm</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1889ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1889ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1090,10 +1060,40 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥3.2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">云官转池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：云官转池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱开放平台 (Coding 9折)</a>
+                      <small>分组: official-glm-coding</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1378ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (1378ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (1378ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
+                      <small>分组: 国模</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">246ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (246ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (246ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1101,25 +1101,25 @@
             <header class="hv-card-head">
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" decoding="async" /></span>
-                <strong>Grok 4.7 中转站实测</strong>
+                <strong>Grok 4.7 渠道与号池对比</strong>
                 <span class="hv-card-meta">官方 ¥14/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="grok47">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">xAI 高速长上下文推理模型，第三方中转折扣跨度大，大额使用前建议先测流式稳定性。</p>
             <div class="hv-card-statline">
-              收录 7 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.06/M
+              收录 7 家公开渠道 · 网关握手在线 7/7 · 最低输入 ¥0.06/M
             </div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
-                    <th>站点 / 站点分组</th>
+                    <th>站点 / 代表分组</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">在线率</th>
-                    <th class="hv-num-col">延迟</th>
-                    <th class="hv-num-col">掺水率</th>
-                    <th class="hv-pulse-col">运行状态</th>
+                    <th class="hv-num-col">网关</th>
+                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">号池架构</th>
+                    <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
                 <tbody><tr>
@@ -1133,10 +1133,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">289ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (289ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1148,10 +1148,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.5</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">290ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (290ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1163,10 +1163,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.7</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">420ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (420ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
@@ -1178,25 +1178,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥0.28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">287ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">共享号池</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (287ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：共享号池（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-warn"></i></span></td>
               </tr><tr>
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer nofollow">xAI 官方直连</a>
-                      <small>分组: official-api</small>
+                      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝)</a>
+                      <small>分组: alipay-xai</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1.6s</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
-                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.6s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.6s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">247ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项客观核验：①网关HTTPS握手在线 (247ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）" aria-label="4项客观核验：①网关HTTPS握手在线 (247ms) · ②公开定价接口已核验 · ③支持提示词缓存折扣 · ④架构档位：官方直连（流式吐字与模型指纹请用自有Key实测）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1294,9 +1294,9 @@
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">卡片里的「掺水率」评估代表什么？</h3>
+            <h3 class="pa-qa-q">卡片里的「号池架构」与「4项核验条」分别代表什么？</h3>
             <div class="pa-qa-a">
-              <p>「0掺水」指厂商官方接口或阿里云百炼、硅基流动、AWS Bedrock 等零改写直连云；「几乎不」对应明确隔离上游的企业专线或官转分组；「较少」为常规多号池均衡轮询分组；「需自测」则是低于官方 0.5 折的促销特惠池，建议大额使用前先跑指纹验真。</p>
+              <p>我们不在后台编造未经自测的百分比数字，每一行仅展示可客观核实的四项信号（悬停在彩色四格条上可查看明细）：① 当日网关 HTTPS 端点真实握手状态与毫秒耗时；② 是否提供公开定价接口自动核验；③ 是否支持提示词缓存折扣透传；④ 渠道来源档位（「官方直连」指厂商或百炼/硅基流动等持牌大厂，「云官转池」指明确标注 AWS Bedrock / Azure / 官Key 的分组，「共享号池」为常规轮询分组，「特惠待验」为超低折扣池，建议大额使用前用自有 Key 跑一次模型指纹验真）。</p>
             </div>
           </div>
           <div class="pa-qa-row">
