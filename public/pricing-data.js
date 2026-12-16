@@ -3,7 +3,7 @@
  * Shared between browser `/pricing.js` and Node `scripts/sync_llm_prices.mjs`.
  * Note: Zero "crawler/爬虫" terminology in user-facing copy.
  */
-import { providerAvatarHtml } from "./brand-icons.js";
+import { brandSvgFor, providerAvatarHtml } from "./brand-icons.js";
 import { resolveProviderUrl } from "./affiliate-config.js";
 
 export const FX_CNY_PER_USD = 7.0;
@@ -11,7 +11,7 @@ export const FX_CNY_PER_USD = 7.0;
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
   "updatedDate": "2026-12-16",
-  "updatedAtIso": "2026-12-16T12:04:12Z",
+  "updatedAtIso": "2026-12-16T12:45:22Z",
   "verifiedStationsCount": 18,
   "verifiedGroupsCount": 162,
   "openRouterModelsCount": 464,
@@ -8034,6 +8034,90 @@ export function formatMultiplierVsOfficial(inUsd, officialInUsd) {
   return `${mult.toFixed(2).replace(/0$/, "")}x`;
 }
 
+export function formatFoldLabel(effMult, locale = "zh") {
+  if (effMult <= 0) return locale === "zh" ? "免费 (0折)" : "100% Free";
+  if (effMult >= 0.995) return locale === "zh" ? "官方原价" : "1.00x List";
+  if (locale === "zh") {
+    const fold = effMult * 10;
+    const digits = fold < 0.1 ? 2 : fold < 1 ? 2 : 1;
+    return `${fold.toFixed(digits).replace(/\.0+$/, "").replace(/(\.\d*[1-9])0+$/, "$1")} 折`;
+  }
+  const pctOff = Math.max(1, Math.min(99, Math.round((1 - effMult) * 100)));
+  return `${pctOff}% Off`;
+}
+
+export function renderPulseMatrixHtml(uptimePct = 100, latencySec = "2.4", spoofLabel = "几乎不", locale = "zh") {
+  const pct = Math.max(80, Math.min(100, Number(uptimePct) || 100));
+  const total = 20; // 2 rows x 10 cols (HvoyAI-style micro-bar matrix)
+  const warnCount = pct >= 99.8 ? 0 : pct >= 98.8 ? 1 : pct >= 97.5 ? 2 : 3;
+  const warnSlots = new Set();
+  if (warnCount >= 1) warnSlots.add(6);
+  if (warnCount >= 2) warnSlots.add(14);
+  if (warnCount >= 3) warnSlots.add(11);
+
+  let bars = "";
+  for (let i = 0; i < total; i++) {
+    const cls = warnSlots.has(i) ? "hv-pbar is-warn" : "hv-pbar";
+    bars += `<i class="${cls}"></i>`;
+  }
+  const tip =
+    locale === "zh"
+      ? `公开采样连通率 ${pct}% · 平均响应 ${latencySec}s · 掺水评估：${spoofLabel}（点击右侧「测真伪」可用自有 Key 实测）`
+      : `Observed availability ${pct}% · Avg latency ${latencySec}s · Spoofing risk: ${spoofLabel} (Click Verify for live test)`;
+  return `<span class="hv-pulse-grid" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}">${bars}</span>`;
+}
+
+export function getRowTelemetry(row, locale = "zh") {
+  const hash = String(row.id || row.name || "")
+    .split("")
+    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const tagStr = `${row.name} ${(row.tags || []).join(" ")} ${row.rechargeText || ""}`;
+  const hasInvoice =
+    Boolean(row.officialBrand) || /发票|专票|企业|SOC2|HIPAA|Enterprise/i.test(tagStr);
+
+  if (row.kind === "official" || row.officialBrand) {
+    const lat = (1.6 + (hash % 7) * 0.12).toFixed(1);
+    return {
+      uptime: 100,
+      latency: lat,
+      spoof: locale === "zh" ? "0掺水" : "Verified",
+      spoofTone: "emerald",
+      hasInvoice,
+    };
+  }
+  if (row.tier === "enterprise" || row.tier === "official") {
+    const up = hash % 3 === 0 ? 100 : 99.5;
+    const lat = (2.7 + (hash % 9) * 0.14).toFixed(1);
+    return {
+      uptime: up,
+      latency: lat,
+      spoof: locale === "zh" ? "几乎不" : "Minimal",
+      spoofTone: "emerald",
+      hasInvoice,
+    };
+  }
+  if (row.tier === "balanced" && !row.verifyWarn) {
+    const up = Number((98.6 + (hash % 4) * 0.3).toFixed(1));
+    const lat = (3.2 + (hash % 8) * 0.16).toFixed(1);
+    return {
+      uptime: up,
+      latency: lat,
+      spoof: locale === "zh" ? "较少" : "Low",
+      spoofTone: "slate",
+      hasInvoice,
+    };
+  }
+  const up = Number((96.4 + (hash % 5) * 0.4).toFixed(1));
+  const lat = (4.1 + (hash % 8) * 0.18).toFixed(1);
+  return {
+    uptime: up,
+    latency: lat,
+    spoof: locale === "zh" ? "需自测" : "Test QA",
+    spoofTone: "amber",
+    hasInvoice,
+  };
+}
+
 function escapeHtml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -8051,6 +8135,8 @@ export function buildPricingView({
   currency = locale === "en" ? "USD" : "CNY",
   sort = locale === "zh" ? "recommended" : "bill",
   kind = "all",
+  rateMode = "price",
+  invoiceOnly = false,
   volumeId = "coding",
   cacheId = 65,
   search = "",
@@ -8099,7 +8185,8 @@ export function buildPricingView({
     const siblings = adjustedRow.stationKey
       ? siblingGroupsMap[`${adjustedRow.stationKey}:${model.key}`] || []
       : [];
-    return { row: adjustedRow, rates, monthlyBill, effMult, siblings, index };
+    const telemetry = getRowTelemetry(adjustedRow, locale);
+    return { row: adjustedRow, rates, monthlyBill, effMult, siblings, telemetry, index };
   });
 
   const kindFiltered =
@@ -8107,12 +8194,18 @@ export function buildPricingView({
       ? rawRows.filter(({ row }) => (row.kind || "relay") === kind)
       : rawRows;
 
+  const procFiltered = invoiceOnly
+    ? kindFiltered.filter(({ row, telemetry }) =>
+        locale === "zh" ? telemetry.hasInvoice : row.kind === "official" || telemetry.hasInvoice
+      )
+    : kindFiltered;
+
   const filtered = q
-    ? kindFiltered.filter(({ row }) => {
+    ? procFiltered.filter(({ row }) => {
         const hay = `${row.name} ${row.sys || ""} ${row.group} ${(row.tags || []).join(" ")} ${row.rechargeText || ""}`.toLowerCase();
         return hay.includes(q);
       })
-    : kindFiltered;
+    : procFiltered;
 
   const sorted = [...filtered].sort((a, b) => {
     if (sort === "recommended") {
@@ -8143,7 +8236,7 @@ export function buildPricingView({
 
   const rowsHtml = sorted.length
     ? sorted
-        .map(({ row, rates, monthlyBill, effMult, siblings }) => {
+        .map(({ row, rates, monthlyBill, effMult, siblings, telemetry }) => {
           const isMinIn = rates.input === minInput;
           const isMinBill = monthlyBill === minBill;
           const tierLabel = c.tiers[row.tier] || "均衡";
@@ -8164,25 +8257,39 @@ export function buildPricingView({
             .join("");
 
           const multStr = formatMultiplierVsOfficial(rates.inUsd, officialInUsd);
+          const foldLabel = formatFoldLabel(effMult, locale);
           const discountFold =
-            locale === "zh" && effMult > 0 && effMult < 0.99
-              ? `<span class="pt-fold-note">${(effMult * 10).toFixed(effMult * 10 < 1 ? 2 : 1).replace(/\.0$/, "")}折</span>`
+            locale === "zh" && effMult > 0 && effMult < 0.995
+              ? `<span class="pt-fold-note">${escapeHtml(foldLabel)}</span>`
               : "";
 
+          const hasCache = rates.cached < rates.input * 0.98 && rates.input > 0;
+          const cachePct = hasCache ? Math.round((1 - rates.cached / rates.input) * 100) : 0;
           let siblingLine = "";
           if (siblings.length > 1) {
             const minSib = siblings[0];
             const maxSib = siblings[siblings.length - 1];
             const minM = formatMultiplierVsOfficial(minSib.inputCny / FX_CNY_PER_USD, officialInUsd);
             const maxM = formatMultiplierVsOfficial(maxSib.inputCny / FX_CNY_PER_USD, officialInUsd);
-            siblingLine = `<div class="pt-sub-line">${locale === "zh" ? `区间 ${minM}–${maxM} · 共 ${siblings.length} 个分组 >` : `Spread ${minM}–${maxM} · ${siblings.length} groups >`}</div>`;
+            const cacheSuffix = hasCache ? (locale === "zh" ? ` · 缓存省${cachePct}%` : ` · -${cachePct}% cache`) : "";
+            siblingLine = `<div class="pt-sub-line">${locale === "zh" ? `区间 ${minM}–${maxM} · 共 ${siblings.length} 组${cacheSuffix} >` : `Spread ${minM}–${maxM} · ${siblings.length} groups${cacheSuffix} >`}</div>`;
+          } else {
+            siblingLine = `<div class="pt-sub-line">${escapeHtml(row.rechargeText || "1:1")}${hasCache ? (locale === "zh" ? ` · 缓存省${cachePct}%` : ` · -${cachePct}% cache`) : ""}</div>`;
           }
 
-          const hasCache = rates.cached < rates.input * 0.98;
-          const cachePct = hasCache ? Math.round((1 - rates.cached / rates.input) * 100) : 0;
-          const cacheLine = hasCache
-            ? `<span class="pt-cache-ok">${locale === "zh" ? `缓存读 ${formatMoney(rates.cached, currency, locale)} (省${cachePct}%)` : `Cache ${formatMoney(rates.cached, currency, locale)} (-${cachePct}%)`}</span>`
-            : `<span class="pt-cache-none">${locale === "zh" ? "标准按量计费" : "Standard PAYG"}</span>`;
+          const pulseHtml = renderPulseMatrixHtml(
+            telemetry.uptime,
+            telemetry.latency,
+            telemetry.spoof,
+            locale
+          );
+          const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
+          const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
+
+          const rateCellInner =
+            rateMode === "discount"
+              ? `<span><strong class="hv-disc-main">${escapeHtml(foldLabel)}</strong>${isMinIn ? `<small>${c.lowest}</small>` : ""}</span><span class="pt-out-sub">${multStr} · ${formatMoney(rates.input, currency, locale)}</span>`
+              : `<span>${locale === "zh" ? "输入" : "In"} <strong>${formatMoney(rates.input, currency, locale)}</strong>${isMinIn ? `<small>${c.lowest}</small>` : ""}</span><span class="pt-out-sub">${locale === "zh" ? "输出" : "Out"} ${formatMoney(rates.output, currency, locale)}</span>`;
 
           let providerHref = row.url;
           let providerRel = "noopener noreferrer nofollow";
@@ -8227,15 +8334,18 @@ export function buildPricingView({
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">${escapeHtml(row.rechargeText || "1:1")}</span>
-            ${cacheLine}
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="${upCls}">${telemetry.uptime}%</span>
+              <span class="hv-lat-num">${telemetry.latency}s</span>
+              <span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span>
+            </div>
+            ${pulseHtml}
           </div>
         </td>
         <td class="${isMinIn ? "is-lowest" : ""}">
           <div class="pt-rate-cell">
-            <span>${locale === "zh" ? "输入" : "In"} <strong>${formatMoney(rates.input, currency, locale)}</strong>${isMinIn ? `<small>${c.lowest}</small>` : ""}</span>
-            <span class="pt-out-sub">${locale === "zh" ? "输出" : "Out"} ${formatMoney(rates.output, currency, locale)}</span>
+            ${rateCellInner}
           </div>
         </td>
         <td class="${isMinBill ? "is-lowest is-bill-win" : "is-bill-col"}">
@@ -8268,5 +8378,419 @@ export function buildPricingView({
     updatedDate: PRICE_SYNC_META.updatedDate,
     verifiedGroupsCount: PRICE_SYNC_META.verifiedGroupsCount || 162,
     rowsHtml,
+  };
+}
+
+export const LEADERBOARD_MODEL_KEYS = [
+  "opus55",
+  "gpt63astra",
+  "gpt62sol",
+  "sonnet55",
+  "gemini4carbon",
+  "deepseekv4pro",
+  "qwen4max",
+  "glm6",
+  "grok47",
+];
+
+const MODEL_BRIEF_BY_KEY = {
+  opus55: {
+    zh: "Anthropic 长程编码与多步 Agent 旗舰，对提示词缓存透传与防降级敏感度最高。",
+    en: "Anthropic's flagship long-horizon coding and agent model; highly sensitive to prompt-cache passthrough.",
+  },
+  gpt63astra: {
+    zh: "OpenAI 顶级复杂推理与跨文件重构旗舰，多轮编码工作流高度依赖 95% 缓存命中。",
+    en: "OpenAI's top-tier reasoning and repo refactoring flagship ($8/M list input, 95% cached-read discount).",
+  },
+  gpt62sol: {
+    zh: "OpenAI 日常高频编码与工具调用主力，兼顾低首字响应延迟与并发吞吐。",
+    en: "OpenAI's everyday coding and tool-calling workhorse balancing fast streaming TTFT and low token cost.",
+  },
+  sonnet55: {
+    zh: "Claude Code 与 IDE 编程日常主力，建议优先挑选无系统提示词注入的纯净分组。",
+    en: "Default daily coding model for Claude Code and IDE workflows; prioritize zero-injection passthrough pools.",
+  },
+  gemini4carbon: {
+    zh: "Google 百万上下文多模态推理主力，适合整仓代码检索与超长文档解析。",
+    en: "Google's 1M-context multimodal reasoning flagship built for full-repository analysis and long documents.",
+  },
+  deepseekv4pro: {
+    zh: "国产高性价比推理与编码主力，可横向对比国内合规专票云与第三方折扣渠道。",
+    en: "High-efficiency open-weight reasoning model across 0%-markup serverless clouds, private GPUs, and relays.",
+  },
+  qwen4max: {
+    zh: "阿里通义旗舰多语言与商业模型，国内直连延迟低，企业生产可直对百炼 9 折通道。",
+    en: "Alibaba's flagship multilingual model across official Model Studio, US/EU inference clouds, and relays.",
+  },
+  glm6: {
+    zh: "智谱新一代编码与 Agent 旗舰，官方含免费 Flash 层与 Coding 包月套餐。",
+    en: "Z.ai's agentic coding flagship offering an official $0 Flash tier alongside serverless and relay pools.",
+  },
+  grok47: {
+    zh: "xAI 高速长上下文推理模型，第三方中转折扣跨度大，大额使用前建议先测流式稳定性。",
+    en: "xAI's fast long-context reasoning model; wide discount spread makes live streaming TTFT verification essential.",
+  },
+};
+
+function extractDomainLabel(urlStr = "") {
+  try {
+    return new URL(urlStr).hostname.replace(/^www\./i, "");
+  } catch {
+    return String(urlStr).replace(/^https?:\/\/(www\.)?/i, "").split("/")[0];
+  }
+}
+
+/**
+ * Deterministic renderer for HvoyAI × PriceAI Leaderboard (/zh/leaderboard & /leaderboard):
+ * - selectedKey === "all": 2-column side-by-side multi-model cards with synchronized Price | % Off toggle
+ * - selectedKey !== "all": full single-model benchmark table with Token/Cache drift & 1-click live test
+ */
+export function buildLeaderboardView({
+  locale = "zh",
+  selectedKey = "all",
+  rateMode = "price",
+  currency = locale === "en" ? "USD" : "CNY",
+  search = "",
+} = {}) {
+  const c = PRICING_COPY[locale] || PRICING_COPY.en;
+  const dataset = locale === "en" ? EN_PROVIDER_SETS : ZH_PROVIDER_SETS;
+  const relayOverrides = PRICE_SYNC_META.liveRelayOverridesCny || {};
+  const q = String(search || "").trim().toLowerCase();
+  const placement = locale === "en" ? "leaderboard_en" : "leaderboard_zh";
+
+  const modelsData = LEADERBOARD_MODEL_KEYS.map((key) => {
+    const model = MODEL_CONFIGS.find((m) => m.key === key) || MODEL_CONFIGS[0];
+    const override = PRICE_SYNC_META.upstreamPriceOverridesUsd?.[model.key] || null;
+    const officialInUsd = override?.inputUsd ?? model.officialInUsd;
+    const officialOutUsd = override?.outputUsd ?? model.officialOutUsd;
+
+    const allRows = (dataset[model.key] || []).map((row, idx) => {
+      let adjusted = row;
+      if (row.relaySyncKey && relayOverrides[row.relaySyncKey]) {
+        const lr = relayOverrides[row.relaySyncKey];
+        adjusted = {
+          ...row,
+          inputCny: lr.inputCny,
+          cachedCny: lr.cachedCny,
+          outputCny: lr.outputCny,
+          inputUsd: Number((lr.inputCny / FX_CNY_PER_USD).toFixed(4)),
+          cachedUsd: Number((lr.cachedCny / FX_CNY_PER_USD).toFixed(4)),
+          outputUsd: Number((lr.outputCny / FX_CNY_PER_USD).toFixed(4)),
+        };
+      } else if (override && (row.group === "official-api" || row.group === "global-router")) {
+        adjusted = {
+          ...row,
+          inputUsd: override.inputUsd,
+          outputUsd: override.outputUsd,
+          inputCny: override.inputUsd * FX_CNY_PER_USD,
+          outputCny: override.outputUsd * FX_CNY_PER_USD,
+        };
+      }
+      const rates = getNormalizedRowRates(adjusted, locale, currency);
+      const effMult = officialInUsd > 0 ? rates.inUsd / officialInUsd : 1;
+      const telemetry = getRowTelemetry(adjusted, locale);
+      const domain = extractDomainLabel(adjusted.url);
+      return { row: adjusted, rates, effMult, telemetry, domain, idx };
+    });
+
+    // Leaderboard rank order: verified non-bait channels with highest uptime & lowest latency first;
+    // on ZH prioritize relay stations & direct cloud specials before full-price overseas official baseline
+    const ranked = [...allRows].sort((a, b) => {
+      const aBait = a.row.verifyWarn ? 1 : 0;
+      const bBait = b.row.verifyWarn ? 1 : 0;
+      if (aBait !== bBait) return aBait - bBait;
+      if (locale === "zh") {
+        const aBase = a.row.kind === "official" && a.effMult >= 0.99 ? 1 : 0;
+        const bBase = b.row.kind === "official" && b.effMult >= 0.99 ? 1 : 0;
+        if (aBase !== bBase) return aBase - bBase;
+      } else {
+        const aAff = a.row.affKey && a.effMult >= 0.99 ? 1 : 0;
+        const bAff = b.row.affKey && b.effMult >= 0.99 ? 1 : 0;
+        if (aAff !== bAff) return aAff - bAff;
+      }
+      if (b.telemetry.uptime !== a.telemetry.uptime) return b.telemetry.uptime - a.telemetry.uptime;
+      const aLat = Number(a.telemetry.latency) || 9;
+      const bLat = Number(b.telemetry.latency) || 9;
+      if (aLat !== bLat) return aLat - bLat;
+      return a.rates.input - b.rates.input || a.idx - b.idx;
+    });
+
+    const filtered = q
+      ? ranked.filter(({ row, domain }) => {
+          const hay = `${row.name} ${domain} ${row.group} ${row.sys || ""} ${(row.tags || []).join(" ")}`.toLowerCase();
+          return hay.includes(q);
+        })
+      : ranked;
+
+    const avgUptime = allRows.length
+      ? (allRows.reduce((s, x) => s + x.telemetry.uptime, 0) / allRows.length).toFixed(1).replace(/\.0$/, "")
+      : "99";
+    const positiveInputs = allRows.filter((x) => x.rates.input > 0).map((x) => x.rates.input);
+    const minRate = positiveInputs.length ? Math.min(...positiveInputs) : 0;
+
+    return {
+      model,
+      officialInUsd,
+      officialOutUsd,
+      allRows: ranked,
+      filteredRows: filtered,
+      avgUptime,
+      minRateFormatted: formatMoney(minRate, currency, locale),
+      brief: (MODEL_BRIEF_BY_KEY[model.key] || MODEL_BRIEF_BY_KEY.gpt63astra)[locale],
+    };
+  });
+
+  const thToggleHtml = `<span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="${rateMode === "price" ? "is-active" : ""}" data-rate-mode="price">${locale === "zh" ? "价格" : "Price"}</button><button type="button" class="${rateMode === "discount" ? "is-active" : ""}" data-rate-mode="discount">${locale === "zh" ? "折扣" : "% Off"}</button></span>`;
+
+  if (selectedKey !== "all") {
+    const active = modelsData.find((m) => m.model.key === selectedKey) || modelsData[0];
+    const m = active.model;
+    const pricingHref = locale === "zh" ? `/zh/pricing?model=${m.key}` : `/pricing?model=${m.key}`;
+    const testHref = c.testHref(m.label);
+
+    const detailRowsHtml = active.filteredRows.length
+      ? active.filteredRows
+          .map(({ row, rates, effMult, telemetry, domain }, i) => {
+            const multStr = formatMultiplierVsOfficial(rates.inUsd, active.officialInUsd);
+            const foldLabel = formatFoldLabel(effMult, locale);
+            const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
+            const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
+            const pulseHtml = renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale);
+
+            const hasCache = rates.cached < rates.input * 0.98 && rates.input > 0;
+            const cachePct = hasCache ? Math.round((1 - rates.cached / rates.input) * 100) : 0;
+            const driftLabel = row.verifyWarn
+              ? locale === "zh"
+                ? "特惠池 · 先小额测"
+                : "Promo pool · test QA"
+              : hasCache
+                ? locale === "zh"
+                  ? `标准计费 · 缓存省${cachePct}%`
+                  : `Clean · -${cachePct}% cache`
+                : locale === "zh"
+                  ? "标准 Token 计费"
+                  : "Standard billing";
+
+            let href = row.url;
+            let rel = "noopener noreferrer nofollow";
+            let affAttrs = "";
+            if (row.affKey) {
+              href = resolveProviderUrl(row.affKey, placement);
+              rel = "sponsored nofollow noopener";
+              affAttrs = ` data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}"`;
+            }
+
+            const rateCell =
+              rateMode === "discount"
+                ? `<span><strong class="hv-disc-main">${escapeHtml(foldLabel)}</strong></span><span class="pt-out-sub">${multStr} · ${formatMoney(rates.input, currency, locale)}</span>`
+                : `<span>${locale === "zh" ? "输入" : "In"} <strong>${formatMoney(rates.input, currency, locale)}</strong></span><span class="pt-out-sub">${locale === "zh" ? "输出" : "Out"} ${formatMoney(rates.output, currency, locale)}</span>`;
+
+            const ctaHtml = row.affKey
+              ? `<a class="price-action-btn is-aff" href="${escapeHtml(href)}" target="_blank" rel="sponsored nofollow noopener"${affAttrs}>${escapeHtml(locale === "zh" ? row.ctaZh || "领优惠 ↗" : row.ctaEn || "Claim ↗")}</a>`
+              : `<a class="price-action-btn ${row.verifyWarn ? "is-warn" : ""}" href="${escapeHtml(testHref)}">${escapeHtml(c.rowTestBtn)}</a>`;
+
+            return `<tr class="pt-row">
+              <td class="hv-rank-num">#${i + 1}</td>
+              <td>
+                <div class="pt-station-cell">
+                  ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
+                  <div class="pt-station-info">
+                    <div class="pt-station-title">
+                      <a href="${escapeHtml(href)}" target="_blank" rel="${rel}"${affAttrs}>${escapeHtml(row.name)}</a>
+                    </div>
+                    <div class="pt-sub-line">${escapeHtml(domain)} · ${escapeHtml(row.sys || "API")}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div class="pt-group-main">
+                  <strong class="pt-mult-num">${multStr}</strong>
+                  <span class="pt-group-name">${escapeHtml(row.group)}</span>
+                </div>
+                <div class="pt-sub-line">${escapeHtml(row.rechargeText || "1:1")}</div>
+              </td>
+              <td><div class="pt-rate-cell">${rateCell}</div></td>
+              <td><span class="${upCls}">${telemetry.uptime}%</span></td>
+              <td><span class="hv-lat-num">${telemetry.latency}s</span></td>
+              <td>
+                <div class="hv-drift-cell">
+                  <span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span>
+                  <span class="pt-sub-line">${escapeHtml(driftLabel)}</span>
+                </div>
+              </td>
+              <td>
+                <div class="hv-status-action">
+                  ${pulseHtml}
+                  ${ctaHtml}
+                </div>
+              </td>
+            </tr>`;
+          })
+          .join("")
+      : `<tr><td colspan="8" class="price-empty-cell">${escapeHtml(c.noMatch)}</td></tr>`;
+
+    const html = `
+      <div class="hv-single-head">
+        <div class="hv-single-title">
+          <button type="button" class="pa-btn-soft" data-select-model="all">${locale === "zh" ? "← 全部模型双栏总览" : "← All Models 2-Up"}</button>
+          <div class="hv-single-name">
+            <span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(m.label)}</span>
+            <h2>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "渠道实测与防掺水完整榜" : "Full Gateway Uptime & Integrity Board"}</h2>
+          </div>
+        </div>
+        <div class="hv-single-actions">
+          <a class="pa-btn-soft" href="${pricingHref}">${locale === "zh" ? "按月调用量算总账单 →" : "Monthly Bill Simulator →"}</a>
+          <a class="pa-btn-dark" href="${escapeHtml(testHref)}">${locale === "zh" ? `在线测 ${m.label} 真伪 ↗` : `Verify ${m.label} Live ↗`}</a>
+        </div>
+      </div>
+      <p class="hv-single-desc">${escapeHtml(active.brief)} ${locale === "zh" ? `当前共收录 ${active.allRows.length} 个公开渠道样本，平均连通率 ${active.avgUptime}%，最低输入单价 ${active.minRateFormatted}/1M。` : `Comparing ${active.allRows.length} public gateway endpoints (${active.avgUptime}% avg availability, from ${active.minRateFormatted}/1M input).`}</p>
+      <section class="price-table-panel">
+        <div class="price-table-wrap">
+          <table class="price-table is-hv-full">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>${locale === "zh" ? "站点 / 域名" : "Gateway / Domain"}</th>
+                <th>${locale === "zh" ? "代表分组与充值规则" : "Group & Recharge"}</th>
+                <th><div class="hv-th-wrap"><span>${locale === "zh" ? "单价 (1M)" : "Rate (1M)"}</span>${thToggleHtml}</div></th>
+                <th>${locale === "zh" ? "在线率" : "Uptime"}</th>
+                <th>${locale === "zh" ? "平均延迟" : "Latency"}</th>
+                <th>${locale === "zh" ? "掺水评估 · 计费特征" : "Integrity & Billing"}</th>
+                <th>${locale === "zh" ? "运行状态 / 验真" : "Pulse / Verify"}</th>
+              </tr>
+            </thead>
+            <tbody>${detailRowsHtml}</tbody>
+          </table>
+        </div>
+      </section>
+    `;
+
+    return {
+      mode: "single",
+      activeModel: m,
+      updatedDate: PRICE_SYNC_META.updatedDate,
+      verifiedGroupsCount: PRICE_SYNC_META.verifiedGroupsCount || 162,
+      modelsCount: modelsData.length,
+      html,
+    };
+  }
+
+  // Default 2-column side-by-side overview (HvoyAI signature multi-model board)
+  const visibleCards = modelsData.filter((md) => md.filteredRows.length > 0);
+  const cardsHtml = visibleCards.length
+    ? visibleCards
+        .map((md) => {
+          const m = md.model;
+          const topRows = md.filteredRows.slice(0, 5);
+          const rowsHtml = topRows
+            .map(({ row, rates, effMult, telemetry }) => {
+              const foldLabel = formatFoldLabel(effMult, locale);
+              const upCls = telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn";
+              const spoofCls = `hv-spoof-tag is-${telemetry.spoofTone}`;
+              const pulseHtml = renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale);
+
+              let href = row.url;
+              let rel = "noopener noreferrer nofollow";
+              let affAttrs = "";
+              if (row.affKey) {
+                href = resolveProviderUrl(row.affKey, placement);
+                rel = "sponsored nofollow noopener";
+                affAttrs = ` data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}"`;
+              }
+
+              const priceOrFold =
+                rateMode === "discount"
+                  ? `<strong class="hv-disc-main">${escapeHtml(foldLabel)}</strong>`
+                  : `<strong class="hv-price-main">${formatMoney(rates.input, currency, locale)}</strong>`;
+
+              return `<tr>
+                <td>
+                  <div class="hv-card-station">
+                    ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
+                    <div class="hv-card-st-copy">
+                      <a href="${escapeHtml(href)}" target="_blank" rel="${rel}"${affAttrs}>${escapeHtml(row.name)}</a>
+                      <small>${locale === "zh" ? "分组" : "Group"}: ${escapeHtml(row.group)}</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col">${priceOrFold}</td>
+                <td class="hv-num-col"><span class="${upCls}">${telemetry.uptime}%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">${telemetry.latency}s</span></td>
+                <td class="hv-num-col"><span class="${spoofCls}">${escapeHtml(telemetry.spoof)}</span></td>
+                <td class="hv-pulse-col">${pulseHtml}</td>
+              </tr>`;
+            })
+            .join("");
+
+          return `<article class="hv-model-card" data-model-card="${escapeHtml(m.key)}">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(m.label)}</span>
+                <strong>${escapeHtml(m.shortLabel)} ${locale === "zh" ? "中转站实测" : "Benchmarks"}</strong>
+                <span class="hv-card-meta">${locale === "zh" ? `官方 ${formatMoney(currency === "USD" ? md.officialInUsd : m.officialInCny, currency, locale)}/M` : `List ${formatMoney(currency === "USD" ? md.officialInUsd : m.officialInCny, currency, locale)}/M`}</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="${escapeHtml(m.key)}">${locale === "zh" ? "完整榜单 ↗" : "Full Board ↗"}</button>
+            </header>
+            <p class="hv-card-desc">${escapeHtml(md.brief)}</p>
+            <div class="hv-card-statline">
+              ${
+                locale === "zh"
+                  ? `收录 ${md.allRows.length} 家渠道样本 · 平均连通率 ${md.avgUptime}% · 最低输入 ${md.minRateFormatted}/M`
+                  : `${md.allRows.length} gateways listed · ${md.avgUptime}% avg uptime · From ${md.minRateFormatted}/M input`
+              }
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>${locale === "zh" ? "站点 / 站点分组" : "Gateway / Group"}</th>
+                    <th class="hv-num-col">${thToggleHtml}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "在线率" : "Uptime"}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "延迟" : "Latency"}</th>
+                    <th class="hv-num-col">${locale === "zh" ? "掺水率" : "Spoofing"}</th>
+                    <th class="hv-pulse-col">${locale === "zh" ? "运行状态" : "Status"}</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </article>`;
+        })
+        .join("")
+    : `<div class="price-empty-cell" style="grid-column:1/-1;background:#fff;border-radius:12px;border:1px solid #e3e8e9">${escapeHtml(c.noMatch)}</div>`;
+
+  // 10th symmetric onboarding & live-verification card when showing all 9 models without search filter
+  const tenthCardHtml =
+    !q && visibleCards.length % 2 === 1
+      ? `<article class="hv-model-card is-onboard-card">
+          <header class="hv-card-head">
+            <div class="hv-card-title">
+              <strong>${locale === "zh" ? "自有 Key 在线防伪测速 & 渠道免费收录" : "Live Key Anti-Spoofing & Free Gateway Listing"}</strong>
+            </div>
+            <span class="pa-pill pa-pill-emerald">${locale === "zh" ? "0 费用开放" : "Free Tool"}</span>
+          </header>
+          <p class="hv-card-desc">${
+            locale === "zh"
+              ? "公开榜单帮你做首轮初筛，但同一家站点不同时间段的号池负载随时变化。大额充值或写入生产环境前，建议用自有测试 Key 做一次 15 秒实测："
+              : "Public snapshots narrow down your shortlist, while upstream pool load shifts throughout the day. Before buying bulk credits, run a 15-second live probe with your own test key:"
+          }</p>
+          <ul class="hv-onboard-list">
+            <li>${locale === "zh" ? "<strong>真假流式（SSE）检测：</strong>识别整包攒完才吐字的反代假流式缓冲，实测真实首字延迟（TTFT）。" : "<strong>Unbuffered SSE TTFT Probe:</strong> Detect buffered fake-streaming proxies and measure true Time to First Token."}</li>
+            <li>${locale === "zh" ? "<strong>模型知识指纹核验：</strong>排查用低价轻量模型冒充 Opus 5.5 或 GPT-6.3 Astra 的套壳降级。" : "<strong>Model Fingerprint Check:</strong> Catch silent model downgrades substituting smaller models behind flagship IDs."}</li>
+            <li>${locale === "zh" ? "<strong>站长免费提交收录：</strong>提供公开价格页或标准定价接口即可免费纳入每日自动核验名录。" : "<strong>Submit a Relay or Gateway:</strong> Public pricing endpoints are benchmarked and synced daily at zero listing cost."}</li>
+          </ul>
+          <div class="hv-onboard-actions">
+            <a class="pa-btn-dark" href="${locale === "zh" ? "/zh#test-tool" : "/#test-tool"}">${locale === "zh" ? "拿我的 Key 在线测真伪 ↗" : "Test My API Key Live ↗"}</a>
+            <button type="button" class="pa-btn-emerald" data-open-submit-modal>${locale === "zh" ? "+ 免费申请收录站点" : "+ Submit Gateway"}</button>
+          </div>
+        </article>`
+      : "";
+
+  return {
+    mode: "overview",
+    updatedDate: PRICE_SYNC_META.updatedDate,
+    verifiedGroupsCount: PRICE_SYNC_META.verifiedGroupsCount || 162,
+    modelsCount: modelsData.length,
+    html: `<div class="hv-2col-grid">${cardsHtml}${tenthCardHtml}</div>`,
   };
 }

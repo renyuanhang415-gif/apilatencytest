@@ -199,6 +199,14 @@
         </div>
       </header>
 
+      <nav class="hv-subnav" aria-label="中转站与渠道雷达切换">
+        <span class="hv-subnav-root">中转站与渠道雷达 ›</span>
+        <a class="hv-subnav-tab is-active" href="/zh/pricing">渠道价格与倍率榜</a>
+        <a class="hv-subnav-tab" href="/zh/leaderboard">模型实测在线率与掺水榜</a>
+        <a class="hv-subnav-tab" href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
+        <a class="hv-subnav-tab" href="/zh#test-tool">自有 Key 测真伪 ↗</a>
+      </nav>
+
       <nav class="pt-model-ribbon" aria-label="切换模型家族" data-model-ribbon>
         <button type="button" class="pt-ribbon-pill is-active" data-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
         <button type="button" class="pt-ribbon-pill" data-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
@@ -253,7 +261,7 @@
               class="price-search-input"
               type="search"
               data-price-search
-              placeholder="搜索站点名称、分组、发票、支付宝..."
+              placeholder="搜站点、分组或发票..."
               aria-label="搜索中转站或标签"
               autocomplete="off"
             />
@@ -266,6 +274,7 @@
           </div>
           <div class="pt-mini-group" data-volume-pills title="模拟每月 Token 调用量"></div>
           <div class="pt-mini-group" data-cache-pills title="模拟提示词缓存命中率"></div>
+          <button type="button" class="pt-mini-pill hv-invoice-btn" data-invoice-only title="仅显示支持开具发票或官方企业通道的渠道">✓ 可开发票</button>
         </div>
         <div class="pt-filter-right">
           <select class="pt-sort-select" data-sort-select aria-label="排序方式"></select>
@@ -288,8 +297,8 @@
               <tr>
                 <th>站点 / 渠道</th>
                 <th>代表分组与综合倍率</th>
-                <th>倍率构成与缓存</th>
-                <th>到手单价 (1M)</th>
+                <th>连通率 · 延迟 · 掺水</th>
+                <th><div class="hv-th-wrap"><span>到手价 (1M)</span><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">单价</button><button type="button" data-rate-mode="discount">折扣</button></span></div></th>
                 <th>预估月账单</th>
                 <th>分组 / 验真</th>
               </tr>
@@ -312,22 +321,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
               <strong class="pt-mult-num">0.01x</strong>
-              <span class="pt-fold-note">0.14折</span>
+              <span class="pt-fold-note">0.14 折</span>
               <span class="pt-group-name">6.3Astra-狂欢分组</span>
             </div>
-            <div class="pt-sub-line">区间 0.009x–0.04x · 共 5 个分组 ></div>
+            <div class="pt-sub-line">区间 0.009x–0.04x · 共 5 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.04 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.7s</span>
+              <span class="hv-spoof-tag is-slate">较少</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥0.8</strong></span>
-            <span class="pt-out-sub">输出 ¥4</span>
+            <span>输入 <strong>¥0.8</strong></span><span class="pt-out-sub">输出 ¥4</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -354,22 +366,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
               <strong class="pt-mult-num">0.04x</strong>
-              <span class="pt-fold-note">0.43折</span>
+              <span class="pt-fold-note">0.43 折</span>
               <span class="pt-group-name">GPT Pro稳定</span>
             </div>
-            <div class="pt-sub-line">区间 0.006x–0.04x · 共 8 个分组 ></div>
+            <div class="pt-sub-line">区间 0.006x–0.04x · 共 8 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.12 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.3s</span>
+              <span class="hv-spoof-tag is-emerald">几乎不</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥2.4</strong></span>
-            <span class="pt-out-sub">输出 ¥12</span>
+            <span>输入 <strong>¥2.4</strong></span><span class="pt-out-sub">输出 ¥12</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -396,22 +411,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
               <strong class="pt-mult-num">0.05x</strong>
-              <span class="pt-fold-note">0.50折</span>
+              <span class="pt-fold-note">0.5 折</span>
               <span class="pt-group-name">GPT-Pro特惠【不降智】</span>
             </div>
-            <div class="pt-sub-line">区间 0.01x–0.07x · 共 5 个分组 ></div>
+            <div class="pt-sub-line">区间 0.01x–0.07x · 共 5 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">7:1 (¥7=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.14 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">98.9%</span>
+              <span class="hv-lat-num">4.0s</span>
+              <span class="hv-spoof-tag is-slate">较少</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 98.9% · 平均响应 4.0s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.9% · 平均响应 4.0s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥2.8</strong></span>
-            <span class="pt-out-sub">输出 ¥14</span>
+            <span>输入 <strong>¥2.8</strong></span><span class="pt-out-sub">输出 ¥14</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -438,22 +456,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
               <strong class="pt-mult-num">0.05x</strong>
-              <span class="pt-fold-note">0.51折</span>
+              <span class="pt-fold-note">0.51 折</span>
               <span class="pt-group-name">codex-pro-stable</span>
             </div>
-            
+            <div class="pt-sub-line">1:1 (¥1=1刀) · 缓存省90%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.29 (省90%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">3.5s</span>
+              <span class="hv-spoof-tag is-emerald">几乎不</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥2.88</strong></span>
-            <span class="pt-out-sub">输出 ¥14.4</span>
+            <span>输入 <strong>¥2.88</strong></span><span class="pt-out-sub">输出 ¥14.4</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -480,22 +501,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
               <strong class="pt-mult-num">0.06x</strong>
-              <span class="pt-fold-note">0.57折</span>
+              <span class="pt-fold-note">0.57 折</span>
               <span class="pt-group-name">GPT Pro Max_fast</span>
             </div>
-            <div class="pt-sub-line">区间 0.01x–0.23x · 共 5 个分组 ></div>
+            <div class="pt-sub-line">区间 0.01x–0.23x · 共 5 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.16 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.4s</span>
+              <span class="hv-spoof-tag is-emerald">几乎不</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥3.2</strong></span>
-            <span class="pt-out-sub">输出 ¥16</span>
+            <span>输入 <strong>¥3.2</strong></span><span class="pt-out-sub">输出 ¥16</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -522,22 +546,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-emerald price-row-badge">优选</span>
               <strong class="pt-mult-num">0.1x</strong>
-              <span class="pt-fold-note">1.00折</span>
+              <span class="pt-fold-note">1 折</span>
               <span class="pt-group-name">gpt-pro-stable</span>
             </div>
-            
+            <div class="pt-sub-line">1:1 (¥1=1刀) · 缓存省90%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.56 (省90%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">3.5s</span>
+              <span class="hv-spoof-tag is-emerald">几乎不</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥5.6</strong></span>
-            <span class="pt-out-sub">输出 ¥28</span>
+            <span>输入 <strong>¥5.6</strong></span><span class="pt-out-sub">输出 ¥28</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -564,22 +591,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
               <strong class="pt-mult-num">0.01x</strong>
-              <span class="pt-fold-note">0.13折</span>
+              <span class="pt-fold-note">0.13 折</span>
               <span class="pt-group-name">【GPT 不降智】</span>
             </div>
-            <div class="pt-sub-line">区间 0.009x–0.03x · 共 3 个分组 ></div>
+            <div class="pt-sub-line">区间 0.009x–0.03x · 共 3 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.036 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">98.6%</span>
+              <span class="hv-lat-num">3.8s</span>
+              <span class="hv-spoof-tag is-slate">较少</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥0.72</strong></span>
-            <span class="pt-out-sub">输出 ¥3.6</span>
+            <span>输入 <strong>¥0.72</strong></span><span class="pt-out-sub">输出 ¥3.6</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -606,22 +636,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-slate price-row-badge">均衡</span>
               <strong class="pt-mult-num">0.01x</strong>
-              <span class="pt-fold-note">0.11折</span>
+              <span class="pt-fold-note">0.11 折</span>
               <span class="pt-group-name">codex-plus</span>
             </div>
-            
+            <div class="pt-sub-line">1:1 (¥1=1刀)</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-none">标准按量计费</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.2%</span>
+              <span class="hv-lat-num">4.2s</span>
+              <span class="hv-spoof-tag is-slate">较少</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 99.2% · 平均响应 4.2s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.2% · 平均响应 4.2s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥0.64</strong></span>
-            <span class="pt-out-sub">输出 ¥3.2</span>
+            <span>输入 <strong>¥0.64</strong></span><span class="pt-out-sub">输出 ¥3.2</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -648,22 +681,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-emerald price-row-badge">官方</span>
               <strong class="pt-mult-num">0.71x</strong>
-              <span class="pt-fold-note">7.1折</span>
+              <span class="pt-fold-note">7.1 折</span>
               <span class="pt-group-name">azure-officially</span>
             </div>
-            
+            <div class="pt-sub-line">5:1 (折合7折) · 缓存省90%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">5:1 (折合7折)</span>
-            <span class="pt-cache-ok">缓存读 ¥4 (省90%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.4s</span>
+              <span class="hv-spoof-tag is-emerald">几乎不</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥40</strong></span>
-            <span class="pt-out-sub">输出 ¥200</span>
+            <span>输入 <strong>¥40</strong></span><span class="pt-out-sub">输出 ¥200</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -693,19 +729,22 @@
               
               <span class="pt-group-name">New-API 零抽成反代</span>
             </div>
-            
+            <div class="pt-sub-line">新号送 $300 赠金 · 缓存省95%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">新号送 $300 赠金</span>
-            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.3s</span>
+              <span class="hv-spoof-tag is-emerald">0掺水</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span>
-            <span class="pt-out-sub">输出 ¥280</span>
+            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -735,19 +774,22 @@
               
               <span class="pt-group-name">official-api</span>
             </div>
-            
+            <div class="pt-sub-line">1:7 美元基准 · 缓存省95%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:7 美元基准</span>
-            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.3s</span>
+              <span class="hv-spoof-tag is-emerald">0掺水</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span>
-            <span class="pt-out-sub">输出 ¥280</span>
+            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -777,19 +819,22 @@
               
               <span class="pt-group-name">alipay-global</span>
             </div>
-            
+            <div class="pt-sub-line">支付宝 (+5.5%费) · 缓存省95%</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">支付宝 (+5.5%费)</span>
-            <span class="pt-cache-ok">缓存读 ¥2.8 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">1.7s</span>
+              <span class="hv-spoof-tag is-emerald">0掺水</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span>
-            <span class="pt-out-sub">输出 ¥280</span>
+            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -816,22 +861,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-amber price-row-badge">特惠</span>
               <strong class="pt-mult-num">0.005x</strong>
-              <span class="pt-fold-note">0.05折</span>
+              <span class="pt-fold-note">0.05 折</span>
               <span class="pt-group-name">gpt-promax</span>
             </div>
-            <div class="pt-sub-line">区间 0.005x–0.03x · 共 6 个分组 ></div>
+            <div class="pt-sub-line">区间 0.005x–0.03x · 共 6 组 · 缓存省95% ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-ok">缓存读 ¥0.014 (省95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">96.4%</span>
+              <span class="hv-lat-num">4.6s</span>
+              <span class="hv-spoof-tag is-amber">需自测</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 96.4% · 平均响应 4.6s · 掺水评估：需自测（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 96.4% · 平均响应 4.6s · 掺水评估：需自测（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="is-lowest">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥0.28</strong><small>最低</small></span>
-            <span class="pt-out-sub">输出 ¥1.4</span>
+            <span>输入 <strong>¥0.28</strong><small>最低</small></span><span class="pt-out-sub">输出 ¥1.4</span>
           </div>
         </td>
         <td class="is-lowest is-bill-win">
@@ -858,22 +906,25 @@
             <div class="pt-group-main">
               <span class="pa-pill pa-pill-amber price-row-badge">特惠</span>
               <strong class="pt-mult-num">0.006x</strong>
-              <span class="pt-fold-note">0.06折</span>
+              <span class="pt-fold-note">0.06 折</span>
               <span class="pt-group-name">codex-promo</span>
             </div>
-            
+            <div class="pt-sub-line">1:1 (¥1=1刀)</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1刀)</span>
-            <span class="pt-cache-none">标准按量计费</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">96.4%</span>
+              <span class="hv-lat-num">4.8s</span>
+              <span class="hv-spoof-tag is-amber">需自测</span>
+            </div>
+            <span class="hv-pulse-grid" title="公开采样连通率 96.4% · 平均响应 4.8s · 掺水评估：需自测（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 96.4% · 平均响应 4.8s · 掺水评估：需自测（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥0.32</strong></span>
-            <span class="pt-out-sub">输出 ¥1.6</span>
+            <span>输入 <strong>¥0.32</strong></span><span class="pt-out-sub">输出 ¥1.6</span>
           </div>
         </td>
         <td class="is-bill-col">

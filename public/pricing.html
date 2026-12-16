@@ -161,6 +161,14 @@
         </div>
       </header>
 
+      <nav class="hv-subnav" aria-label="Gateway and relay radar views">
+        <span class="hv-subnav-root">Gateway &amp; Relay Radar ›</span>
+        <a class="hv-subnav-tab is-active" href="/pricing">Channel Pricing &amp; Bill Simulator</a>
+        <a class="hv-subnav-tab" href="/leaderboard">Model Uptime &amp; Integrity Leaderboard</a>
+        <a class="hv-subnav-tab" href="/directory/llm-gateways">0%-Markup Gateways</a>
+        <a class="hv-subnav-tab" href="/#test-tool">Live Key Tester ↗</a>
+      </nav>
+
       <nav class="pt-model-ribbon" aria-label="Select model family" data-model-ribbon>
         <button type="button" class="pt-ribbon-pill is-active" data-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
         <button type="button" class="pt-ribbon-pill" data-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
@@ -214,7 +222,7 @@
               class="price-search-input"
               type="search"
               data-price-search
-              placeholder="Search station, group, or perk (e.g. Top API, Bedrock, 0% Markup)..."
+              placeholder="Search station or group..."
               aria-label="Search providers or features"
               autocomplete="off"
             />
@@ -227,6 +235,7 @@
           </div>
           <div class="pt-mini-group" data-volume-pills title="Simulate monthly token volume"></div>
           <div class="pt-mini-group" data-cache-pills title="Simulate prompt cache hit rate"></div>
+          <button type="button" class="pt-mini-pill hv-invoice-btn" data-invoice-only title="Filter official enterprise &amp; SOC2 compliant endpoints">✓ SOC2 / Official</button>
         </div>
         <div class="pt-filter-right">
           <select class="pt-sort-select" data-sort-select aria-label="Sort order"></select>
@@ -249,8 +258,8 @@
               <tr>
                 <th>Provider / Station</th>
                 <th>Representative Group &amp; Ratio</th>
-                <th>Recharge &amp; Cache</th>
-                <th>Effective Rate (1M)</th>
+                <th>Uptime · Latency · Integrity</th>
+                <th><div class="hv-th-wrap"><span>Rate (1M)</span><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" data-rate-mode="discount">% Off</button></span></div></th>
                 <th>Est. Monthly</th>
                 <th>Groups / Verify</th>
               </tr>
@@ -276,19 +285,22 @@
               
               <span class="pt-group-name">gpt-promax</span>
             </div>
-            <div class="pt-sub-line">Spread 0.005x–0.03x · 6 groups ></div>
+            <div class="pt-sub-line">Spread 0.005x–0.03x · 6 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
-            <span class="pt-cache-ok">Cache $0.002 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">96.4%</span>
+              <span class="hv-lat-num">4.6s</span>
+              <span class="hv-spoof-tag is-amber">Test QA</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 96.4% · Avg latency 4.6s · Spoofing risk: Test QA (Click Verify for live test)" aria-label="Observed availability 96.4% · Avg latency 4.6s · Spoofing risk: Test QA (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="is-lowest">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.04</strong><small>Lowest</small></span>
-            <span class="pt-out-sub">Out $0.2</span>
+            <span>In <strong>$0.04</strong><small>Lowest</small></span><span class="pt-out-sub">Out $0.2</span>
           </div>
         </td>
         <td class="is-lowest is-bill-win">
@@ -318,19 +330,22 @@
               
               <span class="pt-group-name">GPT No-Fallback</span>
             </div>
-            <div class="pt-sub-line">Spread 0.009x–0.03x · 3 groups ></div>
+            <div class="pt-sub-line">Spread 0.009x–0.03x · 3 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
-            <span class="pt-cache-ok">Cache $0.005 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">98.6%</span>
+              <span class="hv-lat-num">3.8s</span>
+              <span class="hv-spoof-tag is-slate">Low</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 98.6% · Avg latency 3.8s · Spoofing risk: Low (Click Verify for live test)" aria-label="Observed availability 98.6% · Avg latency 3.8s · Spoofing risk: Low (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.1</strong></span>
-            <span class="pt-out-sub">Out $0.51</span>
+            <span>In <strong>$0.1</strong></span><span class="pt-out-sub">Out $0.51</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -360,19 +375,22 @@
               
               <span class="pt-group-name">6.3Astra-Pro</span>
             </div>
-            <div class="pt-sub-line">Spread 0.009x–0.04x · 5 groups ></div>
+            <div class="pt-sub-line">Spread 0.009x–0.04x · 5 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
-            <span class="pt-cache-ok">Cache $0.006 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.7s</span>
+              <span class="hv-spoof-tag is-slate">Low</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.7s · Spoofing risk: Low (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.7s · Spoofing risk: Low (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.11</strong></span>
-            <span class="pt-out-sub">Out $0.57</span>
+            <span>In <strong>$0.11</strong></span><span class="pt-out-sub">Out $0.57</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -402,19 +420,22 @@
               
               <span class="pt-group-name">GPT Pro Stable</span>
             </div>
-            <div class="pt-sub-line">Spread 0.006x–0.04x · 8 groups ></div>
+            <div class="pt-sub-line">Spread 0.006x–0.04x · 8 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
-            <span class="pt-cache-ok">Cache $0.017 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.3s</span>
+              <span class="hv-spoof-tag is-emerald">Minimal</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.34</strong></span>
-            <span class="pt-out-sub">Out $1.71</span>
+            <span>In <strong>$0.34</strong></span><span class="pt-out-sub">Out $1.71</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -444,19 +465,22 @@
               
               <span class="pt-group-name">GPT-Pro Value</span>
             </div>
-            <div class="pt-sub-line">Spread 0.01x–0.07x · 5 groups ></div>
+            <div class="pt-sub-line">Spread 0.01x–0.07x · 5 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">7:1 ($1=$1)</span>
-            <span class="pt-cache-ok">Cache $0.02 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">98.9%</span>
+              <span class="hv-lat-num">4.0s</span>
+              <span class="hv-spoof-tag is-slate">Low</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 98.9% · Avg latency 4.0s · Spoofing risk: Low (Click Verify for live test)" aria-label="Observed availability 98.9% · Avg latency 4.0s · Spoofing risk: Low (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.4</strong></span>
-            <span class="pt-out-sub">Out $2</span>
+            <span>In <strong>$0.4</strong></span><span class="pt-out-sub">Out $2</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -486,19 +510,22 @@
               
               <span class="pt-group-name">GPT Pro Max_fast</span>
             </div>
-            <div class="pt-sub-line">Spread 0.01x–0.23x · 5 groups ></div>
+            <div class="pt-sub-line">Spread 0.01x–0.23x · 5 groups · -95% cache ></div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">1:1 (¥1=1 quota)</span>
-            <span class="pt-cache-ok">Cache $0.023 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.4s</span>
+              <span class="hv-spoof-tag is-emerald">Minimal</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$0.46</strong></span>
-            <span class="pt-out-sub">Out $2.29</span>
+            <span>In <strong>$0.46</strong></span><span class="pt-out-sub">Out $2.29</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -528,19 +555,22 @@
               
               <span class="pt-group-name">24h-batch-50%</span>
             </div>
-            
+            <div class="pt-sub-line">USD Direct</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">USD Direct</span>
-            <span class="pt-cache-none">Standard PAYG</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.2s</span>
+              <span class="hv-spoof-tag is-emerald">Verified</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$4</strong></span>
-            <span class="pt-out-sub">Out $20</span>
+            <span>In <strong>$4</strong></span><span class="pt-out-sub">Out $20</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -570,19 +600,22 @@
               
               <span class="pt-group-name">azure-officially</span>
             </div>
-            
+            <div class="pt-sub-line">5:1 (~0.71x) · -90% cache</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">5:1 (~0.71x)</span>
-            <span class="pt-cache-ok">Cache $0.57 (-90%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">99.5%</span>
+              <span class="hv-lat-num">3.4s</span>
+              <span class="hv-spoof-tag is-emerald">Minimal</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$5.71</strong></span>
-            <span class="pt-out-sub">Out $28.57</span>
+            <span>In <strong>$5.71</strong></span><span class="pt-out-sub">Out $28.57</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -612,19 +645,22 @@
               
               <span class="pt-group-name">official-api</span>
             </div>
-            
+            <div class="pt-sub-line">USD Direct · -95% cache</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">USD Direct</span>
-            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.3s</span>
+              <span class="hv-spoof-tag is-emerald">Verified</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$8</strong></span>
-            <span class="pt-out-sub">Out $40</span>
+            <span>In <strong>$8</strong></span><span class="pt-out-sub">Out $40</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -654,19 +690,22 @@
               
               <span class="pt-group-name">azure-enterprise</span>
             </div>
-            
+            <div class="pt-sub-line">USD Direct · -95% cache</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">USD Direct</span>
-            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.2s</span>
+              <span class="hv-spoof-tag is-emerald">Verified</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$8</strong></span>
-            <span class="pt-out-sub">Out $40</span>
+            <span>In <strong>$8</strong></span><span class="pt-out-sub">Out $40</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -696,19 +735,22 @@
               
               <span class="pt-group-name">litellm-vpc-0%-fee</span>
             </div>
-            
+            <div class="pt-sub-line">$300 Free Credit · -95% cache</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">$300 Free Credit</span>
-            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">2.3s</span>
+              <span class="hv-spoof-tag is-emerald">Verified</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$8</strong></span>
-            <span class="pt-out-sub">Out $40</span>
+            <span>In <strong>$8</strong></span><span class="pt-out-sub">Out $40</span>
           </div>
         </td>
         <td class="is-bill-col">
@@ -738,19 +780,22 @@
               
               <span class="pt-group-name">global-router</span>
             </div>
-            
+            <div class="pt-sub-line">+5.5% Credit Fee · -95% cache</div>
           </div>
         </td>
         <td>
-          <div class="pt-breakdown-cell">
-            <span class="pt-recharge-line">+5.5% Credit Fee</span>
-            <span class="pt-cache-ok">Cache $0.4 (-95%)</span>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">100%</span>
+              <span class="hv-lat-num">1.7s</span>
+              <span class="hv-spoof-tag is-emerald">Verified</span>
+            </div>
+            <span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span>
           </div>
         </td>
         <td class="">
           <div class="pt-rate-cell">
-            <span>In <strong>$8</strong></span>
-            <span class="pt-out-sub">Out $40</span>
+            <span>In <strong>$8</strong></span><span class="pt-out-sub">Out $40</span>
           </div>
         </td>
         <td class="is-bill-col">

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI API 中转服务商公开榜单参考 - 在线率、延迟与价格对比</title>
-    <meta name="description" content="按模型与平台域名筛选查看 AI API 中转服务商与大模型网关公开榜单参考快照，横向对比 GPT、Claude、Gemini、DeepSeek 等主流模型的在线率、响应延迟与百万 Token 输入单价，并支持一键跳转实时流式 TTFT 与兼容性接口测速。" />
+    <meta name="description" content="双栏横向对比主流 AI API 中转站与大模型网关在 Claude Opus 5.5、GPT-6.3 Astra、Gemini 4、DeepSeek V4 等 9 款旗舰模型上的连通率、响应延迟、掺水评估与折扣单价，支持一键跳转自有 Key 实时流式验真。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -19,10 +19,11 @@
         "@type": "WebApplication",
         "name": "AI API 中转服务商公开榜单参考",
         "url": "https://apilatencytest.com/zh/leaderboard",
+        "dateModified": "2026-12-16",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "description": "按模型和名称检索 AI API 中转服务商在线率、响应延迟与输入单价的公开参考快照。"
+        "description": "按模型双栏对比 AI API 中转服务商与大模型网关的在线率、平均响应延迟、掺水风险评估与输入单价。"
       }
     </script>
     <script type="application/ld+json">
@@ -35,15 +36,23 @@
             "name": "这份 AI API 中转站榜单数据如何用来选型？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "建议先用榜单和比价表筛出 2 到 3 家价格与在线率合适的候选平台，再去申请最低额度的测试 Key，通过本站的实时质量检测工具复测流式 TTFT、吐字速度和模型一致性后再决定是否主力接入。"
+              "text": "建议先在双栏总览中筛出 2 到 3 家连通率稳定、掺水风险低且折扣透明的候选渠道，再开 1 到 5 元最小额度测试 Key，通过本站在线测速台复测流式首字延迟（TTFT）与知识指纹后再作为主力接入。"
             }
           },
           {
             "@type": "Question",
-            "name": "为什么榜单上在线率 100% 的平台实际调用仍可能卡顿？",
+            "name": "为什么榜单上在线率 100% 的平台在晚高峰仍可能卡顿？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "公开快照中的在线率通常只反映普通状态探针是否返回 HTTP 200，不能反映流式输出是否被缓冲、晚高峰是否限速或特定分组是否存在模型降级，因此必须配合实时流式测试一起核验。"
+              "text": "常规 HTTP 状态探针只能确认接口是否返回 200 状态码，无法识别反向代理是否开启了整包缓冲（假流式）或晚高峰并发限速，因此在正式写入 Cursor 或 Claude Code 前需要用流式 SSE 探针实测。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "中转站长或网关服务商如何申请收录？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "点击页面右上角的申请收录按钮，提供站点域名、充值兑换比例以及公开定价页面或标准定价接口地址，即可免费纳入每日自动核验名录。"
             }
           }
         ]
@@ -102,6 +111,16 @@
         }
       })();
     </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
   </head>
   <body class="is-radar-page" data-locale="zh">
     <main class="site-shell">
@@ -146,9 +165,9 @@
               <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
               <div class="pa-nav-dropdown">
                 <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连人民币 (¥) 比价与防伪</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
-                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>全球多网关美元 ($/1M) 比价表</strong><small>海外官方与聚合平台费率横向对比</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 中转站与全球网关比价榜</strong><small>分层倍率折算、缓存价与在线真伪测速</small></span></a>
                 <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
-                <a class="is-sub-active" href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+                <a class="is-sub-active" href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型双栏对比连通率与掺水评估</small></span></a>
               </div>
             </div>
             <div class="pa-nav-group">
@@ -170,216 +189,1121 @@
         </div>
       </header>
 
-      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
-        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
-        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>人民币比价</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
-        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
-        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
-        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
-        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
-        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
-        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
-        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      <nav class="hv-subnav" aria-label="中转站与渠道雷达切换">
+        <span class="hv-subnav-root">中转站与渠道雷达 ›</span>
+        <a class="hv-subnav-tab" href="/zh/pricing">渠道价格与倍率榜</a>
+        <a class="hv-subnav-tab is-active" href="/zh/leaderboard">模型实测在线率与掺水榜</a>
+        <a class="hv-subnav-tab" href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
+        <a class="hv-subnav-tab" href="/zh#test-tool">自有 Key 测真伪 ↗</a>
       </nav>
 
-      <section class="pricing-hero">
-        <p class="eyebrow">大模型网关公开采样快照 · 支持按平台与域名检索</p>
-        <h1>AI API 中转服务商榜单与延迟参考</h1>
-        <p class="lede">按模型查看第三方公开采样快照中的在线率、平均响应耗时与百万 Token 输入价格，作为初步筛选清单，并支持一键带参跳转实时接口检测。</p>
-      </section>
-
-      <section class="leaderboard-source" aria-label="数据说明">
-        <div>
-          <strong>第三方公开数据快照，仅供参考</strong>
-          <p>页面采样日期：<time datetime="2026-12-08">2026-12-08</time>。以下数据汇总自公开页面快照，不代表本站实时监测或商业背书。各中转站上游渠道与负载每天都在变化，正式充值或写入生产配置前，请务必用自己的测试 Key 到 <a href="/zh">在线质量检测页</a> 实测验证。</p>
-        </div>
-      </section>
-
-      <section class="pricing-toolbar leaderboard-toolbar" aria-label="模型与平台筛选">
-        <div>
-          <div class="toolbar-label">选择模型</div>
-          <div class="pricing-tabs" data-leaderboard-models></div>
-        </div>
-        <div style="min-width: 240px;">
-          <label class="toolbar-label" for="leaderboardSearchZh">搜索服务商或域名</label>
-          <input id="leaderboardSearchZh" type="search" data-leaderboard-search placeholder="搜索平台或域名..." />
-        </div>
-      </section>
-
-      <section class="price-summary" aria-label="当前模型说明">
-        <div class="price-stat">
-          <span>榜单模型</span>
-          <strong class="leaderboard-model-name" data-model-name>-</strong>
-          <small data-model-id>-</small>
-        </div>
-        <div class="price-stat">
-          <span>匹配条目</span>
-          <strong data-result-count>-</strong>
-          <small>当前筛选结果数</small>
-        </div>
-        <div class="price-stat">
-          <span>采样日期</span>
-          <strong>2026-12-08</strong>
-          <small>静态参考样本</small>
-        </div>
-        <div class="price-stat">
-          <span>检测支持</span>
-          <strong data-test-support>-</strong>
-          <small data-test-support-note>-</small>
-        </div>
-      </section>
-
-      <section class="leaderboard-note" data-model-note hidden></section>
-
-      <section class="price-table-panel">
-        <div class="price-table-head">
-          <div>
-            <h2 data-table-title>榜单快照</h2>
-            <p>排名顺序按公开采样快照展示；价格列仅展示输入单价，单位为人民币 / 百万 tokens。</p>
+      <section class="pt-hero-band">
+        <div class="pt-hero-left">
+          <h1>AI API 中转服务商榜单与延迟参考</h1>
+          <div class="pt-telemetry-line">
+            <span>数据核验于 <strong data-updated-at>2026-12-16</strong></span>
+            <span class="pa-meta-dot"></span>
+            <span>双栏横向对比 9 款旗舰模型</span>
+            <span class="pa-meta-dot"></span>
+            <span>点击表头「价格 / 折扣」可全局切换显示</span>
           </div>
-          <a class="btn btn-primary btn-small" data-test-link href="/zh?model=gpt-6.3-astra#test-tool">检测这个聊天模型</a>
-          <span class="hint" data-no-test hidden>图片与视频生成模型暂不适用文本聊天兼容接口检测。</span>
+          <p class="pt-hero-desc">按模型并排比较各家 API 中转站与合规云网关的在线连通率、平均响应耗时、掺水风险评估及每百万 Token 输入到手价。点击任一模型卡片右上角「完整榜单」可展开该模型全量分组明细与缓存计费特征。</p>
+        </div>
+        <div class="pt-hero-actions">
+          <a class="pa-btn-soft" href="/zh#test-tool">在线测真伪 ↗</a>
+          <a class="pa-btn-soft" href="/zh/pricing">去算月费账单 →</a>
+          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ 申请收录</button>
+        </div>
+      </section>
+
+      <section class="hv-kpi-strip" aria-label="核验数据概览">
+        <div class="hv-kpi-item">
+          <span>核验站点与分组</span>
+          <strong data-lb-stations-count>18 家 / 162 组</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>覆盖主力模型</span>
+          <strong data-lb-models-count>9 款旗舰</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>横向核验维度</span>
+          <strong>连通 · 延迟 · 掺水</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>高频旗舰一键钻取</span>
+          <div class="hv-kpi-jumps">
+            <button type="button" class="hv-kpi-jump" data-select-model="opus55">Claude Opus 5.5</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="gpt63astra">GPT-6.3 Astra</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="gemini4carbon">Gemini 4 Carbon</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="deepseekv4pro">DeepSeek V4 Pro</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pt-model-ribbon" aria-label="按模型切换榜单视图" data-lb-ribbon>
+        <button type="button" class="pt-ribbon-pill is-active" data-select-model="all"><span>全部总览</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="opus55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Opus 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="sonnet55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Sonnet 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gemini4carbon"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" /><span>Gemini 4 Carbon</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="deepseekv4pro"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" /><span>DeepSeek V4 Pro</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="qwen4max"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" /><span>Qwen 4 Max</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="glm6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" /><span>GLM 6</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="grok47"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" /><span>Grok 4.7</span></button>
+      </nav>
+
+      <div class="hv-lb-toolbar">
+        <div class="price-search-wrap">
+          <input
+            class="price-search-input"
+            type="search"
+            data-lb-search
+            placeholder="搜索站点、分组或域名（如 悟空、Top API、百炼）..."
+            aria-label="搜索中转站名称或分组"
+            autocomplete="off"
+          />
+          <button type="button" class="price-search-clear" data-lb-search-clear aria-label="清空">×</button>
+        </div>
+        <div class="currency-switch" data-currency-switch>
+          <button type="button" class="currency-btn is-active" data-currency="CNY">¥ CNY</button>
+          <button type="button" class="currency-btn" data-currency="USD">$ USD</button>
+        </div>
+      </div>
+
+      <div data-leaderboard-stage>
+        <!-- __LB_STAGE_START__ -->
+<div class="hv-2col-grid"><article class="hv-model-card" data-model-card="opus55">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
+                <strong>Claude Opus 5.5 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥28/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="opus55">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">Anthropic 长程编码与多步 Agent 旗舰，对提示词缓存透传与防降级敏感度最高。</p>
+            <div class="hv-card-statline">
+              收录 11 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.24/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://tokenfree.dev" target="_blank" rel="noopener noreferrer nofollow">TokenFree</a>
+                      <small>分组: cc-max-clean</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.7s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.7s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: claude-满血</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Claude-AWS Bedrock</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥11.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
+                      <small>分组: Claude Max</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: CC企业级</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥8.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gpt63astra">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
+                <strong>GPT-6.3 Astra 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥56/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gpt63astra">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">OpenAI 顶级复杂推理与跨文件重构旗舰，多轮编码工作流高度依赖 95% 缓存命中。</p>
+            <div class="hv-card-statline">
+              收录 14 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.28/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
+                      <small>分组: codex-pro-stable</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.88</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
+                      <small>分组: gpt-pro-stable</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: GPT Pro稳定</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
+                      <small>分组: GPT Pro Max_fast</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
+                      <small>分组: azure-officially</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥40</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gpt62sol">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
+                <strong>GPT-6.2 Sol 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥14/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gpt62sol">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">OpenAI 日常高频编码与工具调用主力，兼顾低首字响应延迟与并发吞吐。</p>
+            <div class="hv-card-statline">
+              收录 10 家渠道样本 · 平均连通率 99.2% · 最低输入 ¥0.07/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
+                      <small>分组: gpt-azure-direct</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.5s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 3.5s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: gpt-企业分组</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: GPT Pro稳定</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
+                      <small>分组: GPT Pro Max_fast</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
+                      <small>分组: azure-officially</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥10</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="sonnet55">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
+                <strong>Claude Sonnet 5.5 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥14/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="sonnet55">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">Claude Code 与 IDE 编程日常主力，建议优先挑选无系统提示词注入的纯净分组。</p>
+            <div class="hv-card-statline">
+              收录 9 家渠道样本 · 平均连通率 99.4% · 最低输入 ¥0.12/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: claude-满血0注入</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Claude-AWS Bedrock</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI (合聚)</a>
+                      <small>分组: Claude Max</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: CC满血</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+                      <small>分组: 【CC-Kiro】</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gemini4carbon">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /></span>
+                <strong>Gemini 4 Carbon 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥28/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gemini4carbon">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">Google 百万上下文多模态推理主力，适合整仓代码检索与超长文档解析。</p>
+            <div class="hv-card-statline">
+              收录 7 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥1.4/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: Gemini</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Gemini-Ultra</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: Gemini满血</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+                      <small>分组: 【Gemini】</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝)</a>
+                      <small>分组: alipay-google</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="deepseekv4pro">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /></span>
+                <strong>DeepSeek V4 Pro 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥4.5/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">国产高性价比推理与编码主力，可横向对比国内合规专票云与第三方折扣渠道。</p>
+            <div class="hv-card-statline">
+              收录 8 家渠道样本 · 平均连通率 99.3% · 最低输入 ¥0.26/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 SiliconFlow</a>
+                      <small>分组: cn-licensed-direct</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (官方 9 折)</a>
+                      <small>分组: official-bailian</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4.05</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: 官转-deepseek</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.42</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: DeepSeek官K</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
+                      <small>分组: 国模</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.35</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="qwen4max">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
+                <strong>Qwen 4 Max 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥10/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="qwen4max">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">阿里通义旗舰多语言与商业模型，国内直连延迟低，企业生产可直对百炼 9 折通道。</p>
+            <div class="hv-card-statline">
+              收录 7 家渠道样本 · 平均连通率 99.7% · 最低输入 ¥1.2/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (Qwen 4 35B)</a>
+                      <small>分组: cn-open-weights</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (官方 9 折)</a>
+                      <small>分组: official-dashscope</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode (百炼池)</a>
+                      <small>分组: bailian</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: 国模之光</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.7s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://ai.rtoc.cc" target="_blank" rel="noopener noreferrer nofollow">RTOC AI</a>
+                      <small>分组: qwen-enterprise</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="glm6">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /></span>
+                <strong>GLM 6 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥7/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="glm6">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">智谱新一代编码与 Agent 旗舰，官方含免费 Flash 层与 Coding 包月套餐。</p>
+            <div class="hv-card-statline">
+              收录 7 家渠道样本 · 平均连通率 99.3% · 最低输入 ¥0.72/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_bigmodel" data-aff-placement="leaderboard_zh">智谱开放平台 (Flash 免费)</a>
+                      <small>分组: glm-6-flash-free</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱开放平台 (Coding 9折)</a>
+                      <small>分组: official-glm-coding</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.7s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (GLM-6 开源版)</a>
+                      <small>分组: cn-licensed-direct</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.96</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.0s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (GLM 托管 9折)</a>
+                      <small>分组: bailian-glm</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 2.3s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Glm官K</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥3.2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="grok47">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" decoding="async" /></span>
+                <strong>Grok 4.7 中转站实测</strong>
+                <span class="hv-card-meta">官方 ¥14/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="grok47">完整榜单 ↗</button>
+            </header>
+            <p class="hv-card-desc">xAI 高速长上下文推理模型，第三方中转折扣跨度大，大额使用前建议先测流式稳定性。</p>
+            <div class="hv-card-statline">
+              收录 7 家渠道样本 · 平均连通率 99.1% · 最低输入 ¥0.06/M
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>站点 / 站点分组</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
+                    <th class="hv-num-col">在线率</th>
+                    <th class="hv-num-col">延迟</th>
+                    <th class="hv-num-col">掺水率</th>
+                    <th class="hv-pulse-col">运行状态</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">悟空 AI</a>
+                      <small>分组: Grok</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 2.8s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu (智树)</a>
+                      <small>分组: Grok Heavy</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.3s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
+                      <small>分组: Grok满血</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.7</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">几乎不</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 99.5% · 平均响应 3.4s · 掺水评估：几乎不（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+                      <small>分组: 【Grok - Heavy】</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0.28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">较少</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 98.6% · 平均响应 3.8s · 掺水评估：较少（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer nofollow">xAI 官方直连</a>
+                      <small>分组: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.6s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0掺水</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="公开采样连通率 100% · 平均响应 1.6s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）" aria-label="公开采样连通率 100% · 平均响应 1.6s · 掺水评估：0掺水（点击右侧「测真伪」可用自有 Key 实测）"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card is-onboard-card">
+          <header class="hv-card-head">
+            <div class="hv-card-title">
+              <strong>自有 Key 在线防伪测速 & 渠道免费收录</strong>
+            </div>
+            <span class="pa-pill pa-pill-emerald">0 费用开放</span>
+          </header>
+          <p class="hv-card-desc">公开榜单帮你做首轮初筛，但同一家站点不同时间段的号池负载随时变化。大额充值或写入生产环境前，建议用自有测试 Key 做一次 15 秒实测：</p>
+          <ul class="hv-onboard-list">
+            <li><strong>真假流式（SSE）检测：</strong>识别整包攒完才吐字的反代假流式缓冲，实测真实首字延迟（TTFT）。</li>
+            <li><strong>模型知识指纹核验：</strong>排查用低价轻量模型冒充 Opus 5.5 或 GPT-6.3 Astra 的套壳降级。</li>
+            <li><strong>站长免费提交收录：</strong>提供公开价格页或标准定价接口即可免费纳入每日自动核验名录。</li>
+          </ul>
+          <div class="hv-onboard-actions">
+            <a class="pa-btn-dark" href="/zh#test-tool">拿我的 Key 在线测真伪 ↗</a>
+            <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ 免费申请收录站点</button>
+          </div>
+        </article></div>
+<!-- __LB_STAGE_END__ -->
+      </div>
+
+      <section class="pa-ledger-block" id="leaderboard-notes" aria-label="中转站连通率与防掺水判定矩阵">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">判定标准对照</span>
+          <h2>在线率、流式延迟与掺水评估三项指标怎么看</h2>
         </div>
         <div class="price-table-wrap">
-          <table class="price-table leaderboard-table">
+          <table class="price-table">
             <thead>
               <tr>
-                <th>名次</th>
-                <th>服务商</th>
-                <th>在线率</th>
-                <th>运行状态</th>
-                <th>延迟</th>
-                <th>输入价格</th>
+                <th>核验指标</th>
+                <th>健康参考线</th>
+                <th>高风险异常表现</th>
+                <th>上车前实测办法</th>
               </tr>
             </thead>
-            <tbody data-leaderboard-rows>
-
-    <tr>
-      <td>#1</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>HubCore</strong><br>
-            <span class="leaderboard-domain">hubcore.cn</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>3.8 s</td>
-      <td>¥2.88 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#2</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>Sidrune AI</strong><br>
-            <span class="leaderboard-domain">cn.sidrune.ai</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>4.1 s</td>
-      <td>¥5.6 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#3</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>Top API</strong><br>
-            <span class="leaderboard-domain">topapi.io</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-enterprise">99%</span></td>
-      <td><span class="heartbeat-strip" title="99% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>4.3 s</td>
-      <td>¥2.8 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#4</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>RelayCore</strong><br>
-            <span class="leaderboard-domain">relaycore.cn</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-enterprise">98%</span></td>
-      <td><span class="heartbeat-strip" title="98% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>4.6 s</td>
-      <td>¥0.64 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#5</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>DragonAPI</strong><br>
-            <span class="leaderboard-domain">newapi.dragon3api.com</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-enterprise">97%</span></td>
-      <td><span class="heartbeat-strip" title="97% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>4.9 s</td>
-      <td>¥0.2 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#6</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>PackyCode</strong><br>
-            <span class="leaderboard-domain">packyapi.com</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>3.5 s</td>
-      <td>¥40 / 1M</td>
-    </tr>
-  
-</tbody>
+            <tbody>
+              <tr>
+                <td><strong>流式首字延迟 (TTFT)</strong></td>
+                <td>常规对话 &lt; 1.8s；深度推理 &lt; 4.5s</td>
+                <td>等待 12s 以上整段文字一次性弹出（反代假流式缓冲）</td>
+                <td>用 1～5 元小额 Key 在 <a href="/zh#test-tool">流式测速台</a> 查看首包到达毫秒数</td>
+              </tr>
+              <tr>
+                <td><strong>稳定吐字速度 (TPS)</strong></td>
+                <td>主力编码分组 &ge; 35 Tokens/s</td>
+                <td>晚高峰跌破 12 Tokens/s，Cursor / Claude Code 频繁超时重试</td>
+                <td>工作日白天与 21:00 晚高峰各跑一次 <a href="/zh/load-test">并发吞吐测速</a></td>
+              </tr>
+              <tr>
+                <td><strong>模型指纹与防降级</strong></td>
+                <td>0掺水 / 几乎不（企业官转与直连云）</td>
+                <td>超低折扣促销池在高峰期静默回退到轻量小模型</td>
+                <td>点击任一渠道右侧「测真伪」运行模型家族知识指纹题</td>
+              </tr>
+              <tr>
+                <td><strong>缓存读取计费一致性</strong></td>
+                <td>支持 75%～95% 提示词缓存折扣透传</td>
+                <td>面价看似 0.2 折，但多轮上下文每次按全额输入重复扣费</td>
+                <td>结合 <a href="/zh/pricing">渠道价格与倍率榜</a> 模拟 65% 缓存命中月账单</td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </section>
 
-      <section class="page-band compact-copy">
-        <h2>如何结合榜单与实时测速挑选稳定中转站</h2>
-        <p>很多开发者在挑选 OpenAI、Claude、Gemini 或 DeepSeek 兼容接口时，容易只盯着每百万 Token 的最低折扣价或面板上展示的 100% 在线率。但在实际工程接入中，单纯的 HTTP 存活探针无法测出流式输出分片（SSE）是否顺畅：有些网关为了省连接开销会把整段回答攒完才一次性返回，放在网页聊天框或 Cursor 编辑器里就会表现为长时间假死。</p>
-        <p>此外，同一家服务商往往同时提供“默认官渠”、“特惠逆向”或“专属高并发”等多个不同分组，不同分组背后的上游号池、限流阈值、上下文截断策略和首字响应延迟（TTFT）差距极大。如果某条特价线路虽然便宜，但每秒吐字速度长期低于 15 Tokens/sec，或者在高峰期频繁出现空回复与模型降级，反而会拖垮整个 Agent 工作流的用户体验。</p>
-        <p>比较稳妥的做法分三步走：第一步先结合本页榜单与 <a href="/zh/pricing">AI API 中转站比价页</a> 圈定两三家输入输出价格透明的候选平台；第二步注册领取或充值最低测试额度，在 <a href="/zh">AI API 质量与延迟检测工具</a> 中依次跑通模型列表读取、非流式 JSON 校验、流式 TTFT 计时与模型家族对照题；第三步在工作日白天与晚间高峰各复测一次，确认首字延迟和吞吐稳定后再切入正式业务。</p>
-      </section>
-
-      <section class="page-band compact-copy">
-        <h2>常见问题 FAQ</h2>
+      <section class="pa-ledger-block" aria-label="主备双线路配置建议">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">实战选型建议</span>
+          <h2>中转站选型与主备容灾实操指南</h2>
+        </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">榜单里的在线率和延迟是实时自动刷新的吗？</h3>
-            <div class="pa-qa-a"><p>不是。本页展示的是固定时间点的第三方公开采样快照，仅用于帮你快速建立候选名单。具体当下哪条线路最快，请直接点击表格右上角的「检测这个聊天模型」做实时测试。</p></div>
+            <h3 class="pa-qa-q">为什么面板显示 100% 在线，接进 Cursor 或 Claude Code 还是觉得卡？</h3>
+            <div class="pa-qa-a">
+              <p>多数公开状态面板测的只是普通 HTTP 请求能不能返回 200 状态码，测不出流式输出（SSE）有没有被中间反代层整包缓存。有些低价线路为了省连接开销，会等上游把几百个字全部生成完才一次性吐给客户端，在编辑器里看起来就是长达十几秒的白屏假死。选定候选站点后，建议先开最小额度测试 Key 实测真实首字延迟。</p>
+            </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">为什么同一个模型在不同平台的价格能差出十倍？</h3>
-            <div class="pa-qa-a"><p>不同平台与分组背后的上游来源不同，有的对接官方企业直连通道，有的来自批量折扣额度或混合转发池，稳定性、并发上限以及是否支持完整上下文缓存均有差异，选型时不要只看最低单价。</p></div>
+            <h3 class="pa-qa-q">怎么把「实测榜单」和「渠道比价榜」配合起来配主备双线路？</h3>
+            <div class="pa-qa-a">
+              <p>日常高频写代码最稳妥的配置是「一主一备」：主力渠道用上方双栏榜挑一家在线率 99% 以上且支持提示词缓存透传的稳定分组，再到 <a href="/zh/pricing">AI API 中转站价格对比页</a> 按每月 50M 调用量核对月账单；备用兜底直接配国内免翻墙、可开企业专票的合规大厂通道（如 <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh_notes">阿里云百炼 9 折特惠</a>、<a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh_notes">智谱 Coding 包月立减 10%</a> 或 <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh_notes">硅基流动注册送 ¥16 额度</a>），主线波动时秒切不断连。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block" aria-label="常见问题">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>榜单核验规则与收录说明</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">卡片里的「掺水率」评估代表什么？</h3>
+            <div class="pa-qa-a">
+              <p>「0掺水」指厂商官方接口或阿里云百炼、硅基流动、AWS Bedrock 等零改写直连云；「几乎不」对应明确隔离上游的企业专线或官转分组；「较少」为常规多号池均衡轮询分组；「需自测」则是低于官方 0.5 折的促销特惠池，建议大额使用前先跑指纹验真。</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">榜单有没有付费买榜？中转站长怎么免费提交收录？</h3>
+            <div class="pa-qa-a">
+              <p>自然模型卡片内不设付费买榜名次，本站亦不代售任何第三方中转额度。代表分组倍率与官方基准价每日自动核验同步；运营公开透明 API 网关的站长点击右上角「+ 申请收录」，附上公开定价页面或标准定价接口地址即可免费纳入核验名录。</p>
+            </div>
           </div>
         </div>
       </section>
@@ -389,6 +1313,8 @@
         <div class="footer-links">
           <a href="/zh">质量检测</a>
           <a href="/zh/pricing">中转站比价</a>
+          <a href="/zh/cn-llm-api-pricing">国内直连专票榜</a>
+          <a href="/zh/calculators/ai-coding-plan-calculator">包月计算器</a>
           <a href="/zh/contact">联系我们</a>
           <a href="/leaderboard">English</a>
           <span>© 2026</span>
@@ -396,6 +1322,6 @@
       </footer>
     </main>
     <script type="module" src="/leaderboard.js"></script>
-      <script type="module" src="/guide-widgets.js"></script>
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

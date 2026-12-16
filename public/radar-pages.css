@@ -3962,14 +3962,20 @@ body.is-radar-page .content-section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  flex: 1 1 520px;
+  gap: 5px;
+  flex: 1 1 680px;
   min-width: 0;
 }
 
 .pt-filter-left .price-search-wrap {
-  flex: 1 1 190px;
-  max-width: 235px;
+  flex: 0 1 168px;
+  max-width: 172px;
+}
+
+.pt-filter-left .price-search-input {
+  padding-left: 11px;
+  padding-right: 24px;
+  font-size: 12px;
 }
 
 .pt-filter-right {
@@ -4023,13 +4029,14 @@ body.is-radar-page .content-section {
 
 .pt-sort-select {
   height: 35px;
-  padding: 0 12px;
+  max-width: 178px;
+  padding: 0 10px;
   border-radius: 999px;
   border: 1px solid rgba(173, 179, 180, 0.36);
   background: #ffffff;
   color: #202829;
   font-family: var(--sans);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -4449,5 +4456,645 @@ body.is-radar-page .content-section {
   }
   .price-breakeven-strip {
     padding: 11px 13px;
+  }
+}
+
+/* ==========================================================================
+   HvoyAI × PriceAI Fusion System:
+   - Sub-Nav Breadcrumb Switcher (.hv-subnav)
+   - Inline Header Rate | % Off Toggle (.hv-th-toggle)
+   - 2-Row × 10-Col Uptime & Anti-Spoofing Pulse Matrix (.hv-pulse-grid)
+   - 4-Column Telemetry Strip (.hv-kpi-strip)
+   - 2-Column Side-by-Side Multi-Model Leaderboard Cards (.hv-2col-grid)
+   ========================================================================== */
+
+.hv-subnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 0 6px;
+  border-bottom: 1px solid #e4e9ea;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  font-size: 12.5px;
+}
+
+.hv-subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.hv-subnav-root {
+  color: #788082;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-right: 2px;
+}
+
+.hv-subnav-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  color: #4f5758;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.hv-subnav-tab:hover {
+  background: #eceff0;
+  color: #202829;
+}
+
+.hv-subnav-tab.is-active {
+  background: #e3f5eb;
+  color: #156238;
+  font-weight: 700;
+}
+
+/* ---------- Inline Header Price | Discount Toggle ---------- */
+.hv-th-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.hv-th-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: #e6ebeb;
+  border: 1px solid rgba(173, 179, 180, 0.25);
+}
+
+.hv-th-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #5a6263;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+
+.hv-th-toggle button:hover {
+  color: #202829;
+}
+
+.hv-th-toggle button.is-active {
+  background: #ffffff;
+  color: #182021;
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.1);
+}
+
+.hv-invoice-btn {
+  border: 1px solid rgba(173, 179, 180, 0.36) !important;
+  background: #ffffff !important;
+  height: 32px !important;
+  padding: 0 9px !important;
+}
+
+.hv-invoice-btn.is-active {
+  background: #1a683e !important;
+  border-color: #1a683e !important;
+  color: #ffffff !important;
+}
+
+/* ---------- 2-Row × 10-Col Uptime & Anti-Spoofing Pulse Matrix ---------- */
+.hv-telemetry-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.hv-tele-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hv-up-ok {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #167c46;
+}
+
+.hv-up-warn {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: #b4690e;
+}
+
+.hv-lat-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #535b5c;
+}
+
+.hv-spoof-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.hv-spoof-tag.is-emerald {
+  background: #e6f7ed;
+  color: #17663b;
+}
+
+.hv-spoof-tag.is-slate {
+  background: #eef2f4;
+  color: #485458;
+}
+
+.hv-spoof-tag.is-amber {
+  background: #fff5e3;
+  color: #8a5613;
+}
+
+.hv-pulse-grid {
+  display: inline-grid;
+  grid-template-columns: repeat(10, 2.5px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 2px;
+  vertical-align: middle;
+  cursor: help;
+}
+
+.hv-pbar {
+  display: block;
+  width: 2.5px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: #22b365;
+}
+
+.hv-pbar.is-warn {
+  background: #f0a92e;
+}
+
+.hv-disc-main {
+  font-family: var(--mono);
+  font-weight: 800;
+  color: #167441;
+  font-size: 13px;
+}
+
+.hv-price-main {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: #1e2627;
+  font-size: 13px;
+}
+
+.hv-drawer-pulse-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f5f8f7;
+  border: 1px solid #e3ebe8;
+}
+
+.hv-drawer-pulse-row > div:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ---------- HvoyAI 4-Column Telemetry Strip ---------- */
+.hv-kpi-strip {
+  margin: 4px 0 14px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e7e8;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(105px, 0.56fr)) minmax(375px, 1.95fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.hv-kpi-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.hv-kpi-item + .hv-kpi-item {
+  border-left: 1px solid #edf0f1;
+  padding-left: 16px;
+}
+
+.hv-kpi-item > span {
+  font-size: 11.5px;
+  color: #6f7778;
+  font-weight: 500;
+}
+
+.hv-kpi-item > strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1c2425;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.hv-kpi-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.hv-kpi-jump {
+  appearance: none;
+  border: 1px solid #e1e6e7;
+  background: #f7f9f9;
+  color: #202829;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.hv-kpi-jump:hover {
+  background: #e6f6ed;
+  border-color: #9fd8b7;
+  color: #156238;
+}
+
+/* ---------- HvoyAI 2-Column Side-by-Side Multi-Model Cards ---------- */
+[data-lb-ribbon] {
+  gap: 3px;
+}
+
+[data-lb-ribbon] .pt-ribbon-pill {
+  padding: 0 8.5px;
+  font-size: 12px;
+}
+
+[data-lb-ribbon] .pt-ribbon-pill.is-active {
+  background: #202829;
+  border-color: #202829;
+  color: #ffffff;
+}
+
+.hv-lb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+
+.hv-lb-toolbar .price-search-wrap {
+  flex: 1 1 320px;
+  max-width: 420px;
+}
+
+.hv-lb-toolbar .price-search-input {
+  width: 100%;
+}
+
+.hv-2col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.hv-model-card {
+  background: #ffffff;
+  border: 1px solid #e1e6e7;
+  border-radius: 14px;
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-shadow: 0 8px 24px rgba(32, 40, 41, 0.028);
+}
+
+.hv-model-card.is-onboard-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f5faf7 100%);
+  border-color: #cce6d7;
+  justify-content: space-between;
+}
+
+.hv-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hv-card-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.hv-card-title strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #1c2425;
+  letter-spacing: -0.01em;
+}
+
+.hv-card-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #6b7374;
+  background: #f2f5f5;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.hv-full-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #167542;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.14s ease;
+}
+
+.hv-full-link:hover {
+  background: #e7f6ee;
+}
+
+.hv-card-desc {
+  margin: 7px 0 4px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #545d5e;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hv-model-card.is-onboard-card .hv-card-desc {
+  -webkit-line-clamp: unset;
+}
+
+.hv-card-statline {
+  font-size: 11.5px;
+  color: #747d7e;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eef1f2;
+}
+
+.hv-card-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hv-card-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.hv-card-table th {
+  padding: 9px 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6e7778;
+  text-align: left;
+  border-bottom: 1px solid #edf0f1;
+  white-space: nowrap;
+}
+
+.hv-card-table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid #f1f4f4;
+  vertical-align: middle;
+}
+
+.hv-card-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.hv-card-table tbody tr:hover {
+  background: #fafcfc;
+}
+
+.hv-card-table .hv-num-col {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hv-card-table .hv-pulse-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.hv-card-station {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 130px;
+}
+
+.hv-card-station .provider-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.hv-card-st-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.28;
+}
+
+.hv-card-st-copy a {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1f2728;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.hv-card-st-copy a:hover {
+  color: #15683b;
+  text-decoration: underline;
+}
+
+.hv-card-st-copy small {
+  font-size: 11px;
+  color: #767f80;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+
+.hv-onboard-list {
+  margin: 10px 0 14px;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #3f4849;
+}
+
+.hv-onboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #dcebe2;
+}
+
+/* ---------- Single-Model Full Drill-Down View ---------- */
+.hv-single-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 6px 0 8px;
+}
+
+.hv-single-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hv-single-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hv-single-name h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #1d2526;
+}
+
+.hv-single-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.hv-single-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #545d5e;
+}
+
+.hv-rank-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7374;
+}
+
+.hv-drift-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.hv-status-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.price-table.is-hv-full th:nth-child(2),
+.price-table.is-hv-full td:nth-child(2),
+.price-table.is-hv-full th:nth-child(3),
+.price-table.is-hv-full td:nth-child(3),
+.price-table.is-hv-full th:nth-child(7),
+.price-table.is-hv-full td:nth-child(7) {
+  text-align: left;
+}
+
+@media (max-width: 1040px) {
+  .hv-2col-grid {
+    grid-template-columns: 1fr;
+  }
+  .hv-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hv-kpi-item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  body.is-radar-page .site-shell {
+    width: calc(100% - 28px);
+  }
+  .hv-kpi-strip {
+    grid-template-columns: 1fr 1fr;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .hv-kpi-item:nth-child(4) {
+    grid-column: 1 / -1;
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid #edf0f1;
+    padding-top: 10px;
+  }
+  .hv-model-card {
+    padding: 14px 13px 12px;
+  }
+  .hv-card-st-copy a,
+  .hv-card-st-copy small {
+    max-width: 120px;
   }
 }

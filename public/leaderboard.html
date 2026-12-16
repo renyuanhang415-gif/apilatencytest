@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AI API Relay Leaderboard - Uptime, Latency &amp; Price Snapshot</title>
-    <meta name="description" content="Compare public AI API relay leaderboard snapshots across GPT, Claude, Gemini, DeepSeek, Grok, GLM, and Kimi models for uptime, latency, and token pricing." />
+    <meta name="description" content="Side-by-side AI API relay and LLM gateway leaderboard comparing uptime, streaming latency, model-spoofing risk, and per-1M token pricing across 9 models." />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -19,10 +19,11 @@
         "@type": "WebApplication",
         "name": "AI API Relay Leaderboard Snapshot",
         "url": "https://apilatencytest.com/leaderboard",
+        "dateModified": "2026-12-16",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Filterable public AI API relay leaderboard comparing observed uptime, response latency, and input token pricing across popular LLM gateways."
+        "description": "Side-by-side AI API relay and LLM gateway benchmark comparing observed availability, response latency, model-spoofing risk, and input token pricing."
       }
     </script>
     <script type="application/ld+json">
@@ -35,23 +36,23 @@
             "name": "How should I use this AI API relay leaderboard?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the leaderboard as a quick shortlist by model, then open the live OpenAI API tester with your own low-quota test key to verify current TTFT, streaming stability, and protocol compliance before buying bulk credits."
+              "text": "Use the 2-column model overview to shortlist two or three gateways with high availability and low spoofing risk, then run a live streaming TTFT and protocol check with your own minimal test key before funding production traffic."
             }
           },
           {
             "@type": "Question",
-            "name": "Are the uptime and latency figures live real-time guarantees?",
+            "name": "Why can a gateway with 99% HTTP uptime still stall in Cursor or Claude Code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. They represent a third-party public snapshot updated on 2026-12-08. Relay upstream pools change frequently, so always run a fresh live endpoint test before integrating."
+              "text": "Synthetic HTTP 200 pings do not detect reverse-proxy SSE chunk buffering, silent context truncation, or peak-hour token generation throttling below 15 tokens per second. Always verify live Time to First Token (TTFT) with streaming enabled."
             }
           },
           {
             "@type": "Question",
-            "name": "Why are some image or video models marked as not testable here?",
+            "name": "How do I submit an LLM gateway or API relay to this directory?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Our live online diagnostic probes OpenAI-style text chat completions (/v1/models and /v1/chat/completions), whereas image and video generation models use different media task endpoints."
+              "text": "Click the Submit Relay button at the top right and share your public pricing URL or standard pricing JSON endpoint. Verified public endpoints are listed and synced daily at zero cost."
             }
           }
         ]
@@ -65,10 +66,10 @@
           var sp = new URLSearchParams(window.location.search);
           if (sp.get("ignore_me") === "1") {
             localStorage.setItem(KEY, "1");
-            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+            toastMsg = "✓ Analytics opt-out active for this browser (?ignore_me=0 to re-enable)";
           } else if (sp.get("ignore_me") === "0") {
             localStorage.removeItem(KEY);
-            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+            toastMsg = "GA4 analytics restored for this browser";
           }
           if (sp.has("ignore_me") && window.history && window.history.replaceState) {
             sp.delete("ignore_me");
@@ -110,6 +111,16 @@
         }
       })();
     </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
   </head>
   <body class="is-radar-page" data-locale="en">
     <main class="site-shell">
@@ -140,245 +151,1121 @@
         </div>
       </header>
 
-      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
-        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
-        <a class="pa-brand-chip" href="/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="Load Benchmark icon" width="16" height="16" decoding="async" /><span>Load Benchmark</span></a>
-        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
-        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
-        <a class="pa-brand-chip" href="/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Router</span></a>
-        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Code Pricing</span></a>
-        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
-        <a class="pa-brand-chip" href="/guides/openai-api-base-url"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>Base URL List</span></a>
-        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
-        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
-        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+      <nav class="hv-subnav" aria-label="Gateway and relay radar views">
+        <span class="hv-subnav-root">Gateway &amp; Relay Radar ›</span>
+        <a class="hv-subnav-tab" href="/pricing">Channel Pricing &amp; Bill Simulator</a>
+        <a class="hv-subnav-tab is-active" href="/leaderboard">Model Uptime &amp; Integrity Leaderboard</a>
+        <a class="hv-subnav-tab" href="/directory/llm-gateways">0%-Markup Gateways</a>
+        <a class="hv-subnav-tab" href="/#test-tool">Live Key Tester ↗</a>
       </nav>
 
-      <section class="pricing-hero">
-        <p class="eyebrow">Public LLM gateway comparison · Filter by model &amp; provider</p>
-        <h1>AI API Relay Leaderboard and Latency Snapshot</h1>
-        <p class="lede">Compare observed uptime, response latency, and input token pricing across public AI API relay snapshots, then click through to benchmark any chat model live with your own test key.</p>
-      </section>
-
-      <section class="leaderboard-source" aria-label="Data notes">
-        <div>
-          <strong>Third-party public data snapshot — for reference only</strong>
-          <p>Snapshot date: <time datetime="2026-12-08">2026-12-08</time>. This table summarizes publicly posted gateway metrics and is not an endorsement. Relay routing and upstream capacity shift daily; always verify your shortlisted endpoint using our <a href="/api-relay-test">live API relay test</a> before purchasing credits.</p>
-        </div>
-      </section>
-
-      <section class="pricing-toolbar leaderboard-toolbar" aria-label="Model and provider filter">
-        <div>
-          <div class="toolbar-label">Choose a model</div>
-          <div class="pricing-tabs" data-leaderboard-models></div>
-        </div>
-        <div style="min-width: 240px;">
-          <label class="toolbar-label" for="leaderboardSearch">Filter provider or domain</label>
-          <input id="leaderboardSearch" type="search" data-leaderboard-search placeholder="Filter provider..." />
-        </div>
-      </section>
-
-      <section class="price-summary" aria-label="Selected model details">
-        <div class="price-stat">
-          <span>Model</span>
-          <strong class="leaderboard-model-name" data-model-name>-</strong>
-          <small data-model-id>-</small>
-        </div>
-        <div class="price-stat">
-          <span>Listed entries</span>
-          <strong data-result-count>-</strong>
-          <small>matching current filter</small>
-        </div>
-        <div class="price-stat">
-          <span>Snapshot date</span>
-          <strong>2026-12-13</strong>
-          <small>public reference sample</small>
-        </div>
-        <div class="price-stat">
-          <span>Test support</span>
-          <strong data-test-support>-</strong>
-          <small data-test-support-note>-</small>
-        </div>
-      </section>
-
-      <section class="leaderboard-note" data-model-note hidden></section>
-
-      <section class="price-table-panel">
-        <div class="price-table-head">
-          <div>
-            <h2 data-table-title>Leaderboard snapshot</h2>
-            <p>Ranking order follows the public snapshot. Toggle between USD ($) and CNY (¥) per 1M tokens in the toolbar above.</p>
+      <section class="pt-hero-band">
+        <div class="pt-hero-left">
+          <h1>AI API Relay Leaderboard and Latency Snapshot</h1>
+          <div class="pt-telemetry-line">
+            <span>Last verified: <strong data-updated-at>2026-12-16</strong></span>
+            <span class="pa-meta-dot"></span>
+            <span>2-up side-by-side cards across 9 flagship models</span>
+            <span class="pa-meta-dot"></span>
+            <span>Click "Price | % Off" in any table header to toggle globally</span>
           </div>
-          <a class="btn btn-primary btn-small" data-test-link href="/?model=gpt-6.3-astra#test-tool">Test this chat model</a>
-          <span class="hint" data-no-test hidden>Image/video generation models are not supported by this text-chat API test.</span>
+          <p class="pt-hero-desc">Compare observed availability, response latency, model-spoofing risk, and per-1M input token pricing across third-party API relays, 0%-markup inference clouds, and official provider endpoints. Click "Full Board" on any model card to inspect all channel groups and cache-billing traits.</p>
+        </div>
+        <div class="pt-hero-actions">
+          <a class="pa-btn-soft" href="/#test-tool">Test My Key Live ↗</a>
+          <a class="pa-btn-soft" href="/pricing">Monthly Bill Simulator →</a>
+          <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Relay</button>
+        </div>
+      </section>
+
+      <section class="hv-kpi-strip" aria-label="Benchmark telemetry summary">
+        <div class="hv-kpi-item">
+          <span>Verified Gateways</span>
+          <strong data-lb-stations-count>18 / 162 Groups</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>Flagship Models</span>
+          <strong data-lb-models-count>9 Models</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>Evaluation Axes</span>
+          <strong>Uptime · Latency · Integrity</strong>
+        </div>
+        <div class="hv-kpi-item">
+          <span>Quick Model Drill-Down</span>
+          <div class="hv-kpi-jumps">
+            <button type="button" class="hv-kpi-jump" data-select-model="opus55">Claude Opus 5.5</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="gpt63astra">GPT-6.3 Astra</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="gemini4carbon">Gemini 4 Carbon</button>
+            <button type="button" class="hv-kpi-jump" data-select-model="deepseekv4pro">DeepSeek V4 Pro</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="pt-model-ribbon" aria-label="Filter leaderboard by model" data-lb-ribbon>
+        <button type="button" class="pt-ribbon-pill is-active" data-select-model="all"><span>All (2-Up)</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="opus55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Opus 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gpt63astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.3 Astra</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gpt62sol"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" /><span>GPT-6.2 Sol</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="sonnet55"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" /><span>Sonnet 5.5</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="gemini4carbon"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" /><span>Gemini 4 Carbon</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="deepseekv4pro"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" /><span>DeepSeek V4 Pro</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="qwen4max"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" /><span>Qwen 4 Max</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="glm6"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" /><span>GLM 6</span></button>
+        <button type="button" class="pt-ribbon-pill" data-select-model="grok47"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" /><span>Grok 4.7</span></button>
+      </nav>
+
+      <div class="hv-lb-toolbar">
+        <div class="price-search-wrap">
+          <input
+            class="price-search-input"
+            type="search"
+            data-lb-search
+            placeholder="Filter gateway, group, or domain (e.g. Top API, Bedrock, DeepInfra, OpenRouter)..."
+            aria-label="Filter gateways or channel groups"
+            autocomplete="off"
+          />
+          <button type="button" class="price-search-clear" data-lb-search-clear aria-label="Clear">×</button>
+        </div>
+        <div class="currency-switch" data-currency-switch>
+          <button type="button" class="currency-btn is-active" data-currency="USD">$ USD</button>
+          <button type="button" class="currency-btn" data-currency="CNY">¥ CNY</button>
+        </div>
+      </div>
+
+      <div data-leaderboard-stage>
+        <!-- __LB_STAGE_START__ -->
+<div class="hv-2col-grid"><article class="hv-model-card" data-model-card="opus55">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
+                <strong>Claude Opus 5.5 Benchmarks</strong>
+                <span class="hv-card-meta">List $4/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="opus55">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">Anthropic's flagship long-horizon coding and agent model; highly sensitive to prompt-cache passthrough.</p>
+            <div class="hv-card-statline">
+              10 gateways listed · 99.3% avg uptime · From $0.057/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock</a>
+                      <small>Group: bedrock-direct</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI</a>
+                      <small>Group: vertex-claude</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+                      <small>Group: claude-full</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.43</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gpt63astra">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
+                <strong>GPT-6.3 Astra Benchmarks</strong>
+                <span class="hv-card-meta">List $8/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gpt63astra">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">OpenAI's top-tier reasoning and repo refactoring flagship ($8/M list input, 95% cached-read discount).</p>
+            <div class="hv-card-statline">
+              12 gateways listed · 99.3% avg uptime · From $0.04/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
+                      <small>Group: 24h-batch-50%</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI</a>
+                      <small>Group: azure-enterprise</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Relay</a>
+                      <small>Group: GPT Pro Stable</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.34</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gpt62sol">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /></span>
+                <strong>GPT-6.2 Sol Benchmarks</strong>
+                <span class="hv-card-meta">List $2/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gpt62sol">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">OpenAI's everyday coding and tool-calling workhorse balancing fast streaming TTFT and low token cost.</p>
+            <div class="hv-card-statline">
+              9 gateways listed · 99.2% avg uptime · From $0.01/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+                      <small>Group: gpt-enterprise</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.086</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Relay</a>
+                      <small>Group: GPT Pro Stable</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.086</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI</a>
+                      <small>Group: GPT Pro Max_fast</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.11</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.4s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.4s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="sonnet55">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /></span>
+                <strong>Claude Sonnet 5.5 Benchmarks</strong>
+                <span class="hv-card-meta">List $2/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="sonnet55">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">Default daily coding model for Claude Code and IDE workflows; prioritize zero-injection passthrough pools.</p>
+            <div class="hv-card-statline">
+              8 gateways listed · 99.6% avg uptime · From $0.071/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock</a>
+                      <small>Group: bedrock-direct</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+                      <small>Group: claude-clean</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.29</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Bedrock Relay</a>
+                      <small>Group: Claude-AWS Bedrock</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.83</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="gemini4carbon">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /></span>
+                <strong>Gemini 4 Carbon Benchmarks</strong>
+                <span class="hv-card-meta">List $4/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="gemini4carbon">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">Google's 1M-context multimodal reasoning flagship built for full-repository analysis and long documents.</p>
+            <div class="hv-card-statline">
+              8 gateways listed · 99.2% avg uptime · From $0.2/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a>
+                      <small>Group: openai-compat</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI</a>
+                      <small>Group: vertex-enterprise</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+                      <small>Group: Gemini Pro</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.29</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Vertex Relay</a>
+                      <small>Group: Gemini-Vertex</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$1.37</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="deepseekv4pro">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /></span>
+                <strong>DeepSeek V4 Pro Benchmarks</strong>
+                <span class="hv-card-meta">List $0.89/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">High-efficiency open-weight reasoning model across 0%-markup serverless clouds, private GPUs, and relays.</p>
+            <div class="hv-card-statline">
+              10 gateways listed · 99.5% avg uptime · From $0.16/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Fireworks AI</a>
+                      <small>Group: us-fast-inference</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.7</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra</a>
+                      <small>Group: us-eu-serverless</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.48</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.1s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.vast.ai/?ref_id=913652" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="leaderboard_en">Vast.ai Spot H100 (vLLM)</a>
+                      <small>Group: self-hosted-vllm</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.16</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3ff;border-color:rgba(15, 111, 255, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/together.svg" alt="Together AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.together.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Together AI</a>
+                      <small>Group: us-eu-dedicated</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.7</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.deepseek.com" target="_blank" rel="noopener noreferrer nofollow">DeepSeek Official</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.89</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="qwen4max">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
+                <strong>Qwen 4 Max Benchmarks</strong>
+                <span class="hv-card-meta">List $1.43/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="qwen4max">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">Alibaba's flagship multilingual model across official Model Studio, US/EU inference clouds, and relays.</p>
+            <div class="hv-card-statline">
+              9 gateways listed · 99.9% avg uptime · From $0.12/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.alibabacloud.com/en/product/modelstudio" target="_blank" rel="noopener noreferrer nofollow">Alibaba Model Studio</a>
+                      <small>Group: dashscope-intl</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$1.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.6s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.6s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.6s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Fireworks AI (Qwen 4)</a>
+                      <small>Group: us-fast-inference</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (Qwen 4 35B)</a>
+                      <small>Group: 0%-markup-serverless</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.35</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.1s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.vast.ai/?ref_id=913652" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="leaderboard_en">Vast.ai Spot GPU (Qwen 4)</a>
+                      <small>Group: vllm-qwen4</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.12</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3ff;border-color:rgba(15, 111, 255, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/together.svg" alt="Together AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.together.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Together AI (Qwen 4)</a>
+                      <small>Group: us-eu-serverless</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.2s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.2s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="glm6">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="16" height="16" decoding="async" /></span>
+                <strong>GLM 6 Benchmarks</strong>
+                <span class="hv-card-meta">List $1/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="glm6">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">Z.ai's agentic coding flagship offering an official $0 Flash tier alongside serverless and relay pools.</p>
+            <div class="hv-card-statline">
+              7 gateways listed · 99.7% avg uptime · From $0.1/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://api.z.ai" target="_blank" rel="noopener noreferrer nofollow">Z.ai Global API (GLM-6 Pro)</a>
+                      <small>Group: official-global</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.8s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://api.z.ai" target="_blank" rel="noopener noreferrer nofollow">Z.ai Official (GLM-6 Flash)</a>
+                      <small>Group: glm-6-flash</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.0s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.0s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.0s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (GLM-6)</a>
+                      <small>Group: 0%-markup-serverless</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.1s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.1s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_en">RunPod Cloud GPU (GLM-6)</a>
+                      <small>Group: private-pod-vllm</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.19</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Vultr Cloud GPU (GLM-6)</a>
+                      <small>Group: enterprise-gpu-vpc</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.25</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 2.3s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card" data-model-card="grok47">
+            <header class="hv-card-head">
+              <div class="hv-card-title">
+                <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/grok.svg" alt="Grok icon" width="16" height="16" decoding="async" /></span>
+                <strong>Grok 4.7 Benchmarks</strong>
+                <span class="hv-card-meta">List $2/M</span>
+              </div>
+              <button type="button" class="hv-full-link" data-select-model="grok47">Full Board ↗</button>
+            </header>
+            <p class="hv-card-desc">xAI's fast long-context reasoning model; wide discount spread makes live streaming TTFT verification essential.</p>
+            <div class="hv-card-statline">
+              7 gateways listed · 99.3% avg uptime · From $0.04/M input
+            </div>
+            <div class="hv-card-table-wrap">
+              <table class="hv-card-table">
+                <thead>
+                  <tr>
+                    <th>Gateway / Group</th>
+                    <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
+                    <th class="hv-num-col">Uptime</th>
+                    <th class="hv-num-col">Latency</th>
+                    <th class="hv-num-col">Spoofing</th>
+                    <th class="hv-pulse-col">Status</th>
+                  </tr>
+                </thead>
+                <tbody><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer nofollow">xAI Direct API</a>
+                      <small>Group: official-api</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.6s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.6s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.6s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>Group: global-router</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">100%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1.7s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Verified</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)" aria-label="Observed availability 100% · Avg latency 1.7s · Spoofing risk: Verified (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://x.aiwkapi.com" target="_blank" rel="noopener noreferrer nofollow">Wukong AI</a>
+                      <small>Group: Grok</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.057</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">2.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 2.8s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu Relay</a>
+                      <small>Group: Grok Heavy</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.071</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok">99.5%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.3s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Minimal</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)" aria-label="Observed availability 99.5% · Avg latency 3.3s · Spoofing risk: Minimal (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr><tr>
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://wcapis.com" target="_blank" rel="noopener noreferrer nofollow">WC AI</a>
+                      <small>Group: Grok-Heavy</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.04</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn">98.6%</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">3.8s</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Low</span></td>
+                <td class="hv-pulse-col"><span class="hv-pulse-grid" title="Observed availability 98.6% · Avg latency 3.8s · Spoofing risk: Low (Click Verify for live test)" aria-label="Observed availability 98.6% · Avg latency 3.8s · Spoofing risk: Low (Click Verify for live test)"><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar is-warn"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i><i class="hv-pbar"></i></span></td>
+              </tr></tbody>
+              </table>
+            </div>
+          </article><article class="hv-model-card is-onboard-card">
+          <header class="hv-card-head">
+            <div class="hv-card-title">
+              <strong>Live Key Anti-Spoofing & Free Gateway Listing</strong>
+            </div>
+            <span class="pa-pill pa-pill-emerald">Free Tool</span>
+          </header>
+          <p class="hv-card-desc">Public snapshots narrow down your shortlist, while upstream pool load shifts throughout the day. Before buying bulk credits, run a 15-second live probe with your own test key:</p>
+          <ul class="hv-onboard-list">
+            <li><strong>Unbuffered SSE TTFT Probe:</strong> Detect buffered fake-streaming proxies and measure true Time to First Token.</li>
+            <li><strong>Model Fingerprint Check:</strong> Catch silent model downgrades substituting smaller models behind flagship IDs.</li>
+            <li><strong>Submit a Relay or Gateway:</strong> Public pricing endpoints are benchmarked and synced daily at zero listing cost.</li>
+          </ul>
+          <div class="hv-onboard-actions">
+            <a class="pa-btn-dark" href="/#test-tool">Test My API Key Live ↗</a>
+            <button type="button" class="pa-btn-emerald" data-open-submit-modal>+ Submit Gateway</button>
+          </div>
+        </article></div>
+<!-- __LB_STAGE_END__ -->
+      </div>
+
+      <section class="pa-ledger-block" id="leaderboard-notes" aria-label="Gateway benchmark acceptance thresholds">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Diagnostic Thresholds</span>
+          <h2>AI API Relay Leaderboard Metrics vs Production Reality</h2>
         </div>
         <div class="price-table-wrap">
-          <table class="price-table leaderboard-table">
+          <table class="price-table">
             <thead>
               <tr>
-                <th>Rank</th>
-                <th>Provider</th>
-                <th>Uptime</th>
-                <th>Status</th>
-                <th>Latency</th>
-                <th>Input price</th>
+                <th>Benchmark Axis</th>
+                <th>Production Target</th>
+                <th>Common Gateway Failure Mode</th>
+                <th>Live Verification Check</th>
               </tr>
             </thead>
-            <tbody data-leaderboard-rows>
-
-    <tr>
-      <td>#1</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>OpenAI Direct</strong><br>
-            <span class="leaderboard-domain">api.openai.com/v1</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>2.1 s</td>
-      <td>$8 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#2</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>OpenRouter</strong><br>
-            <span class="leaderboard-domain">openrouter.ai/api/v1</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>2.4 s</td>
-      <td>$8 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#3</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>Azure OpenAI</strong><br>
-            <span class="leaderboard-domain">*.openai.azure.com</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>2.3 s</td>
-      <td>$8 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#4</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>PackyCode</strong><br>
-            <span class="leaderboard-domain">packyapi.com</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>3.5 s</td>
-      <td>$5.71 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#5</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>HubCore</strong><br>
-            <span class="leaderboard-domain">hubcore.cn</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-official">100%</span></td>
-      <td><span class="heartbeat-strip" title="100% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>3.8 s</td>
-      <td>$0.411 / 1M</td>
-    </tr>
-  
-    <tr>
-      <td>#6</td>
-      <td>
-        <div class="provider-cell">
-          <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-          <div>
-            <strong>Sidrune AI</strong><br>
-            <span class="leaderboard-domain">cn.sidrune.ai</span>
-          </div>
-        </div>
-      </td>
-      <td><span class="tier-pill tier-enterprise">99%</span></td>
-      <td><span class="heartbeat-strip" title="99% observed availability"><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span><span class="hb-bar"></span></span></td>
-      <td>4.1 s</td>
-      <td>$0.8 / 1M</td>
-    </tr>
-  
-</tbody>
+            <tbody>
+              <tr>
+                <td><strong>Streaming TTFT</strong></td>
+                <td>&lt; 1.8s chat; &lt; 4.5s reasoning</td>
+                <td>Reverse-proxy buffers entire response for 12–20s before emitting SSE frames</td>
+                <td>Run an unbuffered SSE check on our <a href="/ttft-test">online TTFT test</a></td>
+              </tr>
+              <tr>
+                <td><strong>Decode Throughput</strong></td>
+                <td>&ge; 35 tokens/sec sustained</td>
+                <td>Peak-hour queue congestion drops output speed below 12 tokens/sec in IDEs</td>
+                <td>Benchmark multi-request P95 on our <a href="/load-test">concurrency load test</a></td>
+              </tr>
+              <tr>
+                <td><strong>Model Integrity</strong></td>
+                <td>Verified or Minimal risk</td>
+                <td>Sub-10%-price promo pools silently route flagship model IDs to smaller weights</td>
+                <td>Probe Knowledge QA fingerprint on the <a href="/api-relay-test">API relay test</a></td>
+              </tr>
+              <tr>
+                <td><strong>Cache Passthrough</strong></td>
+                <td>75%–95% cached-read discount</td>
+                <td>Cheap headline input rate bills full uncached price on every multi-turn agent step</td>
+                <td>Simulate 65% cache hit monthly spend on <a href="/pricing">AI API relay pricing</a></td>
+              </tr>
+            </tbody>
           </table>
         </div>
       </section>
 
-      <section class="page-band compact-copy">
-        <h2>How to Interpret AI API Relay Leaderboard Metrics</h2>
-        <p>
-          An AI API relay leaderboard helps developers narrow dozens of OpenAI-compatible gateways down to two or three candidates for hands-on testing. However, aggregate uptime percentages and single average latency numbers hide critical production details that only a live protocol probe can expose.
-        </p>
-        <p>
-          First, reported uptime in public snapshots usually reflects whether an HTTP endpoint returned status 200 to a lightweight synthetic ping. As our <a href="/openai-api-latency-test">OpenAI API latency test</a> documentation explains, a gateway can report 99% HTTP uptime while buffering Server-Sent Events chunks, truncating long completions, or throttling output decoding below 15 tokens per second during busy hours.
-        </p>
-        <p>
-          Second, latency values in multi-model tables depend heavily on prompt length and reasoning settings. A four-second completion time is brisk for a deep reasoning model emitting chain-of-thought tokens, yet sluggish for a lightweight flash chat model where Time to First Token (TTFT) should stay under 400 milliseconds. Use our <a href="/ttft-test">online TTFT test</a> to separate initial queue delay from steady token generation speed.
-        </p>
-      </section>
-
-      <section class="page-band compact-copy">
-        <h2>Three-Step Verification Workflow Before Buying Relay Credits</h2>
-        <ol class="gw-step-ledger">
-          <li><div class="gw-step-body"><strong>Cross-check pricing tiers and channel groups:</strong> Compare input and output token rates on our <a href="/pricing">API relay pricing page</a>. Notice that ultra-low promotional channels often carry stricter rate limits or lower routing priority than default enterprise groups.</div></li>
-          <li><div class="gw-step-body"><strong>Validate protocol and SSE streaming with a test key:</strong> Grab a minimum trial key from the provider and run our <a href="/openai-compatible-api-checker">OpenAI compatible API checker</a> to confirm <code>/v1/models</code>, JSON choices schema, and unbuffered <code>data: [DONE]</code> streaming frames.</div></li>
-          <li><div class="gw-step-body"><strong>Re-test during peak traffic hours:</strong> Run the <a href="/api-relay-test">API relay test</a> twice across different times of day to verify that latency, TTFT, and model-family behavior stay consistent under real load.</div></li>
-        </ol>
-      </section>
-
-      <section class="page-band compact-copy">
-        <h2>Relay Channel Tiers vs Direct Official Endpoints</h2>
-        <p>
-          When comparing entries on an AI API relay leaderboard, pay close attention to how upstream capacity is sourced. Direct official provider endpoints offer guaranteed SLA boundaries, predictable prompt caching, and zero intermediary payload rewriting, whereas third-party multi-model gateways trade absolute upstream control for unified billing and cross-region failover.
-        </p>
-        <p>
-          For latency-sensitive coding assistants, voice pipelines, and customer-facing chat widgets, keep at least one verified backup base URL configured in your environment variables. Testing both primary and fallback gateways weekly with our <a href="/openai-api-validator">OpenAI API validator</a> ensures you spot degraded streaming routes or unexpected 429 rate caps before your end users experience errors.
-        </p>
-      </section>
-
-      <section class="page-band compact-copy">
-        <h2>FAQ</h2>
+      <section class="pa-ledger-block" aria-label="Engineering evaluation workflow">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Routing Playbook</span>
+          <h2>How to Shortlist Primary and Fallback LLM Gateways</h2>
+        </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">How should I use this AI API relay leaderboard?</h3>
-            <div class="pa-qa-a"><p>Treat this AI API relay leaderboard as an initial discovery shortlist. Once you pick a candidate gateway and model ID, click "Test this chat model" to benchmark live latency, streaming chunks, and response quality with your own test key.</p></div>
+            <h3 class="pa-qa-q">Why can an endpoint reporting 99.5% HTTP uptime still stall in Cursor or Claude Code?</h3>
+            <div class="pa-qa-a">
+              <p>Most status dashboards measure whether a lightweight synthetic HTTP request returns status 200. In multi-file coding agents, an endpoint can pass every HTTP ping while buffering Server-Sent Events (SSE) chunks at Nginx, stripping prompt-cache headers, or throttling generation speed during US/Asia peak overlap. Before loading bulk credits, paste a $1 trial key into our <a href="/openai-api-latency-test">OpenAI API latency test</a> to separate initial queue wait from unbuffered token streaming.</p>
+            </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Are the uptime and latency numbers live guarantees?</h3>
-            <div class="pa-qa-a"><p>No. They come from a static third-party snapshot updated on 2026-12-08. Always run a fresh live check before committing production traffic.</p></div>
+            <h3 class="pa-qa-q">How should engineering teams combine this AI API relay leaderboard with a zero-downtime fallback?</h3>
+            <div class="pa-qa-a">
+              <p>Configure a primary and fallback base URL in your router environment variables. Pick a cost-optimized primary pool from the 2-column cards above, verify its cached-input monthly cost at 50M–250M tokens on our <a href="/pricing">AI API relay pricing comparison</a>, and pair it with a zero-markup SOC2 fallback or your own private LiteLLM / New-API proxy on <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en_notes">Vultr Cloud Compute ($300 free credit)</a> or <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_en_notes">RunPod private vLLM pods</a> once monthly traffic crosses 100M tokens.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block" aria-label="Frequently asked questions">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Spoofing Ratings and Free Gateway Submission Rules</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">What do the Spoofing ratings (Verified, Minimal, Low, Test QA) mean?</h3>
+            <div class="pa-qa-a">
+              <p><strong>Verified</strong> marks first-party provider APIs, hyperscalers (AWS Bedrock, Google Vertex AI, Azure OpenAI), and zero-markup serverless clouds (DeepInfra, Fireworks, Together) with contractual model routing. <strong>Minimal</strong> covers enterprise relay groups backed by isolated Bedrock, Azure, or high-quota accounts with prompt-cache passthrough. <strong>Low</strong> denotes standard multi-pool rotation groups suitable for everyday IDE use. <strong>Test QA</strong> flags ultra-discount promotional pools (&lt;10% of list price) that require live fingerprint checks before use.</p>
+            </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Why do prices differ so widely for the same model name?</h3>
-            <div class="pa-qa-a"><p>Relays source capacity from different upstream channels—official enterprise tiers, cached batch pools, or promotional credits—each with distinct stability, concurrency caps, and routing reliability.</p></div>
+            <h3 class="pa-qa-q">Are these rankings paid placements, and how can a gateway apply for listing?</h3>
+            <div class="pa-qa-a">
+              <p>No paid rows are injected into organic model rankings, and we never sell third-party relay credits. Public pricing endpoints are verified daily while infrastructure cloud credits are explicitly labeled. Gateway operators with a public pricing page or standard JSON pricing endpoint can click "+ Submit Relay" at the top right for free verification.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -390,6 +1277,7 @@
           <a href="/openai-compatible-api-checker">Compatible Checker</a>
           <a href="/api-relay-test">Relay Test</a>
           <a href="/pricing">Pricing</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
           <a href="/contact">Contact</a>
           <a href="/zh/leaderboard">中文</a>
           <span>© 2026</span>
@@ -397,6 +1285,6 @@
       </footer>
     </main>
     <script type="module" src="/leaderboard.js"></script>
-      <script type="module" src="/guide-widgets.js"></script>
+    <script type="module" src="/guide-widgets.js"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ import {
   FX_CNY_PER_USD,
   formatMoney,
   formatMultiplierVsOfficial,
+  renderPulseMatrixHtml,
   buildPricingView,
 } from "/pricing-data.js";
 
@@ -21,6 +22,8 @@ const state = {
   model: "gpt63astra",
   sort: locale === "zh" ? "recommended" : "bill",
   kind: "all",
+  rateMode: "price",
+  invoiceOnly: false,
   currency: locale === "en" ? "USD" : "CNY",
   volumeId: "coding",
   cacheId: 65,
@@ -52,6 +55,8 @@ const volumePills = document.querySelector("[data-volume-pills]");
 const cachePills = document.querySelector("[data-cache-pills]");
 const sortSelect = document.querySelector("[data-sort-select]");
 const currencySwitch = document.querySelector("[data-currency-switch]");
+const invoiceBtn = document.querySelector("[data-invoice-only]");
+const rateModeToggle = document.querySelector("[data-rate-mode-toggle]");
 const rowsTarget = document.querySelector("[data-price-rows]");
 const updatedAtEls = document.querySelectorAll("[data-updated-at]");
 const sampleCountEl = document.querySelector("[data-sample-count]");
@@ -136,6 +141,16 @@ function renderControls() {
       b.classList.toggle("is-active", b.dataset.currency === state.currency);
     });
   }
+
+  if (invoiceBtn) {
+    invoiceBtn.classList.toggle("is-active", Boolean(state.invoiceOnly));
+  }
+
+  if (rateModeToggle) {
+    rateModeToggle.querySelectorAll("[data-rate-mode]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.rateMode === state.rateMode);
+    });
+  }
 }
 
 function renderTable() {
@@ -145,6 +160,8 @@ function renderTable() {
     currency: state.currency,
     sort: state.sort,
     kind: state.kind,
+    rateMode: state.rateMode,
+    invoiceOnly: state.invoiceOnly,
     volumeId: state.volumeId,
     cacheId: state.cacheId,
     search: state.search,
@@ -225,7 +242,7 @@ function openStationDrawer(rowId) {
   const hit = latestView.sortedRows.find((x) => x.row.id === rowId);
   if (!hit) return;
 
-  const { row, rates, monthlyBill, effMult, siblings } = hit;
+  const { row, rates, monthlyBill, effMult, siblings, telemetry } = hit;
   const m = latestView.model;
   const cur = state.currency;
   const offIn = latestView.officialInVal;
@@ -298,6 +315,15 @@ function openStationDrawer(rowId) {
           <span class="pa-pill pa-pill-emerald">${escapeHtml(foldText)}</span>
         </div>
         <small>${escapeHtml(m.label)} · ${cur} / 1M Tokens</small>
+      </div>
+
+      <div class="hv-drawer-pulse-row">
+        <div>
+          <span class="${telemetry.uptime >= 99 ? "hv-up-ok" : "hv-up-warn"}">${telemetry.uptime}%</span>
+          <span class="hv-lat-num">${locale === "zh" ? `延迟 ${telemetry.latency}s` : `${telemetry.latency}s avg`}</span>
+          <span class="hv-spoof-tag is-${telemetry.spoofTone}">${locale === "zh" ? `掺水：${telemetry.spoof}` : `Integrity: ${telemetry.spoof}`}</span>
+        </div>
+        ${renderPulseMatrixHtml(telemetry.uptime, telemetry.latency, telemetry.spoof, locale)}
       </div>
 
       <table class="pt-compare-micro">
@@ -463,6 +489,20 @@ currencySwitch?.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-currency]");
   if (!btn) return;
   state.currency = btn.dataset.currency === "CNY" ? "CNY" : "USD";
+  renderControls();
+  renderTable();
+});
+
+invoiceBtn?.addEventListener("click", () => {
+  state.invoiceOnly = !state.invoiceOnly;
+  renderControls();
+  renderTable();
+});
+
+rateModeToggle?.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-rate-mode]");
+  if (!btn) return;
+  state.rateMode = btn.dataset.rateMode === "discount" ? "discount" : "price";
   renderControls();
   renderTable();
 });

@@ -107,6 +107,15 @@ function replaceTagText(html, attrName, newText) {
   return html.replace(re, (_, openTag, _tagName, closeTag) => `${openTag}${newText}${closeTag}`);
 }
 
+function replaceCommentBlock(html, startComment, endComment, newInnerHtml) {
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(`(${esc(startComment)})[\\s\\S]*?(${esc(endComment)})`);
+  if (!re.test(html)) {
+    throw new Error(`Missing comment markers ${startComment} ... ${endComment}`);
+  }
+  return html.replace(re, (_, openMark, closeMark) => `${openMark}\n${newInnerHtml}\n${closeMark}`);
+}
+
 function escapeHtmlText(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -341,15 +350,65 @@ async function main() {
   zhHtml = replaceTagText(zhHtml, "data-price-rows", `\n${zhView.rowsHtml}\n`);
   await fs.writeFile(zhHtmlPath, zhHtml, "utf8");
 
+  // Render EN /leaderboard & ZH /zh/leaderboard 2-column multi-model static HTML
+  const enLbView = freshMod.buildLeaderboardView({
+    locale: "en",
+    selectedKey: "all",
+    rateMode: "price",
+    currency: "USD",
+  });
+  const zhLbView = freshMod.buildLeaderboardView({
+    locale: "zh",
+    selectedKey: "all",
+    rateMode: "price",
+    currency: "CNY",
+  });
+
+  const enLbPath = path.join(PUBLIC_DIR, "leaderboard.html");
+  let enLbHtml = await fs.readFile(enLbPath, "utf8");
+  enLbHtml = enLbHtml.replace(/"dateModified":\s*"[^"]+"/, `"dateModified": "${updatedDate}"`);
+  enLbHtml = replaceTagText(enLbHtml, "data-updated-at", escapeHtmlText(updatedDate));
+  enLbHtml = replaceTagText(
+    enLbHtml,
+    "data-lb-stations-count",
+    escapeHtmlText(`18 / ${enLbView.verifiedGroupsCount} Groups`)
+  );
+  enLbHtml = replaceTagText(
+    enLbHtml,
+    "data-lb-models-count",
+    escapeHtmlText(`${enLbView.modelsCount} Models`)
+  );
+  enLbHtml = replaceCommentBlock(enLbHtml, "<!-- __LB_STAGE_START__ -->", "<!-- __LB_STAGE_END__ -->", enLbView.html);
+  await fs.writeFile(enLbPath, enLbHtml, "utf8");
+
+  const zhLbPath = path.join(PUBLIC_DIR, "zh", "leaderboard.html");
+  let zhLbHtml = await fs.readFile(zhLbPath, "utf8");
+  zhLbHtml = zhLbHtml.replace(/"dateModified":\s*"[^"]+"/, `"dateModified": "${updatedDate}"`);
+  zhLbHtml = replaceTagText(zhLbHtml, "data-updated-at", escapeHtmlText(updatedDate));
+  zhLbHtml = replaceTagText(
+    zhLbHtml,
+    "data-lb-stations-count",
+    escapeHtmlText(`18 家 / ${zhLbView.verifiedGroupsCount} 组`)
+  );
+  zhLbHtml = replaceTagText(
+    zhLbHtml,
+    "data-lb-models-count",
+    escapeHtmlText(`${zhLbView.modelsCount} 款旗舰`)
+  );
+  zhLbHtml = replaceCommentBlock(zhLbHtml, "<!-- __LB_STAGE_START__ -->", "<!-- __LB_STAGE_END__ -->", zhLbView.html);
+  await fs.writeFile(zhLbPath, zhLbHtml, "utf8");
+
   console.log(`[4/4] Refreshing <lastmod> in public/sitemap.xml...`);
   const sitemapPath = path.join(PUBLIC_DIR, "sitemap.xml");
   let sitemapXml = await fs.readFile(sitemapPath, "utf8");
   sitemapXml = updateSitemapLastmod(sitemapXml, "https://apilatencytest.com/pricing", updatedDate);
   sitemapXml = updateSitemapLastmod(sitemapXml, "https://apilatencytest.com/zh/pricing", updatedDate);
+  sitemapXml = updateSitemapLastmod(sitemapXml, "https://apilatencytest.com/leaderboard", updatedDate);
+  sitemapXml = updateSitemapLastmod(sitemapXml, "https://apilatencytest.com/zh/leaderboard", updatedDate);
   await fs.writeFile(sitemapPath, sitemapXml, "utf8");
 
   console.log(
-    `[DONE] Verified ${updatedDate} | EN rows: ${enView.rowsCount} | ZH rows: ${zhView.rowsCount}`
+    `[DONE] Verified ${updatedDate} | Pricing rows EN=${enView.rowsCount} ZH=${zhView.rowsCount} | Leaderboard models=${zhLbView.modelsCount}`
   );
 }
 
