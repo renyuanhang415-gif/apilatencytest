@@ -394,6 +394,22 @@ body.is-radar-page .topbar {
   box-shadow: 0 6px 18px rgba(45, 52, 53, 0.08);
 }
 
+@media (max-width: 640px) {
+  .pa-segmented {
+    display: flex;
+    flex-wrap: wrap;
+    border-radius: 12px;
+    width: 100%;
+  }
+  .pa-seg-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    text-align: center;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
 .pa-inputs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
