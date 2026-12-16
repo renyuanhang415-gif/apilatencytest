@@ -5110,3 +5110,119 @@ body.is-radar-page .content-section {
     max-width: 120px;
   }
 }
+
+/* ---------- Anonymous Relay Multiplier & FX Converter Bar (/zh/pricing) ---------- */
+.pt-row.is-market-ref {
+  background: #fdfcf9;
+}
+
+.pt-relay-calc {
+  margin: 0 0 12px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e3e8e9;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pt-rc-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pt-rc-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #202829;
+}
+
+.pt-rc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-rc-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #4f5758;
+  background: #f5f7f7;
+  border: 1px solid #e1e6e7;
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+.pt-rc-field input,
+.pt-rc-field select {
+  border: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #202829;
+  outline: none;
+}
+
+.pt-rc-field input {
+  width: 54px;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+.pt-rc-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #eaeeef;
+  font-size: 12.5px;
+  color: #475052;
+}
+
+.rc-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.5;
+}
+
+.rc-warn {
+  color: #9a3412;
+}
+
+.rc-warn strong,
+.rc-metrics strong {
+  color: #202829;
+}
+
+.pt-rc-ctas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-rc-ctas a {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e6b43;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pt-rc-ctas a:hover {
+  text-decoration: underline;
+}

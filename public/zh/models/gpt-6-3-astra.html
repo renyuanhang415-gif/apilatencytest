@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>GPT-6.3 Astra API 价格计算器 - 95% 缓存折扣 vs $200 ChatGPT Pro 套餐与 TTFT 实测</title>
-    <meta name="description" content="测算 OpenAI 最新旗舰推理模型 GPT-6.3 Astra（gpt-6.3-astra，$8 输入 / $0.40 缓存命中 / $40 输出，1.05M 上下文）真实月账单：对比 $200/月 ChatGPT Pro 包月盈亏线、混合开源模型路由降本方案及在线 /v1 流式测速。" />
+    <title>GPT-6.3 Astra 价格与最便宜调用方案 - 官方缓存、中转折算与自建网关</title>
+    <meta name="description" content="实盘测算 OpenAI GPT-6.3 Astra (gpt-6.3-astra) 最便宜调用方案：对比官方 95% 缓存折扣 ($0.40/1M)、市面低倍率中转站无缓存真实月费、Vultr 送 $300 自建独享 New-API 中转、百炼 Qwen 4 混合路由与在线防降智测速。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -55,10 +55,18 @@
     },
     {
       "@type": "Question",
-      "name": "如何确认第三方网关上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？",
+      "name": "如何确认第三方中转站上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "在上方第 2 步流式校验框填入网关地址和临时测试 Key（或回到本站首页接口测速台勾选质量与模型指纹探针），系统会同时测量推理预热 TTFT、流式分片特征以及动态防缓存推理校验题，一眼识别空壳伪造或静默降级节点。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "国内调 GPT-6.3 Astra 最便宜又稳妥的方案是什么？低价中转站划算吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "多轮编程场景下最便宜且零跑路风险的方案有三种：① 25% GPT-6.3 Astra 规划 + 75% 阿里云百炼 Qwen 4 / 智谱 GLM-6（9 折包月可开专票）混合路由，总成本立降约 68%；② 无美卡走 OpenRouter 支付宝直充吃满 95% 提示词缓存（缓存输入仅 $0.40/1M，往往比不透传缓存的 0.15x 个人中转池更省钱）；③ 团队用 Vultr 新户赠送的 $300 额度 5 分钟自建独享 New-API 中转网关，0 抽成且固定海外 IP 防封。"
       }
     }
   ]
@@ -212,9 +220,9 @@
       <section class="pa-header-zone" data-astra-calc-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">OpenAI 2026-12 最新 .3 旗舰推理模型 · 1.05M 上下文</p>
-            <h1>GPT-6.3 Astra API 价格计算器：95% 缓存折扣 vs $200 Pro 套餐</h1>
-            <p class="pa-subtitle">拖动下方输入量、输出思考量与 95% 折扣缓存命中率滑块，实时对比 <code>gpt-6.3-astra</code> 按量 API 与 $200/月 ChatGPT Pro 套餐的盈亏平衡点，并一键实测 <code>/v1</code> 流式首字响应速度。</p>
+            <p class="eyebrow">OpenAI 2026-12 旗舰推理模型 · 1.05M 上下文 · 官方 / 中转 / 自建全渠道算账</p>
+            <h1>GPT-6.3 Astra 价格与最便宜调用方案：95% 缓存 vs 中转折算与 $200 Pro</h1>
+            <p class="pa-subtitle">拖动下方输入量、输出思考量与 95% 缓存命中率滑块，同屏对比 <code>gpt-6.3-astra</code> 官方直连、OpenRouter 支付宝、市面低倍率无缓存中转站行情、Vultr <code>$300</code> 自建独享中转与百炼 Qwen 4 混合路由的真实月账单，并一键校验手头接口是否被静默降级。</p>
           </div>
           <a class="pa-btn-dark" href="/zh">前往完整接口测速台 ↗</a>
         </div>
@@ -295,41 +303,41 @@
               </thead>
               <tbody data-astra-tbody>
 <tr style="background:#f3faf6">
+            <td><strong>★ 混合路由最省方案（25% Astra 规划 + 75% 百炼 Qwen 4 9折）</strong></td>
+            <td class="mono" style="font-size:12.5px">主模型架构 + 国内 9 折模型改码</td>
+            <td><a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">立省约 68% · 领百炼 9折 ↗</a></td>
+            <td class="is-num mono">215 ms</td>
+            <td class="is-num mono" style="font-weight:700">$62.12</td>
+          </tr><tr style="background:#f3faf6">
+            <td><strong>自建独享 New-API 中转网关（Vultr 海外纯净 IP）</strong></td>
+            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 0% 抽成</td>
+            <td><a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">新号送 $300 赠金 ↗</a></td>
+            <td class="is-num mono">295 ms</td>
+            <td class="is-num mono" style="font-weight:700">$0.00（赠金抵扣）</td>
+          </tr><tr>
             <td><strong>OpenAI 官方直连 API (api.openai.com/v1)</strong></td>
             <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · $40.00 输出</td>
-            <td><span class="pa-pill pa-pill-emerald">0% 加价 · 1.05M 上下文</span></td>
+            <td><span class="pa-pill pa-pill-emerald">0% 加价 · 95% 缓存折扣</span></td>
             <td class="is-num mono">290 ms</td>
             <td class="is-num mono" style="font-weight:700">$197</td>
+          </tr><tr>
+            <td><strong>OpenRouter 支付宝直充 (openai/gpt-6.3-astra)</strong></td>
+            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 免外币卡</td>
+            <td><span class="pa-pill pa-pill-slate">支付宝扫码 (+5.5%)</span></td>
+            <td class="is-num mono">345 ms</td>
+            <td class="is-num mono" style="font-weight:700">$208</td>
           </tr><tr>
             <td><strong>OpenAI 异步批处理 (gpt-6.3-astra:batch)</strong></td>
             <td class="mono" style="font-size:12.5px">$4.00 输入 · $20.00 输出（24h 返回）</td>
             <td><span class="pa-pill pa-pill-slate">官方 5 折批处理</span></td>
             <td class="is-num mono">异步</td>
             <td class="is-num mono" style="font-weight:700">$220</td>
-          </tr><tr>
-            <td><strong>Azure AI Foundry（企业零数据留存）</strong></td>
-            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · $40.00 输出</td>
-            <td><span class="pa-pill pa-pill-slate">$200 新号赠金</span></td>
-            <td class="is-num mono">310 ms</td>
-            <td class="is-num mono" style="font-weight:700">$0.00（首月）</td>
-          </tr><tr>
-            <td><strong>OpenRouter (openai/gpt-6.3-astra)</strong></td>
-            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · $40.00 输出</td>
-            <td><span class="pa-pill pa-pill-slate">+5.5% 充值手续费</span></td>
-            <td class="is-num mono">345 ms</td>
-            <td class="is-num mono" style="font-weight:700">$208</td>
-          </tr><tr>
-            <td><strong>Claude Opus 5.5 同量级对照</strong></td>
-            <td class="mono" style="font-size:12.5px">$15.00 输入 · $1.50 缓存 · $75.00 输出</td>
-            <td><span class="pa-pill pa-pill-slate">缓存读 1 折</span></td>
-            <td class="is-num mono">640 ms</td>
-            <td class="is-num mono" style="font-weight:700">$393</td>
-          </tr><tr style="background:#f3faf6">
-            <td><strong>混合路由（25% Astra 架构 + 75% Qwen 4 执行）</strong></td>
-            <td class="mono" style="font-size:12.5px">主模型规划 + 开源模型改码</td>
-            <td><span class="pa-pill pa-pill-emerald">立省约 68%</span></td>
-            <td class="is-num mono">215 ms</td>
-            <td class="is-num mono" style="font-weight:700">$62.12</td>
+          </tr><tr style="background:#fdfcf9">
+            <td><strong>市面低倍率中转池（0.15x 无缓存行情参照）</strong></td>
+            <td class="mono" style="font-size:12.5px">约 $1.20 输入（无缓存全价扣）· $6.00 输出</td>
+            <td><a href="/zh?model=gpt-6.3-astra#test-tool" class="pa-pill pa-pill-amber" style="text-decoration:none">无税票易降智 · 测手头Key →</a></td>
+            <td class="is-num mono">需自测</td>
+            <td class="is-num mono" style="font-weight:700">$66.00</td>
           </tr>
 </tbody>
             </table>
@@ -365,8 +373,12 @@
             <div class="pa-qa-a"><p>在多轮编码 Agent 或固定知识库问答场景下，80% 以上的输入上下文都能命中 $0.40/1M 的前缀缓存。只要你每月的总输出（含思考）Token 控制在 400 万以内，按量直连 API 的实际账单就会低于 $200/月，而且没有网页端的并发和自动化调用限制。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">如何确认第三方网关上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？</h3>
-            <div class="pa-qa-a"><p>在上方第 2 步流式校验框填入网关地址和临时测试 Key（或回到本站首页接口测速台勾选质量与模型指纹探针），系统会同时测量推理预热 TTFT、流式分片特征以及动态防缓存推理校验题，一眼识别空壳伪造或静默降级节点。</p></div>
+            <h3 class="pa-qa-q">如何确认第三方中转站上的 gpt-6.3-astra 没有被偷偷降级成轻量版 gpt-6.2-sol 或 gpt-6-luna？</h3>
+            <div class="pa-qa-a"><p>在上方第 2 步流式校验框填入网关地址和临时测试 Key（或前往 <a href="/zh?model=gpt-6.3-astra#test-tool">首页 API 中转质量测速台</a> 勾选模型指纹探针），系统会同时测量推理预热 TTFT、流式分片特征以及动态防缓存推理题，一眼识别空壳伪造或晚高峰静默降级。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">国内调 GPT-6.3 Astra 最便宜又稳妥的方案是什么？低价中转站划算吗？</h3>
+            <div class="pa-qa-a"><p>市面不少标称 0.1x～0.2x 的个人低价中转池不透传官方 95% 提示词缓存折扣（每次请求按全额输入重复计费），且存在反向代理假流式与关站风险。国内更省钱且稳妥的三种组合：① <strong>混合路由最省</strong>——用 <code>gpt-6.3-astra</code> 做顶层架构拆解，把 75% 日常改码交给 <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="astra_zh_faq">阿里云百炼 Qwen 4（9折专票通道）</a> 或 <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="astra_zh_faq">智谱 GLM-6 Coding（立减10%）</a>，总账单直降 68%；② <strong>免美卡原版直调</strong>——用 OpenRouter 官方支付宝扫码直充，吃满 <code>$0.40/1M</code> 缓存价（更多对比见 <a href="/zh/pricing?model=gpt63astra">GPT-6.3 中转与全渠道比价榜</a>）；③ <strong>自建 0 抽成私有中转</strong>——领 <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="astra_zh_faq">Vultr 新号 $300 赠金</a> 用 <a href="/zh/tools/new-api-deploy">5 分钟自建 New-API 脚本</a> 搭独享固定 IP 网关。</p></div>
           </div>
         </div>
       </section>

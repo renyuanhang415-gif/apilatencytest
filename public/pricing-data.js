@@ -11,7 +11,7 @@ export const FX_CNY_PER_USD = 7.0;
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
   "updatedDate": "2026-12-16",
-  "updatedAtIso": "2026-12-16T14:12:20Z",
+  "updatedAtIso": "2026-12-16T14:49:14Z",
   "verifiedEndpointsCount": 34,
   "openRouterModelsCount": 464,
   "litellmModelsCount": 5150,
@@ -43,7 +43,7 @@ export const PRICE_SYNC_META = {
     },
     "deepseekv4pro": {
       "matchedId": "deepseek/deepseek-v4-pro",
-      "inputUsd": 0.8882,
+      "inputUsd": 0.8773,
       "outputUsd": 1.5082
     },
     "qwen4max": {
@@ -469,46 +469,50 @@ export const EN_PROVIDER_SETS = {
 export const ZH_PROVIDER_SETS = {
   gpt63astra: [
     { id: "bailian-coding", name: "阿里云百炼 (Qwen4/Coding 平替)", url: "https://bailian.console.aliyun.com/", sys: "国内云平台", rechargeText: "大使专属 9 折 + 百万免费额度", group: "qwen4-max-coding-9折", tier: "promo", kind: "official", inputCny: 9.0, cachedCny: 1.8, outputCny: 27.0, tags: ["企业专票", "百炼 9折"], recommended: true, affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
+    { id: "vultr", name: "自建独享 New-API 中转站 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成不跑路", group: "private-newapi-clean-ip", tier: "promo", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["私有中转0抽成", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter (支付宝免封号直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-global-router", tier: "enterprise", kind: "relay", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, feePct: 5.5, tags: ["支付宝免外币卡", "享95%缓存"], recommended: true, officialBrand: true },
     { id: "openai-batch", name: "OpenAI Batch 异步批处理", url: "https://platform.openai.com/docs/guides/batch", sys: "官方异步 5折", rechargeText: "美元直连 · 24h 异步返回", group: "batch-50%-off", tier: "promo", kind: "official", inputCny: 28.0, cachedCny: 28.0, outputCny: 140.0, tags: ["官方5折", "离线评测"], recommended: true, officialBrand: true },
-    { id: "openrouter", name: "OpenRouter (支付宝直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-global-router", tier: "enterprise", kind: "relay", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, feePct: 5.5, tags: ["支付宝免外币卡", "国内免封号"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建独享 New-API 网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成", group: "private-vpc-clean-ip", tier: "enterprise", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["固定海外纯净IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { id: "azure", name: "微软 Azure OpenAI 企业云", url: "https://azure.microsoft.com/zh-cn/pricing/details/cognitive-services/openai-service/", sys: "国际企业云", rechargeText: "企业对公合同 · SLA 保障", group: "azure-enterprise-sla", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["企业合规合同", "SOC2"], recommended: true, officialBrand: true },
-    { id: "cloudflare", name: "Cloudflare AI Gateway (BYOK)", url: "https://developers.cloudflare.com/ai-gateway/", sys: "边缘网关", rechargeText: "自带官方 Key · 0%加价", group: "edge-cache-proxy", tier: "balanced", kind: "relay", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["0%加价", "边缘缓存限流"], officialBrand: true },
+    { id: "ref-promo-relay", name: "市面低倍率促销中转池 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "多为无缓存全价扣输入 · 谨防假流式降智", group: "0.08x~0.15x 逆向/混池档", tier: "balanced", kind: "relay", inputCny: 6.8, cachedCny: 6.8, outputCny: 34.0, tags: ["无税票无缓存", "点右侧验真"] },
+    { id: "ref-official-pool", name: "市面官转分组中转站 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "汇率折算档 · 建议对比自建或支付宝直充", group: "0.4x~0.6x 官转分组档", tier: "balanced", kind: "relay", inputCny: 25.2, cachedCny: 12.6, outputCny: 126.0, tags: ["无企业专票", "先小额测速"] },
+    { id: "azure", name: "微软 Azure OpenAI 企业云", url: "https://azure.microsoft.com/zh-cn/pricing/details/cognitive-services/openai-service/", sys: "国际企业云", rechargeText: "企业对公合同 · SLA 保障", group: "azure-enterprise-sla", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["企业合规合同", "SOC2"], officialBrand: true },
     { id: "openai", name: "OpenAI 官方直连 API", url: "https://platform.openai.com/docs/pricing", sys: "官方直连", rechargeText: "外币卡直充 · 0%加价", group: "official-api", tier: "official", kind: "official", inputCny: 56.0, cachedCny: 2.8, outputCny: 280.0, tags: ["95%缓存折扣"], officialBrand: true },
   ],
   gpt62sol: [
     { id: "zhipu-coding", name: "智谱 GLM-6 (国内编码主力平替)", url: "https://www.bigmodel.cn/glm-coding", sys: "国内云平台", rechargeText: "Coding 套餐专属立减 10%", group: "glm-6-coding-9折", tier: "promo", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票", "立减 10%"], recommended: true, affKey: "zhipu_coding", ctaZh: "9折订套餐 ↗", officialBrand: true },
+    { id: "vultr", name: "自建独享 New-API 中转站 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成", group: "private-newapi-clean-ip", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["防封固定IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "openrouter", name: "OpenRouter (支付宝直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-global-router", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, tags: ["支付宝免美卡", "90%缓存"], recommended: true, officialBrand: true },
     { id: "openai-batch", name: "OpenAI Batch 异步批处理", url: "https://platform.openai.com/docs/guides/batch", sys: "官方异步 5折", rechargeText: "美元直连 · 24h 批处理", group: "batch-50%-off", tier: "promo", kind: "official", inputCny: 7.0, cachedCny: 7.0, outputCny: 35.0, tags: ["官方5折", "批量任务"], recommended: true, officialBrand: true },
-    { id: "openrouter", name: "OpenRouter (支付宝直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-global-router", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, tags: ["支付宝免美卡", "多云容灾"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建独享 New-API 网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成", group: "private-vpc-clean-ip", tier: "enterprise", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["防封固定IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "ref-promo-relay", name: "市面低倍率促销中转池 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "多为无缓存全价扣费 · 高峰期易排队", group: "0.10x~0.20x 混池档", tier: "balanced", kind: "relay", inputCny: 2.1, cachedCny: 2.1, outputCny: 10.5, tags: ["无缓存折扣", "点右侧验真"] },
     { id: "azure", name: "微软 Azure OpenAI 企业云", url: "https://azure.microsoft.com/zh-cn/pricing/details/cognitive-services/openai-service/", sys: "国际企业云", rechargeText: "企业对公结算 · 99.9% SLA", group: "azure-enterprise-sla", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["企业合规", "私有网络"], officialBrand: true },
-    { id: "cloudflare", name: "Cloudflare AI Gateway (BYOK)", url: "https://developers.cloudflare.com/ai-gateway/", sys: "边缘网关", rechargeText: "自带 Key · 0% Token 抽成", group: "edge-cache-proxy", tier: "balanced", kind: "relay", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["0%加价", "免费日志面板"], officialBrand: true },
     { id: "openai", name: "OpenAI 官方直连 API", url: "https://platform.openai.com/docs/pricing", sys: "官方直连", rechargeText: "外币卡直充 · 0%加价", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["90%缓存折扣"], officialBrand: true },
   ],
   opus55: [
     { id: "zhipu-coding", name: "智谱 GLM-6 (原生兼容 Claude Code)", url: "https://www.bigmodel.cn/glm-coding", sys: "国内编码平替", rechargeText: "原生 /v1/messages · 立减10%", group: "claude-code-cn-9折", tier: "promo", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票", "免翻墙直连"], recommended: true, affKey: "zhipu_coding", ctaZh: "9折订套餐 ↗", officialBrand: true },
-    { id: "anthropic-batch", name: "Anthropic 官方异步批处理", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "官方异步 5折", rechargeText: "官方直连 · 24h 异步队列", group: "message-batches-50%", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 14.0, outputCny: 70.0, tags: ["官方5折", "代码评测批跑"], recommended: true, officialBrand: true },
     { id: "openrouter", name: "OpenRouter (支付宝免封号直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-anthropic-bedrock", tier: "enterprise", kind: "relay", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, tags: ["国内免封号", "支付宝直充"], recommended: true, officialBrand: true },
-    { id: "bedrock", name: "亚马逊 AWS Bedrock (Claude)", url: "https://aws.amazon.com/cn/bedrock/pricing/", sys: "国际企业云", rechargeText: "AWS 企业账单 · 0%加价", group: "bedrock-cross-region", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["出海合规首选", "零封号风险"], recommended: true, officialBrand: true },
-    { id: "vertex", name: "Google Vertex AI (送 $300)", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "国际企业云", rechargeText: "GCP 新户赠 $300 试用金", group: "vertex-partner-claude", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["新户$300赠金", "90%缓存"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建纯净 IP 反代网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 独享IP", group: "clean-static-ip-proxy", tier: "enterprise", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["防封固定IP", "送 $300"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "vultr", name: "自建纯净 IP 独享中转 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 独享IP防封", group: "clean-static-ip-newapi", tier: "promo", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["防封固定IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "anthropic-batch", name: "Anthropic 官方异步批处理", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "官方异步 5折", rechargeText: "官方直连 · 24h 异步队列", group: "message-batches-50%", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 14.0, outputCny: 70.0, tags: ["官方5折", "代码评测批跑"], recommended: true, officialBrand: true },
+    { id: "ref-promo-relay", name: "市面 Claude Code 逆向中转池 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "易吞 90% 缓存或降级 Sonnet · 谨防封池", group: "0.15x~0.30x 号池档", tier: "balanced", kind: "relay", inputCny: 5.6, cachedCny: 5.6, outputCny: 28.0, tags: ["无缓存易降智", "点右侧验真"] },
+    { id: "bedrock", name: "亚马逊 AWS Bedrock (Claude)", url: "https://aws.amazon.com/cn/bedrock/pricing/", sys: "国际企业云", rechargeText: "AWS 企业账单 · 0%加价", group: "bedrock-cross-region", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["出海合规首选", "零封号风险"], officialBrand: true },
+    { id: "vertex", name: "Google Vertex AI (送 $300)", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "国际企业云", rechargeText: "GCP 新户赠 $300 试用金", group: "vertex-partner-claude", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["新户$300赠金", "90%缓存"], officialBrand: true },
     { id: "anthropic", name: "Anthropic 官方直连 API", url: "https://console.anthropic.com", sys: "官方直连", rechargeText: "海外主体与外币卡直充", group: "official-api", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["90%提示词缓存"], officialBrand: true },
   ],
   sonnet55: [
     { id: "bailian-coding", name: "阿里云百炼 Token Plan (9折平替)", url: "https://bailian.console.aliyun.com/", sys: "国内编码平替", rechargeText: "大使专属 9 折 + 百万体验金", group: "token-plan-coding-9折", tier: "promo", kind: "official", inputCny: 2.45, cachedCny: 0.5, outputCny: 7.7, tags: ["企业专票", "百炼 9折"], recommended: true, affKey: "aliyun_bailian", ctaZh: "领 9 折券 ↗", officialBrand: true },
     { id: "zhipu-coding", name: "智谱 GLM-6 Coding (兼容 Claude)", url: "https://www.bigmodel.cn/glm-coding", sys: "国内编码平替", rechargeText: "原生 /v1/messages · 立减10%", group: "claude-code-cn-9折", tier: "promo", kind: "official", inputCny: 6.3, cachedCny: 1.26, outputCny: 18.9, tags: ["企业专票", "立减 10%"], recommended: true, affKey: "zhipu_coding", ctaZh: "9折订套餐 ↗", officialBrand: true },
-    { id: "anthropic-batch", name: "Anthropic 官方异步批处理", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "官方异步 5折", rechargeText: "官方直连 · 24h 异步队列", group: "message-batches-50%", tier: "promo", kind: "official", inputCny: 7.0, cachedCny: 7.0, outputCny: 35.0, tags: ["官方5折"], recommended: true, officialBrand: true },
     { id: "openrouter", name: "OpenRouter (支付宝免封号直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-anthropic-bedrock", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, feePct: 5.5, tags: ["国内免封号", "支付宝"], recommended: true, officialBrand: true },
-    { id: "bedrock", name: "亚马逊 AWS Bedrock (Claude)", url: "https://aws.amazon.com/cn/bedrock/pricing/", sys: "国际企业云", rechargeText: "AWS 企业结算 · 0%加价", group: "bedrock-cross-region", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["出海企业首选", "SOC2"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建纯净 IP 反代网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 独享IP", group: "clean-static-ip-proxy", tier: "enterprise", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["送 $300 赠金"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "vultr", name: "自建纯净 IP 独享中转 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 独享IP", group: "clean-static-ip-newapi", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["送 $300 赠金"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "ref-promo-relay", name: "市面 Claude 中转分组 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "不透传缓存时多轮编码成本反超百炼/智谱", group: "0.20x~0.35x 号池档", tier: "balanced", kind: "relay", inputCny: 3.5, cachedCny: 3.5, outputCny: 17.5, tags: ["无缓存无专票", "点右侧验真"] },
+    { id: "anthropic-batch", name: "Anthropic 官方异步批处理", url: "https://docs.anthropic.com/en/docs/build-with-claude/message-batches", sys: "官方异步 5折", rechargeText: "官方直连 · 24h 异步队列", group: "message-batches-50%", tier: "promo", kind: "official", inputCny: 7.0, cachedCny: 7.0, outputCny: 35.0, tags: ["官方5折"], officialBrand: true },
+    { id: "bedrock", name: "亚马逊 AWS Bedrock (Claude)", url: "https://aws.amazon.com/cn/bedrock/pricing/", sys: "国际企业云", rechargeText: "AWS 企业结算 · 0%加价", group: "bedrock-cross-region", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["出海企业首选", "SOC2"], officialBrand: true },
     { id: "anthropic", name: "Anthropic 官方直连 API", url: "https://console.anthropic.com", sys: "官方直连", rechargeText: "海外主体与外币卡直充", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 1.4, outputCny: 70.0, tags: ["90%缓存折扣"], officialBrand: true },
   ],
   gemini4carbon: [
-    { id: "vertex-batch", name: "Google Vertex 异步批处理", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "官方异步 5折", rechargeText: "GCP 官方 5 折离线队列", group: "vertex-batch-50%", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 14.0, outputCny: 70.0, tags: ["官方5折", "长文档批处理"], recommended: true, officialBrand: true },
     { id: "aistudio", name: "Google AI Studio (含免费层)", url: "https://aistudio.google.com", sys: "官方开发者层", rechargeText: "提供免费开发限额 + 按量", group: "openai-compat", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["含免费额度", "90%缓存"], recommended: true, officialBrand: true },
     { id: "openrouter", name: "OpenRouter (支付宝国内直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-google-vertex", tier: "enterprise", kind: "relay", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, feePct: 5.5, tags: ["国内网络直连", "支付宝"], recommended: true, officialBrand: true },
-    { id: "vertex", name: "Google Cloud Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "国际企业云", rechargeText: "新户送 $300 GCP 赠金", group: "vertex-enterprise-sla", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["送$300试用金", "零数据训练"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建海外反代网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%加价", group: "litellm-vpc-proxy", tier: "enterprise", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["固定海外IP", "送 $300"], affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
+    { id: "vultr", name: "自建海外独享中转网关 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%加价", group: "litellm-vpc-proxy", tier: "promo", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["固定海外IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "vertex-batch", name: "Google Vertex 异步批处理", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "官方异步 5折", rechargeText: "GCP 官方 5 折离线队列", group: "vertex-batch-50%", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 14.0, outputCny: 70.0, tags: ["官方5折", "长文档批处理"], officialBrand: true },
+    { id: "ref-promo-relay", name: "市面 Gemini 免费池包装中转 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "多拿免费 AI Studio 号池转售 · 易触发 429", group: "0.10x~0.20x 号池档", tier: "balanced", kind: "relay", inputCny: 4.2, cachedCny: 4.2, outputCny: 21.0, tags: ["易429限流", "点右侧验真"] },
+    { id: "vertex", name: "Google Cloud Vertex AI", url: "https://cloud.google.com/vertex-ai/generative-ai/pricing", sys: "国际企业云", rechargeText: "新户送 $300 GCP 赠金", group: "vertex-enterprise-sla", tier: "official", kind: "official", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["送$300试用金", "零数据训练"], officialBrand: true },
     { id: "cloudflare", name: "Cloudflare AI Gateway (BYOK)", url: "https://developers.cloudflare.com/ai-gateway/", sys: "边缘网关", rechargeText: "自带 Key · 0% Token 抽成", group: "edge-byok-gemini", tier: "balanced", kind: "relay", inputCny: 28.0, cachedCny: 2.8, outputCny: 140.0, tags: ["0%加价", "统一 /v1 接口"], officialBrand: true },
   ],
   deepseekv4pro: [
@@ -540,9 +544,10 @@ export const ZH_PROVIDER_SETS = {
   ],
   grok47: [
     { id: "openrouter", name: "OpenRouter (支付宝国内直连)", url: "https://openrouter.ai/models", sys: "全球聚合网关", rechargeText: "支付宝扫码 (+5.5%通道费)", group: "alipay-xai-grok", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, feePct: 5.5, tags: ["国内直连免绑卡", "支付宝"], recommended: true, officialBrand: true },
-    { id: "vultr", name: "自建海外纯净反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成", group: "litellm-vpc-xai", tier: "enterprise", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["独享纯净IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 赠金 ↗", officialBrand: true },
-    { id: "cloudflare", name: "Cloudflare AI Gateway (BYOK)", url: "https://developers.cloudflare.com/ai-gateway/", sys: "边缘网关", rechargeText: "自带 xAI Key · 0%加价", group: "edge-byok-xai", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["0%加价", "边缘缓存"], recommended: true, officialBrand: true },
-    { id: "portkey", name: "Portkey AI Gateway (BYOK)", url: "https://portkey.ai/pricing", sys: "智能路由网关", rechargeText: "自带 Key · 免费开发额度", group: "byok-xai-router", tier: "balanced", kind: "relay", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["自动故障切换"], recommended: true },
+    { id: "vultr", name: "自建海外纯净反代 (Vultr)", url: "https://www.vultr.com/products/cloud-compute/", sys: "独享云服务器", rechargeText: "新号送 $300 赠金 · 0%抽成", group: "litellm-vpc-xai", tier: "promo", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["独享纯净IP", "送 $300"], recommended: true, affKey: "vultr_gpu", ctaZh: "领 $300 自建 ↗", officialBrand: true },
+    { id: "ref-promo-relay", name: "市面 Grok 低倍率中转池 (行情参照)", url: "/zh#test-tool", isMarketRef: true, sys: "第三方中转行情", rechargeText: "无 75% 缓存折扣 · 建议先测流式吞吐", group: "0.15x~0.30x 号池档", tier: "balanced", kind: "relay", inputCny: 3.5, cachedCny: 3.5, outputCny: 10.5, tags: ["无缓存无专票", "点右侧验真"] },
+    { id: "cloudflare", name: "Cloudflare AI Gateway (BYOK)", url: "https://developers.cloudflare.com/ai-gateway/", sys: "边缘网关", rechargeText: "自带 xAI Key · 0%加价", group: "edge-byok-xai", tier: "enterprise", kind: "relay", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["0%加价", "边缘缓存"], officialBrand: true },
+    { id: "portkey", name: "Portkey AI Gateway (BYOK)", url: "https://portkey.ai/pricing", sys: "智能路由网关", rechargeText: "自带 Key · 免费开发额度", group: "byok-xai-router", tier: "balanced", kind: "relay", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["自动故障切换"] },
     { id: "xai", name: "xAI 官方直连 API", url: "https://console.x.ai", sys: "官方直连", rechargeText: "外币卡直充 · 75%缓存折扣", group: "official-api", tier: "official", kind: "official", inputCny: 14.0, cachedCny: 3.5, outputCny: 42.0, tags: ["75%提示词缓存"], officialBrand: true },
   ],
 };
@@ -660,6 +665,11 @@ export function formatFoldLabel(effMult, locale = "zh") {
 }
 
 export function renderVerificationBarsHtml(telemetry, locale = "zh") {
+  if (telemetry.isMarketRef) {
+    const tip =
+      "市面第三方中转匿名行情参照（本站不提供任何无备案个人中转站外链）：此类号池多不透传 90%~95% 提示词缓存折扣且无正规税票；如手头已有中转 Key，可点击右侧进入在线测速台自测流式延迟与模型真伪。";
+    return `<span class="hv-vcheck-strip" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i></span>`;
+  }
   const seg1 = telemetry.isReachable ? "is-ok" : "is-warn";
   const seg2 = "is-ok";
   const seg3 = telemetry.hasCacheDiscount ? "is-ok" : "is-neutral";
@@ -673,6 +683,21 @@ export function renderVerificationBarsHtml(telemetry, locale = "zh") {
 }
 
 export function getRowTelemetry(row, locale = "zh", rates = null) {
+  if (row.isMarketRef) {
+    return {
+      isMarketRef: true,
+      isReachable: false,
+      statusLabel: "行情参照",
+      pingMs: null,
+      pingLabel: "需自测",
+      archLabel: "无缓存/无票",
+      archTone: "amber",
+      isDirectOrEnterprise: false,
+      hasPublicApiSync: false,
+      hasCacheDiscount: false,
+      hasInvoice: false,
+    };
+  }
   const probe = PRICE_SYNC_META.liveEndpointProbes?.[row.id] || null;
   const isReachable = probe ? Boolean(probe.ok) : true;
   const pingMs = probe?.pingMs || null;
@@ -894,15 +919,22 @@ export function buildPricingView({
 
           let providerHref = row.url;
           let providerRel = "noopener noreferrer nofollow";
+          let providerTarget = ' target="_blank"';
           let providerAffAttrs = "";
-          if (row.affKey) {
+          if (row.isMarketRef) {
+            providerHref = c.testHref(model.label);
+            providerRel = "";
+            providerTarget = "";
+          } else if (row.affKey) {
             providerHref = resolveProviderUrl(row.affKey, placement);
             providerRel = "sponsored nofollow noopener";
             providerAffAttrs = ` data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}"`;
           }
 
           let actionHtml = "";
-          if (row.affKey) {
+          if (row.isMarketRef) {
+            actionHtml = `<div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="${escapeHtml(row.id)}">${c.rowDetailsBtn}</button><a class="price-action-btn" href="${escapeHtml(c.testHref(model.label))}">测手头Key →</a></div>`;
+          } else if (row.affKey) {
             const ctaText = locale === "zh" ? row.ctaZh || "领优惠 ↗" : row.ctaEn || "Claim ↗";
             actionHtml = `<div class="pt-actions"><a class="price-action-btn is-aff" href="${escapeHtml(providerHref)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="${escapeHtml(row.affKey)}" data-aff-placement="${placement}">${escapeHtml(ctaText)}</a></div>`;
           } else {
@@ -910,13 +942,14 @@ export function buildPricingView({
             actionHtml = `<div class="pt-actions">${drawerBtn}<a class="price-action-btn" href="${escapeHtml(c.testHref(model.label))}">${escapeHtml(c.rowTestBtn)}</a></div>`;
           }
 
-          return `<tr class="pt-row" data-row-id="${escapeHtml(row.id)}">
+          const relAttr = providerRel ? ` rel="${providerRel}"` : "";
+          return `<tr class="pt-row${row.isMarketRef ? " is-market-ref" : ""}" data-row-id="${escapeHtml(row.id)}">
         <td>
           <div class="pt-station-cell">
             ${providerAvatarHtml(row.name, Boolean(row.officialBrand))}
             <div class="pt-station-info">
               <div class="pt-station-title">
-                <a href="${escapeHtml(providerHref)}" target="_blank" rel="${providerRel}"${providerAffAttrs}>${escapeHtml(row.name)}</a>
+                <a href="${escapeHtml(providerHref)}"${providerTarget}${relAttr}${providerAffAttrs}>${escapeHtml(row.name)}</a>
               </div>
               <div class="pt-station-tags">${sysTag}${extraTags}</div>
             </div>
@@ -1058,7 +1091,9 @@ export function buildLeaderboardView({
     const officialInUsd = override?.inputUsd ?? model.officialInUsd;
     const officialOutUsd = override?.outputUsd ?? model.officialOutUsd;
 
-    const allRows = (dataset[model.key] || []).map((row, idx) => {
+    const allRows = (dataset[model.key] || [])
+      .filter((r) => !r.isMarketRef)
+      .map((row, idx) => {
       let adjusted = row;
       if (override && (row.group === "official-api" || row.group === "global-router")) {
         adjusted = {

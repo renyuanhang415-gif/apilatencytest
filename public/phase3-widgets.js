@@ -822,34 +822,75 @@ function initGpt63AstraCalculator() {
     }
 
     if (tbody) {
-      const rowsData = zh
-        ? [
-            ["OpenAI 官方直连 API (api.openai.com/v1)", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "0% 加价 · 1.05M 上下文", "290 ms", fmtUsd(direct), direct <= 200],
-            ["OpenAI 异步批处理 (gpt-6.3-astra:batch)", "$4.00 输入 · $20.00 输出（24h 返回）", "官方 5 折批处理", "异步", fmtUsd(uncached * 0.5), false],
-            ["Azure AI Foundry（企业零数据留存）", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "$200 新号赠金", "310 ms", `${fmtUsd(Math.max(0, direct - 200))}（首月）`, false],
-            ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 输入 · $0.40 缓存 · $40.00 输出", "+5.5% 充值手续费", "345 ms", fmtUsd(openrouter), false],
-            ["Claude Opus 5.5 同量级对照", "$15.00 输入 · $1.50 缓存 · $75.00 输出", "缓存读 1 折", "640 ms", fmtUsd(opus), false],
-            ["混合路由（25% Astra 架构 + 75% Qwen 4 执行）", "主模型规划 + 开源模型改码", "立省约 68%", "215 ms", fmtUsd(hybrid), true],
-          ]
-        : [
-            ["OpenAI Direct API (api.openai.com/v1)", "$8.00 in · $0.40 cache · $40.00 out", "0% Markup", "290 ms", fmtUsd(direct), direct <= 200],
-            ["OpenAI Async Batch (gpt-6.3-astra:batch)", "$4.00 in · $20.00 out (24h SLA)", "50% Batch Off", "Async", fmtUsd(uncached * 0.5), false],
-            ["Azure AI Foundry (Enterprise ZDR)", "$8.00 in · $0.40 cache · $40.00 out", "$200 Trial Credit", "310 ms", `${fmtUsd(Math.max(0, direct - 200))} (Mo 1)`, false],
-            ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 in · $0.40 cache · $40.00 out", "+5.5% Top-Up Fee", "345 ms", fmtUsd(openrouter), false],
-            ["Claude Opus 5.5 Equivalent", "$15.00 in · $1.50 cache · $75.00 out", "90% Cache Off", "640 ms", fmtUsd(opus), false],
-            ["Hybrid CLI (25% Astra + 75% Qwen 4)", "Blended Architect + Worker", "Saves ~68%", "215 ms", fmtUsd(hybrid), true],
-          ];
-      tbody.innerHTML = rowsData
-        .map(
-          ([p, r, f, t, b, best]) => `<tr${best ? ' style="background:#f3faf6"' : ""}>
-            <td><strong>${esc(p)}</strong></td>
-            <td class="mono" style="font-size:12.5px">${esc(r)}</td>
-            <td><span class="pa-pill ${best ? "pa-pill-emerald" : "pa-pill-slate"}">${esc(f)}</span></td>
-            <td class="is-num mono">${esc(t)}</td>
-            <td class="is-num mono" style="font-weight:700">${esc(b)}</td>
-          </tr>`
-        )
-        .join("");
+      if (zh) {
+        const greyPoolUncached = inM * 1.2 + outM * 6.0;
+        const bailianUrl = resolveProviderUrl("aliyun_bailian", "astra_zh_table");
+        const vultrUrl = resolveProviderUrl("vultr_gpu", "astra_zh_table");
+        tbody.innerHTML = `
+          <tr style="background:#f3faf6">
+            <td><strong>★ 混合路由最省方案（25% Astra 规划 + 75% 百炼 Qwen 4 9折）</strong></td>
+            <td class="mono" style="font-size:12.5px">主模型架构 + 国内 9 折模型改码</td>
+            <td><a href="${esc(bailianUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">立省约 68% · 领百炼 9折 ↗</a></td>
+            <td class="is-num mono">215 ms</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(hybrid))}</td>
+          </tr>
+          <tr style="background:#f3faf6">
+            <td><strong>自建独享 New-API 中转网关（Vultr 海外纯净 IP）</strong></td>
+            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 0% 抽成</td>
+            <td><a href="${esc(vultrUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">新号送 $300 赠金 ↗</a></td>
+            <td class="is-num mono">295 ms</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(Math.max(0, direct - 300)))}（赠金抵扣）</td>
+          </tr>
+          <tr${direct <= 200 ? ' style="background:#f3faf6"' : ""}>
+            <td><strong>OpenAI 官方直连 API (api.openai.com/v1)</strong></td>
+            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · $40.00 输出</td>
+            <td><span class="pa-pill ${direct <= 200 ? "pa-pill-emerald" : "pa-pill-slate"}">0% 加价 · 95% 缓存折扣</span></td>
+            <td class="is-num mono">290 ms</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(direct))}</td>
+          </tr>
+          <tr>
+            <td><strong>OpenRouter 支付宝直充 (openai/gpt-6.3-astra)</strong></td>
+            <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 免外币卡</td>
+            <td><span class="pa-pill pa-pill-slate">支付宝扫码 (+5.5%)</span></td>
+            <td class="is-num mono">345 ms</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(openrouter))}</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI 异步批处理 (gpt-6.3-astra:batch)</strong></td>
+            <td class="mono" style="font-size:12.5px">$4.00 输入 · $20.00 输出（24h 返回）</td>
+            <td><span class="pa-pill pa-pill-slate">官方 5 折批处理</span></td>
+            <td class="is-num mono">异步</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(uncached * 0.5))}</td>
+          </tr>
+          <tr style="background:#fdfcf9">
+            <td><strong>市面低倍率中转池（0.15x 无缓存行情参照）</strong></td>
+            <td class="mono" style="font-size:12.5px">约 $1.20 输入（无缓存全价扣）· $6.00 输出</td>
+            <td><a href="/zh?model=gpt-6.3-astra#test-tool" class="pa-pill pa-pill-amber" style="text-decoration:none">无税票易降智 · 测手头Key →</a></td>
+            <td class="is-num mono">需自测</td>
+            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(greyPoolUncached))}</td>
+          </tr>`;
+        bindAffiliateLinks(tbody);
+      } else {
+        const rowsData = [
+          ["OpenAI Direct API (api.openai.com/v1)", "$8.00 in · $0.40 cache · $40.00 out", "0% Markup", "290 ms", fmtUsd(direct), direct <= 200],
+          ["OpenAI Async Batch (gpt-6.3-astra:batch)", "$4.00 in · $20.00 out (24h SLA)", "50% Batch Off", "Async", fmtUsd(uncached * 0.5), false],
+          ["Azure AI Foundry (Enterprise ZDR)", "$8.00 in · $0.40 cache · $40.00 out", "$200 Trial Credit", "310 ms", `${fmtUsd(Math.max(0, direct - 200))} (Mo 1)`, false],
+          ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 in · $0.40 cache · $40.00 out", "+5.5% Top-Up Fee", "345 ms", fmtUsd(openrouter), false],
+          ["Claude Opus 5.5 Equivalent", "$15.00 in · $1.50 cache · $75.00 out", "90% Cache Off", "640 ms", fmtUsd(opus), false],
+          ["Hybrid CLI (25% Astra + 75% Qwen 4)", "Blended Architect + Worker", "Saves ~68%", "215 ms", fmtUsd(hybrid), true],
+        ];
+        tbody.innerHTML = rowsData
+          .map(
+            ([p, r, f, t, b, best]) => `<tr${best ? ' style="background:#f3faf6"' : ""}>
+              <td><strong>${esc(p)}</strong></td>
+              <td class="mono" style="font-size:12.5px">${esc(r)}</td>
+              <td><span class="pa-pill ${best ? "pa-pill-emerald" : "pa-pill-slate"}">${esc(f)}</span></td>
+              <td class="is-num mono">${esc(t)}</td>
+              <td class="is-num mono" style="font-weight:700">${esc(b)}</td>
+            </tr>`
+          )
+          .join("");
+      }
     }
   };
 

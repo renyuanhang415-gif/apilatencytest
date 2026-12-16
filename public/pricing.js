@@ -207,6 +207,7 @@ function renderTable() {
     rowsTarget.innerHTML = view.rowsHtml;
     bindAffiliateLinks(rowsTarget);
   }
+  renderRelayCalculator();
 }
 
 /* ---------- PriceAI-Style Right-Side Station Detail & Sibling Groups Drawer ---------- */
@@ -375,21 +376,86 @@ function openStationDrawer(rowId) {
 
       <div class="pt-drawer-note">
         ${
-          locale === "zh"
-            ? "合规说明：本站仅收录具备公开透明标价的模型官方、持牌云厂商与正规开源网关，不代售任何 API 额度。手头已有任意兼容接口，可点击下方按钮实测真实流式延迟（TTFT）。"
-            : "Note: Independent price benchmark covering official labs, hyperscalers, and 0%-markup clouds. Verify live streaming TTFT and schema compatibility below."
+          row.isMarketRef
+            ? "防坑提示：本行为市面个人第三方中转常见行情参照（本站不挂任何无备案个人中转站外链）。多数低倍率号池不透传 90%~95% 提示词缓存折扣，多轮改代码实际月费往往反超正规云；建议自建独享 New-API 网关或用下方测速台校验手头 Key。"
+            : locale === "zh"
+              ? "说明：本站仅收录具备公开透明标价的模型官方、国内云厂商与国际企业网关，不代售任何 API 额度。手头已有任意兼容接口，可点击下方按钮实测真实流式延迟（TTFT）。"
+              : "Note: Independent price benchmark covering official labs, hyperscalers, and 0%-markup clouds. Verify live streaming TTFT and schema compatibility below."
         }
       </div>
     </div>
 
     <div class="pt-drawer-foot">
-      <a class="pa-btn-soft" href="${escapeHtml(c.testHref(m.label))}">${locale === "zh" ? "在线测真伪与延迟" : "Verify Fingerprint Live"}</a>
-      <a class="pa-btn-emerald" href="${escapeHtml(siteUrl)}" target="_blank" rel="${siteRel}"${siteAffAttr}>${locale === "zh" ? "去官网 ↗" : "Visit Website ↗"}</a>
+      <a class="pa-btn-soft" href="${escapeHtml(c.testHref(m.label))}">${locale === "zh" ? "测手头 Key 延迟与真伪" : "Verify Fingerprint Live"}</a>
+      ${
+        row.isMarketRef
+          ? `<a class="pa-btn-emerald" href="${escapeHtml(resolveProviderUrl("vultr_gpu", "pricing_zh_drawer"))}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_drawer">领 $300 自建独享中转 ↗</a>`
+          : `<a class="pa-btn-emerald" href="${escapeHtml(siteUrl)}" target="_blank" rel="${siteRel}"${siteAffAttr}>${locale === "zh" ? "去官网 ↗" : "Visit Website ↗"}</a>`
+      }
     </div>
   `;
   bindAffiliateLinks(panel);
   backdrop.classList.add("is-open");
 }
+
+/* ---------- Anonymous Relay Multiplier & FX Converter (ZH Only) ---------- */
+const rcBox = document.querySelector("[data-relay-calc]");
+const rcMultInput = rcBox?.querySelector("[data-rc-mult]");
+const rcFxSelect = rcBox?.querySelector("[data-rc-fx]");
+const rcCacheSelect = rcBox?.querySelector("[data-rc-cache]");
+const rcOutEl = rcBox?.querySelector("[data-rc-output]");
+
+function renderRelayCalculator() {
+  if (!rcBox || !rcOutEl || !latestView) return;
+  const mult = Math.max(0.005, Math.min(10, Number(rcMultInput?.value || 0.15)));
+  const cnyPerTokenDollar = Math.max(0.2, Math.min(20, Number(rcFxSelect?.value || 3.5)));
+  const supportsCache = rcCacheSelect?.value === "yes";
+
+  const m = latestView.model;
+  const vol = latestView.volume;
+  const cacheRatio = latestView.cachePreset.ratio;
+
+  const effInCny = m.officialInUsd * mult * cnyPerTokenDollar;
+  const effOutCny = m.officialOutUsd * mult * cnyPerTokenDollar;
+  const effCachedCny = supportsCache ? effInCny * (m.cachedInUsd / m.officialInUsd) : effInCny;
+
+  const blendedIn = (1 - cacheRatio) * effInCny + cacheRatio * effCachedCny;
+  const relayMonthlyCny = vol.inputM * blendedIn + vol.outputM * effOutCny;
+
+  // Compare against OpenRouter Alipay (with full official prompt cache) & Domestic Coding Plan
+  const officialCachedMonthlyCny =
+    (vol.inputM * ((1 - cacheRatio) * m.officialInCny + cacheRatio * m.cachedInCny) +
+      vol.outputM * m.officialOutCny) *
+    1.055;
+  const bailianRow = latestView.sortedRows.find((x) => x.row.id === "bailian-coding" || x.row.id === "zhipu-coding" || x.row.id === "siliconflow");
+  const domesticMonthlyCny = bailianRow ? bailianRow.monthlyBill : 392;
+
+  const fmt = (n) => (n >= 100 ? `¥${Math.round(n).toLocaleString("en-US")}` : `¥${n.toFixed(2).replace(/\.00$/, "")}`);
+  const verdictHtml =
+    !supportsCache && cacheRatio >= 0.6 && relayMonthlyCny >= domesticMonthlyCny
+      ? `<span class="rc-warn">⚠️ 无缓存全价扣输入下，按 ${vol.labelZh}（${latestView.cachePreset.labelZh}）实花 <strong>${fmt(relayMonthlyCny)}/月</strong>，比正规大厂 9 折方案（<strong>${fmt(domesticMonthlyCny)}/月 · 可开专票</strong>）还贵且有跑路降智风险！</span>`
+      : `<span class="rc-info">按 ${vol.labelZh}（${latestView.cachePreset.labelZh}）折合月费 <strong>${fmt(relayMonthlyCny)}/月</strong>（对照：OpenRouter 支付宝享缓存 <strong>${fmt(officialCachedMonthlyCny)}/月</strong> · 国内编码 9 折平替 <strong>${fmt(domesticMonthlyCny)}/月</strong>）。</span>`;
+
+  rcOutEl.innerHTML = `
+    <div class="rc-metrics">
+      <span><strong>${escapeHtml(m.shortLabel)}</strong> 折合到手单价：输入 <strong>${fmt(effInCny)}</strong> / 输出 <strong>${fmt(effOutCny)}</strong>（每百万）</span>
+      <span class="pa-meta-dot"></span>
+      ${verdictHtml}
+    </div>
+  `;
+}
+
+[rcMultInput, rcFxSelect, rcCacheSelect].forEach((el) => {
+  el?.addEventListener("input", renderRelayCalculator);
+  el?.addEventListener("change", renderRelayCalculator);
+});
+rcBox?.querySelectorAll("[data-rc-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (rcMultInput && btn.dataset.mult) rcMultInput.value = btn.dataset.mult;
+    if (rcFxSelect && btn.dataset.fx) rcFxSelect.value = btn.dataset.fx;
+    renderRelayCalculator();
+  });
+});
 
 /* ---------- Event Wiring ---------- */
 modelRibbon?.addEventListener("click", (e) => {

@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>大模型 API 价格对比 (2026) - GPT-6.3 / Claude / 百炼 / 硅基流动实时算账</title>
+    <title>大模型 API 与中转站价格对比 (2026) - 倍率折算、缓存价与正规平替</title>
     <meta
       name="description"
-      content="横向对比 GPT-6.3 Astra、Claude Opus 5.5、Gemini 4、DeepSeek V4、Qwen 4 与 GLM 6 在官方直连、阿里云百炼 9折、硅基流动、火山方舟、OpenRouter 支付宝及自建云 GPU 上的百万 Token 单价、缓存命中价与预估月账单。"
+      content="横向对比 GPT-6.3 Astra、Claude Opus 5.5、Gemini 4、DeepSeek V4、Qwen 4 与 GLM 6 的官方直连、市面中转站倍率折算行情、自建独享 New-API 中转、阿里云百炼 9折、智谱立减10% 与 OpenRouter 支付宝真实到手价及预估月账单。"
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
@@ -23,28 +23,28 @@
         "@graph": [
           {
             "@type": "WebPage",
-            "name": "大模型 API 价格对比 (2026)",
+            "name": "大模型 API 与中转站价格对比 (2026)",
             "url": "https://apilatencytest.com/zh/pricing",
             "dateModified": "2026-12-16",
-            "description": "主流大模型 API 价格对比：统一换算百万 Token 输入输出价、提示词缓存折扣、企业增值税专票支持与预估月账单。"
+            "description": "大模型 API 与中转站倍率折算比价工具：对比市面中转行情档位、自建独享 New-API 网关、国内大厂 9 折套餐与官方 90%~95% 提示词缓存真实月账单。"
           },
           {
             "@type": "FAQPage",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "国内团队调用海外与国产旗舰大模型有哪些主流方案？",
+                "name": "中转站宣传的 0.1x 低倍率真比正规云平台便宜吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "国内生产业务与需要开具增值税专票的团队可直连阿里云百炼、智谱开放平台、硅基流动、字节火山方舟与腾讯云；出海业务或海外主体可使用 AWS Bedrock、微软 Azure、Google Vertex AI、OpenRouter 支付宝通道或海外独享服务器自建网关。"
+                  "text": "不一定。多数低倍率个人中转池不透传官方 90%～95% 提示词缓存折扣，在 Claude Code、Cline 或 Cursor 多轮编码时每次按全价重复扣输入 Token，实际月花费往往反超阿里云百炼 9 折、智谱 Coding 套餐或支持缓存的 OpenRouter 支付宝直连，且存在假流式、静默降级与关站风险。"
                 }
               },
               {
                 "@type": "Question",
-                "name": "为什么多轮编程时提示词缓存价对月账单影响最大？",
+                "name": "国内团队想免外币卡、零封号又省钱调用 GPT-6.3 与 Claude 有哪些稳妥方案？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "在 Claude Code、Cline 或 Cursor 中多轮改代码时，每次请求重复发送的旧上下文 Token 往往是新生成代码的 10 到 25 倍。支持提示词缓存读取折扣（省 80%～95%）的官方与云平台能显著降低真实月账单。"
+                  "text": "三条高性价比稳妥路径：① 日常高频编码用阿里云百炼 9 折或智谱 GLM-6 Coding 立减 10% 套餐（免代理直连、可开国内专票）；② 调用原版海外旗舰走 OpenRouter 官方支付宝扫码（吃满 90%～95% 缓存折扣）；③ 团队内部用 Vultr 新号赠送的 $300 额度 5 分钟自建独享 New-API 中转网关，0 抽成且无跑路风险。"
                 }
               }
             ]
@@ -205,21 +205,21 @@
 
       <section class="pt-hero-band">
         <div class="pt-hero-left">
-          <h1>大模型 API 价格对比</h1>
+          <h1>大模型 API 与中转站价格对比</h1>
           <div class="pt-telemetry-line">
             <span>最近更新：<strong data-updated-at>2026-12-16</strong></span>
             <span class="pa-meta-dot"></span>
-            <span data-sample-count>已核验 34 个正规官方与云网关 (7 家在列)</span>
+            <span data-sample-count>覆盖 34 个官方与云平台节点 (当前模型 8 项对照)</span>
             <span class="pa-meta-dot"></span>
-            <span data-lowest-mult>GPT-6.3 Astra 最低 0.16x (¥9/M)</span>
+            <span data-lowest-mult>GPT-6.3 Astra 最低 0.12x (¥6.8/M)</span>
             <span class="pa-meta-dot"></span>
             <span data-official-inline>官方基准 1.00x：输入 / 输出 ¥56 / ¥280</span>
           </div>
-          <p class="pt-hero-desc">横向对比各家模型官方、国内云平台（阿里云百炼、智谱、硅基流动、火山方舟、腾讯云）、国际云网关（AWS Bedrock、Azure、OpenRouter 支付宝）与自建云 GPU 的百万 Token 单价、提示词缓存价及预估月账单。</p>
+          <p class="pt-hero-desc">同屏对比市面常见第三方中转行情档位（匿名参照、零灰站导流）、自建独享 New-API 中转网关、国内云大厂 9 折（阿里云百炼、智谱、硅基流动、火山方舟）及官方直连 / OpenRouter 支付宝的百万 Token 到手价、提示词缓存折扣与预估月账单。</p>
         </div>
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" data-test-active-model data-dynamic-label="1" href="/zh?model=gpt-6.3-astra#test-tool">在线测 gpt-6.3-astra 延迟 ↗</a>
-          <a class="pa-btn-soft" href="#buyer-notes">选型说明</a>
+          <a class="pa-btn-soft" href="/zh/tools/new-api-deploy">5分钟自建独享中转 →</a>
         </div>
       </section>
 
@@ -264,6 +264,51 @@
           <div class="currency-switch" data-currency-switch>
             <button type="button" class="currency-btn is-active" data-currency="CNY">¥ CNY</button>
             <button type="button" class="currency-btn" data-currency="USD">$ USD</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="pt-relay-calc" aria-label="手头中转站倍率与充值汇率真实月账单防坑换算" data-relay-calc>
+        <div class="pt-rc-top">
+          <div class="pt-rc-title">
+            <span class="pa-pill pa-pill-amber">中转倍率防坑换算</span>
+            <strong>算算某家中转站宣传的「低倍率」真比正规 9 折套餐便宜吗？</strong>
+          </div>
+          <div class="pt-rc-controls">
+            <label class="pt-rc-field">
+              <span>分组倍率</span>
+              <input type="number" step="0.01" min="0.01" max="5" value="0.15" data-rc-mult />
+              <span>x</span>
+            </label>
+            <label class="pt-rc-field">
+              <span>充值汇率</span>
+              <select data-rc-fx aria-label="中转站充值兑换比例">
+                <option value="7.2">$1 额度 = ¥7.2 (常规汇率)</option>
+                <option value="3.5" selected>$1 额度 = ¥3.5 (半价刀)</option>
+                <option value="1.5">$1 额度 = ¥1.5 (特价促销刀)</option>
+                <option value="1.0">$1 额度 = ¥1.0 (1比1兑换)</option>
+              </select>
+            </label>
+            <label class="pt-rc-field">
+              <span>缓存折扣</span>
+              <select data-rc-cache aria-label="是否透传提示词缓存折扣">
+                <option value="no" selected>无缓存折扣 (多数低价站现状)</option>
+                <option value="yes">支持 90%~95% 缓存透传</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="pt-rc-bottom">
+          <div data-rc-output>
+            <div class="rc-metrics">
+              <span><strong>GPT-6.3 Astra</strong> 折合到手单价：输入 <strong>¥4.20</strong> / 输出 <strong>¥21.00</strong>（每百万）</span>
+              <span class="pa-meta-dot"></span>
+              <span class="rc-info">无缓存全价扣输入下，50M/月（65%缓存）实花 <strong>¥344/月</strong>；可对比下方大厂 9 折专票方案或自建 0 抽成独享中转。</span>
+            </div>
+          </div>
+          <div class="pt-rc-ctas">
+            <a href="/zh#test-tool">测手头中转 Key 真伪 →</a>
+            <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_rc_calc">领 $300 自建独享中转 ↗</a>
           </div>
         </div>
       </section>
@@ -320,9 +365,9 @@
             <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2101ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span>
           </div>
         </td>
-        <td class="is-lowest">
+        <td class="">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥9</strong><small>最低</small></span><span class="pt-out-sub">输出 ¥27</span>
+            <span>输入 <strong>¥9</strong></span><span class="pt-out-sub">输出 ¥27</span>
           </div>
         </td>
         <td class="is-lowest is-bill-win">
@@ -332,6 +377,96 @@
           </div>
         </td>
         <td class="price-action-cell"><div class="pt-actions"><a class="price-action-btn is-aff" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="pricing_zh_table">领 9 折券 ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="vultr">
+        <td>
+          <div class="pt-station-cell">
+            <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">自建独享 New-API 中转站 (Vultr)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">独享云服务器</span><span class="pt-meta-tag ">私有中转0抽成</span><span class="pt-meta-tag is-perk">送 $300</span></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-group-cell" data-open-drawer="vultr">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-amber price-row-badge">特惠</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">private-newapi-clean-ip</span>
+            </div>
+            <div class="pt-sub-line">新号送 $300 赠金 · 0%抽成不跑路 · 缓存省95%</div>
+          </div>
+        </td>
+        <td>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">在线</span>
+              <span class="hv-lat-num">778ms</span>
+              <span class="hv-spoof-tag is-emerald">独享自建</span>
+            </div>
+            <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥3,140<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">领 $300 自建 ↗</a></div></td>
+      </tr><tr class="pt-row" data-row-id="openrouter">
+        <td>
+          <div class="pt-station-cell">
+            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝免封号直连)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">全球聚合网关</span><span class="pt-meta-tag ">支付宝免外币卡</span><span class="pt-meta-tag ">享95%缓存</span></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-group-cell" data-open-drawer="openrouter">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-emerald price-row-badge">企业</span>
+              <strong class="pt-mult-num">1.0x</strong>
+              
+              <span class="pt-group-name">alipay-global-router</span>
+            </div>
+            <div class="pt-sub-line">支付宝扫码 (+5.5%通道费) · 缓存省95%</div>
+          </div>
+        </td>
+        <td>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-ok">在线</span>
+              <span class="hv-lat-num">296ms</span>
+              <span class="hv-spoof-tag is-slate">聚合网关</span>
+            </div>
+            <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥3,312<span class="bill-mo">/月</span></strong>
+            <span class="price-cache-sub is-fee">+5.5%</span>
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openrouter">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">在线测速</a></div></td>
       </tr><tr class="pt-row" data-row-id="openai-batch">
         <td>
           <div class="pt-station-cell">
@@ -377,96 +512,96 @@
           </div>
         </td>
         <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openai-batch">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">在线测速</a></div></td>
-      </tr><tr class="pt-row" data-row-id="openrouter">
+      </tr><tr class="pt-row is-market-ref" data-row-id="ref-promo-relay">
         <td>
           <div class="pt-station-cell">
-            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
             <div class="pt-station-info">
               <div class="pt-station-title">
-                <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝直连)</a>
+                <a href="/zh?model=gpt-6.3-astra#test-tool">市面低倍率促销中转池 (行情参照)</a>
               </div>
-              <div class="pt-station-tags"><span class="pt-meta-tag">全球聚合网关</span><span class="pt-meta-tag ">支付宝免外币卡</span><span class="pt-meta-tag ">国内免封号</span></div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">第三方中转行情</span><span class="pt-meta-tag ">无税票无缓存</span><span class="pt-meta-tag ">点右侧验真</span></div>
             </div>
           </div>
         </td>
         <td>
-          <div class="pt-group-cell" data-open-drawer="openrouter">
+          <div class="pt-group-cell" data-open-drawer="ref-promo-relay">
             <div class="pt-group-main">
-              <span class="pa-pill pa-pill-emerald price-row-badge">企业</span>
-              <strong class="pt-mult-num">1.0x</strong>
-              
-              <span class="pt-group-name">alipay-global-router</span>
+              <span class="pa-pill pa-pill-slate price-row-badge">网关</span>
+              <strong class="pt-mult-num">0.12x</strong>
+              <span class="pt-fold-note">1.2 折</span>
+              <span class="pt-group-name">0.08x~0.15x 逆向/混池档</span>
             </div>
-            <div class="pt-sub-line">支付宝扫码 (+5.5%通道费) · 缓存省95%</div>
+            <div class="pt-sub-line">多为无缓存全价扣输入 · 谨防假流式降智</div>
           </div>
         </td>
         <td>
           <div class="hv-telemetry-cell">
             <div class="hv-tele-top">
-              <span class="hv-up-ok">在线</span>
-              <span class="hv-lat-num">296ms</span>
-              <span class="hv-spoof-tag is-slate">聚合网关</span>
+              <span class="hv-up-warn">行情参照</span>
+              <span class="hv-lat-num">需自测</span>
+              <span class="hv-spoof-tag is-amber">无缓存/无票</span>
             </div>
-            <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (296ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span>
+            <span class="hv-vcheck-strip" title="市面第三方中转匿名行情参照（本站不提供任何无备案个人中转站外链）：此类号池多不透传 90%~95% 提示词缓存折扣且无正规税票；如手头已有中转 Key，可点击右侧进入在线测速台自测流式延迟与模型真伪。" aria-label="市面第三方中转匿名行情参照（本站不提供任何无备案个人中转站外链）：此类号池多不透传 90%~95% 提示词缓存折扣且无正规税票；如手头已有中转 Key，可点击右侧进入在线测速台自测流式延迟与模型真伪。"><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i></span>
           </div>
         </td>
-        <td class="">
+        <td class="is-lowest">
           <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
+            <span>输入 <strong>¥6.8</strong><small>最低</small></span><span class="pt-out-sub">输出 ¥34</span>
           </div>
         </td>
         <td class="is-bill-col">
           <div class="price-cell-stack">
-            <strong>¥3,312<span class="bill-mo">/月</span></strong>
-            <span class="price-cache-sub is-fee">+5.5%</span>
-          </div>
-        </td>
-        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="openrouter">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">在线测速</a></div></td>
-      </tr><tr class="pt-row" data-row-id="vultr">
-        <td>
-          <div class="pt-station-cell">
-            <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-            <div class="pt-station-info">
-              <div class="pt-station-title">
-                <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">自建独享 New-API 网关 (Vultr)</a>
-              </div>
-              <div class="pt-station-tags"><span class="pt-meta-tag">独享云服务器</span><span class="pt-meta-tag ">固定海外纯净IP</span><span class="pt-meta-tag is-perk">送 $300</span></div>
-            </div>
-          </div>
-        </td>
-        <td>
-          <div class="pt-group-cell" data-open-drawer="vultr">
-            <div class="pt-group-main">
-              <span class="pa-pill pa-pill-emerald price-row-badge">企业</span>
-              <strong class="pt-mult-num">1.0x</strong>
-              
-              <span class="pt-group-name">private-vpc-clean-ip</span>
-            </div>
-            <div class="pt-sub-line">新号送 $300 赠金 · 0%抽成 · 缓存省95%</div>
-          </div>
-        </td>
-        <td>
-          <div class="hv-telemetry-cell">
-            <div class="hv-tele-top">
-              <span class="hv-up-ok">在线</span>
-              <span class="hv-lat-num">778ms</span>
-              <span class="hv-spoof-tag is-emerald">独享自建</span>
-            </div>
-            <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (778ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span>
-          </div>
-        </td>
-        <td class="">
-          <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
-          </div>
-        </td>
-        <td class="is-bill-col">
-          <div class="price-cell-stack">
-            <strong>¥3,140<span class="bill-mo">/月</span></strong>
+            <strong>¥558<span class="bill-mo">/月</span></strong>
             
           </div>
         </td>
-        <td class="price-action-cell"><div class="pt-actions"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_zh_table">领 $300 赠金 ↗</a></div></td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="ref-promo-relay">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测手头Key →</a></div></td>
+      </tr><tr class="pt-row is-market-ref" data-row-id="ref-official-pool">
+        <td>
+          <div class="pt-station-cell">
+            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+            <div class="pt-station-info">
+              <div class="pt-station-title">
+                <a href="/zh?model=gpt-6.3-astra#test-tool">市面官转分组中转站 (行情参照)</a>
+              </div>
+              <div class="pt-station-tags"><span class="pt-meta-tag">第三方中转行情</span><span class="pt-meta-tag is-perk">无企业专票</span><span class="pt-meta-tag ">先小额测速</span></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <div class="pt-group-cell" data-open-drawer="ref-official-pool">
+            <div class="pt-group-main">
+              <span class="pa-pill pa-pill-slate price-row-badge">网关</span>
+              <strong class="pt-mult-num">0.45x</strong>
+              <span class="pt-fold-note">4.5 折</span>
+              <span class="pt-group-name">0.4x~0.6x 官转分组档</span>
+            </div>
+            <div class="pt-sub-line">汇率折算档 · 建议对比自建或支付宝直充 · 缓存省50%</div>
+          </div>
+        </td>
+        <td>
+          <div class="hv-telemetry-cell">
+            <div class="hv-tele-top">
+              <span class="hv-up-warn">行情参照</span>
+              <span class="hv-lat-num">需自测</span>
+              <span class="hv-spoof-tag is-amber">无缓存/无票</span>
+            </div>
+            <span class="hv-vcheck-strip" title="市面第三方中转匿名行情参照（本站不提供任何无备案个人中转站外链）：此类号池多不透传 90%~95% 提示词缓存折扣且无正规税票；如手头已有中转 Key，可点击右侧进入在线测速台自测流式延迟与模型真伪。" aria-label="市面第三方中转匿名行情参照（本站不提供任何无备案个人中转站外链）：此类号池多不透传 90%~95% 提示词缓存折扣且无正规税票；如手头已有中转 Key，可点击右侧进入在线测速台自测流式延迟与模型真伪。"><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i><i class="hv-vseg is-warn"></i></span>
+          </div>
+        </td>
+        <td class="">
+          <div class="pt-rate-cell">
+            <span>输入 <strong>¥25.2</strong></span><span class="pt-out-sub">输出 ¥126</span>
+          </div>
+        </td>
+        <td class="is-bill-col">
+          <div class="price-cell-stack">
+            <strong>¥1,722<span class="bill-mo">/月</span></strong>
+            
+          </div>
+        </td>
+        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="ref-official-pool">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">测手头Key →</a></div></td>
       </tr><tr class="pt-row" data-row-id="azure">
         <td>
           <div class="pt-station-cell">
@@ -512,51 +647,6 @@
           </div>
         </td>
         <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="azure">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">在线测速</a></div></td>
-      </tr><tr class="pt-row" data-row-id="cloudflare">
-        <td>
-          <div class="pt-station-cell">
-            <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
-            <div class="pt-station-info">
-              <div class="pt-station-title">
-                <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway (BYOK)</a>
-              </div>
-              <div class="pt-station-tags"><span class="pt-meta-tag">边缘网关</span><span class="pt-meta-tag is-perk">0%加价</span><span class="pt-meta-tag ">边缘缓存限流</span></div>
-            </div>
-          </div>
-        </td>
-        <td>
-          <div class="pt-group-cell" data-open-drawer="cloudflare">
-            <div class="pt-group-main">
-              <span class="pa-pill pa-pill-slate price-row-badge">网关</span>
-              <strong class="pt-mult-num">1.0x</strong>
-              
-              <span class="pt-group-name">edge-cache-proxy</span>
-            </div>
-            <div class="pt-sub-line">自带官方 Key · 0%加价 · 缓存省95%</div>
-          </div>
-        </td>
-        <td>
-          <div class="hv-telemetry-cell">
-            <div class="hv-tele-top">
-              <span class="hv-up-ok">在线</span>
-              <span class="hv-lat-num">782ms</span>
-              <span class="hv-spoof-tag is-slate">聚合网关</span>
-            </div>
-            <span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (782ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span>
-          </div>
-        </td>
-        <td class="">
-          <div class="pt-rate-cell">
-            <span>输入 <strong>¥56</strong></span><span class="pt-out-sub">输出 ¥280</span>
-          </div>
-        </td>
-        <td class="is-bill-col">
-          <div class="price-cell-stack">
-            <strong>¥3,140<span class="bill-mo">/月</span></strong>
-            
-          </div>
-        </td>
-        <td class="price-action-cell"><div class="pt-actions"><button type="button" class="price-action-btn is-ghost" data-open-drawer="cloudflare">明细</button><a class="price-action-btn" href="/zh?model=gpt-6.3-astra#test-tool">在线测速</a></div></td>
       </tr><tr class="pt-row" data-row-id="openai">
         <td>
           <div class="pt-station-cell">

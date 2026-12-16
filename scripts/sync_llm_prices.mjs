@@ -193,7 +193,7 @@ async function main() {
   for (const setObj of [EN_PROVIDER_SETS, ZH_PROVIDER_SETS]) {
     for (const rows of Object.values(setObj || {})) {
       for (const row of rows) {
-        if (!row?.id || idToTargetUrl.has(row.id)) continue;
+        if (!row?.id || row.isMarketRef || idToTargetUrl.has(row.id)) continue;
         let target = ENDPOINT_PROBE_TARGETS[row.id];
         if (!target && row.url) {
           try {
@@ -316,7 +316,7 @@ async function main() {
   zhHtml = replaceTagText(
     zhHtml,
     "data-sample-count",
-    escapeHtmlText(`已核验 ${endpointsCount} 个正规官方与云网关 (${zhView.rowsCount} 家在列)`)
+    escapeHtmlText(`覆盖 ${endpointsCount} 个官方与云平台节点 (当前模型 ${zhView.rowsCount} 项对照)`)
   );
   zhHtml = replaceTagText(
     zhHtml,
@@ -368,7 +368,7 @@ async function main() {
   zhLbHtml = replaceTagText(
     zhLbHtml,
     "data-lb-stations-count",
-    escapeHtmlText(`${endpointsCount} 家官方与持牌云`)
+    escapeHtmlText(`${endpointsCount} 个官方与云节点`)
   );
   zhLbHtml = replaceTagText(
     zhLbHtml,
