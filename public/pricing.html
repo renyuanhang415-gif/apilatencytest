@@ -25,34 +25,42 @@
             "@type": "WebPage",
             "name": "AI API Relay Pricing Comparison",
             "url": "https://apilatencytest.com/pricing",
-            "dateModified": "2026-12-08",
-            "description": "Stratified public market pricing comparison across AI API relay tiers for GPT-6.3, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max."
+            "dateModified": "2026-12-16",
+            "description": "Daily-synced LLM API gateway, official direct, 0%-markup inference cloud, and self-hosted GPU pricing comparison across GPT-6.3 Astra, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Qwen 4 Max, GLM 6, and Grok 4.7."
           },
           {
             "@type": "FAQPage",
             "mainEntity": [
               {
                 "@type": "Question",
-                "name": "Why do AI API relay prices vary by more than 20x for the same model ID?",
+                "name": "Why do AI API relay and LLM gateway bills vary by up to 10x for the same model?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "OpenAI-compatible relays route requests through four distinct upstream channel tiers: promotional or subscription account pools (0.02x to 0.10x of official list price), balanced shared pools (0.15x to 0.45x), dedicated high-stability enterprise pools (0.50x to 1.60x), and official cloud direct keys via Azure, AWS Bedrock, or Google Vertex AI (2.0x to full official parity)."
+                  "text": "Effective monthly spend depends on four factors: prompt cache read discounts (up to 90%–95% off repeated context on direct OpenAI, Anthropic, Bedrock, and Vertex endpoints), gateway credit top-up fees (0% on Cloudflare AI Gateway, DeepInfra, Fireworks, and Together AI versus 5.5% on OpenRouter), 50% async batch API discounts, and dedicated vLLM GPU break-even thresholds above 100M tokens per month."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How are relay recharge multipliers and model multipliers calculated?",
+                "name": "Which LLM gateways charge 0% token markup over official provider rates?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Actual cost per 1M tokens equals your recharge exchange multiplier multiplied by the channel group multiplier and the upstream official USD list rate. Always compare effective CNY or USD per 1M input and output tokens rather than headline model multipliers alone."
+                  "text": "AWS Bedrock, Google Vertex AI, Azure OpenAI, Cloudflare AI Gateway (BYOK), and self-hosted LiteLLM proxies route requests at 0% token markup over upstream list rates while preserving native prompt caching. For open-weight models like DeepSeek V4 Pro, Qwen 4, and GLM 6, DeepInfra, Fireworks AI, and Together AI offer direct per-token billing with zero platform top-up surcharges."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How can I verify a cheap relay channel is not silently downgrading GPT-6.3 or Claude Opus 5.5?",
+                "name": "When is self-hosting vLLM on RunPod, Vast.ai, or Vultr cheaper than per-token APIs?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Before topping up a large balance, generate a small test key and run it through our live OpenAI API Tester to check Knowledge QA pass rate, model-family fingerprint consistency, SSE streaming TTFT, and token output speed."
+                  "text": "For open-weight models such as Qwen 4 (27B/35B), DeepSeek V4, and GLM 6, a dedicated L40S, A100, or H100 running vLLM or SGLang typically breaks even around 80M to 150M tokens per month under steady utilization, dropping effective cost to $0.12–$0.29 per 1M input tokens while keeping prompts inside a private VPC."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often is this AI API pricing table updated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Our automated sync pipeline checks public official model catalogs from OpenRouter and LiteLLM every 24 hours, pre-rendering verified USD and CNY rates directly into static HTML and refreshing live TTFT and Knowledge QA verification links."
                 }
               }
             ]
@@ -168,9 +176,9 @@
       </nav>
 
       <section class="pricing-hero">
-        <p class="eyebrow">December 2026 API relay price radar</p>
+        <p class="eyebrow">Daily-synced LLM API &amp; Cloud Gateway Price Radar</p>
         <h1>AI API Relay Pricing Comparison</h1>
-        <p class="lede">Compare stratified input and output token rates across promotional pools, balanced daily coding channels, high-stability enterprise routes, and official cloud direct keys for GPT-6.3, Claude 5.5, Gemini 4, DeepSeek V4 Pro, Grok 4.7, and Qwen 4 Max.</p>
+        <p class="lede">Compare daily-verified input, prompt-cached read, and output token rates across official first-party APIs, 0%-markup inference clouds (DeepInfra, Fireworks, Together, Bedrock, Vertex), unified routers (OpenRouter), and dedicated vLLM GPUs. Simulate your exact monthly bill at 10M–250M tokens below.</p>
       </section>
 
       <section class="pricing-toolbar" aria-label="Pricing filters">
@@ -187,34 +195,47 @@
       <section class="price-summary" aria-label="Pricing summary">
         <div class="price-stat">
           <span>Lowest input</span>
-          <strong data-lowest-input>$0.029</strong>
-          <small>$ / 1M tokens (USD / CNY)</small>
+          <strong data-lowest-input>$4</strong>
+          <small data-unit-note>$ / 1M tokens</small>
         </div>
         <div class="price-stat">
           <span>Lowest output</span>
-          <strong data-lowest-output>$0.143</strong>
-          <small>$ / 1M tokens (USD / CNY)</small>
+          <strong data-lowest-output>$20</strong>
+          <small data-unit-note>$ / 1M tokens</small>
         </div>
         <div class="price-stat">
-          <span>Official reference</span>
+          <span>Official list rate</span>
           <strong data-official-ref>$8 / $40</strong>
-          <small>Official USD list benchmark</small>
+          <small data-official-note>Uncached In / Out list rate</small>
         </div>
         <div class="price-stat">
-          <span>Updated</span>
-          <strong data-updated-at>2026-12-13</strong>
-          <small data-sample-count>stratified sample</small>
+          <span>Auto-synced</span>
+          <strong data-updated-at>2026-12-16</strong>
+          <small data-sample-count>6 verified channels</small>
+        </div>
+      </section>
+
+      <section class="price-breakeven-strip" aria-label="Monthly bill break-even comparison">
+        <div class="price-breakeven-copy">
+          <strong data-breakeven-headline>50M / mo (65% Cache) on gpt-6.3-astra: Official API ~$449/mo vs Lowest Verified $328/mo</strong>
+          <small data-breakeven-sub>Auto-synced daily via OpenRouter &amp; LiteLLM official public pricing feeds (2026-12-16). Heavy coding or &gt;100M tokens/mo? Compare flat-rate IDE plans or private vLLM GPUs:</small>
+        </div>
+        <div class="price-breakeven-actions">
+          <a class="pa-btn-soft" href="/calculators/ai-coding-plan-calculator">Flat-Rate Coding Plans →</a>
+          <a class="pa-btn-soft" href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="pricing_en_banner">RunPod vLLM GPU ↗</a>
+          <a class="pa-btn-dark" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_banner">Vultr GPU ($300 Free Credit) ↗</a>
         </div>
       </section>
 
       <section class="price-table-panel">
         <div class="price-table-head">
           <div>
-            <h2 data-table-title>Channel tier pricing</h2>
-            <p>Toggle between USD ($) and CNY (¥) per 1M tokens in the toolbar above (official rates converted at 1:7 for apples-to-apples comparison across global clouds and relay tiers).</p>
+            <h2 data-table-title>gpt-6.3-astra verified channel &amp; cloud GPU pricing</h2>
+            <p>Includes standard input, prompt-cached read rates, output per 1M tokens, and live monthly bill simulation (including credit top-up fees where applicable).</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn btn-secondary btn-small" href="/leaderboard">Uptime &amp; Latency Board</a>
+            <a class="btn btn-secondary btn-small" href="/directory/llm-gateways">0%-Fee Gateways</a>
+            <a class="btn btn-secondary btn-small" href="/leaderboard">Latency Board</a>
             <a class="btn btn-primary btn-small" data-test-active-model href="/?model=gpt-6.3-astra#test-tool">Test gpt-6.3-astra live</a>
           </div>
         </div>
@@ -222,228 +243,348 @@
           <table class="price-table">
             <thead>
               <tr>
-                <th>Provider</th>
-                <th>Channel Group &amp; Tier</th>
+                <th>Provider &amp; Perk</th>
+                <th>Architecture &amp; Tier</th>
                 <th>Input (1M)</th>
                 <th>Output (1M)</th>
+                <th>Est. Monthly Bill</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody data-price-rows>
 <tr>
         <td>
           <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://newapi.dragon3api.com" target="_blank" rel="noopener noreferrer nofollow">DragonAPI</a>
+            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API (24h)</a>
+              <span class="pa-pill pa-pill-slate price-row-badge">50% Batch Off</span>
+            </div>
           </div>
         </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">gpt-promax</span><span class="tier-pill tier-promo">Promo pool</span></td>
-        <td class="is-lowest">$0.029<small>Lowest</small></td>
-        <td class="is-lowest">$0.143<small>Lowest</small></td>
+        <td><span class="mono price-group-code">async-batch-50%</span><span class="tier-pill tier-promo">Batch / Spot</span></td>
+        <td class="is-lowest"><div class="price-cell-stack"><span>$4<small>Lowest</small></span></div></td>
+        <td class="is-lowest">$20<small>Lowest</small></td>
+        <td class="is-lowest is-bill-win"><div class="price-cell-stack"><strong>$328<span class="bill-mo">/mo</span></strong></div></td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
       </tr><tr>
         <td>
           <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://codekey.ai" target="_blank" rel="noopener noreferrer nofollow">CodeKey</a>
+            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
+              <span class="pa-pill pa-pill-emerald price-row-badge">95% Cache Off</span>
+            </div>
           </div>
         </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">codex-promo</span><span class="tier-pill tier-promo">Promo pool</span></td>
-        <td class="">$0.046</td>
-        <td class="">$0.229</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://relaycore.cn" target="_blank" rel="noopener noreferrer nofollow">RelayCore</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">codex-plus</span><span class="tier-pill tier-balanced">Balanced pool</span></td>
-        <td class="">$0.091</td>
-        <td class="">$0.457</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://topapi.io" target="_blank" rel="noopener noreferrer nofollow">Top API</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">gpt-pro-value</span><span class="tier-pill tier-balanced">Balanced pool</span></td>
-        <td class="">$0.4</td>
-        <td class="">$2</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://hubcore.cn" target="_blank" rel="noopener noreferrer nofollow">HubCore</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">codex-pro-stable</span><span class="tier-pill tier-enterprise">High-stability</span></td>
-        <td class="">$0.411</td>
-        <td class="">$2.06</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://www.hejuapi.com" target="_blank" rel="noopener noreferrer nofollow">HejuAPI</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">gpt-promax-fast</span><span class="tier-pill tier-enterprise">High-stability</span></td>
-        <td class="">$0.457</td>
-        <td class="">$2.29</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://apinode.ltd" target="_blank" rel="noopener noreferrer nofollow">APINode</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">pro-fast-0.5x</span><span class="tier-pill tier-enterprise">High-stability</span></td>
-        <td class="">$0.571</td>
-        <td class="">$2.86</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">gpt-pro-stable</span><span class="tier-pill tier-enterprise">High-stability</span></td>
-        <td class="">$0.8</td>
-        <td class="">$4</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://zzshu.cc" target="_blank" rel="noopener noreferrer nofollow">ZZShu</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">azure-gpt</span><span class="tier-pill tier-official">Official / Cloud direct</span></td>
-        <td class="">$2.29</td>
-        <td class="">$11.43</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://cn.sidrune.ai" target="_blank" rel="noopener noreferrer nofollow">Sidrune AI</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">gpt-azure-direct</span><span class="tier-pill tier-official">Official / Cloud direct</span></td>
-        <td class="">$2.86</td>
-        <td class="">$14.29</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async"></span>
-            <a href="https://www.packyapi.com" target="_blank" rel="noopener noreferrer nofollow">PackyCode</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">azure-officially</span><span class="tier-pill tier-official">Official / Cloud direct</span></td>
-        <td class="">$5.71</td>
-        <td class="">$28.57</td>
-      </tr><tr>
-        <td>
-          <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async"></span>
-            <a href="https://platform.openai.com" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">official-api</span><span class="tier-pill tier-official">Official / Cloud direct</span></td>
-        <td class="">$8</td>
+        <td><span class="mono price-group-code">official-api</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
+        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
         <td class="">$40</td>
+        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
       </tr><tr>
         <td>
           <div class="provider-cell">
-            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async"></span>
-            <a href="https://openrouter.ai" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+            <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
+              <span class="pa-pill pa-pill-neutral price-row-badge">SOC2 · ZDR</span>
+            </div>
           </div>
         </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">global-gateway</span><span class="tier-pill tier-official">Official / Cloud direct</span></td>
-        <td class="">$8</td>
+        <td><span class="mono price-group-code">azure-enterprise</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
+        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
         <td class="">$40</td>
+        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
+              <span class="pa-pill pa-pill-emerald price-row-badge">0% Markup</span>
+            </div>
+          </div>
+        </td>
+        <td><span class="mono price-group-code">byok-edge-proxy</span><span class="tier-pill tier-official">Official / 0%-Fee Cloud</span></td>
+        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
+        <td class="">$40</td>
+        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Self-Hosted LiteLLM (Vultr)</a>
+              <span class="pa-pill pa-pill-emerald price-row-badge">$300 Free Credit</span>
+            </div>
+          </div>
+        </td>
+        <td><span class="mono price-group-code">private-vpc-router</span><span class="tier-pill tier-enterprise">Dedicated VPC / GPU</span></td>
+        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
+        <td class="">$40</td>
+        <td class="is-bill-col"><div class="price-cell-stack"><strong>$449<span class="bill-mo">/mo</span></strong></div></td>
+        <td class="price-action-cell"><a class="price-action-btn is-aff" href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="pricing_en_table">Claim $300 ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (Unified API)</a>
+              <span class="pa-pill pa-pill-amber price-row-badge">+5.5% Top-Up Fee</span>
+            </div>
+          </div>
+        </td>
+        <td><span class="mono price-group-code">managed-router</span><span class="tier-pill tier-balanced">Managed Router</span></td>
+        <td class=""><div class="price-cell-stack"><span>$8</span><span class="price-cache-sub">Cached: $0.4</span></div></td>
+        <td class="">$40</td>
+        <td class="is-bill-col"><div class="price-cell-stack"><strong>$473<span class="bill-mo">/mo</span></strong><span class="price-cache-sub is-fee">+5.5% fee incl.</span></div></td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=gpt-6.3-astra#test-tool">Test Live ↗</a></td>
       </tr>
 </tbody>
           </table>
         </div>
       </section>
 
-      <section class="content-section" aria-label="How AI API relay pricing tiers work">
-        <h2>Why Do AI API Relay Prices Span 20x for the Same Model?</h2>
+      <section class="price-table-panel" style="margin-top:16px" aria-label="Live auto-synced official upstream model catalog">
+        <div class="price-table-head">
+          <div>
+            <h2>Live Auto-Synced Official Feed</h2>
+            <p data-live-feed-meta>Synced 2026-12-16 · 464 OpenRouter &amp; 5,150 LiteLLM endpoints verified</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input
+              type="search"
+              class="price-search-input"
+              style="width:270px;max-width:100%;height:33px"
+              data-live-feed-search
+              placeholder="Search model ID (llama, qwen, free)..."
+              aria-label="Search live upstream endpoints"
+            />
+            <button type="button" class="pa-btn-soft" data-live-feed-toggle>Show all newly synced endpoints</button>
+          </div>
+        </div>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Upstream Model ID</th>
+                <th>Context</th>
+                <th>Official Input (1M)</th>
+                <th>Official Output (1M)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody data-live-feed-rows>
+<tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/lyria-4</span>
+              <span class="pa-pill pa-pill-emerald price-row-badge">Free :free</span>
+            </div>
+          </div>
+        </td>
+        <td>1049K</td>
+        <td class="is-lowest">$0</td>
+        <td class="is-lowest">$0</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=google%2Flyria-4#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen3.8-flash-next</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>262K</td>
+        <td class="">$0.15</td>
+        <td class="">$0.5</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=qwen%2Fqwen3.8-flash-next#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>1049K</td>
+        <td class="">$0.15</td>
+        <td class="">$0.6</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=deepseek%2Fdeepseek-v4.1-flash-1214#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">deepseek/deepseek-v4.1-flash-1214:batch</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>1049K</td>
+        <td class="">$0.05</td>
+        <td class="">$0.2</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=deepseek%2Fdeepseek-v4.1-flash-1214%3Abatch#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>1050K</td>
+        <td class="">$8</td>
+        <td class="">$40</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=openai%2Fgpt-6.3-astra#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">openai/gpt-6.3-astra:batch</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>1050K</td>
+        <td class="">$4</td>
+        <td class="">$20</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=openai%2Fgpt-6.3-astra%3Abatch#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">google/gemini-nano-banana-3</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>131K</td>
+        <td class="">$1.5</td>
+        <td class="">$7.5</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=google%2Fgemini-nano-banana-3#test-tool">Test Live ↗</a></td>
+      </tr><tr>
+        <td>
+          <div class="provider-cell">
+            <span class="provider-avatar is-brand" style="background:#f1f0ff;border-color:rgba(97, 92, 237, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="18" height="18" decoding="async" /></span>
+            <div class="provider-name-stack">
+              <span class="mono" style="font-weight:700;font-size:12.5px;color:#202829">qwen/qwen4-35b-a3b</span>
+              
+            </div>
+          </div>
+        </td>
+        <td>1049K</td>
+        <td class="">$0.024</td>
+        <td class="">$0.14</td>
+        <td class="price-action-cell"><a class="price-action-btn" href="/?model=qwen%2Fqwen4-35b-a3b#test-tool">Test Live ↗</a></td>
+      </tr>
+</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" aria-label="How AI API relay and cloud gateway pricing tiers work">
+        <h2>Why Do AI API Relay &amp; Cloud Gateway Bills Vary by 10x for the Same Model?</h2>
         <p>
-          If you compare two OpenAI-compatible gateways offering <code>gpt-6.3-astra</code> or <code>claude-opus-5-5</code>, you will quickly notice input quotes ranging from under ¥0.30 per million tokens to full official parity (¥28–¥56 per million tokens). That spread is not a billing typo—it reflects four fundamentally different upstream sourcing architectures behind modern New API, One API, and custom LLM proxy deployments.
+          Running 50M monthly tokens through an AI API relay or LLM gateway can cost anywhere from $18 to over $500 depending on prompt cache pass-through, credit top-up fees, async batch routing, and whether open-weight models run on serverless APIs or dedicated vLLM GPUs. Comparing raw uncached input rates alone misses the two biggest drivers of 2026 engineering bills: multi-turn agent loops re-read cached context 10x to 25x per task, and managed unified routers add 5% to 5.5% credit processing fees on top of upstream list prices.
         </p>
         <p>
-          Understanding which tier a channel group belongs to prevents two expensive mistakes: paying enterprise rates for an unstable reverse-engineered pool, or wiring a rock-bottom promotional group into a customer-facing production workflow that fails under burst concurrency.
+          This AI API relay pricing comparison normalizes all four production routing architectures into effective monthly spend so you can pick the lowest-cost compliant endpoint for Cursor, Claude Code, internal CI pipelines, or customer-facing SaaS backends.
         </p>
 
         <div class="price-table-wrap" style="margin:20px 0">
           <table class="price-table">
             <thead>
               <tr>
-                <th>Channel Tier</th>
-                <th>Typical Discount vs Official</th>
-                <th>Upstream Architecture</th>
-                <th>Best Workload Fit &amp; Primary Risk</th>
+                <th>Routing Architecture</th>
+                <th>Platform Markup &amp; Cache</th>
+                <th>Representative Providers</th>
+                <th>Best Production Workload Fit</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Promo / Subscription Pool</strong></td>
-                <td>0.02x – 0.10x</td>
-                <td>Aggregated consumer/team subscription quotas, IDE trial channels, or reverse-proxy sessions</td>
-                <td>Local scripts &amp; disposable experiments; higher risk of prompt cache misses, sudden 429 bursts, or silent fallback models</td>
+                <td><strong>First-Party &amp; Hyperscaler Direct</strong></td>
+                <td>0% markup · 75%–95% cache off</td>
+                <td>OpenAI Direct, Anthropic Direct, AWS Bedrock, Google Vertex AI, Azure OpenAI</td>
+                <td>Customer-facing SaaS requiring SOC2/HIPAA zero data retention, SLA uptime, and native prompt caching</td>
               </tr>
               <tr>
-                <td><strong>Balanced Shared Pool</strong></td>
-                <td>0.12x – 0.45x</td>
-                <td>Mixed Plus/Pro/Max quota pools with automated health failover across multiple upstream accounts</td>
-                <td>Daily solo coding in Cursor, Cline, or Claude Code; verify prompt cache hit behavior and streaming TTFT regularly</td>
+                <td><strong>0%-Fee BYOK Edge Gateways</strong></td>
+                <td>0% token fee · Edge caching</td>
+                <td>Cloudflare AI Gateway (BYOK), Self-Hosted LiteLLM on private VPC</td>
+                <td>Teams wanting unified fallback, rate-limit protection, and spend alerts without paying a 5.5% proxy tax</td>
               </tr>
               <tr>
-                <td><strong>High-Stability Enterprise</strong></td>
-                <td>0.50x – 1.60x</td>
-                <td>Dedicated high-quota Pro/Max pools or discounted regional cloud credits with strict rate-limit headroom</td>
-                <td>Internal engineering teams and automated CI agents needing low tail latency and predictable SSE chunk delivery</td>
+                <td><strong>0%-Markup Open-Weight Clouds</strong></td>
+                <td>0% top-up fee · Sub-200ms TTFT</td>
+                <td>DeepInfra, Fireworks AI, Together AI, Alibaba Model Studio, Z.ai</td>
+                <td>High-throughput coding &amp; extraction on DeepSeek V4 Pro, Qwen 4 (35B/Max), and GLM 6 at $0.28–$1.40/1M</td>
               </tr>
               <tr>
-                <td><strong>Official / Cloud Direct</strong></td>
-                <td>2.00x – 7.00x (Official parity)</td>
-                <td>Direct Anthropic, OpenAI, Azure OpenAI, AWS Bedrock, Google Vertex AI, or Alibaba Bailian enterprise keys</td>
-                <td>Production SaaS backends requiring zero prompt injection, native prompt caching, and guaranteed model identity</td>
+                <td><strong>Managed Unified Routers</strong></td>
+                <td>+5.5% credit fee · 300+ models</td>
+                <td>OpenRouter (single API key across 50+ upstream hosts)</td>
+                <td>Rapid multi-model prototyping and IDE switching when single-invoice convenience outweighs the 5.5% fee</td>
+              </tr>
+              <tr>
+                <td><strong>Dedicated Self-Hosted vLLM GPU</strong></td>
+                <td>Fixed $/hr GPU · $0.12–$0.29/1M eff.</td>
+                <td>RunPod Serverless/Pods, Vast.ai H100, Vultr Cloud GPU ($300 credit)</td>
+                <td>Sustained &gt;100M tokens/mo on open-weight models or strict private-VPC data residency requirements</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h2>How to Calculate Effective Token Cost Without Multiplier Traps</h2>
+        <h2>How Prompt Caching &amp; Gateway Fees Impact Your Real Monthly API Bill</h2>
         <p>
-          Many LLM transit providers advertise headline "model multipliers" (such as <code>0.05x</code> or <code>0.3x</code>) separately from their "recharge exchange ratio" (for example, ¥1 buying $1 of platform credit versus ¥7 buying $1 of official USD credit). Comparing model multipliers alone is misleading: a <code>0.05x</code> model group on a <code>7.0x</code> recharge gateway costs the exact same effective CNY per million tokens as a <code>0.35x</code> group on a <code>1:1</code> gateway.
+          Headline list rates assume 0% prompt cache hits. In real agentic coding tools (Claude Code, Cline, Cursor, and OpenCode), system instructions and repository context stay identical across dozens of tool calls. On <code>gpt-6.3-astra</code>, a 95% prompt cache read discount drops cached input from <code>$8.00/1M</code> down to <code>$0.40/1M</code>; on <code>claude-opus-5-5</code> and <code>claude-sonnet-5-5</code>, Anthropic's 90% cache read discount cuts repeated input from <code>$4.00/1M</code> to <code>$0.40/1M</code> (and <code>$2.00/1M</code> to <code>$0.20/1M</code>).
         </p>
         <p>
-          Every row in the comparison table above normalizes both variables into <strong>effective CNY per 1M input and output tokens</strong>, alongside the official 1:7 USD-to-CNY list benchmark (<code>¥56 / ¥280</code> for <code>gpt-6.3-astra</code>, <code>¥14 / ¥70</code> for <code>gpt-6.2-sol</code> and <code>claude-sonnet-5-5</code>, <code>¥28 / ¥140</code> for <code>claude-opus-5-5</code> and <code>gemini-4-carbon</code>, and <code>¥4.5 / ¥13.5</code> for <code>deepseek-v4-pro</code>). When estimating your monthly bill for coding agents, pay close attention to <strong>output token rates</strong> and <strong>prompt cache read support</strong>, because multi-turn agent loops typically re-read 10x to 30x more context tokens than they generate.
+          Use the <strong>Monthly Token Volume</strong> and <strong>Prompt Cache Hit</strong> toggles in the toolbar above to see how each provider ranks under your actual workload. If your simulated API spend exceeds $100–$200/month for solo engineering, cross-check our <a href="/calculators/ai-coding-plan-calculator">AI Coding Plan Cost Calculator</a> and <a href="/calculators/claude-code-pricing">Claude Code 5-Hour Window Calculator</a> to verify whether a flat-rate subscription or BYOK API key is cheaper.
         </p>
 
-        <h2>3-Step Verification Checklist Before Topping Up Credits</h2>
+        <h2>3-Step Verification Checklist Before Routing Production Traffic</h2>
         <p>
-          Low prices mean nothing if an endpoint drops Server-Sent Events mid-stream or routes your <code>claude-opus-5-5</code> request to a smaller distilled model. Before committing your team's budget to any gateway listed above:
+          Before migrating production traffic or committing cloud budget to a new OpenAI-compatible gateway or self-hosted endpoint, run three quick checks:
         </p>
         <ol class="gw-step-ledger">
-          <li><div class="gw-step-body"><strong>Start with a minimal test balance:</strong> Create a scoped API key with $1–$2 of test credit rather than buying large prepaid bundles upfront.</div></li>
-          <li><div class="gw-step-body"><strong>Run an automated authenticity and protocol check:</strong> Click the <em>Test model live</em> button above (or open our <a href="/api-relay-test">API Relay Test</a> and <a href="/openai-compatible-api-checker">OpenAI-Compatible API Checker</a>) to verify <code>/v1/models</code> availability, Knowledge QA pass rate, model-family fingerprint consistency, and standard <code>choices</code> JSON structure.</div></li>
-          <li><div class="gw-step-body"><strong>Measure real streaming TTFT under your target workload:</strong> Use our <a href="/ttft-test">TTFT &amp; Streaming Speed Test</a> during peak hours to confirm first-token latency stays below 1.5 seconds and generation throughput stays above 30 tokens/sec.</div></li>
+          <li><div class="gw-step-body"><strong>Verify Zero Data Retention (ZDR) &amp; cache header pass-through:</strong> Confirm whether your gateway forwards <code>prompt_tokens_details.cached_tokens</code> or Anthropic <code>cache_read_input_tokens</code> without routing through non-ZDR sub-providers (see our <a href="/compare/openrouter-alternatives">OpenRouter Alternatives</a> and <a href="/directory/llm-gateways">Verified LLM Gateways Directory</a>).</div></li>
+          <li><div class="gw-step-body"><strong>Run an automated protocol &amp; model authenticity audit:</strong> Click <em>Test model live</em> in any row above (or open our <a href="/">OpenAI-Compatible API Tester</a>) to verify <code>/v1/models</code> availability, Knowledge QA pass rate, billing token delta, and SSE streaming chunk integrity in under 8 seconds.</div></li>
+          <li><div class="gw-step-body"><strong>Benchmark concurrent P95 TTFT under load:</strong> Run a multi-worker burst in our <a href="/load-test">Browser LLM Load Benchmark</a> to confirm first-token latency (TTFT) stays below 800ms and decode speed stays above 45 tokens/sec during peak US/EU hours.</div></li>
         </ol>
 
         <h2>Frequently Asked Questions</h2>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Why do AI API relay prices vary by more than 20x for the same model ID?</h3>
-            <div class="pa-qa-a"><p>Relays source capacity from four different tiers: promotional or IDE subscription pools (0.02x–0.10x), balanced multi-account pools (0.12x–0.45x), dedicated high-stability pools (0.50x–1.60x), and direct enterprise cloud APIs on Azure, AWS Bedrock, or Google Vertex AI.</p></div>
+            <h3 class="pa-qa-q">Why do AI API relay and LLM gateway bills vary by up to 10x for the same model?</h3>
+            <div class="pa-qa-a"><p>Effective monthly spend depends on four factors: prompt cache read discounts (up to 90%–95% off repeated context on direct OpenAI, Anthropic, Bedrock, and Vertex endpoints), gateway credit top-up fees (0% on Cloudflare AI Gateway, DeepInfra, Fireworks, and Together AI versus 5.5% on OpenRouter), 50% async batch API discounts, and dedicated vLLM GPU break-even thresholds above 100M tokens per month.</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Does a lower price always mean the model is fake or downgraded?</h3>
-            <div class="pa-qa-a"><p>Not always—many budget groups pool legitimate subscription or promotional cloud credits—but ultra-low tiers carry higher risk of rate limiting, disabled prompt caching, or silent fallback routing when upstream pools run dry. Always re-verify with a live QA and fingerprint test.</p></div>
+            <h3 class="pa-qa-q">Which LLM gateways charge 0% token markup over official provider rates?</h3>
+            <div class="pa-qa-a"><p>AWS Bedrock, Google Vertex AI, Azure OpenAI, Cloudflare AI Gateway (BYOK), and self-hosted LiteLLM proxies route requests at 0% token markup over upstream list rates while preserving native prompt caching. For open-weight models like DeepSeek V4 Pro, Qwen 4, and GLM 6, DeepInfra, Fireworks AI, and Together AI offer direct per-token billing with zero platform top-up surcharges.</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Which tier should I pick for Claude Code, Cursor, or production SaaS apps?</h3>
-            <div class="pa-qa-a"><p>For daily solo coding in Cursor or Claude Code, balanced or high-stability groups with strong prompt-cache hit rates offer the best price-performance ratio. For customer-facing production SaaS apps, stick to Cloud Direct or Official Key channels.</p></div>
+            <h3 class="pa-qa-q">When is self-hosting vLLM on RunPod, Vast.ai, or Vultr cheaper than per-token APIs?</h3>
+            <div class="pa-qa-a"><p>For open-weight models such as Qwen 4 (27B/35B), DeepSeek V4, and GLM 6, a dedicated L40S, A100, or H100 running vLLM or SGLang typically breaks even around 80M to 150M tokens per month under steady utilization, dropping effective cost to $0.12–$0.29 per 1M input tokens while keeping prompts inside a private VPC.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">How often is this AI API pricing table updated?</h3>
+            <div class="pa-qa-a"><p>Our automated sync pipeline checks public official model catalogs from OpenRouter and LiteLLM every 24 hours, pre-rendering verified USD and CNY rates directly into static HTML and refreshing live TTFT and Knowledge QA verification links.</p></div>
           </div>
         </div>
       </section>

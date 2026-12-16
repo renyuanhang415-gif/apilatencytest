@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "sync:prices": "node scripts/sync_llm_prices.mjs"
   }
 }

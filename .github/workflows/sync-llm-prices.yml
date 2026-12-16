@@ -1,0 +1,52 @@
+name: Daily Official LLM Price & Static HTML Sync
+
+on:
+  schedule:
+    # Run once daily at 01:17 UTC (09:17 Beijing Time)
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync OpenRouter & LiteLLM official rates and pre-render HTML
+        run: node scripts/sync_llm_prices.mjs
+
+      - name: Commit, push if changed, and notify IndexNow
+        run: |
+          if [ -z "$(git status --porcelain public/)" ]; then
+            echo "No pricing or pre-rendered HTML changes today."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/pricing-data.js public/pricing.html public/zh/pricing.html public/.well-known/llm-price-radar.json public/sitemap.xml
+          git commit -m "chore(pricing): daily official LLM price & static HTML sync"
+          git push origin HEAD:main
+          echo "Waiting 45s for production deploy before pinging IndexNow..."
+          sleep 45
+          curl -sS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{
+              "host": "apilatencytest.com",
+              "key": "apilatency2026indexnow9e4b7c2d1a",
+              "keyLocation": "https://apilatencytest.com/apilatency2026indexnow9e4b7c2d1a.txt",
+              "urlList": [
+                "https://apilatencytest.com/pricing",
+                "https://apilatencytest.com/zh/pricing",
+                "https://apilatencytest.com/sitemap.xml"
+              ]
+            }' -w "\nIndexNow HTTP %{http_code}\n"

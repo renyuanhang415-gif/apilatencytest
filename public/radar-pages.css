@@ -154,11 +154,11 @@ body.is-radar-page .topbar {
 .pa-brand-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4.5px;
-  height: 32px;
-  padding: 0 7.5px;
+  gap: 4px;
+  height: 31px;
+  padding: 0 6.5px;
   border-radius: 9999px;
-  font-size: 11.75px;
+  font-size: 11.5px;
   font-weight: 600;
   color: #5a6061;
   white-space: nowrap;
@@ -3477,5 +3477,302 @@ body.is-radar-page .content-section {
   .pa-contact-row-2 {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+}
+
+/* ---------- Pricing Workbench v2: Search, Bill & Cache Simulator, Row CTAs ---------- */
+.pricing-toolbar.is-v2-workbench {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.pricing-wb-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pricing-wb-models {
+  flex: 1 1 540px;
+  min-width: 0;
+}
+
+.pricing-wb-sim {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.35fr) auto auto;
+  gap: 12px;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid rgba(173, 179, 180, 0.24);
+}
+
+.price-search-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.price-search-input {
+  width: 100%;
+  height: 36px;
+  padding: 0 32px 0 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(173, 179, 180, 0.36);
+  background: #ffffff;
+  color: #202829;
+  font-size: 13px;
+  font-family: var(--sans);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.price-search-input:focus {
+  outline: none;
+  border-color: #202829;
+  box-shadow: 0 0 0 3px rgba(32, 40, 41, 0.07);
+}
+
+.price-search-clear {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 999px;
+  background: #e4e9ea;
+  color: #5a6061;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-search-clear.is-visible {
+  display: inline-flex;
+}
+
+.price-sim-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #e4e9ea;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.price-sim-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.price-sim-btn {
+  appearance: none;
+  border: 0;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: transparent;
+  color: #5a6061;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.price-sim-btn:hover {
+  color: #202829;
+}
+
+.price-sim-btn.is-active {
+  background: #ffffff;
+  color: #202829;
+  box-shadow: 0 2px 8px rgba(32, 40, 41, 0.08);
+}
+
+.price-breakeven-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(173, 179, 180, 0.24);
+  border-left: 3px solid #1e6b3f;
+  box-shadow: 0 8px 24px rgba(45, 52, 53, 0.03);
+}
+
+.price-breakeven-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 380px;
+}
+
+.price-breakeven-copy strong {
+  font-size: 13.5px;
+  color: #202829;
+  line-height: 1.4;
+}
+
+.price-breakeven-copy small {
+  font-size: 12px;
+  color: #5a6061;
+  line-height: 1.5;
+}
+
+.price-breakeven-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.provider-name-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-row-badge {
+  height: 19px;
+  padding: 0 7px;
+  font-size: 10.5px;
+}
+
+.price-group-code {
+  font-size: 12px;
+  color: #52525b;
+  margin-right: 6px;
+}
+
+.price-cell-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.price-cache-sub {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e6b3f;
+  font-family: var(--mono);
+}
+
+.price-cache-sub.is-fee {
+  color: #8a5a14;
+}
+
+.is-bill-col strong,
+.is-bill-win strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.is-bill-win strong {
+  color: #1e6b3f;
+}
+
+.bill-mo {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6f7778;
+  margin-left: 1px;
+}
+
+.price-action-cell {
+  text-align: right !important;
+}
+
+.price-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 29px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(173, 179, 180, 0.36);
+  background: #f7f9f9;
+  color: #202829 !important;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.price-action-btn:hover {
+  background: #eceff0;
+  border-color: #202829;
+  text-decoration: none !important;
+}
+
+.price-action-btn.is-aff {
+  background: #202829;
+  border-color: #202829;
+  color: #ffffff !important;
+}
+
+.price-action-btn.is-aff:hover {
+  background: #101516;
+}
+
+.price-action-btn.is-warn {
+  background: #fff7e8;
+  border-color: #ebd09e;
+  color: #7a541b !important;
+}
+
+.price-action-btn.is-warn:hover {
+  background: #fdefd2;
+}
+
+.price-empty-cell {
+  padding: 26px 16px !important;
+  font-family: var(--sans) !important;
+  color: #5a6061 !important;
+  text-align: center !important;
+}
+
+@media (max-width: 900px) {
+  .pricing-wb-sim {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+  .price-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .price-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .price-stat {
+    padding: 11px 12px;
+  }
+  .price-stat strong {
+    font-size: 19px;
+  }
+  .price-breakeven-strip {
+    padding: 11px 13px;
   }
 }

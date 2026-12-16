@@ -62,11 +62,11 @@ export function resolveBrandKey(name = "") {
   if (s.includes("bedrock") || s.includes("hyperscaler")) return "bedrock";
   if (s.includes("aws")) return "aws";
   if (s.includes("azure")) return "azure";
-  if (s.includes("alibaba") || s.includes("bailian") || s.includes("model studio") || s.includes("dashscope")) return "alibabacloud";
-  if (s.includes("silicon")) return "siliconcloud";
+  if (s.includes("alibaba") || s.includes("bailian") || s.includes("model studio") || s.includes("dashscope") || s.includes("百炼") || s.includes("阿里云")) return "alibabacloud";
+  if (s.includes("silicon") || s.includes("硅基")) return "siliconcloud";
   if (s.includes("comet")) return "cometapi";
   if (s.includes("ollama")) return "ollama";
-  if (s.includes("vllm") || s.includes("sglang")) return "vllm";
+  if (s.includes("vllm") || s.includes("sglang") || s.includes("runpod") || s.includes("vast.ai") || s.includes("vultr")) return "vllm";
   if (s.includes("nvidia") || s.includes("nim")) return "nvidia";
   if (s.includes("cerebras")) return "cerebras";
   if (s.includes("mistral") || s.includes("codestral")) return "mistral";
@@ -87,7 +87,7 @@ export function resolveBrandKey(name = "") {
   if (s.includes("gemini") || s.includes("ai studio") || s.includes("google")) return "gemini";
   if (s.includes("deepseek")) return "deepseek";
   if (s.includes("qwen")) return "qwen";
-  if (s.includes("glm") || s.includes("zhipu")) return "glm";
+  if (s.includes("glm") || s.includes("zhipu") || s.includes("bigmodel") || s.includes("智谱")) return "glm";
   if (s.includes("xai") || s.includes("x.ai")) return "xai";
   if (s.includes("grok")) return "grok";
   if (s.includes("kimi") || s.includes("moonshot")) return "kimi";

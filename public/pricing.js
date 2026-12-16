@@ -1,185 +1,45 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
-import { brandSvgFor, providerAvatarHtml } from "/brand-icons.js";
+import { brandSvgFor } from "/brand-icons.js";
+import { bindAffiliateLinks } from "/affiliate-config.js";
+import {
+  PRICE_SYNC_META,
+  VOLUME_PRESETS,
+  CACHE_PRESETS,
+  MODEL_CONFIGS,
+  PRICING_COPY,
+  buildPricingView,
+  buildLiveFeedRowsHtml,
+} from "/pricing-data.js";
 
 const locale = document.body.dataset.locale === "en" ? "en" : "zh";
-const FX_CNY_PER_USD = 7.0;
-
-const copy = {
-  zh: {
-    lowest: "最低",
-    empty: "—",
-    titleSuffix: "分层渠道价格对比",
-    countSuffix: "条样本",
-    testBtn: (id) => `实测 ${id} 延迟与真伪`,
-    testHref: (id) => `/zh?model=${encodeURIComponent(id)}#test-tool`,
-    unitUsd: "$ / 1M tokens",
-    unitCny: "¥ / 1M tokens",
-    officialNoteUsd: "官方美元基准价",
-    officialNoteCny: "输入 / 输出（按 1:7 折算）",
-    tiers: {
-      promo: "特惠号池",
-      balanced: "常规均衡",
-      enterprise: "高稳主力",
-      official: "官转 / 云直连",
-    },
-    sorts: {
-      price: "输入最低",
-      output: "输出最低",
-      name: "按名称",
-    },
-  },
-  en: {
-    lowest: "Lowest",
-    empty: "—",
-    titleSuffix: "gateway & tier pricing",
-    countSuffix: "channels",
-    testBtn: (id) => `Test ${id} live`,
-    testHref: (id) => `/?model=${encodeURIComponent(id)}#test-tool`,
-    unitUsd: "$ / 1M tokens",
-    unitCny: "¥ / 1M tokens",
-    officialNoteUsd: "Official USD list rate",
-    officialNoteCny: "Input / Output (1:7 CNY)",
-    tiers: {
-      promo: "Promo pool",
-      balanced: "Balanced pool",
-      enterprise: "High-stability",
-      official: "Official / Cloud direct",
-    },
-    sorts: {
-      price: "Lowest input",
-      output: "Lowest output",
-      name: "Provider name",
-    },
-  },
-};
-
-const modelConfigs = [
-  { key: "gpt63astra", label: "gpt-6.3-astra", officialIn: 56, officialOut: 280 },
-  { key: "gpt62sol", label: "gpt-6.2-sol", officialIn: 14, officialOut: 70 },
-  { key: "opus55", label: "claude-opus-5-5", officialIn: 28, officialOut: 140 },
-  { key: "sonnet55", label: "claude-sonnet-5-5", officialIn: 14, officialOut: 70 },
-  { key: "gemini4carbon", label: "gemini-4-carbon", officialIn: 28, officialOut: 140 },
-  { key: "deepseekv4pro", label: "deepseek-v4-pro", officialIn: 4.5, officialOut: 13.5 },
-  { key: "grok47", label: "grok-4.7", officialIn: 14, officialOut: 42 },
-  { key: "qwen4max", label: "qwen4-max", officialIn: 10, officialOut: 30 },
-];
-
-const providerSets = {
-  gpt63astra: [
-    { name: "OpenAI Direct", url: "https://platform.openai.com", group: "official-api", tier: "official", input: 56.0, output: 280.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 56.0, output: 280.0, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", input: 40.0, output: 200.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-azure-direct", tier: "official", input: 20.0, output: 100.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "azure-gpt", tier: "official", input: 16.0, output: 80.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-pro-stable", tier: "enterprise", input: 5.6, output: 28.0 },
-    { name: "APINode", url: "https://apinode.ltd", group: "pro-fast-0.5x", tier: "enterprise", input: 4.0, output: 20.0 },
-    { name: "HejuAPI", url: "https://www.hejuapi.com", group: "gpt-promax-fast", tier: "enterprise", input: 3.2, output: 16.0 },
-    { name: "HubCore", url: "https://hubcore.cn", group: "codex-pro-stable", tier: "enterprise", input: 2.88, output: 14.4 },
-    { name: "Top API", url: "https://topapi.io", group: "gpt-pro-value", tier: "balanced", input: 2.8, output: 14.0 },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "codex-plus", tier: "balanced", input: 0.64, output: 3.2 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", input: 0.32, output: 1.6 },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", input: 0.2, output: 1.0 },
-  ],
-  gpt62sol: [
-    { name: "OpenAI Direct", url: "https://platform.openai.com", group: "official-api", tier: "official", input: 14.0, output: 70.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 14.0, output: 70.0, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "azure-officially", tier: "official", input: 10.0, output: 50.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-azure-direct", tier: "official", input: 5.0, output: 25.0 },
-    { name: "HejuAPI", url: "https://www.hejuapi.com", group: "gpt-ultrafast", tier: "enterprise", input: 3.2, output: 16.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gpt-pro-stable", tier: "enterprise", input: 1.4, output: 7.0 },
-    { name: "HubCore", url: "https://hubcore.cn", group: "codex-pro-stable", tier: "enterprise", input: 0.72, output: 3.6 },
-    { name: "Wukong AI", url: "https://x.aiwkapi.com", group: "gpt-enterprise", tier: "enterprise", input: 0.6, output: 3.0 },
-    { name: "NC API", url: "https://ncncapi.top", group: "gpt-standard", tier: "balanced", input: 0.16, output: 0.8 },
-    { name: "Top API", url: "https://topapi.io", group: "codex-value", tier: "balanced", input: 0.14, output: 0.7 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "codex-promo", tier: "promo", input: 0.08, output: 0.4 },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gpt-promax", tier: "promo", input: 0.05, output: 0.25 },
-  ],
-  opus55: [
-    { name: "Anthropic Direct", url: "https://console.anthropic.com", group: "official-api", tier: "official", input: 28.0, output: 140.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 28.0, output: 140.0, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", input: 28.0, output: 140.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "anthropic-direct", tier: "official", input: 18.0, output: 90.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "aws-bedrock", tier: "official", input: 11.6, output: 58.0 },
-    { name: "Top API", url: "https://topapi.io", group: "cc-enterprise", tier: "enterprise", input: 8.4, output: 42.0 },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-max-clean", tier: "enterprise", input: 5.6, output: 28.0 },
-    { name: "HubCore", url: "https://hubcore.cn", group: "claude-cloud", tier: "enterprise", input: 5.4, output: 27.0 },
-    { name: "Zivv", url: "https://zivv.pro", group: "claude-max", tier: "enterprise", input: 5.2, output: 26.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "claude-kiro", tier: "balanced", input: 1.0, output: 5.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "claude-aws-quick", tier: "balanced", input: 0.4, output: 2.0 },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "claude-kiro", tier: "promo", input: 0.24, output: 1.2 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "kiro-promo", tier: "promo", input: 0.2, output: 1.0 },
-  ],
-  sonnet55: [
-    { name: "Anthropic Direct", url: "https://console.anthropic.com", group: "official-api", tier: "official", input: 14.0, output: 70.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 14.0, output: 70.0, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "claude-officially", tier: "official", input: 14.0, output: 70.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "aws-bedrock", tier: "official", input: 5.8, output: 29.0 },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "aws-bedrock-sale", tier: "official", input: 5.0, output: 25.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "claude-passthrough", tier: "enterprise", input: 2.8, output: 14.0 },
-    { name: "Top API", url: "https://topapi.io", group: "cc-full", tier: "enterprise", input: 2.8, output: 14.0 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "cc-max-direct", tier: "enterprise", input: 2.6, output: 13.0 },
-    { name: "WC AI", url: "https://wcapis.com", group: "cc-kiro", tier: "balanced", input: 0.5, output: 2.5 },
-    { name: "MFAPI", url: "https://mfttai.com", group: "kiro-standard", tier: "balanced", input: 0.4, output: 2.0 },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "cc-kiro-stable", tier: "promo", input: 0.12, output: 0.6 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "kiro-promo", tier: "promo", input: 0.1, output: 0.5 },
-  ],
-  gemini4carbon: [
-    { name: "Google AI Studio", url: "https://aistudio.google.com", group: "official-openai-compat", tier: "official", input: 28.0, output: 140.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 28.0, output: 140.0, global: true },
-    { name: "Sidrune AI", url: "https://cn.sidrune.ai", group: "gemini-official", tier: "official", input: 12.0, output: 60.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "gemini-vertex", tier: "official", input: 9.6, output: 48.0 },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "gemini-vertex", tier: "official", input: 8.4, output: 42.0 },
-    { name: "Top API", url: "https://topapi.io", group: "gemini-full", tier: "enterprise", input: 4.2, output: 21.0 },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "gemini", tier: "enterprise", input: 3.2, output: 16.0 },
-    { name: "ZZShu", url: "https://zzshu.cc", group: "gemini-ultra", tier: "enterprise", input: 2.0, output: 10.0 },
-    { name: "WC AI", url: "https://wcapis.com", group: "gemini-standard", tier: "balanced", input: 1.8, output: 9.0 },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "gemini-ultra", tier: "balanced", input: 1.52, output: 7.6 },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "gemini", tier: "promo", input: 1.4, output: 7.0 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "gemini-promo", tier: "promo", input: 1.2, output: 6.0 },
-  ],
-  deepseekv4pro: [
-    { name: "DeepSeek Official", url: "https://platform.deepseek.com", group: "official-api", tier: "official", input: 4.5, output: 13.5, global: true },
-    { name: "Together AI", url: "https://www.together.ai", group: "us-gpu-serverless", tier: "official", input: 4.9, output: 14.7, global: true },
-    { name: "Fireworks AI", url: "https://fireworks.ai", group: "us-fast-inference", tier: "official", input: 4.9, output: 14.7, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "deepseek-officially", tier: "official", input: 4.5, output: 13.5 },
-    { name: "Zivv", url: "https://zivv.pro", group: "volc-deepseek", tier: "official", input: 4.05, output: 12.2 },
-    { name: "DragonAPI", url: "https://newapi.dragon3api.com", group: "cn-direct", tier: "official", input: 3.15, output: 9.45 },
-    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "deepseek-pro", tier: "enterprise", input: 2.7, output: 8.1 },
-    { name: "Khala", url: "https://khala.online", group: "deepseek", tier: "enterprise", input: 2.25, output: 6.75 },
-    { name: "NC API", url: "https://ncncapi.top", group: "deepseek-cached", tier: "balanced", input: 1.8, output: 5.4 },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "deepseek-standard", tier: "balanced", input: 0.9, output: 2.7 },
-    { name: "Wuyou AI", url: "https://wuyouai.online", group: "deepseek-value", tier: "promo", input: 0.264, output: 0.792 },
-  ],
-  grok47: [
-    { name: "xAI Official", url: "https://console.x.ai", group: "official-api", tier: "official", input: 14.0, output: 42.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 14.0, output: 42.0, global: true },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "grok-officially", tier: "official", input: 5.0, output: 15.0 },
-    { name: "Top API", url: "https://topapi.io", group: "grok-full", tier: "enterprise", input: 0.7, output: 2.1 },
-    { name: "Khala", url: "https://khala.online", group: "grok-stable", tier: "enterprise", input: 0.5, output: 1.5 },
-    { name: "Wukong AI", url: "https://x.aiwkapi.com", group: "grok", tier: "enterprise", input: 0.4, output: 1.2 },
-    { name: "WC AI", url: "https://wcapis.com", group: "grok-heavy", tier: "balanced", input: 0.28, output: 0.84 },
-    { name: "TokenFree", url: "https://tokenfree.dev", group: "grok-ultra", tier: "balanced", input: 0.26, output: 0.78 },
-    { name: "CodeKey", url: "https://codekey.ai", group: "grok-ultra-pool", tier: "promo", input: 0.22, output: 0.66 },
-    { name: "Wuyou AI", url: "https://wuyouai.online", group: "grok-promo", tier: "promo", input: 0.06, output: 0.18 },
-  ],
-  qwen4max: [
-    { name: "Alibaba Bailian", url: "https://www.alibabacloud.com", group: "official-dashscope", tier: "official", input: 10.0, output: 30.0, global: true },
-    { name: "OpenRouter", url: "https://openrouter.ai", group: "global-gateway", tier: "official", input: 10.0, output: 30.0, global: true },
-    { name: "OneHop", url: "https://onehop.ai", group: "official", tier: "official", input: 8.16, output: 24.5 },
-    { name: "RTOC AI", url: "https://ai.rtoc.cc", group: "qwen-enterprise", tier: "enterprise", input: 6.0, output: 18.0 },
-    { name: "PackyCode", url: "https://www.packyapi.com", group: "bailian", tier: "official", input: 5.0, output: 15.0 },
-    { name: "MFAPI", url: "https://mfttai.com", group: "qwen", tier: "enterprise", input: 5.0, output: 15.0 },
-    { name: "RelayCore", url: "https://relaycore.cn", group: "cn-stable", tier: "balanced", input: 3.9, output: 11.7 },
-    { name: "Tianjige", url: "https://yujianwudi.top", group: "china-max", tier: "balanced", input: 3.5, output: 10.5 },
-    { name: "Hajimi API", url: "https://hajimi.men", group: "cn-bundle", tier: "promo", input: 2.5, output: 7.5 },
-  ],
-};
+const c = PRICING_COPY[locale];
 
 const state = {
   model: "gpt63astra",
-  sort: "price",
+  sort: locale === "zh" ? "verified" : "bill",
   currency: locale === "en" ? "USD" : "CNY",
+  volumeId: "coding",
+  cacheId: 65,
+  search: "",
+  liveQuery: "",
+  liveShowAll: false,
 };
+
+// Allow deep-linking via ?model=qwen4max or ?q=bedrock
+try {
+  const sp = new URLSearchParams(window.location.search);
+  const qModel = (sp.get("model") || "").trim().toLowerCase();
+  if (qModel) {
+    const matched = MODEL_CONFIGS.find(
+      (m) => m.key === qModel || m.label.toLowerCase() === qModel || m.label.toLowerCase().includes(qModel)
+    );
+    if (matched) state.model = matched.key;
+  }
+  const qSearch = (sp.get("q") || "").trim();
+  if (qSearch) state.search = qSearch;
+} catch {
+  // ignore URL parsing errors
+}
 
 const modelTabs = document.querySelector("[data-price-models]");
 const sortTabs = document.querySelector("[data-price-sorts]");
@@ -188,37 +48,89 @@ const tableTitle = document.querySelector("[data-table-title]");
 const lowestInput = document.querySelector("[data-lowest-input]");
 const lowestOutput = document.querySelector("[data-lowest-output]");
 const officialRef = document.querySelector("[data-official-ref]");
+const lowestBillStat = document.querySelector("[data-lowest-bill]");
 const sampleCount = document.querySelector("[data-sample-count]");
 const updatedAt = document.querySelector("[data-updated-at]");
 const testModelLink = document.querySelector("[data-test-active-model]");
+const breakevenHeadline = document.querySelector("[data-breakeven-headline]");
+const breakevenSub = document.querySelector("[data-breakeven-sub]");
+const liveFeedRows = document.querySelector("[data-live-feed-rows]");
+const liveFeedMeta = document.querySelector("[data-live-feed-meta]");
+const liveFeedSearch = document.querySelector("[data-live-feed-search]");
+const liveFeedToggle = document.querySelector("[data-live-feed-toggle]");
 
-function initials(name) {
-  const clean = String(name || "").replace(/[^A-Za-z0-9\u4e00-\u9fa5 ]/g, "").trim();
-  const parts = clean.split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
-  return clean.slice(0, 2).toUpperCase();
-}
-
-function mountCurrencySwitcher() {
+function mountWorkbenchControls() {
   const toolbar = document.querySelector(".pricing-toolbar");
-  if (!toolbar || toolbar.querySelector("[data-currency-switch]")) return;
+  if (!toolbar || toolbar.dataset.wbMounted === "1") return;
+  toolbar.dataset.wbMounted = "1";
+  toolbar.classList.add("is-v2-workbench");
+
+  const modelWrap = modelTabs?.parentElement;
   const sortWrap = sortTabs?.parentElement;
-  if (!sortWrap) return;
+  if (!modelWrap || !sortWrap) return;
+
+  modelWrap.classList.add("pricing-wb-models");
+
+  const topRow = document.createElement("div");
+  topRow.className = "pricing-wb-top";
 
   const rightGroup = document.createElement("div");
   rightGroup.className = "toolbar-right-group";
-  sortWrap.parentNode.insertBefore(rightGroup, sortWrap);
-  rightGroup.appendChild(sortWrap);
 
   const curBlock = document.createElement("div");
   curBlock.innerHTML = `
-    <div class="toolbar-label">${locale === "zh" ? "币种" : "Currency"}</div>
+    <div class="toolbar-label">${locale === "zh" ? "计价币种" : "Currency"}</div>
     <div class="currency-switch" data-currency-switch>
       <button type="button" class="currency-btn ${state.currency === "USD" ? "is-active" : ""}" data-currency="USD">$ USD</button>
       <button type="button" class="currency-btn ${state.currency === "CNY" ? "is-active" : ""}" data-currency="CNY">¥ CNY</button>
     </div>
   `;
+
+  toolbar.innerHTML = "";
+  topRow.appendChild(modelWrap);
+  rightGroup.appendChild(sortWrap);
   rightGroup.appendChild(curBlock);
+  topRow.appendChild(rightGroup);
+  toolbar.appendChild(topRow);
+
+  const simRow = document.createElement("div");
+  simRow.className = "pricing-wb-sim";
+  simRow.innerHTML = `
+    <div>
+      <label class="toolbar-label" for="price-channel-search">${locale === "zh" ? "快速筛选渠道 / 标签" : "Filter Providers & Perks"}</label>
+      <div class="price-search-wrap">
+        <input
+          id="price-channel-search"
+          class="price-search-input"
+          type="search"
+          data-price-search
+          placeholder="${c.searchPlaceholder}"
+          value="${state.search.replace(/"/g, "&quot;")}"
+          autocomplete="off"
+        />
+        <button type="button" class="price-search-clear ${state.search ? "is-visible" : ""}" data-price-search-clear aria-label="Clear filter">×</button>
+      </div>
+    </div>
+    <div>
+      <div class="toolbar-label">${locale === "zh" ? "月调用量模拟 (算月费)" : "Monthly Token Volume"}</div>
+      <div class="price-sim-pills" data-volume-pills>
+        ${VOLUME_PRESETS.map(
+          (v) =>
+            `<button type="button" class="price-sim-btn ${v.id === state.volumeId ? "is-active" : ""}" data-volume="${v.id}" title="${locale === "zh" ? v.subZh : v.subEn}">${locale === "zh" ? v.labelZh : v.labelEn}</button>`
+        ).join("")}
+      </div>
+    </div>
+    <div>
+      <div class="toolbar-label">${locale === "zh" ? "Prompt 缓存命中率" : "Prompt Cache Hit"}</div>
+      <div class="price-sim-pills" data-cache-pills>
+        ${CACHE_PRESETS.map(
+          (p) =>
+            `<button type="button" class="price-sim-btn ${p.id === state.cacheId ? "is-active" : ""}" data-cache="${p.id}">${locale === "zh" ? p.labelZh : p.labelEn}</button>`
+        ).join("")}
+      </div>
+    </div>
+  `;
+  toolbar.appendChild(simRow);
 
   curBlock.addEventListener("click", (event) => {
     const btn = event.target.closest("[data-currency]");
@@ -229,103 +141,178 @@ function mountCurrencySwitcher() {
     });
     renderTable();
   });
-}
 
-function activeRows() {
-  return providerSets[state.model] || [];
-}
-
-function sortedRows() {
-  const rows = [...activeRows()];
-  rows.sort((left, right) => {
-    if (state.sort === "output") return left.output - right.output;
-    if (state.sort === "name") return left.name.localeCompare(right.name, locale === "zh" ? "zh-Hans-CN" : "en");
-    return left.input - right.input;
+  const searchInput = simRow.querySelector("[data-price-search]");
+  const clearBtn = simRow.querySelector("[data-price-search-clear]");
+  searchInput?.addEventListener("input", () => {
+    state.search = searchInput.value || "";
+    clearBtn?.classList.toggle("is-visible", Boolean(state.search.trim()));
+    renderTable();
   });
-  return rows;
-}
+  clearBtn?.addEventListener("click", () => {
+    state.search = "";
+    if (searchInput) {
+      searchInput.value = "";
+      searchInput.focus();
+    }
+    clearBtn.classList.remove("is-visible");
+    renderTable();
+  });
 
-function formatPrice(cnyPrice) {
-  if (cnyPrice == null) return copy[locale].empty;
-  const isUsd = state.currency === "USD";
-  const value = isUsd ? cnyPrice / FX_CNY_PER_USD : cnyPrice;
-  const symbol = isUsd ? "$" : "¥";
-  const decimals = value < 0.1 ? 3 : value < 1 ? 3 : 2;
-  const formatted = value.toFixed(decimals).replace(/0+$/, "").replace(/\.$/, "");
-  return `${symbol}${formatted}`;
+  simRow.querySelector("[data-volume-pills]")?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-volume]");
+    if (!btn) return;
+    state.volumeId = btn.dataset.volume;
+    simRow.querySelectorAll("[data-volume]").forEach((b) => {
+      b.classList.toggle("is-active", b.dataset.volume === state.volumeId);
+    });
+    renderTable();
+  });
+
+  simRow.querySelector("[data-cache-pills]")?.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-cache]");
+    if (!btn) return;
+    state.cacheId = Number(btn.dataset.cache);
+    simRow.querySelectorAll("[data-cache]").forEach((b) => {
+      b.classList.toggle("is-active", Number(b.dataset.cache) === state.cacheId);
+    });
+    renderTable();
+  });
 }
 
 function renderTabs() {
-  modelTabs.innerHTML = modelConfigs
-    .map(
+  if (modelTabs) {
+    modelTabs.innerHTML = MODEL_CONFIGS.map(
       (model) =>
         `<button class="filter-chip ${model.key === state.model ? "is-active" : ""}" type="button" data-model="${model.key}"><span class="inline-brand-icon" aria-hidden="true">${brandSvgFor(model.label)}</span><span>${model.label}</span></button>`
-    )
-    .join("");
+    ).join("");
+  }
 
-  sortTabs.innerHTML = [
-    ["price", copy[locale].sorts.price],
-    ["output", copy[locale].sorts.output],
-    ["name", copy[locale].sorts.name],
-  ]
-    .map(
-      ([value, label]) =>
-        `<button class="filter-chip ${value === state.sort ? "is-active" : ""}" type="button" data-sort="${value}">${label}</button>`
-    )
-    .join("");
+  if (sortTabs) {
+    const sortEntries =
+      locale === "zh"
+        ? [
+            ["verified", c.sorts.verified],
+            ["bill", c.sorts.bill],
+            ["price", c.sorts.price],
+            ["output", c.sorts.output],
+            ["name", c.sorts.name],
+          ]
+        : [
+            ["bill", c.sorts.bill],
+            ["price", c.sorts.price],
+            ["output", c.sorts.output],
+            ["name", c.sorts.name],
+          ];
+    sortTabs.innerHTML = sortEntries
+      .map(
+        ([value, label]) =>
+          `<button class="filter-chip ${value === state.sort ? "is-active" : ""}" type="button" data-sort="${value}">${label}</button>`
+      )
+      .join("");
+  }
 }
 
 function renderTable() {
-  const rows = sortedRows();
-  const activeModel = modelConfigs.find((model) => model.key === state.model) || modelConfigs[0];
-  const minInput = Math.min(...rows.map((row) => row.input));
-  const minOutput = Math.min(...rows.map((row) => row.output));
-
-  tableTitle.textContent = `${activeModel.label} ${copy[locale].titleSuffix}`;
-  lowestInput.textContent = formatPrice(minInput);
-  lowestOutput.textContent = formatPrice(minOutput);
-  if (officialRef) {
-    officialRef.textContent = `${formatPrice(activeModel.officialIn)} / ${formatPrice(activeModel.officialOut)}`;
-  }
-
-  const unitLabel = state.currency === "USD" ? copy[locale].unitUsd : copy[locale].unitCny;
-  document.querySelectorAll(".price-summary .price-stat small").forEach((el, idx) => {
-    if (idx === 0 || idx === 1) el.textContent = unitLabel;
-    if (idx === 2) el.textContent = state.currency === "USD" ? copy[locale].officialNoteUsd : copy[locale].officialNoteCny;
+  const view = buildPricingView({
+    locale,
+    modelKey: state.model,
+    currency: state.currency,
+    sort: state.sort,
+    volumeId: state.volumeId,
+    cacheId: state.cacheId,
+    search: state.search,
   });
 
+  if (tableTitle) {
+    tableTitle.textContent = `${view.model.label} ${c.titleSuffix}`;
+  }
+  if (lowestInput) lowestInput.textContent = view.minInputFormatted;
+  if (lowestOutput) lowestOutput.textContent = view.minOutputFormatted;
+  if (officialRef) officialRef.textContent = view.officialRefFormatted;
+  if (lowestBillStat) lowestBillStat.textContent = `${view.minBillFormatted}/mo`;
+
+  const unitLabel = state.currency === "USD" ? c.unitUsd : c.unitCny;
+  document.querySelectorAll(".price-summary .price-stat small[data-unit-note]").forEach((el) => {
+    el.textContent = unitLabel;
+  });
+  const officialNoteEl = document.querySelector("[data-official-note]");
+  if (officialNoteEl) {
+    officialNoteEl.textContent = state.currency === "USD" ? c.officialNoteUsd : c.officialNoteCny;
+  }
+
   if (sampleCount) {
-    sampleCount.textContent = `${rows.length} ${copy[locale].countSuffix}`;
+    sampleCount.textContent = `${view.rowsCount} ${c.countSuffix}`;
   }
   if (updatedAt) {
-    updatedAt.textContent = "2026-12-13";
+    updatedAt.textContent = view.updatedDate;
   }
   if (testModelLink) {
-    testModelLink.textContent = copy[locale].testBtn(activeModel.label);
-    testModelLink.setAttribute("href", copy[locale].testHref(activeModel.label));
+    testModelLink.textContent = c.testBtn(view.model.label);
+    testModelLink.setAttribute("href", c.testHref(view.model.label));
   }
 
-  rowsTarget.innerHTML = rows
-    .map((row) => {
-      const inputMark = row.input === minInput ? `<small>${copy[locale].lowest}</small>` : "";
-      const outputMark = row.output === minOutput ? `<small>${copy[locale].lowest}</small>` : "";
-      const tierLabel = copy[locale].tiers[row.tier] || row.group;
-      const tierClass = `tier-pill tier-${row.tier || "balanced"}`;
+  if (breakevenHeadline) {
+    if (locale === "en") {
+      breakevenHeadline.textContent = `${view.volume.labelEn} (${view.cachePreset.labelEn}) on ${view.model.label}: Official API ~${view.officialBillFormatted}/mo vs Lowest Verified ${view.minBillFormatted}/mo`;
+    } else {
+      breakevenHeadline.textContent = `${view.model.label} 月度账单测算（${view.volume.labelZh} · ${view.cachePreset.labelZh}）：官方直连约 ${view.officialBillFormatted}/月 · 最低渠道 ${view.minBillFormatted}/月`;
+    }
+  }
+  if (breakevenSub) {
+    breakevenSub.textContent =
+      locale === "en"
+        ? `${PRICE_SYNC_META.sourceSummaryEn} (${PRICE_SYNC_META.updatedDate}). Heavy coding or >100M tokens/mo? Compare flat-rate IDE plans or private vLLM GPUs:`
+        : `${PRICE_SYNC_META.sourceSummaryZh}（${PRICE_SYNC_META.updatedDate}）。高频写代码若按量超 ¥130/月，建议直接对比大厂包月 Coding Plan：`;
+  }
 
-      return `<tr>
-        <td>
-          <div class="provider-cell">
-            ${providerAvatarHtml(row.name, Boolean(row.global))}
-            <a href="${row.url}" target="_blank" rel="noopener noreferrer nofollow">${row.name}</a>
-          </div>
-        </td>
-        <td><span class="mono" style="font-size:12.5px;color:#52525b;margin-right:6px">${row.group}</span><span class="${tierClass}">${tierLabel}</span></td>
-        <td class="${row.input === minInput ? "is-lowest" : ""}">${formatPrice(row.input)}${inputMark}</td>
-        <td class="${row.output === minOutput ? "is-lowest" : ""}">${formatPrice(row.output)}${outputMark}</td>
-      </tr>`;
-    })
-    .join("");
+  if (rowsTarget) {
+    rowsTarget.innerHTML = view.rowsHtml;
+    bindAffiliateLinks(rowsTarget);
+  }
+  renderLiveFeed();
 }
+
+function renderLiveFeed() {
+  if (!liveFeedRows) return;
+  const feed = buildLiveFeedRowsHtml({
+    locale,
+    currency: state.currency,
+    query: state.liveQuery,
+    showAll: state.liveShowAll,
+  });
+  liveFeedRows.innerHTML = feed.html;
+  if (liveFeedMeta) {
+    liveFeedMeta.textContent =
+      locale === "en"
+        ? `Synced ${PRICE_SYNC_META.updatedDate} · ${PRICE_SYNC_META.openRouterModelsCount} OpenRouter & ${PRICE_SYNC_META.litellmModelsCount.toLocaleString("en-US")} LiteLLM endpoints verified`
+        : `最新抓取 ${PRICE_SYNC_META.updatedDate} · 已核验 ${PRICE_SYNC_META.openRouterModelsCount} 个 OpenRouter 与 ${PRICE_SYNC_META.litellmModelsCount} 个 LiteLLM 官方接口`;
+  }
+  if (liveFeedToggle) {
+    if (state.liveQuery || feed.total <= 8) {
+      liveFeedToggle.style.display = "none";
+    } else {
+      liveFeedToggle.style.display = "inline-flex";
+      liveFeedToggle.textContent = state.liveShowAll
+        ? locale === "zh"
+          ? "收起列表"
+          : "Show top 8"
+        : locale === "zh"
+          ? `展开全部 ${feed.total} 个新同步模型`
+          : `Show all ${feed.total} newly synced endpoints`;
+    }
+  }
+}
+
+liveFeedSearch?.addEventListener("input", () => {
+  state.liveQuery = liveFeedSearch.value || "";
+  renderLiveFeed();
+});
+
+liveFeedToggle?.addEventListener("click", () => {
+  state.liveShowAll = !state.liveShowAll;
+  renderLiveFeed();
+});
 
 modelTabs?.addEventListener("click", (event) => {
   const button = event.target.closest("[data-model]");
@@ -344,6 +331,7 @@ sortTabs?.addEventListener("click", (event) => {
 });
 
 mountUpstreamStatusStrip();
-mountCurrencySwitcher();
+mountWorkbenchControls();
+bindAffiliateLinks(document);
 renderTabs();
 renderTable();
