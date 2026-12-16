@@ -106,23 +106,23 @@ function openSubmitModal() {
     backdrop.setAttribute("data-pt-submit-backdrop", "1");
     const templateText =
       locale === "zh"
-        ? `【申请收录 API 中转站 / 网关】\n1. 站点名称：\n2. 官网链接：\n3. 系统架构（New API / Sub2API / 自研）：\n4. 充值汇率（如 ¥1=1刀 或 ¥7=1刀）与是否支持开票：\n5. 公开定价页或 /api/pricing 接口地址：\n6. 供实测验真的小额测试 Key（可选，实测达标带验真标识）：\n7. 邀请返佣或赞助合作意向（可选）：`
-        : `[Submit API Relay / LLM Gateway]\n1. Provider Name:\n2. Website URL:\n3. Base URL (/v1) & Public Pricing URL:\n4. Top-up Fee / Markup % & ZDR Policy:\n5. Optional $1 Test API Key (for Verified QA badge):\n6. Affiliate / Partner Program Details (optional):`;
+        ? `【申请收录正规 AI 云推理平台 / 开源网关】\n1. 平台或公司名称：\n2. 官方网站与企业备案/资质说明：\n3. 兼容接口规范（OpenAI /v1 或 Anthropic /v1/messages）：\n4. 公开定价文档网址：\n5. 是否支持企业增值税发票或海外对公账单：\n6. 开发者联盟或商务合作联系人（可选）：`
+        : `[Submit Official Cloud Inference / LLM Gateway]\n1. Provider / Company Name:\n2. Official Website & Compliance (SOC2 / ZDR):\n3. Base URL (/v1) & Public Pricing Docs URL:\n4. Markup / Billing Policy:\n5. Developer Partner / Affiliate Contact (optional):`;
 
     backdrop.innerHTML = `
       <div class="pt-modal-card" role="dialog" aria-modal="true">
         <div class="pt-drawer-head">
           <div>
-            <strong style="font-size:17px;color:#202829">${locale === "zh" ? "申请收录合作 · API 中转站 / 网关" : "Submit API Relay or LLM Gateway"}</strong>
-            <div style="font-size:12px;color:#5a6061;margin-top:2px">${locale === "zh" ? "0 费用免费收录 · 客观呈现倍率与实测连通率" : "Free directory listing · Verified rate & latency benchmarking"}</div>
+            <strong style="font-size:17px;color:#202829">${locale === "zh" ? "申请收录 · 正规 AI 云平台与开源网关" : "Submit Cloud Inference Provider or LLM Gateway"}</strong>
+            <div style="font-size:12px;color:#5a6061;margin-top:2px">${locale === "zh" ? "0 费用免费收录 · 严选持牌云厂商与正规企业级网关" : "Free directory listing · Verified official & enterprise cloud gateways"}</div>
           </div>
           <button type="button" class="pt-drawer-close" data-close-submit aria-label="Close">×</button>
         </div>
         <div class="pt-modal-body">
           <ul class="pt-submit-rules">
-            <li>${locale === "zh" ? "<strong>免费收录与每日同步：</strong>提供公开价格页或标准定价接口即可免费纳入比价与实测榜，每日自动核验最新倍率。" : "<strong>Free daily verification:</strong> Public pricing endpoints are verified daily at zero listing cost."}</li>
-            <li>${locale === "zh" ? "<strong>实测优先、拒绝噱头引流：</strong>提供小额测试 Key 通过模型指纹与流式 TTFT 核验后可获优选排序；限量 0.001x 噱头组不参与置顶。" : "<strong>Verified quality first:</strong> Endpoints passing live Knowledge QA & streaming TTFT checks earn verified status."}</li>
-            <li>${locale === "zh" ? "<strong>推广与返佣合作：</strong>支持常规邀请链接接入（不影响自然实测得分），复制下方清单即可一键提交。" : "<strong>Affiliate & partner onboarding:</strong> Optional referral integration without altering organic benchmark scores."}</li>
+            <li>${locale === "zh" ? "<strong>准入合规边界：</strong>仅收录具备企业主体资质与公开透明定价的模型官方、云计算厂商及正规开源网关；<strong>不收录无备案个人代充、逆向号池或成品账号站点</strong>。" : "<strong>Compliance boundary:</strong> We strictly list official model labs, licensed cloud inference providers, and legitimate open-source gateways with public pricing."}</li>
+            <li>${locale === "zh" ? "<strong>每日自动核验：</strong>收录后系统每日自动探测网关 HTTPS 握手耗时与公开标价，客观展示缓存折扣与发票支持。" : "<strong>Daily automated verification:</strong> Listed endpoints receive daily HTTPS handshake RTT probing and public rate checks."}</li>
+            <li>${locale === "zh" ? "<strong>正规开发者推广合作：</strong>支持持牌云厂商官方云大使或正规 SaaS 联盟计划接入。" : "<strong>Official partner programs:</strong> Supports legitimate cloud credit and SaaS partner program integrations."}</li>
           </ul>
           <pre class="pt-template-pre" data-submit-template>${escapeHtml(templateText)}</pre>
         </div>
