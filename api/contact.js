@@ -21,8 +21,44 @@ function normalizeCategory(raw, note, source) {
   return "feedback";
 }
 
+const DEFAULT_WEB3FORMS_KEY = "6345c5db-689d-4beb-a4d5-493f7c74e7bd";
+const SIMPLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function feishuSign(timestamp, secret) {
   return createHmac("sha256", `${timestamp}\n${secret}`).digest("base64");
+}
+
+async function tryForwardToWeb3Forms(record) {
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY || DEFAULT_WEB3FORMS_KEY;
+  if (!accessKey) return;
+  try {
+    const isEmail = SIMPLE_EMAIL_RE.test(record.contact);
+    const catUpper = String(record.category || "feedback").toUpperCase();
+    const body = {
+      access_key: accessKey,
+      subject: `[API Latency Test · ${catUpper}] ${record.name}`,
+      from_name: "API Latency Test Inbox",
+      name: record.name,
+      email: isEmail ? record.contact : "noreply@apilatencytest.com",
+      "Contact / Reply Handle": record.contact,
+      Category: catUpper,
+      "Source Page": record.source,
+      Locale: record.locale,
+      message: record.note,
+      botcheck: "",
+    };
+    if (isEmail) body.replyto = record.contact;
+    await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    // Never fail user submission if optional email relay is unreachable
+  }
 }
 
 async function tryForwardToFeishu(record) {
@@ -106,6 +142,9 @@ export default async function handler(req, res) {
   });
 
   void tryForwardToFeishu(saved);
+  if (!payload?.emailNotified) {
+    void tryForwardToWeb3Forms(saved);
+  }
 
   return sendJson(res, 200, { ok: true, id: saved.id });
 }

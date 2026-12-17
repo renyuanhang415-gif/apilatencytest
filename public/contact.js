@@ -326,6 +326,64 @@ function ensureVerificationModal() {
   return verificationModal;
 }
 
+const WEB3FORMS_ACCESS_KEY = "6345c5db-689d-4beb-a4d5-493f7c74e7bd";
+const SIMPLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+async function sendViaWeb3Forms(payload) {
+  if (payload.website) return { ok: true, id: "honeypot" };
+  const isEmail = SIMPLE_EMAIL_RE.test(payload.contact);
+  const catUpper = String(payload.category || "feedback").toUpperCase();
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 8000);
+  try {
+    const body = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `[API Latency Test · ${catUpper}] ${payload.name}`,
+      from_name: "API Latency Test Inbox",
+      name: payload.name,
+      email: isEmail ? payload.contact : "noreply@apilatencytest.com",
+      "Contact / Reply Handle": payload.contact,
+      Category: catUpper,
+      "Source Page": `${window.location.origin}${payload.source || window.location.pathname}`,
+      Locale: payload.locale || locale,
+      message: payload.note,
+      botcheck: "",
+    };
+    if (isEmail) {
+      body.replyto = payload.contact;
+    }
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    return {
+      ok: Boolean(res.ok && data?.success),
+      id: String(data?.data?.id || Date.now().toString(36)),
+    };
+  } catch {
+    return { ok: false, id: "" };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function syncBackendInbox(payload, emailNotified) {
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ ...payload, emailNotified }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || copy[locale].failed);
+  return String(data.id || "ok");
+}
+
 async function submitContact(payload) {
   if (!statusEl) return;
 
@@ -336,19 +394,27 @@ async function submitContact(payload) {
   statusEl.textContent = copy[locale].sending;
 
   try {
-    const res = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || copy[locale].failed);
+    const emailResult = await sendViaWeb3Forms(payload);
+    let refId = emailResult.id;
+
+    if (emailResult.ok) {
+      // Email already landed in Gmail; sync Render admin store without blocking on free-tier cold start
+      const backendPromise = syncBackendInbox(payload, true).catch(() => "");
+      const quickBackendId = await Promise.race([
+        backendPromise,
+        new Promise((resolve) => window.setTimeout(() => resolve(""), 2500)),
+      ]);
+      if (quickBackendId) refId = quickBackendId;
+    } else {
+      // Browser blocked third-party form API; fall back to Render backend (which forwards server-side)
+      refId = await syncBackendInbox(payload, false);
+    }
 
     form.reset();
     syncTopicUI(currentCat);
     updateNoteTelemetry();
     statusEl.className = "contact-status is-pass";
-    statusEl.textContent = copy[locale].sent(String(data.id || "ok"));
+    statusEl.textContent = copy[locale].sent(String(refId || "ok"));
   } catch (error) {
     statusEl.className = "contact-status is-fail";
     statusEl.textContent = error.message || copy[locale].failed;

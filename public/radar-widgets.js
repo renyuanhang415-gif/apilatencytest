@@ -733,6 +733,8 @@ function initCodingPlanCalculator() {
 }
 
 /* 5. Webhook Alert Early Access Form */
+const RADAR_WEB3FORMS_KEY = "6345c5db-689d-4beb-a4d5-493f7c74e7bd";
+
 function initAlertCapture() {
   document.querySelectorAll("[data-alert-form]").forEach((form) => {
     form.addEventListener("submit", async (e) => {
@@ -742,14 +744,41 @@ function initAlertCapture() {
       const topic = form.dataset.alertTopic || "api-radar-alert";
       if (!email) return;
       if (statusMsg) statusMsg.textContent = "Saving...";
+      const noteText = `[Early Access $9/mo Webhook Alert Signup] Topic: ${topic} | Page: ${window.location.pathname}`;
       try {
-        await fetch("/api/contact", {
+        let emailNotified = false;
+        try {
+          const w3 = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: RADAR_WEB3FORMS_KEY,
+              subject: `[API Latency Test · WAITLIST] Webhook Alert (${topic})`,
+              from_name: "API Latency Test Inbox",
+              name: "Radar Alert Early Access",
+              email,
+              replyto: email,
+              Category: "WAITLIST",
+              "Source Page": window.location.href,
+              message: noteText,
+              botcheck: "",
+            }),
+          });
+          const w3Json = await w3.json().catch(() => ({}));
+          emailNotified = Boolean(w3.ok && w3Json?.success);
+        } catch {}
+
+        void fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name: "Radar Alert Early Access",
             email,
-            message: `[Early Access $9/mo Webhook Alert Signup] Topic: ${topic} | Page: ${window.location.pathname}`,
+            message: noteText,
+            emailNotified,
           }),
         }).catch(() => {});
       } finally {
