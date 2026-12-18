@@ -764,8 +764,13 @@ function renderStatusSummary(data) {
   resultStatusSummaryEl.hidden = false;
 }
 
+function clearModelsFailRescue() {
+  document.querySelectorAll("[data-models-fail-rescue]").forEach((el) => el.remove());
+}
+
 function setModelStatus(message, kind = "") {
   if (!modelStatus) return;
+  if (kind !== "fail") clearModelsFailRescue();
   modelStatus.textContent = message;
   modelStatus.className = kind ? `hint status-${kind}` : "hint";
 }
@@ -1053,6 +1058,177 @@ function injectDiagnosticAddonStyles() {
       border-color: #059669;
       background: #ecfdf5;
     }
+    .endpoint-fail-rescue {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(217, 119, 6, 0.26);
+      background: linear-gradient(180deg, rgba(255, 251, 235, 0.88) 0%, #ffffff 68%);
+      box-shadow: 0 2px 10px rgba(9, 9, 11, 0.04);
+      text-align: left;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .endpoint-fail-rescue.is-compact {
+      margin-top: 10px;
+      padding: 11px 13px;
+      gap: 8px;
+      border-radius: 11px;
+    }
+    .endpoint-fail-rescue-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .endpoint-fail-rescue-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #18181b;
+      line-height: 1.4;
+    }
+    .endpoint-fail-rescue-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .endpoint-fail-rescue-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #52525b;
+      line-height: 1.55;
+    }
+    .endpoint-fail-rescue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 8px;
+    }
+    .endpoint-rescue-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(9, 9, 11, 0.1);
+      background: #ffffff;
+      text-decoration: none;
+      color: #18181b;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+      min-width: 0;
+    }
+    .endpoint-rescue-card:hover {
+      border-color: #059669;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.1);
+      transform: translateY(-1px);
+    }
+    .endpoint-rescue-icon {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(9, 9, 11, 0.08);
+      background: #fafafa;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .endpoint-rescue-icon img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      display: block;
+    }
+    .endpoint-rescue-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 2px;
+    }
+    .endpoint-rescue-meta strong {
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      color: #18181b !important;
+      line-height: 1.3;
+      display: block !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .endpoint-rescue-meta span {
+      font-size: 11.5px;
+      color: #047857;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+    .endpoint-fail-rescue-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .endpoint-rescue-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(9, 9, 11, 0.12);
+      background: #ffffff;
+      color: #18181b;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.3;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .endpoint-rescue-pill img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      flex: 0 0 14px;
+      display: block;
+    }
+    .endpoint-rescue-pill:hover {
+      border-color: #059669;
+      background: #ecfdf5;
+      color: #065f46;
+    }
+    .endpoint-rescue-pill.is-internal {
+      background: rgba(9, 9, 11, 0.03);
+      color: #3f3f46;
+    }
+    .endpoint-fail-rescue-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(9, 9, 11, 0.1);
+      font-size: 12px;
+      color: #52525b;
+    }
+    .endpoint-fail-rescue-foot a {
+      color: #047857;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .endpoint-fail-rescue-foot a:hover {
+      text-decoration: underline;
+    }
   `;
   document.head.appendChild(style);
 }
@@ -1110,7 +1286,219 @@ function buildRemediationNoteEl(checkKey) {
 
   wrap.append(copyDiv, closeBtn);
   bindAffiliateLinks(wrap);
+  trackEvent("rescue_card_shown", { placement: `tester_diag_${checkKey}` });
   return wrap;
+}
+
+function buildHardFailureRescueCardEl(message = "") {
+  injectDiagnosticAddonStyles();
+  const lower = String(message || "").toLowerCase();
+  const isPath404 = /404|not found/.test(lower);
+
+  const wrap = document.createElement("div");
+  wrap.className = "endpoint-fail-rescue";
+  wrap.dataset.hardFailRescue = "1";
+
+  const head = document.createElement("div");
+  head.className = "endpoint-fail-rescue-head";
+
+  const headCopy = document.createElement("div");
+  if (locale === "zh") {
+    const diagTip = isPath404
+      ? "检测到 404 路径错误（多数兼容接口需以 /v1 结尾）。若第三方中转站线路已失效，生产与高频编码可直接切换至官方高可用直连源："
+      : "401 鉴权失败、502 网关报错或超时常见于第三方中转号池掉线或欠费。生产与终端编码可切换至支持直连、透明计费的官方稳定源：";
+    headCopy.innerHTML = `
+      <p class="endpoint-fail-rescue-title">
+        <span class="endpoint-fail-rescue-badge">连接排障</span>
+        <span>接口无法连通 · 官方高可用直连替代方案</span>
+      </p>
+      <p class="endpoint-fail-rescue-sub">${diagTip}</p>
+    `;
+  } else {
+    const diagTip = isPath404
+      ? "HTTP 404 usually means a missing /v1 suffix on your Base URL. If your proxy gateway is down, switch to a verified high-SLA route or private GPU endpoint:"
+      : "HTTP 401/403/502 errors and timeouts often indicate a dead third-party proxy pool or expired key. For uninterrupted production uptime, compare verified direct routes:";
+    headCopy.innerHTML = `
+      <p class="endpoint-fail-rescue-title">
+        <span class="endpoint-fail-rescue-badge">Endpoint Recovery</span>
+        <span>Connection Failed · Verified High-SLA Fallback Routes</span>
+      </p>
+      <p class="endpoint-fail-rescue-sub">${diagTip}</p>
+    `;
+  }
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "check-remediation-close";
+  closeBtn.setAttribute("aria-label", locale === "zh" ? "关闭替代方案卡片" : "Dismiss recovery options");
+  closeBtn.title = locale === "zh" ? "关闭" : "Dismiss";
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", () => wrap.remove());
+  head.append(headCopy, closeBtn);
+
+  const grid = document.createElement("div");
+  grid.className = "endpoint-fail-rescue-grid";
+  if (locale === "zh") {
+    grid.innerHTML = `
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="aliyun_bailian" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/alibabacloud.svg" width="18" height="18" alt="阿里云百炼" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>阿里云百炼 Coding 套餐</strong>
+          <span>官方直连 9 折 · 支持企业专票 ↗</span>
+        </span>
+      </a>
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="zhipu_coding" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/zhipu.svg" width="18" height="18" alt="智谱 GLM" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>智谱 GLM Coding 直连</strong>
+          <span>专属立减 10% · 原生 Claude Code ↗</span>
+        </span>
+      </a>
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="siliconflow" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/siliconcloud.svg" width="18" height="18" alt="硅基流动" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>硅基流动按量 API</strong>
+          <span>注册送 ¥16 额度 · DeepSeek/Qwen ↗</span>
+        </span>
+      </a>
+    `;
+  } else {
+    grid.innerHTML = `
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="vultr_gpu" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/vultr.svg" width="18" height="18" alt="Vultr Cloud GPU" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>Vultr Cloud GPU</strong>
+          <span>$300 Free Credit · Private vLLM ↗</span>
+        </span>
+      </a>
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="runpod" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/runpod.svg" width="18" height="18" alt="RunPod" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>RunPod Serverless GPU</strong>
+          <span>$5–$500 Bonus · Zero Rate Limits ↗</span>
+        </span>
+      </a>
+      <a href="#" class="endpoint-rescue-card" data-aff-provider="vast" data-aff-placement="tester_hard_fail">
+        <span class="endpoint-rescue-icon"><img src="/icons/vastai.svg" width="18" height="18" alt="Vast.ai" loading="lazy" /></span>
+        <span class="endpoint-rescue-meta">
+          <strong>Vast.ai Dedicated GPUs</strong>
+          <span>Save 60–80% on H100 / RTX 5090 ↗</span>
+        </span>
+      </a>
+    `;
+  }
+
+  const foot = document.createElement("div");
+  foot.className = "endpoint-fail-rescue-foot";
+  if (locale === "zh") {
+    foot.innerHTML = `
+      <span>排障与比价工具：</span>
+      <a href="/zh/calculators/ai-coding-plan-calculator">AI 编程包月 vs 按量比价器 →</a>
+      <a href="/zh/tools/claude-code-router">Claude Code 免代理直连配置生成 →</a>
+      <a href="/zh/guides/openai-api-base-url">官方 Base URL 速查表 →</a>
+    `;
+  } else {
+    foot.innerHTML = `
+      <span>Fix & compare routes:</span>
+      <a href="/directory/llm-gateways">Verified LLM Gateways →</a>
+      <a href="/tools/claude-code-router">Claude Code Router & /v1 Linter →</a>
+      <a href="/guides/openai-api-base-url">Official Base URL List →</a>
+    `;
+  }
+
+  wrap.append(head, grid, foot);
+  bindAffiliateLinks(wrap);
+  trackEvent("rescue_card_shown", { placement: "tester_hard_fail" });
+  return wrap;
+}
+
+function renderModelsFailRescue(message = "") {
+  clearModelsFailRescue();
+  if (!modelStatus || !modelStatus.parentElement) return;
+  injectDiagnosticAddonStyles();
+
+  const wrap = document.createElement("div");
+  wrap.className = "endpoint-fail-rescue is-compact";
+  wrap.dataset.modelsFailRescue = "1";
+
+  const head = document.createElement("div");
+  head.className = "endpoint-fail-rescue-head";
+
+  const copy = document.createElement("div");
+  const lower = String(message || "").toLowerCase();
+  const isPath404 = /404|not found/.test(lower);
+  if (locale === "zh") {
+    copy.innerHTML = `
+      <p class="endpoint-fail-rescue-sub" style="margin:0">
+        <strong style="color:#18181b">拉取 /v1/models 失败？</strong>${
+          isPath404
+            ? "请检查 Base URL 末尾是否漏写了 /v1；也可直接点上方预设模型强测，或切换官方稳定直连源："
+            : "部分中转站已掉线或屏蔽模型列表接口。可直接点上方预设模型强测，或切换官方稳定直连源："
+        }
+      </p>
+    `;
+  } else {
+    copy.innerHTML = `
+      <p class="endpoint-fail-rescue-sub" style="margin:0">
+        <strong style="color:#18181b">/v1/models fetch failed?</strong> ${
+          isPath404
+            ? "Check that your Base URL ends with /v1, pick a preset model above to test directly, or switch to a verified route:"
+            : "Pick a preset model above to test chat directly, check your API key, or switch to a verified high-SLA endpoint:"
+        }
+      </p>
+    `;
+  }
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "check-remediation-close";
+  closeBtn.setAttribute("aria-label", locale === "zh" ? "关闭提示" : "Dismiss");
+  closeBtn.title = locale === "zh" ? "关闭" : "Dismiss";
+  closeBtn.textContent = "×";
+  closeBtn.addEventListener("click", () => wrap.remove());
+  head.append(copy, closeBtn);
+
+  const pills = document.createElement("div");
+  pills.className = "endpoint-fail-rescue-pills";
+  if (locale === "zh") {
+    pills.innerHTML = `
+      <a href="#" class="endpoint-rescue-pill" data-aff-provider="aliyun_bailian" data-aff-placement="tester_models_fail">
+        <img src="/icons/alibabacloud.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>阿里云百炼 9 折 ↗</span>
+      </a>
+      <a href="#" class="endpoint-rescue-pill" data-aff-provider="zhipu_coding" data-aff-placement="tester_models_fail">
+        <img src="/icons/zhipu.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>智谱 Coding 立减 10% ↗</span>
+      </a>
+      <a href="#" class="endpoint-rescue-pill" data-aff-provider="siliconflow" data-aff-placement="tester_models_fail">
+        <img src="/icons/siliconcloud.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>硅基流动送 ¥16 ↗</span>
+      </a>
+      <a href="/zh/calculators/ai-coding-plan-calculator" class="endpoint-rescue-pill is-internal">
+        <span>官方包月比价器 →</span>
+      </a>
+    `;
+  } else {
+    pills.innerHTML = `
+      <a href="#" class="endpoint-rescue-pill" data-aff-provider="vultr_gpu" data-aff-placement="tester_models_fail">
+        <img src="/icons/vultr.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>Vultr GPU ($300 Free Credit) ↗</span>
+      </a>
+      <a href="#" class="endpoint-rescue-pill" data-aff-provider="runpod" data-aff-placement="tester_models_fail">
+        <img src="/icons/runpod.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>RunPod Private vLLM ↗</span>
+      </a>
+      <a href="/guides/openai-api-base-url" class="endpoint-rescue-pill is-internal">
+        <img src="/icons/openrouter.svg" width="14" height="14" alt="" loading="lazy" />
+        <span>Official Base URLs →</span>
+      </a>
+    `;
+  }
+
+  wrap.append(head, pills);
+  bindAffiliateLinks(wrap);
+  modelStatus.insertAdjacentElement("afterend", wrap);
+  trackEvent("rescue_card_shown", { placement: "tester_models_fail" });
 }
 
 function renderChecks(checks, reportData = null) {
@@ -1338,6 +1726,10 @@ function renderRequestFailed(message = "") {
     resultStatusSummaryEl.hidden = true;
     resultStatusSummaryEl.innerHTML = "";
   }
+  if (checksEl) {
+    checksEl.innerHTML = "";
+    checksEl.appendChild(buildHardFailureRescueCardEl(message));
+  }
 }
 
 function renderTestResult(data, options = {}) {
@@ -1444,6 +1836,7 @@ function setFlowModelsLoaded() {
 }
 
 function resetResults() {
+  clearModelsFailRescue();
   if (resultWrap) resultWrap.hidden = true;
   if (resultLoadingEl) resultLoadingEl.hidden = false;
   if (resultDetailsEl) resultDetailsEl.hidden = true;
@@ -1963,6 +2356,7 @@ function ensureVerificationModal() {
 async function runTestSubmission() {
   if (isTesting) return;
   isTesting = true;
+  clearModelsFailRescue();
 
   if (!modelInput.value && allModels[0]) modelInput.value = allModels[0];
 
@@ -2197,6 +2591,7 @@ fetchModelsBtn?.addEventListener("click", async () => {
   } catch (error) {
     setModelStatus(error.message, "fail");
     if (modelPicker) modelPicker.innerHTML = `<span class="hint">${error.message}</span>`;
+    renderModelsFailRescue(error.message);
     trackEvent("models_fetch_failure");
   }
 });

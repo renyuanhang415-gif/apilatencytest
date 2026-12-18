@@ -1,6 +1,6 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
 import { brandCircleHtml } from "/brand-icons.js";
-import { bindAffiliateLinks } from "/affiliate-config.js";
+import { bindAffiliateLinks, trackToolAction } from "/affiliate-config.js";
 
 mountUpstreamStatusStrip();
 bindAffiliateLinks(document);
@@ -69,7 +69,12 @@ function initFreeApiDirectory() {
   };
 
   if (searchInput) searchInput.addEventListener("input", applyFilter);
-  filterChecks.forEach((c) => c.addEventListener("change", applyFilter));
+  filterChecks.forEach((c) =>
+    c.addEventListener("change", () => {
+      applyFilter();
+      trackToolAction("free_api_dir", "filter_flag", { flag: c.dataset.freeFlag || "" });
+    })
+  );
 
   // Inline Live Free Endpoint 429 & TTFT Probe
   const form = root.querySelector("[data-free-probe-form]");
@@ -139,6 +144,7 @@ function initFreeApiDirectory() {
   if (form) {
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      trackToolAction("free_api_dir", "run_probe", { is_demo: false });
       runProbe(false);
     });
   }
@@ -146,6 +152,7 @@ function initFreeApiDirectory() {
     demoBtn.addEventListener("click", () => {
       if (baseInput) baseInput.value = `${window.location.origin}/v1`;
       if (modelInput) modelInput.value = "gemini-4-neon";
+      trackToolAction("free_api_dir", "run_probe", { is_demo: true });
       runProbe(true);
     });
   }
@@ -511,6 +518,7 @@ function initMcpInspector() {
             : `<strong>Context Schema Footprint:</strong> <span class="mono" style="color:#15803d;font-weight:700">${activeToks} tokens</span> (${activeCnt}/${tools.length} enabled${savedToks > 0 ? ` · saved <strong style="color:#15803d">-${savedToks} tok/turn</strong>` : ""})`;
         }
         updateConfigSnippet(urlInput?.value.trim() || targetUrl);
+        trackToolAction("mcp_inspector", "trim_schema", { disabled_count: disabledToolNames.size });
       });
     });
 
@@ -545,6 +553,7 @@ function initMcpInspector() {
           else argsObj[inp.dataset.argName] = rawVal;
         });
         executeLiveToolCall(targetUrl, tool, argsObj, rpcBox, btn);
+        trackToolAction("mcp_inspector", "call_tool", { tool_id: tool.name });
       });
     });
   };
@@ -552,6 +561,9 @@ function initMcpInspector() {
   const runInspect = async (overrideUrl = "", isSilentAuto = false) => {
     const targetUrl = (overrideUrl || urlInput?.value || "").trim();
     if (!targetUrl) return;
+    if (!isSilentAuto) {
+      trackToolAction("mcp_inspector", "inspect_endpoint");
+    }
     if (urlInput && overrideUrl) urlInput.value = targetUrl;
 
     setTimelineState(
@@ -675,6 +687,7 @@ function initMcpInspector() {
       btn.classList.add("is-active");
       activeCfgFmt = btn.dataset.mcpCfgFmt || "cursor";
       updateConfigSnippet(urlInput?.value.trim());
+      trackToolAction("mcp_inspector", "switch_format", { format: activeCfgFmt });
     });
   });
 
@@ -693,7 +706,10 @@ function initMcpInspector() {
     urlInput.addEventListener("input", () => updateConfigSnippet(urlInput.value.trim()));
   }
   if (copyCfgBtn && configPre) {
-    copyCfgBtn.addEventListener("click", () => copyTextWithFeedback(copyCfgBtn, configPre.textContent));
+    copyCfgBtn.addEventListener("click", () => {
+      copyTextWithFeedback(copyCfgBtn, configPre.textContent);
+      trackToolAction("mcp_inspector", "copy_config", { format: activeCfgFmt });
+    });
   }
 
   root.querySelectorAll("[data-inspect-mcp-url]").forEach((btn) => {
@@ -706,6 +722,7 @@ function initMcpInspector() {
 
   // Batch Ping All 12 Official Remote MCPs in directory
   batchPingBtn?.addEventListener("click", async () => {
+    trackToolAction("mcp_inspector", "batch_ping_12");
     batchPingBtn.disabled = true;
     batchPingBtn.textContent = zh ? "⚡ 正在并发探测 12 个端点..." : "⚡ Probing All 12 MCPs...";
     const dirRows = Array.from(root.querySelectorAll("tbody[data-mcp-dir-tbody] tr[data-mcp-row]"));
@@ -760,6 +777,7 @@ function initMcpInspector() {
     if (urlInput?.value.trim()) u.searchParams.set("url", urlInput.value.trim());
     window.history.replaceState(null, "", u.toString());
     copyTextWithFeedback(shareBtn, u.toString());
+    trackToolAction("mcp_inspector", "share_url");
   });
 
   // Directory filter chips on /mcp-inspector
@@ -1192,6 +1210,7 @@ function initClaudeCodeRouter() {
           .replace(/\/v1\/messages$/i, "")
           .replace(/\/v1$/i, "");
         renderConfig();
+        trackToolAction("claude_code_router", "autofix_v1_trap");
       });
     }
 
@@ -1403,6 +1422,7 @@ function initClaudeCodeRouter() {
       if (fastInput) fastInput.value = preset.fastModel;
       if (opusInput) opusInput.value = preset.opusModel || preset.primaryModel;
       renderConfig();
+      trackToolAction("claude_code_router", "select_gateway", { gateway: gwSelect.value });
     });
   }
   [baseInput, primaryInput, fastInput, opusInput].forEach((el) => el?.addEventListener("input", renderConfig));
@@ -1416,6 +1436,7 @@ function initClaudeCodeRouter() {
       if (targetSlot === "primary" && primaryInput) primaryInput.value = modelVal;
       if (targetSlot === "fast" && fastInput) fastInput.value = modelVal;
       renderConfig();
+      trackToolAction("claude_code_router", "select_slot_model", { slot: targetSlot });
     });
   });
 
@@ -1425,14 +1446,19 @@ function initClaudeCodeRouter() {
       btn.classList.add("is-active");
       activeFormat = btn.dataset.ccFormat || "zsh";
       renderConfig();
+      trackToolAction("claude_code_router", "switch_format", { format: activeFormat });
     });
   });
 
   if (copyBtn && codePre) {
-    copyBtn.addEventListener("click", () => copyTextWithFeedback(copyBtn, codePre.textContent));
+    copyBtn.addEventListener("click", () => {
+      copyTextWithFeedback(copyBtn, codePre.textContent);
+      trackToolAction("claude_code_router", "copy_config", { format: activeFormat });
+    });
   }
 
   downloadBtn?.addEventListener("click", () => {
+    trackToolAction("claude_code_router", "download_config", { format: activeFormat });
     const content = codePre?.textContent || "";
     const fname =
       activeFormat === "settings"
@@ -1453,6 +1479,7 @@ function initClaudeCodeRouter() {
   });
 
   saveProfileBtn?.addEventListener("click", () => {
+    trackToolAction("claude_code_router", "save_profile");
     const gw = gwSelect?.value || "openrouter";
     const p = CC_GATEWAY_PRESETS[gw] || CC_GATEWAY_PRESETS.openrouter;
     const fast = (fastInput?.value || p.fastModel).split("/").pop();
@@ -1476,6 +1503,7 @@ function initClaudeCodeRouter() {
   });
 
   shareBtn?.addEventListener("click", () => {
+    trackToolAction("claude_code_router", "share_url");
     const u = new URL(window.location.href);
     u.searchParams.set("gw", gwSelect?.value || "openrouter");
     if (baseInput?.value) u.searchParams.set("base", baseInput.value);
@@ -1488,6 +1516,7 @@ function initClaudeCodeRouter() {
   });
 
   pingBtn?.addEventListener("click", async () => {
+    trackToolAction("claude_code_router", "ping_gateways");
     pingBtn.disabled = true;
     pingBtn.textContent = zh ? "⚡ 正在实测各家延迟..." : "⚡ Probing Endpoints...";
     const probes = {
@@ -1655,11 +1684,15 @@ function initClaudeCodeRouter() {
   if (probeForm) {
     probeForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      trackToolAction("claude_code_router", "probe_sse", { is_demo: false });
       runAnthropicProbe(false);
     });
   }
   if (probeDemoBtn) {
-    probeDemoBtn.addEventListener("click", () => runAnthropicProbe(true));
+    probeDemoBtn.addEventListener("click", () => {
+      trackToolAction("claude_code_router", "probe_sse", { is_demo: true });
+      runAnthropicProbe(true);
+    });
   }
 }
 
@@ -1937,15 +1970,20 @@ function initClaudeCodePricingCalc() {
       if (subEl) subEl.value = btn.dataset.sub || "1.5";
       if (mixEl) mixEl.value = btn.dataset.mix || "blended_80_20";
       recalc();
+      trackToolAction("claude_code_pricing", "preset_click", { preset: btn.dataset.ccpPreset || "" });
     });
   });
 
   [promptsEl, ctxEl, subEl, mixEl].forEach((el) => {
     el?.addEventListener("input", recalc);
-    el?.addEventListener("change", recalc);
+    el?.addEventListener("change", () => {
+      recalc();
+      trackToolAction("claude_code_pricing", "param_change");
+    });
   });
 
   pingBtn?.addEventListener("click", async () => {
+    trackToolAction("claude_code_pricing", "ping_gateways");
     const zh = isZh();
     pingBtn.disabled = true;
     pingBtn.textContent = zh ? "⚡ 正在实测延迟..." : "⚡ Probing RTT...";
@@ -1986,6 +2024,7 @@ function initClaudeCodePricingCalc() {
   });
 
   shareBtn?.addEventListener("click", async () => {
+    trackToolAction("claude_code_pricing", "share_url");
     const zh = isZh();
     const u = new URL(window.location.href);
     if (promptsEl) u.searchParams.set("prompts", promptsEl.value);
@@ -2042,6 +2081,7 @@ function initGatewayDirectory() {
       btn.classList.add("is-active");
       activeTag = btn.dataset.gwFilter || "all";
       apply();
+      trackToolAction("gateway_dir", "filter_tag", { tag: activeTag });
     });
   });
   if (searchEl) searchEl.addEventListener("input", apply);

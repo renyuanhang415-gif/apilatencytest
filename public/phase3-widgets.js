@@ -1,5 +1,5 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
-import { bindAffiliateLinks, resolveProviderUrl } from "/affiliate-config.js";
+import { bindAffiliateLinks, resolveProviderUrl, trackToolAction } from "/affiliate-config.js";
 
 mountUpstreamStatusStrip();
 bindAffiliateLinks(document);
@@ -429,6 +429,7 @@ function initQwen4VramCalculator() {
       const g = GPUS[curGpuKey];
       if (g && ramSlider) ramSlider.value = String(g.defaultRam);
       render();
+      trackToolAction("qwen4_vram", "select_hw", { hw: curGpuKey });
     });
   });
 
@@ -438,12 +439,16 @@ function initQwen4VramCalculator() {
       btn.classList.add("is-active");
       curQuantKey = btn.dataset.q4Qpill || "ud_iq4_xs";
       render();
+      trackToolAction("qwen4_vram", "select_quant", { quant: curQuantKey });
     });
   });
 
   [ramSlider, ctxSlider, offloadChk].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("qwen4_vram", "param_change");
+    });
   });
 
   pinRigBtn?.addEventListener("click", () => {
@@ -451,8 +456,12 @@ function initQwen4VramCalculator() {
     if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
     else v3WriteSavedRig(fam);
     syncRigHeader();
+    trackToolAction("qwen4_vram", "pin_rig", { hw: curGpuKey });
   });
-  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["runpod", "vast", "vultr", "aliyun", "siliconflow"]));
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("qwen4_vram", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["runpod", "vast", "vultr", "aliyun", "siliconflow"]);
+  });
   shareBtn?.addEventListener("click", () => {
     const u = new URL(window.location.href);
     u.searchParams.set("hw", curGpuKey);
@@ -462,8 +471,12 @@ function initQwen4VramCalculator() {
     if (offloadChk) u.searchParams.set("offload", offloadChk.checked ? "1" : "0");
     window.history.replaceState(null, "", u.toString());
     copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("qwen4_vram", "share_config");
   });
-  copyCmdBtn?.addEventListener("click", () => copyWithFeedback(copyCmdBtn, cmdPre?.textContent || ""));
+  copyCmdBtn?.addEventListener("click", () => {
+    copyWithFeedback(copyCmdBtn, cmdPre?.textContent || "");
+    trackToolAction("qwen4_vram", "copy_command");
+  });
   render();
 }
 
@@ -615,7 +628,10 @@ function initClaudeDuetCalculator() {
 
   [inboxRange, vmRange, codeRange, tierSel].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("claude_duet", "param_change");
+    });
   });
 
   root.querySelectorAll("[data-duet-preset]").forEach((btn) => {
@@ -627,6 +643,7 @@ function initClaudeDuetCalculator() {
       if (codeRange && btn.dataset.code) codeRange.value = btn.dataset.code;
       if (tierSel && btn.dataset.tier) tierSel.value = btn.dataset.tier;
       render();
+      trackToolAction("claude_duet", "preset_click");
     });
   });
 
@@ -814,17 +831,22 @@ function initMcpTokenCalculator() {
     chip.addEventListener("click", () => {
       chip.classList.toggle("is-on");
       syncFromChips();
+      trackToolAction("mcp_token_calc", "toggle_plugin", { plugin: chip.dataset.mcptChip || "" });
     });
   });
 
   [turnsRange, cacheSel, jsonArea].forEach((el) => {
     el?.addEventListener("input", analyze);
-    el?.addEventListener("change", analyze);
+    el?.addEventListener("change", () => {
+      analyze();
+      trackToolAction("mcp_token_calc", "param_change");
+    });
   });
 
   fetchBtn?.addEventListener("click", async () => {
     const targetUrl = (urlInput?.value || "").trim();
     if (!targetUrl) return;
+    trackToolAction("mcp_token_calc", "fetch_live_schema");
     if (statusNote) {
       statusNote.hidden = false;
       statusNote.className = "pa-probe-result-card";
@@ -857,9 +879,10 @@ function initMcpTokenCalculator() {
     }
   });
 
-  copyMinBtn?.addEventListener("click", () =>
-    copyWithFeedback(copyMinBtn, minPre?.dataset.fullSlim || minPre?.textContent || "")
-  );
+  copyMinBtn?.addEventListener("click", () => {
+    copyWithFeedback(copyMinBtn, minPre?.dataset.fullSlim || minPre?.textContent || "");
+    trackToolAction("mcp_token_calc", "copy_slim_schema");
+  });
 
   syncFromChips();
 }
@@ -1064,7 +1087,10 @@ function initGpt63AstraCalculator() {
 
   [inRange, outRange, cacheRange].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("gpt63_astra", "param_change");
+    });
   });
 
   root.querySelectorAll("[data-astra-preset]").forEach((btn) => {
@@ -1075,6 +1101,7 @@ function initGpt63AstraCalculator() {
       if (outRange && btn.dataset.out) outRange.value = btn.dataset.out;
       if (cacheRange && btn.dataset.cache) cacheRange.value = btn.dataset.cache;
       render();
+      trackToolAction("gpt63_astra", "preset_click");
     });
   });
 
@@ -1121,10 +1148,17 @@ function initGpt63AstraCalculator() {
 
   probeForm?.addEventListener("submit", (e) => {
     e.preventDefault();
+    trackToolAction("gpt63_astra", "probe_sse", { is_demo: false });
     runProbe(false);
   });
-  demoBtn?.addEventListener("click", () => runProbe(true));
-  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["openai", "azure", "openrouter", "anthropic", "aliyun", "vultr"]));
+  demoBtn?.addEventListener("click", () => {
+    trackToolAction("gpt63_astra", "probe_sse", { is_demo: true });
+    runProbe(true);
+  });
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("gpt63_astra", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["openai", "azure", "openrouter", "anthropic", "aliyun", "vultr"]);
+  });
   shareBtn?.addEventListener("click", () => {
     const u = new URL(window.location.href);
     if (inRange) u.searchParams.set("in", inRange.value);
@@ -1132,6 +1166,7 @@ function initGpt63AstraCalculator() {
     if (cacheRange) u.searchParams.set("cache", cacheRange.value);
     window.history.replaceState(null, "", u.toString());
     copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("gpt63_astra", "share_config");
   });
 
   render();
@@ -1704,6 +1739,7 @@ function initDeepSeekV41FlashWidget() {
       btn.classList.add("is-active");
       curHw = btn.dataset.ds41Hw;
       renderVram();
+      trackToolAction("deepseek_v41_flash", "select_hw", { hw: curHw });
     });
   });
   qBtns.forEach((btn) => {
@@ -1712,6 +1748,7 @@ function initDeepSeekV41FlashWidget() {
       btn.classList.add("is-active");
       curQ = btn.dataset.ds41Q;
       renderVram();
+      trackToolAction("deepseek_v41_flash", "select_quant", { quant: curQ });
     });
   });
   pinRigBtn?.addEventListener("click", () => {
@@ -1719,8 +1756,12 @@ function initDeepSeekV41FlashWidget() {
     if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
     else v3WriteSavedRig(fam);
     syncRigHeader();
+    trackToolAction("deepseek_v41_flash", "pin_rig", { hw: curHw });
   });
-  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["deepseek", "siliconflow", "openrouter", "deepinfra", "vast", "openai"]));
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("deepseek_v41_flash", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["deepseek", "siliconflow", "openrouter", "deepinfra", "vast", "openai"]);
+  });
   shareBtn?.addEventListener("click", () => {
     const u = new URL(window.location.href);
     u.searchParams.set("in", inRange?.value || "80");
@@ -1730,12 +1771,19 @@ function initDeepSeekV41FlashWidget() {
     u.searchParams.set("q", curQ);
     window.history.replaceState(null, "", u.toString());
     copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("deepseek_v41_flash", "share_config");
   });
-  copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
+  copyBtn?.addEventListener("click", () => {
+    copyWithFeedback(copyBtn, cmdPre?.textContent || "");
+    trackToolAction("deepseek_v41_flash", "copy_command");
+  });
 
   [inRange, outRange, offpeakRange, cacheChk].forEach((el) => {
     el?.addEventListener("input", renderApiTable);
-    el?.addEventListener("change", renderApiTable);
+    el?.addEventListener("change", () => {
+      renderApiTable();
+      trackToolAction("deepseek_v41_flash", "param_change");
+    });
   });
   root.querySelectorAll("[data-ds41-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1745,6 +1793,7 @@ function initDeepSeekV41FlashWidget() {
       if (outRange && btn.dataset.out) outRange.value = btn.dataset.out;
       if (offpeakRange && btn.dataset.off) offpeakRange.value = btn.dataset.off;
       renderApiTable();
+      trackToolAction("deepseek_v41_flash", "preset_click");
     });
   });
 
@@ -2011,6 +2060,7 @@ function initNanoBanana3Calculator() {
       btn.classList.add("is-active");
       curRes = btn.dataset.nb3Res || "2k";
       render();
+      trackToolAction("nano_banana_3", "select_resolution", { resolution: curRes });
     });
   });
 
@@ -2026,14 +2076,21 @@ function initNanoBanana3Calculator() {
         resBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.nb3Res === curRes));
       }
       render();
+      trackToolAction("nano_banana_3", "preset_click");
     });
   });
 
   [imgsRange, turnsRange, searchRange, batchChk, saasPriceRange].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("nano_banana_3", "param_change");
+    });
   });
-  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["gemini", "vertex", "openrouter", "siliconflow", "runpod", "vultr"]));
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("nano_banana_3", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["gemini", "vertex", "openrouter", "siliconflow", "runpod", "vultr"]);
+  });
   shareBtn?.addEventListener("click", () => {
     const u = new URL(window.location.href);
     u.searchParams.set("res", curRes);
@@ -2044,8 +2101,12 @@ function initNanoBanana3Calculator() {
     else u.searchParams.delete("batch");
     window.history.replaceState(null, "", u.toString());
     copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("nano_banana_3", "share_config");
   });
-  copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
+  copyBtn?.addEventListener("click", () => {
+    copyWithFeedback(copyBtn, cmdPre?.textContent || "");
+    trackToolAction("nano_banana_3", "copy_command");
+  });
 
   render();
 }
@@ -2450,6 +2511,7 @@ function initMistral5Calculator() {
       curModel = btn.dataset.m5Model || "nano";
       renderApi();
       renderVram();
+      trackToolAction("mistral_5", "select_model", { variant: curModel });
     });
   });
 
@@ -2459,6 +2521,7 @@ function initMistral5Calculator() {
       btn.classList.add("is-active");
       curEffort = btn.dataset.m5Effort || "high";
       renderApi();
+      trackToolAction("mistral_5", "select_effort", { effort: curEffort });
     });
   });
 
@@ -2473,12 +2536,16 @@ function initMistral5Calculator() {
         effortBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m5Effort === curEffort));
       }
       renderApi();
+      trackToolAction("mistral_5", "preset_click");
     });
   });
 
   [inRange, outRange, cacheChk].forEach((el) => {
     el?.addEventListener("input", renderApi);
-    el?.addEventListener("change", renderApi);
+    el?.addEventListener("change", () => {
+      renderApi();
+      trackToolAction("mistral_5", "param_change");
+    });
   });
 
   hwBtns.forEach((btn) => {
@@ -2487,6 +2554,7 @@ function initMistral5Calculator() {
       btn.classList.add("is-active");
       curHw = btn.dataset.m5Hw || "mac_64";
       renderVram();
+      trackToolAction("mistral_5", "select_hw", { hw: curHw });
     });
   });
 
@@ -2496,6 +2564,7 @@ function initMistral5Calculator() {
       btn.classList.add("is-active");
       curQ = btn.dataset.m5Q || "q4";
       renderVram();
+      trackToolAction("mistral_5", "select_quant", { quant: curQ });
     });
   });
 
@@ -2504,8 +2573,12 @@ function initMistral5Calculator() {
     if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
     else v3WriteSavedRig(fam);
     syncRigHeader();
+    trackToolAction("mistral_5", "pin_rig", { hw: curHw });
   });
-  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["openrouter", "mistral", "deepseek", "vultr", "runpod"]));
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("mistral_5", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["openrouter", "mistral", "deepseek", "vultr", "runpod"]);
+  });
   shareBtn?.addEventListener("click", () => {
     const u = new URL(window.location.href);
     u.searchParams.set("model", curModel);
@@ -2516,8 +2589,12 @@ function initMistral5Calculator() {
     u.searchParams.set("q", curQ);
     window.history.replaceState(null, "", u.toString());
     copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("mistral_5", "share_config");
   });
-  copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
+  copyBtn?.addEventListener("click", () => {
+    copyWithFeedback(copyBtn, cmdPre?.textContent || "");
+    trackToolAction("mistral_5", "copy_command");
+  });
 
   renderApi();
   renderVram();

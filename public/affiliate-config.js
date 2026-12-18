@@ -159,3 +159,24 @@ export function bindAffiliateLinks(root = document) {
     }
   });
 }
+
+/**
+ * Unified GA4 Sub-Tool Funnel Event Tracker (`tool_action`)
+ * Fires only on discrete high-intent user interactions across calculators & workbenches.
+ */
+export function trackToolAction(toolName, actionType, extra = {}) {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") return;
+  const rawLoc = (
+    document.body?.dataset?.locale ||
+    document.documentElement?.lang ||
+    ""
+  ).toLowerCase();
+  const appLocale = rawLoc.startsWith("zh") ? "zh" : "en";
+  window.gtag("event", "tool_action", {
+    tool_name: String(toolName || "unknown"),
+    action_type: String(actionType || "interact"),
+    page_path: window.location.pathname,
+    app_locale: appLocale,
+    ...extra,
+  });
+}

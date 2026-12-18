@@ -1,5 +1,6 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
 import { brandCircleHtml, brandSvgFor, uiIconSvg } from "/brand-icons.js";
+import { trackToolAction } from "/affiliate-config.js";
 
 mountUpstreamStatusStrip();
 
@@ -155,7 +156,9 @@ function bindStaticDrawerRows(scope = document) {
     el.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
       try {
-        openDetailDrawer(JSON.parse(el.dataset.drawerJson));
+        const info = JSON.parse(el.dataset.drawerJson);
+        openDetailDrawer(info);
+        trackToolAction("pricing_drawer", "open_drawer", { provider: info?.name || "" });
       } catch {
         // ignore
       }
@@ -220,6 +223,7 @@ function initStatusWidget() {
   if (form && outBox) {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      trackToolAction("provider_status", "run_probe", { provider: targetId });
       const baseUrl = (root.querySelector("#probeBaseUrl")?.value || "").trim();
       const apiKey = (root.querySelector("#probeApiKey")?.value || "").trim();
       const model = (root.querySelector("#probeModel")?.value || "gpt-6.2-sol").trim();
@@ -384,7 +388,11 @@ function initModelPricingWidget() {
 
   [inInput, outInput, freeCheck, zdrCheck, noFeeCheck, sortSelect].forEach((el) => {
     if (el) el.addEventListener("input", render);
-    if (el) el.addEventListener("change", render);
+    if (el)
+      el.addEventListener("change", () => {
+        render();
+        trackToolAction("model_pricing_board", "param_change");
+      });
   });
 
   presetBtns.forEach((btn) => {
@@ -394,6 +402,7 @@ function initModelPricingWidget() {
       if (inInput && btn.dataset.in) inInput.value = btn.dataset.in;
       if (outInput && btn.dataset.out) outInput.value = btn.dataset.out;
       render();
+      trackToolAction("model_pricing_board", "preset_click");
     });
   });
 
@@ -450,6 +459,7 @@ function initModelCompareWidget() {
 
   [inEl, outEl, splitEl, cacheEl].forEach((el) => {
     if (el) el.addEventListener("input", update);
+    if (el) el.addEventListener("change", () => trackToolAction("model_compare", "param_change"));
   });
 
   presetBtns.forEach((btn) => {
@@ -461,6 +471,7 @@ function initModelCompareWidget() {
       if (splitEl && btn.dataset.split) splitEl.value = btn.dataset.split;
       if (cacheEl && btn.dataset.cache) cacheEl.value = btn.dataset.cache;
       update();
+      trackToolAction("model_compare", "preset_click");
     });
   });
 
@@ -543,7 +554,11 @@ function initGatewayFeeWidget() {
 
   [spendEl, vatEl, zdrOnlyEl].forEach((el) => {
     if (el) el.addEventListener("input", render);
-    if (el) el.addEventListener("change", render);
+    if (el)
+      el.addEventListener("change", () => {
+        render();
+        trackToolAction("gateway_fee_calc", "param_change");
+      });
   });
 
   presetBtns.forEach((btn) => {
@@ -553,6 +568,7 @@ function initGatewayFeeWidget() {
       if (spendEl && btn.dataset.spend) spendEl.value = btn.dataset.spend;
       if (vatEl && btn.dataset.vat) vatEl.value = btn.dataset.vat;
       render();
+      trackToolAction("gateway_fee_calc", "preset_click");
     });
   });
 
@@ -760,7 +776,11 @@ function initCodingPlanCalculator() {
 
   [seatsEl, runsEl, ctxEl, tierEl, cacheEl].forEach((el) => {
     if (el) el.addEventListener("input", render);
-    if (el) el.addEventListener("change", render);
+    if (el)
+      el.addEventListener("change", () => {
+        render();
+        trackToolAction("coding_plan_calc", "param_change");
+      });
   });
 
   presetBtns.forEach((btn) => {
@@ -772,10 +792,12 @@ function initCodingPlanCalculator() {
       if (ctxEl && btn.dataset.ctx) ctxEl.value = btn.dataset.ctx;
       if (tierEl && btn.dataset.tier) tierEl.value = btn.dataset.tier;
       render();
+      trackToolAction("coding_plan_calc", "preset_click");
     });
   });
 
   pingBtn?.addEventListener("click", async () => {
+    trackToolAction("coding_plan_calc", "live_ping");
     pingBtn.disabled = true;
     pingBtn.textContent = "⚡ Probing RTT...";
     const probes = {
@@ -817,6 +839,7 @@ function initCodingPlanCalculator() {
   });
 
   shareBtn?.addEventListener("click", async () => {
+    trackToolAction("coding_plan_calc", "share_config");
     const u = new URL(window.location.href);
     if (seatsEl) u.searchParams.set("seats", seatsEl.value);
     if (runsEl) u.searchParams.set("runs", runsEl.value);
@@ -850,6 +873,7 @@ function initAlertCapture() {
       const statusMsg = form.querySelector("[data-alert-msg]");
       const topic = form.dataset.alertTopic || "api-radar-alert";
       if (!email) return;
+      trackToolAction("webhook_alert_waitlist", "submit_waitlist", { topic });
       if (statusMsg) statusMsg.textContent = "Saving...";
       const noteText = `[Early Access $9/mo Webhook Alert Signup] Topic: ${topic} | Page: ${window.location.pathname}`;
       try {

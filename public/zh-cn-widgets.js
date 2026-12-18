@@ -10,7 +10,7 @@
       CNY (¥ / 1M Tokens) Direct Domestic & Global API Comparator + Anti-Fake Relay Jump
    ========================================================================== */
 
-import { bindAffiliateLinks } from "/affiliate-config.js";
+import { bindAffiliateLinks, trackToolAction } from "/affiliate-config.js";
 
 const USD_TO_CNY = 7.25;
 
@@ -266,12 +266,16 @@ export default {
       mode = btn.dataset.naMode || "compose_prod";
       modeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("new_api_deploy", "switch_mode", { mode });
     });
   });
 
   [domainInp, portInp, upstreamSel, tzSel].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("new_api_deploy", "param_change");
+    });
   });
 
   regenBtn?.addEventListener("click", () => {
@@ -280,6 +284,7 @@ export default {
     sqlPass = "NewApi_Db_" + randHex(10);
     workerGuardKey = "sk-cf-own-" + randHex(12);
     render();
+    trackToolAction("new_api_deploy", "regen_secrets");
     const orig = regenBtn.textContent;
     regenBtn.textContent = "已刷新随机密钥 ✓";
     setTimeout(() => {
@@ -289,6 +294,7 @@ export default {
 
   copyBtn?.addEventListener("click", () => {
     copyWithFeedback(copyBtn, preEl?.textContent || "");
+    trackToolAction("new_api_deploy", "copy_config", { mode });
   });
 
   // Built-in Self-Hosted /v1 Quick Sandbox & Jump Verifier
@@ -339,9 +345,13 @@ export default {
     }
   }
 
-  probeDemoBtn?.addEventListener("click", runSandboxVerify);
+  probeDemoBtn?.addEventListener("click", () => {
+    trackToolAction("new_api_deploy", "sandbox_verify");
+    runSandboxVerify();
+  });
   probeForm?.addEventListener("submit", (e) => {
     e.preventDefault();
+    trackToolAction("new_api_deploy", "jump_to_tester");
     const raw = (probeUrlInp?.value || "").trim() || `https://${(domainInp?.value || "api.yourdomain.com").trim()}/v1`;
     const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
     window.location.href = `/zh?baseUrl=${encodeURIComponent(normalized)}&model=${encodeURIComponent("gpt-6.3-astra")}`;
@@ -494,6 +504,7 @@ export ANTHROPIC_SMALL_FAST_MODEL="anthropic/claude-haiku-5.5"`;
       intensity = btn.dataset.cncIntensity || "mid";
       intBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("cn_claude_guide", "select_intensity", { intensity });
     });
   });
   payBtns.forEach((btn) => {
@@ -501,6 +512,7 @@ export ANTHROPIC_SMALL_FAST_MODEL="anthropic/claude-haiku-5.5"`;
       payment = btn.dataset.cncPay || "alipay";
       payBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("cn_claude_guide", "select_payment", { payment });
     });
   });
   stackBtns.forEach((btn) => {
@@ -508,10 +520,12 @@ export ANTHROPIC_SMALL_FAST_MODEL="anthropic/claude-haiku-5.5"`;
       stack = btn.dataset.cncStack || "claude_pure";
       stackBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("cn_claude_guide", "select_stack", { stack });
     });
   });
   cmdCopyBtn?.addEventListener("click", () => {
     copyWithFeedback(cmdCopyBtn, cmdPreEl?.textContent || "");
+    trackToolAction("cn_claude_guide", "copy_command");
   });
 
   render();
@@ -818,15 +832,18 @@ function initCnPricingWidget() {
       filter = btn.dataset.cnpFilter || "all";
       filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("cn_api_pricing", "filter_click", { filter });
     });
   });
 
   [inRange, outRange, cacheRange, searchInp].forEach((el) => {
     el?.addEventListener("input", render);
+    el?.addEventListener("change", () => trackToolAction("cn_api_pricing", "param_change"));
   });
 
   relayForm?.addEventListener("submit", (e) => {
     e.preventDefault();
+    trackToolAction("cn_api_pricing", "jump_to_tester");
     const raw = (relayInput?.value || "").trim() || "https://openrouter.ai/api/v1";
     const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
     const mdl = (relayModel?.value || "claude-opus-5-5").trim();
@@ -1353,26 +1370,33 @@ function initZhCodingPlanWidget() {
       if (scopeSel && btn.dataset.scope) scopeSel.value = btn.dataset.scope;
       presetBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
       render();
+      trackToolAction("zh_coding_plan_calc", "preset_click");
     });
   });
 
   [runsInp, ctxInp, toolSel, scopeSel].forEach((el) => {
     el?.addEventListener("input", render);
-    el?.addEventListener("change", render);
+    el?.addEventListener("change", () => {
+      render();
+      trackToolAction("zh_coding_plan_calc", "param_change");
+    });
   });
 
   cfgCopyBtn?.addEventListener("click", () => {
     copyWithFeedback(cfgCopyBtn, cfgPreEl?.textContent || "");
+    trackToolAction("zh_coding_plan_calc", "copy_config", { provider: activeCfgKey });
   });
 
   root.querySelectorAll("[data-zcp-cfg-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       const key = tab.dataset.zcpCfgTab || "aliyun_bailian";
       applyConfigPreview(key);
+      trackToolAction("zh_coding_plan_calc", "switch_config_tab", { provider: key });
     });
   });
 
   pingBtn?.addEventListener("click", async () => {
+    trackToolAction("zh_coding_plan_calc", "live_ping");
     pingBtn.disabled = true;
     pingBtn.textContent = "⚡ 正在实测直连延迟...";
     const probes = {
@@ -1416,6 +1440,7 @@ function initZhCodingPlanWidget() {
   });
 
   shareBtn?.addEventListener("click", () => {
+    trackToolAction("zh_coding_plan_calc", "share_config");
     const u = new URL(window.location.href);
     if (runsInp) u.searchParams.set("runs", runsInp.value);
     if (ctxInp) u.searchParams.set("ctx", ctxInp.value);
