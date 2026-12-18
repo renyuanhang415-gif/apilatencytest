@@ -152,12 +152,39 @@ function initFreeApiDirectory() {
 }
 
 /* ==========================================================================
-   2. /mcp-inspector — Browser Remote MCP Server Handshake & Schema Inspector
+   2. /mcp-inspector — Browser Remote MCP Handshake, tools/call Sandbox & Slimmer
    ========================================================================== */
+const MCP_RECENT_KEY = "apilatency_recent_mcps_v1";
+
+const MCP_SAMPLE_ARGS = {
+  lookup_base_url: { provider: "openrouter" },
+  probe_openai_models: { baseUrl: "https://openrouter.ai/api/v1" },
+  fix_sse_error: { status: 401, gateway: "openrouter" },
+  compare_gateway_pricing: { model: "deepseek-v4", monthlyInputM: 50, monthlyOutputM: 10 },
+};
+
+function readRecentMcps() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(MCP_RECENT_KEY) || "[]");
+    return Array.isArray(arr) ? arr.filter((u) => typeof u === "string" && u.startsWith("http")).slice(0, 5) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRecentMcp(url) {
+  try {
+    if (!url || url.includes("/api/mcp")) return;
+    const prev = readRecentMcps().filter((u) => u !== url);
+    localStorage.setItem(MCP_RECENT_KEY, JSON.stringify([url, ...prev].slice(0, 5)));
+  } catch {}
+}
+
 function initMcpInspector() {
   const root = document.querySelector("[data-mcp-inspector-widget]");
   if (!root) return;
 
+  const zh = isZh();
   const form = root.querySelector("[data-mcp-form]");
   const urlInput = root.querySelector("[data-mcp-url]");
   const tokenInput = root.querySelector("[data-mcp-token]");
@@ -169,37 +196,379 @@ function initMcpInspector() {
   const outBox = root.querySelector("[data-mcp-out]");
   const configPre = root.querySelector("[data-mcp-config-pre]");
   const copyCfgBtn = root.querySelector("[data-mcp-copy-cfg]");
+  const recentBar = root.querySelector("[data-mcp-recent-bar]");
+  const timelineEl = root.querySelector("[data-mcp-timeline]");
+  const cfgFmtBtns = root.querySelectorAll("[data-mcp-cfg-fmt]");
+  const batchPingBtn = root.querySelector("[data-mcp-batch-ping]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+
+  let activeCfgFmt = "cursor";
+  let lastTools = [];
+  let disabledToolNames = new Set();
+  let lastAuthRequired = false;
+
+  const renderRecentChips = () => {
+    if (!recentBar) return;
+    const recents = readRecentMcps();
+    if (!recents.length) {
+      recentBar.hidden = true;
+      return;
+    }
+    recentBar.hidden = false;
+    recentBar.innerHTML =
+      `<span>${zh ? "🕒 最近检测过：" : "🕒 Recent Endpoints:"}</span>` +
+      recents
+        .map((u) => {
+          let label = u;
+          try {
+            const p = new URL(u);
+            label = p.hostname + (p.pathname !== "/" ? p.pathname : "");
+          } catch {}
+          return `<button type="button" class="v3-recent-chip" data-recent-mcp="${escHtml(u)}">${escHtml(label.slice(0, 38))}</button>`;
+        })
+        .join("");
+    recentBar.querySelectorAll("[data-recent-mcp]").forEach((btn) => {
+      btn.addEventListener("click", () => runInspect(btn.dataset.recentMcp));
+    });
+  };
+
+  const setTimelineState = (s1, t1, s2, t2, s3, t3) => {
+    if (!timelineEl) return;
+    const node = (num, state, title, sub) => `
+      <div class="v3-step-node is-${state}">
+        <span class="v3-step-badge">${state === "done" ? "✓" : state === "warn" ? "!" : state === "err" ? "✕" : num}</span>
+        <div style="min-width:0">
+          <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div>
+          <div style="font-size:11px;opacity:0.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div>
+        </div>
+      </div>`;
+    timelineEl.innerHTML =
+      node("1", s1, "POST initialize", t1) +
+      node("2", s2, zh ? "协议与 OAuth 门禁" : "Protocol & Auth Gate", t2) +
+      node("3", s3, zh ? "tools/list 工具与 Token" : "tools/list & Token Audit", t3);
+  };
 
   const updateConfigSnippet = (targetUrl) => {
     if (!configPre) return;
+    const cleanUrl = targetUrl || `${window.location.origin}/api/mcp`;
     let slug = "remote-mcp";
     try {
-      const u = new URL(targetUrl);
-      slug = u.hostname.replace(/^mcp\.|^api\.|^www\./, "").split(".")[0] || "remote-mcp";
-    } catch {
-      // fallback
+      const u = new URL(cleanUrl);
+      slug = u.hostname.replace(/^mcp\.|^api\.|^docs\.|^www\./, "").split(".")[0] || "remote-mcp";
+    } catch {}
+    const disabledArr = Array.from(disabledToolNames);
+    const needBearer = lastAuthRequired || Boolean((tokenInput?.value || "").trim());
+
+    if (activeCfgFmt === "claude_cli") {
+      const authFlag = needBearer ? ` \\\n  --header "Authorization: Bearer \${MCP_BEARER_TOKEN}"` : "";
+      const trimNote = disabledArr.length
+        ? `\n# ${zh ? "已勾选剔除高消耗工具" : "Trimmed tools"} (${disabledArr.length}): ${disabledArr.join(", ")}`
+        : "";
+      configPre.textContent = `claude mcp add --transport http ${slug} "${cleanUrl}"${authFlag}${trimNote}`;
+      return;
     }
-    const cfg = {
-      mcpServers: {
-        [slug]: {
-          type: "streamable-http",
-          url: targetUrl || "https://apilatencytest.com/api/mcp",
-        },
-      },
+
+    if (activeCfgFmt === "vscode") {
+      const srv = {
+        type: "http",
+        url: cleanUrl,
+        ...(needBearer ? { headers: { Authorization: "Bearer ${input:mcp_token}" } } : {}),
+      };
+      configPre.textContent = JSON.stringify({ servers: { [slug]: srv } }, null, 2);
+      return;
+    }
+
+    if (activeCfgFmt === "windsurf") {
+      const srv = {
+        serverUrl: cleanUrl,
+        ...(needBearer ? { headers: { Authorization: "Bearer YOUR_MCP_TOKEN" } } : {}),
+        ...(disabledArr.length ? { disabledTools: disabledArr } : {}),
+      };
+      configPre.textContent = JSON.stringify({ mcpServers: { [slug]: srv } }, null, 2);
+      return;
+    }
+
+    // Default: Cursor (.cursor/mcp.json)
+    const srv = {
+      type: "streamable-http",
+      url: cleanUrl,
+      ...(needBearer ? { headers: { Authorization: "Bearer YOUR_MCP_TOKEN" } } : {}),
+      ...(disabledArr.length ? { disabledTools: disabledArr } : {}),
     };
-    configPre.textContent = JSON.stringify(cfg, null, 2);
+    configPre.textContent = JSON.stringify({ mcpServers: { [slug]: srv } }, null, 2);
   };
 
-  const runInspect = async (overrideUrl = "") => {
+  const executeLiveToolCall = async (targetUrl, tool, argsObj, drawerRpcBox, runBtn) => {
+    const origText = runBtn.textContent;
+    runBtn.disabled = true;
+    runBtn.textContent = zh ? "⏳ 正在调用..." : "⏳ Calling...";
+
+    const rpcReqPreview = {
+      jsonrpc: "2.0",
+      id: 3,
+      method: "tools/call",
+      params: { name: tool.name, arguments: argsObj },
+    };
+
+    try {
+      let rpcResp = null;
+      let elapsedMs = 0;
+      const t0 = performance.now();
+
+      const res = await fetch("/api/mcp-inspect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "call_tool",
+          url: targetUrl,
+          bearerToken: (tokenInput?.value || "").trim(),
+          toolName: tool.name,
+          toolArgs: argsObj,
+        }),
+      });
+      const data = await res.json();
+
+      if (data && data.mode === "call_tool") {
+        rpcResp = data.rpcResponse;
+        elapsedMs = data.callMs || Math.round(performance.now() - t0);
+      } else {
+        // Direct browser JSON-RPC fallback (works immediately on same-origin /api/mcp & CORS-open servers)
+        const headers = { "Content-Type": "application/json", Accept: "application/json, text/event-stream" };
+        const tok = (tokenInput?.value || "").trim();
+        if (tok) headers.Authorization = tok.toLowerCase().startsWith("bearer ") ? tok : `Bearer ${tok}`;
+        const directInit = await fetch(targetUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            jsonrpc: "2.0",
+            id: 1,
+            method: "initialize",
+            params: { protocolVersion: "2025-03-26", capabilities: {}, clientInfo: { name: "mcp-web-sandbox", version: "1.0" } },
+          }),
+        });
+        const sid = directInit.headers.get("mcp-session-id");
+        if (sid) headers["Mcp-Session-Id"] = sid;
+        const t1 = performance.now();
+        const directCall = await fetch(targetUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify(rpcReqPreview),
+        });
+        elapsedMs = Math.max(1, Math.round(performance.now() - t1));
+        const raw = await directCall.text();
+        try {
+          rpcResp = JSON.parse(raw);
+        } catch {
+          const dataLine = raw.split(/\r?\n/).find((l) => l.startsWith("data:"));
+          rpcResp = dataLine ? JSON.parse(dataLine.slice(5).trim()) : { raw };
+        }
+      }
+
+      drawerRpcBox.hidden = false;
+      drawerRpcBox.innerHTML = `
+        <div class="v3-rpc-pane">
+          <div class="v3-rpc-pane-head">→ JSON-RPC Request (tools/call)</div>
+          <pre style="margin:0;white-space:pre-wrap;word-break:break-word">${escHtml(JSON.stringify(rpcReqPreview, null, 2))}</pre>
+        </div>
+        <div class="v3-rpc-pane">
+          <div class="v3-rpc-pane-head" style="color:${rpcResp?.error ? "#fca5a5" : "#6ee7b7"}">← JSON-RPC Response (${elapsedMs} ms)</div>
+          <pre style="margin:0;white-space:pre-wrap;word-break:break-word">${escHtml(JSON.stringify(rpcResp, null, 2))}</pre>
+        </div>`;
+    } catch (err) {
+      drawerRpcBox.hidden = false;
+      drawerRpcBox.innerHTML = `
+        <div class="v3-rpc-pane">
+          <div class="v3-rpc-pane-head">→ JSON-RPC Request</div>
+          <pre style="margin:0;white-space:pre-wrap">${escHtml(JSON.stringify(rpcReqPreview, null, 2))}</pre>
+        </div>
+        <div class="v3-rpc-pane">
+          <div class="v3-rpc-pane-head" style="color:#fca5a5">← Execution Error</div>
+          <pre style="margin:0;white-space:pre-wrap">${escHtml(err.message || "Call failed")}</pre>
+        </div>`;
+    } finally {
+      runBtn.disabled = false;
+      runBtn.textContent = origText;
+    }
+  };
+
+  const renderToolsWorkspace = (data, targetUrl) => {
+    const tools = (data.tools || []).map((t) => ({
+      ...t,
+      estTokens: t.estTokens || Math.max(16, Math.ceil(JSON.stringify(t.rawSchema || t).length / 3.8)),
+    }));
+    lastTools = tools;
+    disabledToolNames = new Set();
+
+    const srvName = data.serverInfo?.name ? `${data.serverInfo.name} (${data.serverInfo.version || "1.0"})` : targetUrl;
+    const totalAllTokens = tools.reduce((s, t) => s + t.estTokens, 0);
+    const maxSingleTok = Math.max(60, ...tools.map((t) => t.estTokens));
+
+    const toolsCards = tools
+      .map((t, idx) => {
+        const sampleDefaults = MCP_SAMPLE_ARGS[t.name] || {};
+        const paramsHtml = (t.params || []).length
+          ? `<div class="pa-param-tags">${t.params
+              .map((p) => `<span class="pa-param-tag ${p.required ? "is-req" : ""}">${escHtml(p.name)}: ${escHtml(p.type)}${p.required ? "*" : ""}</span>`)
+              .join("")}</div>`
+          : `<span style="font-size:11.5px;color:#8c9596">${zh ? "无输入参数（可直接试调）" : "Zero input arguments (ready to call)"}</span>`;
+
+        const argInputsHtml = (t.params || []).length
+          ? `<div class="v3-arg-grid">${t.params
+              .map((p) => {
+                const defVal =
+                  sampleDefaults[p.name] !== undefined
+                    ? sampleDefaults[p.name]
+                    : p.defaultVal !== undefined
+                      ? p.defaultVal
+                      : p.type === "number" || p.type === "integer"
+                        ? "10"
+                        : "";
+                return `<div class="v3-arg-field">
+                  <label>${escHtml(p.name)}${p.required ? " *" : ""} <span style="opacity:0.6">(${escHtml(p.type)})</span></label>
+                  <input type="text" data-arg-name="${escHtml(p.name)}" data-arg-type="${escHtml(p.type)}" value="${escHtml(String(defVal))}" placeholder="${escHtml(p.description || p.type)}" />
+                </div>`;
+              })
+              .join("")}</div>`
+          : "";
+
+        const tokPct = Math.max(10, Math.min(100, Math.round((t.estTokens / maxSingleTok) * 100)));
+        return `
+          <div class="v3-tool-card" data-tool-card="${idx}">
+            <div class="v3-tool-top">
+              <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;min-width:0">
+                <input type="checkbox" checked data-mcp-tool-chk="${escHtml(t.name)}" style="accent-color:#16884e;width:15px;height:15px" />
+                <code style="font-weight:700;font-size:12.5px;color:#141c1e">${escHtml(t.name)}</code>
+              </label>
+              <div style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0">
+                <span class="pa-pill ${t.estTokens > 260 ? "pa-pill-amber" : "pa-pill-neutral"}" title="Context tokens injected per turn">~${t.estTokens} tok</span>
+                <span class="pa-pill ${t.readOnly ? "pa-pill-emerald" : "pa-pill-slate"}">${t.readOnly ? "readOnly" : "tool"}</span>
+              </div>
+            </div>
+            <p class="pa-mcp-tool-desc">${escHtml(t.description || "No tool description declared.")}</p>
+            ${paramsHtml}
+            <div class="v3-bill-mini-track" style="width:100%;margin-top:7px"><div class="v3-bill-mini-fill${t.estTokens > 260 ? " is-expensive" : ""}" style="width:${tokPct}%"></div></div>
+            <div class="v3-tool-actions">
+              <button type="button" class="v3-mini-btn is-primary" data-open-play="${idx}">▶ ${zh ? "在线试调 tools/call" : "Try tools/call"}</button>
+              <button type="button" class="v3-mini-btn" data-open-schema="${idx}">{ } ${zh ? "原始 Schema" : "Raw Schema"}</button>
+            </div>
+            <div class="v3-tool-drawer" data-play-drawer="${idx}" hidden>
+              ${argInputsHtml}
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <span style="font-size:11px;color:#576264">${zh ? "发送真实 JSON-RPC 2.0 tools/call 请求至该 MCP 端点" : "Sends live JSON-RPC 2.0 tools/call to this MCP endpoint"}</span>
+                <button type="button" class="v3-mini-btn is-primary" data-exec-call="${idx}">${zh ? "发送 JSON-RPC 请求 ↗" : "Execute Call ↗"}</button>
+              </div>
+              <div class="v3-rpc-split" data-rpc-split="${idx}" hidden></div>
+            </div>
+            <div class="v3-tool-drawer" data-schema-drawer="${idx}" hidden>
+              <div class="v3-rpc-pane" style="max-height:180px">
+                <div class="v3-rpc-pane-head">inputSchema (${t.estTokens} est. tokens)</div>
+                <pre style="margin:0;white-space:pre-wrap">${escHtml(JSON.stringify(t.rawSchema || {}, null, 2))}</pre>
+              </div>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    outBox.className = "pa-probe-result-card is-ok";
+    outBox.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
+        <div>
+          <strong>${escHtml(srvName)}</strong>
+          <span style="margin-left:8px;font-size:12.5px;color:#5a6061">${zh ? "握手" : "Handshake"} ${data.handshakeMs} ms${data.toolsListMs ? ` · tools/list ${data.toolsListMs} ms` : ""} · ${escHtml(data.transport || "streamable-http")}</span>
+        </div>
+        <span class="pa-pill pa-pill-emerald">Protocol ${escHtml(data.protocolVersion || "2025-03-26")}</span>
+      </div>
+      ${
+        tools.length
+          ? `<div class="v3-token-budget-card">
+               <div style="font-size:12.5px;color:#1e282a" data-mcp-tok-summary>
+                 <strong>${zh ? "上下文 Schema 占用：" : "Context Schema Footprint:"}</strong>
+                 <span class="mono" style="color:#15803d;font-weight:700">${totalAllTokens} tokens</span>
+                 <span style="color:#5c6668;margin-left:6px">(${zh ? `已勾选 ${tools.length}/${tools.length} 个工具，取消勾选可自动写入 disabledTools 瘦身` : `${tools.length}/${tools.length} tools enabled — uncheck bloated tools to trim mcp.json`})</span>
+               </div>
+             </div>
+             <div class="pa-mcp-tools-grid">${toolsCards}</div>`
+          : `<p style="margin:8px 0 0;font-size:13px;color:#5a6061">${escHtml(data.diagnosis)}</p>`
+      }
+    `;
+
+    const tokSummaryEl = outBox.querySelector("[data-mcp-tok-summary]");
+    outBox.querySelectorAll("[data-mcp-tool-chk]").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const tName = chk.dataset.mcpToolChk;
+        const card = chk.closest(".v3-tool-card");
+        if (chk.checked) disabledToolNames.delete(tName);
+        else disabledToolNames.add(tName);
+        card?.classList.toggle("is-muted", !chk.checked);
+
+        const activeToks = tools.filter((t) => !disabledToolNames.has(t.name)).reduce((s, t) => s + t.estTokens, 0);
+        const activeCnt = tools.length - disabledToolNames.size;
+        const savedToks = totalAllTokens - activeToks;
+        if (tokSummaryEl) {
+          tokSummaryEl.innerHTML = zh
+            ? `<strong>上下文 Schema 占用：</strong> <span class="mono" style="color:#15803d;font-weight:700">${activeToks} tokens</span>（启用 ${activeCnt}/${tools.length} 个工具${savedToks > 0 ? `，已省 <strong style="color:#15803d">-${savedToks} tok/轮</strong>` : ""}）`
+            : `<strong>Context Schema Footprint:</strong> <span class="mono" style="color:#15803d;font-weight:700">${activeToks} tokens</span> (${activeCnt}/${tools.length} enabled${savedToks > 0 ? ` · saved <strong style="color:#15803d">-${savedToks} tok/turn</strong>` : ""})`;
+        }
+        updateConfigSnippet(urlInput?.value.trim() || targetUrl);
+      });
+    });
+
+    outBox.querySelectorAll("[data-open-play]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.dataset.openPlay;
+        const d = outBox.querySelector(`[data-play-drawer="${idx}"]`);
+        if (d) d.hidden = !d.hidden;
+      });
+    });
+    outBox.querySelectorAll("[data-open-schema]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = btn.dataset.openSchema;
+        const d = outBox.querySelector(`[data-schema-drawer="${idx}"]`);
+        if (d) d.hidden = !d.hidden;
+      });
+    });
+    outBox.querySelectorAll("[data-exec-call]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.execCall);
+        const tool = tools[idx];
+        const drawer = outBox.querySelector(`[data-play-drawer="${idx}"]`);
+        const rpcBox = outBox.querySelector(`[data-rpc-split="${idx}"]`);
+        if (!tool || !drawer || !rpcBox) return;
+        const argsObj = {};
+        drawer.querySelectorAll("[data-arg-name]").forEach((inp) => {
+          const rawVal = inp.value.trim();
+          if (!rawVal) return;
+          const tp = inp.dataset.argType;
+          if ((tp === "number" || tp === "integer") && !Number.isNaN(Number(rawVal))) argsObj[inp.dataset.argName] = Number(rawVal);
+          else if (tp === "boolean") argsObj[inp.dataset.argName] = rawVal === "true";
+          else argsObj[inp.dataset.argName] = rawVal;
+        });
+        executeLiveToolCall(targetUrl, tool, argsObj, rpcBox, btn);
+      });
+    });
+  };
+
+  const runInspect = async (overrideUrl = "", isSilentAuto = false) => {
     const targetUrl = (overrideUrl || urlInput?.value || "").trim();
     if (!targetUrl) return;
     if (urlInput && overrideUrl) urlInput.value = targetUrl;
-    updateConfigSnippet(targetUrl);
 
-    if (outBox) {
+    setTimelineState(
+      "running",
+      zh ? "正在发送 JSON-RPC 握手..." : "Sending JSON-RPC 2.0...",
+      "pending",
+      zh ? "等待响应头..." : "Awaiting headers...",
+      "pending",
+      zh ? "等待拉取 Schema..." : "Queued..."
+    );
+
+    if (outBox && !isSilentAuto) {
       outBox.hidden = false;
       outBox.className = "pa-probe-result-card";
-      outBox.innerHTML = `Sending JSON-RPC 2.0 <code>initialize</code> + <code>tools/list</code> handshake to <code>${escHtml(targetUrl)}</code>...`;
+      outBox.innerHTML = zh
+        ? `正在向 <code>${escHtml(targetUrl)}</code> 发送 JSON-RPC 2.0 <code>initialize</code> + <code>tools/list</code> 协议探测...`
+        : `Sending JSON-RPC 2.0 <code>initialize</code> + <code>tools/list</code> handshake to <code>${escHtml(targetUrl)}</code>...`;
     }
 
     try {
@@ -212,30 +581,51 @@ function initMcpInspector() {
         }),
       });
       const data = await res.json();
+      lastAuthRequired = Boolean(data.authRequired);
+      if (!isSilentAuto) {
+        saveRecentMcp(targetUrl);
+        renderRecentChips();
+      }
 
       if (kpiLatency) kpiLatency.textContent = data.handshakeMs ? `${data.handshakeMs} ms` : "—";
       if (kpiProto) kpiProto.textContent = data.protocolVersion || (data.authRequired ? "OAuth 2.1 Gate" : "—");
       if (kpiTools) {
         kpiTools.textContent = data.authRequired
-          ? (isZh() ? "需 OAuth 鉴权" : "Auth Required")
+          ? (zh ? "需 OAuth 令牌" : "Auth Required")
           : typeof data.toolsCount === "number"
-            ? (isZh() ? `${data.toolsCount} 个工具` : `${data.toolsCount} Tools`)
-            : (isZh() ? "0 个工具" : "0 Tools");
+            ? (zh ? `${data.toolsCount} 个工具` : `${data.toolsCount} Tools`)
+            : (zh ? "0 个工具" : "0 Tools");
       }
       if (kpiStatus) {
         kpiStatus.textContent = data.authRequired
-          ? (isZh() ? `HTTP ${data.httpStatus} 受保护` : `HTTP ${data.httpStatus} Protected`)
+          ? (zh ? `HTTP ${data.httpStatus} 受保护` : `HTTP ${data.httpStatus} Protected`)
           : data.ok
-            ? (isZh() ? "200 OK · 已连通" : "200 OK · Verified")
+            ? (zh ? "200 OK · 已连通" : "200 OK · Verified")
             : `HTTP ${data.httpStatus || "Error"}`;
       }
 
+      updateConfigSnippet(targetUrl);
       if (!outBox) return;
+      outBox.hidden = false;
+
       if (data.authRequired) {
+        setTimelineState(
+          "done",
+          `HTTP ${data.httpStatus} (${data.handshakeMs} ms)`,
+          "warn",
+          "OAuth 2.1 / Bearer Gate",
+          "warn",
+          zh ? "填入令牌后可解锁工具表" : "Supply Bearer token to list"
+        );
+        if (hookNoteEl) {
+          hookNoteEl.textContent = zh
+            ? `端点在线（${data.handshakeMs} ms），受 OAuth 2.1 保护 —— 填入临时令牌即可展开工具沙盒`
+            : `Endpoint online (${data.handshakeMs} ms) behind OAuth 2.1 — paste a Bearer token to unlock tools/call`;
+        }
         outBox.className = "pa-probe-result-card is-warn";
         outBox.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-            <strong>Online &amp; OAuth / Bearer Protected (${data.handshakeMs} ms)</strong>
+            <strong>${zh ? `端点在线 · 受 OAuth / Bearer 门禁保护 (${data.handshakeMs} ms)` : `Online & OAuth / Bearer Protected (${data.handshakeMs} ms)`}</strong>
             <span class="pa-pill pa-pill-amber">HTTP ${data.httpStatus} · Auth Gate Active</span>
           </div>
           <p style="margin:8px 0 0;font-size:13px;color:#4f5758">${escHtml(data.diagnosis || "")}</p>
@@ -245,50 +635,48 @@ function initMcpInspector() {
       }
 
       if (!data.ok) {
+        setTimelineState("err", `HTTP ${data.httpStatus || "ERR"}`, "err", zh ? "握手失败" : "Handshake Failed", "err", "—");
         outBox.className = "pa-probe-result-card is-err";
-        outBox.innerHTML = `<strong>MCP Handshake Failed</strong> — ${escHtml(data.diagnosis || data.error || "Invalid JSON-RPC response.")}`;
+        outBox.innerHTML = `<strong>${zh ? "MCP 握手失败" : "MCP Handshake Failed"}</strong> — ${escHtml(data.diagnosis || data.error || "Invalid JSON-RPC response.")}`;
         return;
       }
 
-      const srvName = data.serverInfo?.name ? `${data.serverInfo.name} (${data.serverInfo.version || "1.0"})` : targetUrl;
-      const toolsCards = (data.tools || [])
-        .map((t) => {
-          const paramsHtml = (t.params || []).length
-            ? `<div class="pa-param-tags">${t.params
-                .map((p) => `<span class="pa-param-tag ${p.required ? "is-req" : ""}">${escHtml(p.name)}: ${escHtml(p.type)}${p.required ? "*" : ""}</span>`)
-                .join("")}</div>`
-            : `<span style="font-size:11.5px;color:#8c9596">Zero input arguments</span>`;
-          return `
-            <div class="pa-mcp-tool-box">
-              <div class="pa-mcp-tool-head">
-                <code>${escHtml(t.name)}</code>
-                <span class="pa-pill ${t.readOnly ? "pa-pill-emerald" : "pa-pill-slate"}">${t.readOnly ? "readOnly" : "tool"}</span>
-              </div>
-              <p class="pa-mcp-tool-desc">${escHtml(t.description || "No tool description declared.")}</p>
-              ${paramsHtml}
-            </div>
-          `;
-        })
-        .join("");
-
-      outBox.className = "pa-probe-result-card is-ok";
-      outBox.innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-          <div>
-            <strong>${escHtml(srvName)}</strong>
-            <span style="margin-left:8px;font-size:12.5px;color:#5a6061">Handshake ${data.handshakeMs} ms${data.toolsListMs ? ` · tools/list ${data.toolsListMs} ms` : ""} · ${escHtml(data.transport || "streamable-http")}</span>
-          </div>
-          <span class="pa-pill pa-pill-emerald">Protocol ${escHtml(data.protocolVersion || "2025-03-26")}</span>
-        </div>
-        ${toolsCards ? `<div class="pa-mcp-tools-grid">${toolsCards}</div>` : `<p style="margin:8px 0 0;font-size:13px;color:#5a6061">${escHtml(data.diagnosis)}</p>`}
-      `;
+      const totTok = (data.tools || []).reduce(
+        (s, t) => s + (t.estTokens || Math.max(16, Math.ceil(JSON.stringify(t.rawSchema || t).length / 3.8))),
+        0
+      );
+      setTimelineState(
+        "done",
+        `200 OK · ${data.handshakeMs} ms`,
+        "done",
+        `Spec ${data.protocolVersion || "2025-03-26"}`,
+        "done",
+        `${data.toolsCount || 0} tools (~${totTok} tok)`
+      );
+      if (hookNoteEl) {
+        hookNoteEl.textContent = zh
+          ? `已连通 ${data.serverInfo?.name || "MCP"}：握手 ${data.handshakeMs} ms · 发现 ${data.toolsCount} 个可在线试调工具（共约 ${totTok} Schema Tokens）`
+          : `Connected to ${data.serverInfo?.name || "MCP"}: ${data.handshakeMs} ms handshake · ${data.toolsCount} playable tools (~${totTok} schema tokens)`;
+      }
+      renderToolsWorkspace(data, targetUrl);
     } catch (err) {
+      setTimelineState("err", "Network Error", "err", "—", "err", "—");
       if (outBox) {
+        outBox.hidden = false;
         outBox.className = "pa-probe-result-card is-err";
         outBox.textContent = `Inspector request failed: ${err.message}`;
       }
     }
   };
+
+  cfgFmtBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      cfgFmtBtns.forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      activeCfgFmt = btn.dataset.mcpCfgFmt || "cursor";
+      updateConfigSnippet(urlInput?.value.trim());
+    });
+  });
 
   if (form) {
     form.addEventListener("submit", (e) => {
@@ -303,7 +691,6 @@ function initMcpInspector() {
   });
   if (urlInput) {
     urlInput.addEventListener("input", () => updateConfigSnippet(urlInput.value.trim()));
-    updateConfigSnippet(urlInput.value.trim());
   }
   if (copyCfgBtn && configPre) {
     copyCfgBtn.addEventListener("click", () => copyTextWithFeedback(copyCfgBtn, configPre.textContent));
@@ -315,6 +702,64 @@ function initMcpInspector() {
       root.scrollIntoView({ behavior: "smooth", block: "start" });
       runInspect(target);
     });
+  });
+
+  // Batch Ping All 12 Official Remote MCPs in directory
+  batchPingBtn?.addEventListener("click", async () => {
+    batchPingBtn.disabled = true;
+    batchPingBtn.textContent = zh ? "⚡ 正在并发探测 12 个端点..." : "⚡ Probing All 12 MCPs...";
+    const dirRows = Array.from(root.querySelectorAll("tbody[data-mcp-dir-tbody] tr[data-mcp-row]"));
+    const queue = [...dirRows];
+    const worker = async () => {
+      while (queue.length) {
+        const tr = queue.shift();
+        const btn = tr?.querySelector("[data-inspect-mcp-url]");
+        const target = btn?.dataset.inspectMcpUrl;
+        let slot = tr?.querySelector("[data-mcp-live-pill]");
+        if (!target || !tr) continue;
+        if (!slot) {
+          slot = document.createElement("span");
+          slot.dataset.mcpLivePill = "1";
+          slot.className = "v3-ping-pill";
+          tr.querySelector(".pa-entity-title")?.appendChild(slot);
+        }
+        slot.hidden = false;
+        slot.textContent = "...";
+        try {
+          const r = await fetch("/api/mcp-inspect", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: target }),
+          });
+          const d = await r.json();
+          if (d.authRequired) {
+            slot.style.background = "#fffbeb";
+            slot.style.color = "#b45309";
+            slot.style.borderColor = "#fde68a";
+            slot.textContent = `🔒 ${d.httpStatus} · ${d.handshakeMs}ms`;
+          } else if (d.ok) {
+            slot.style.background = "#ecfdf5";
+            slot.style.color = "#15803d";
+            slot.style.borderColor = "#bbf7d0";
+            slot.textContent = `🟢 ${d.handshakeMs}ms (${d.toolsCount ?? 0} tools)`;
+          } else {
+            slot.textContent = `⚠ HTTP ${d.httpStatus || "ERR"}`;
+          }
+        } catch {
+          slot.textContent = "timeout";
+        }
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    batchPingBtn.disabled = false;
+    batchPingBtn.textContent = zh ? "⚡ 重新批量测活 (12)" : "⚡ Re-Probe All 12 MCPs";
+  });
+
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    if (urlInput?.value.trim()) u.searchParams.set("url", urlInput.value.trim());
+    window.history.replaceState(null, "", u.toString());
+    copyTextWithFeedback(shareBtn, u.toString());
   });
 
   // Directory filter chips on /mcp-inspector
@@ -330,86 +775,120 @@ function initMcpInspector() {
       }
     });
   });
+
+  renderRecentChips();
+  let initialUrl = `${window.location.origin}/api/mcp`;
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("url")) initialUrl = sp.get("url");
+  } catch {}
+  if (urlInput) urlInput.value = initialUrl;
+  updateConfigSnippet(initialUrl);
+  runInspect(initialUrl, initialUrl.includes("/api/mcp"));
 }
 
 /* ==========================================================================
-   3. /tools/claude-code-router — Config Generator + Live /v1/messages Probe
+   3. /tools/claude-code-router — Visual Brand Wall, 3-Slot Topology & SSE Studio
    ========================================================================== */
+const CCR_SAVED_KEY = "apilatency_ccr_profiles_v1";
+
 const CC_GATEWAY_PRESETS = {
   openrouter: {
     label: "OpenRouter (Native Anthropic Skin)",
+    shortName: "OpenRouter",
+    subTag: "300+ models · 0 daemon",
+    subTagZh: "支付宝可充 · 免转换代理",
+    icon: "openrouter",
     baseUrl: "https://openrouter.ai/api",
     envKeyName: "OPENROUTER_API_KEY",
     placeholderKey: "sk-or-v1-YOUR_OPENROUTER_KEY",
     primaryModel: "anthropic/claude-sonnet-5.5",
-    fastModel: "anthropic/claude-haiku-5.5",
+    fastModel: "qwen/qwen4-coder-plus",
     opusModel: "anthropic/claude-opus-5.5",
     authMode: "bearer",
-    note: "CRITICAL: OpenRouter's Anthropic root is https://openrouter.ai/api (omit /v1!) and ANTHROPIC_API_KEY must be set to \"\" so Claude Code does not fall back to first-party login.",
-    noteZh: "关键避坑：OpenRouter 的 Anthropic 兼容根路径为 https://openrouter.ai/api（末尾切勿加 /v1），同时必须把 ANTHROPIC_API_KEY 显式设为空字符串 \"\"，防止 CLI 回退到官方登录态报错。",
+    cacheBadge: "Pass-Through (-90%)",
+    estTurnUsd: 0.026,
+    note: 'CRITICAL: OpenRouter\'s Anthropic root is https://openrouter.ai/api (omit /v1!) and ANTHROPIC_API_KEY must be set to "" so Claude Code does not fall back to first-party login.',
+    noteZh: '关键避坑：OpenRouter 的 Anthropic 兼容根路径为 https://openrouter.ai/api（末尾切勿加 /v1），同时必须把 ANTHROPIC_API_KEY 显式设为空字符串 ""，防止 CLI 回退到官方登录态报错。',
   },
-  litellm: {
-    label: "LiteLLM Self-Hosted Proxy",
-    baseUrl: "http://localhost:4000",
-    envKeyName: "LITELLM_VIRTUAL_KEY",
-    placeholderKey: "sk-litellm-virtual-key",
-    primaryModel: "claude-sonnet-5-5",
-    fastModel: "qwen4-35b-coder",
-    opusModel: "claude-opus-5-5",
+  bailian_cn: {
+    label: "阿里云百炼国内版 (Token Plan / Qwen 4)",
+    shortName: "阿里云百炼",
+    subTag: "China Direct · 9折专票",
+    subTagZh: "国内直连 · Token Plan 9折",
+    icon: "alibabacloud",
+    baseUrl: "https://coding.dashscope.aliyuncs.com/apps/anthropic",
+    envKeyName: "DASHSCOPE_API_KEY",
+    placeholderKey: "sk-sp-YOUR_BAILIAN_TOKEN_PLAN_KEY",
+    primaryModel: "qwen4-max",
+    fastModel: "qwen4-coder-plus",
+    opusModel: "deepseek-v4.1",
     authMode: "bearer",
-    note: "LiteLLM exposes native /v1/messages pass-through and translates open-weight models (Qwen 4, GLM 6, DeepSeek V4) into Anthropic tool_use blocks.",
-    noteZh: "LiteLLM 原生支持 /v1/messages 透传，并可将 Qwen 4、GLM 6、DeepSeek V4 等开源模型自动转换为 Anthropic tool_use 工具调用格式。",
+    cacheBadge: "Auto Prefix Cache",
+    estTurnUsd: 0.008,
+    note: "Alibaba Cloud Bailian Coding / Token Plan exposes a dedicated Anthropic-compatible /apps/anthropic root using sk-sp- keys.",
+    noteZh: "阿里云百炼国内 Token Plan 专属兼容入口为 https://coding.dashscope.aliyuncs.com/apps/anthropic（按量通用 Key 则用 dashscope.aliyuncs.com/apps/anthropic），免代理直连且支持国内专票。",
   },
-  zai: {
-    label: "Z.ai GLM-6 Coding Plan (Anthropic Endpoint)",
-    baseUrl: "https://api.z.ai/api/anthropic",
-    envKeyName: "ZAI_API_KEY",
-    placeholderKey: "your_zai_coding_key",
+  bigmodel_cn: {
+    label: "智谱 BigModel 国内版 (GLM-6 Coding)",
+    shortName: "智谱 GLM 国内",
+    subTag: "open.bigmodel.cn",
+    subTagZh: "原生 /api/anthropic 免代理",
+    icon: "zhipu",
+    baseUrl: "https://open.bigmodel.cn/api/anthropic",
+    envKeyName: "ZHIPU_API_KEY",
+    placeholderKey: "YOUR_BIGMODEL_CN_CODING_KEY",
     primaryModel: "glm-6",
     fastModel: "glm-6-flash",
     opusModel: "glm-6",
     authMode: "bearer",
-    note: "Z.ai hosts an official Anthropic-compatible /v1/messages endpoint specifically tuned for Claude Code CLI tool calling.",
-    noteZh: "智谱 Z.ai 官方提供针对 Claude Code CLI 工具调用专项适配的 Anthropic 兼容 /v1/messages 入口。",
+    cacheBadge: "Auto Prefix Cache",
+    estTurnUsd: 0.009,
+    note: "Zhipu BigModel domestic China endpoint natively implements Anthropic /v1/messages for GLM-6 Coding Plan subscribers.",
+    noteZh: "智谱国内站 open.bigmodel.cn/api/anthropic 针对 Claude Code CLI 工具调用做了专项原生适配，搭配 GLM Coding 包月套餐性价比极高。",
   },
   deepseek: {
     label: "DeepSeek Official Anthropic Endpoint",
+    shortName: "DeepSeek",
+    subTag: "$0.15 Off-Peak · -98% Cache",
+    subTagZh: "5折错峰 · $0.003 缓存命中",
+    icon: "deepseek",
     baseUrl: "https://api.deepseek.com/anthropic",
     envKeyName: "DEEPSEEK_API_KEY",
     placeholderKey: "sk-YOUR_DEEPSEEK_KEY",
     primaryModel: "deepseek-chat",
-    fastModel: "deepseek-chat",
+    fastModel: "deepseek-flash",
     opusModel: "deepseek-reasoner",
     authMode: "bearer",
-    note: "DeepSeek's /anthropic compatibility root accepts Claude Code /v1/messages calls directly at $0.27/1M uncached ($0.07/1M cache hit).",
-    noteZh: "DeepSeek 官方 /anthropic 兼容根路径可直接承接 Claude Code /v1/messages 请求，自动支持极低成本的前缀缓存。",
+    cacheBadge: "-98% Prefix Cache",
+    estTurnUsd: 0.007,
+    note: "DeepSeek's /anthropic compatibility root accepts Claude Code /v1/messages calls directly, including $0.003/1M off-peak cache hits on deepseek-flash.",
+    noteZh: "DeepSeek 官方 /anthropic 兼容根路径可直接承接 Claude Code /v1/messages 请求，夜间及周末错峰缓存命中低至 $0.003/百万。",
   },
-  dashscope: {
-    label: "Alibaba Model Studio (Qwen 4 Anthropic API)",
-    baseUrl: "https://dashscope-intl.aliyuncs.com/apps/anthropic",
-    envKeyName: "DASHSCOPE_API_KEY",
-    placeholderKey: "sk-YOUR_DASHSCOPE_KEY",
-    primaryModel: "qwen4-max",
-    fastModel: "qwen4-coder-plus",
-    opusModel: "qwen4-max",
+  kimi_cn: {
+    label: "Kimi Code 官方 (Moonshot Anthropic API)",
+    shortName: "Kimi Code",
+    subTag: "Long-Repo Context",
+    subTagZh: "长仓库整仓读取强项",
+    icon: "kimi",
+    baseUrl: "https://api.kimi.com/coding",
+    envKeyName: "KIMI_API_KEY",
+    placeholderKey: "sk-kimi-YOUR_CODING_KEY",
+    primaryModel: "kimi-for-coding",
+    fastModel: "kimi-for-coding",
+    opusModel: "kimi-for-coding",
     authMode: "bearer",
-    note: "Alibaba Cloud Model Studio supports native Anthropic Messages API routing for Qwen 4 Max and Qwen 4 Coder.",
-    noteZh: "阿里云百炼 Model Studio 原生支持 Anthropic Messages API 协议，可直接调度 Qwen 4 Max 与 Qwen 4 Coder。",
-  },
-  ollama: {
-    label: "Ollama Local (v0.14+ Native Anthropic API)",
-    baseUrl: "http://localhost:11434",
-    envKeyName: "OLLAMA_AUTH_TOKEN",
-    placeholderKey: "ollama",
-    primaryModel: "qwen4:32b",
-    fastModel: "qwen4:8b",
-    opusModel: "qwen4:32b",
-    authMode: "bearer",
-    note: "Ollama v0.14+ natively implements /v1/messages on port 11434 with zero external proxy required.",
-    noteZh: "Ollama v0.14+ 已在本地 11434 端口原生实现 /v1/messages 协议，无需额外挂载转换代理。",
+    cacheBadge: "Context Cache",
+    estTurnUsd: 0.011,
+    note: "Kimi Code provides an official Anthropic-compatible coding endpoint sharing quota with Kimi Coding Plan tiers.",
+    noteZh: "Kimi Code 官方编程端点原生兼容 Claude Code CLI，与 Kimi 会员共享统一额度池，擅长数万行历史大仓库整仓分析。",
   },
   anthropic: {
     label: "Official Anthropic Direct API",
+    shortName: "Anthropic",
+    subTag: "1st-Party · -90% Cache",
+    subTagZh: "原厂直连 · 90% 缓存折扣",
+    icon: "anthropic",
     baseUrl: "https://api.anthropic.com",
     envKeyName: "ANTHROPIC_API_KEY",
     placeholderKey: "sk-ant-api03-YOUR_KEY",
@@ -417,11 +896,17 @@ const CC_GATEWAY_PRESETS = {
     fastModel: "claude-haiku-5-5",
     opusModel: "claude-opus-5-5",
     authMode: "x-api-key",
+    cacheBadge: "Native 5m / 1h (-90%)",
+    estTurnUsd: 0.048,
     note: "Direct first-party Anthropic API with native 5-minute and 1-hour prompt caching.",
     noteZh: "Anthropic 官方直连 API，使用原生 ANTHROPIC_API_KEY 鉴权并支持原厂 5 分钟及 1 小时提示词缓存。",
   },
   cloudflare: {
     label: "Cloudflare AI Gateway (Anthropic BYOK)",
+    shortName: "Cloudflare",
+    subTag: "0% Markup · Edge Logs",
+    subTagZh: "0% 加价 · 边缘缓存与限流",
+    icon: "cloudflare",
     baseUrl: "https://gateway.ai.cloudflare.com/v1/YOUR_ACCOUNT_ID/YOUR_GATEWAY/anthropic",
     envKeyName: "ANTHROPIC_API_KEY",
     placeholderKey: "sk-ant-api03-YOUR_KEY",
@@ -429,11 +914,17 @@ const CC_GATEWAY_PRESETS = {
     fastModel: "claude-haiku-5-5",
     opusModel: "claude-opus-5-5",
     authMode: "x-api-key",
+    cacheBadge: "Edge + Upstream",
+    estTurnUsd: 0.042,
     note: "Cloudflare AI Gateway proxies native Anthropic /v1/messages at 0% token markup with edge caching, rate limits, and cost analytics.",
     noteZh: "Cloudflare AI Gateway 支持 0% 加价代理原生 Anthropic /v1/messages，提供边缘缓存、限流与统一日志面板。",
   },
   bedrock: {
     label: "AWS Bedrock (Enterprise Claude Code)",
+    shortName: "AWS Bedrock",
+    subTag: "SOC2 / HIPAA · IAM",
+    subTagZh: "企业出海合规 · 零封号",
+    icon: "bedrock",
     baseUrl: "https://bedrock-runtime.us-east-1.amazonaws.com",
     envKeyName: "AWS_PROFILE",
     placeholderKey: "your-aws-sso-profile",
@@ -441,46 +932,304 @@ const CC_GATEWAY_PRESETS = {
     fastModel: "us.anthropic.claude-haiku-5-5-v1:0",
     opusModel: "us.anthropic.claude-opus-5-5-v1:0",
     authMode: "aws",
+    cacheBadge: "Cross-Region (-90%)",
+    estTurnUsd: 0.048,
     note: "Enterprise SOC2 / HIPAA setup: Claude Code includes native AWS Bedrock support via CLAUDE_CODE_USE_BEDROCK=1 with cross-region prompt caching.",
     noteZh: "企业级合规方案：Claude Code 原生支持通过 CLAUDE_CODE_USE_BEDROCK=1 直连 AWS Bedrock，零封号风险且符合海外数据合规。",
   },
   vllm_gpu: {
-    label: "Private Cloud GPU (RunPod / Vultr vLLM + LiteLLM)",
+    label: "Private Cloud GPU (RunPod / Vultr vLLM)",
+    shortName: "Private Cloud GPU",
+    subTag: "Vultr $300 / RunPod",
+    subTagZh: "私有零日志 · 送 $300 赠金",
+    icon: "vultr",
     baseUrl: "https://YOUR_POD_ID-4000.proxy.runpod.net",
     envKeyName: "PRIVATE_VPC_KEY",
     placeholderKey: "sk-private-vpc-token",
     primaryModel: "qwen4-35b-a3b-fp8",
     fastModel: "qwen4-9b-coder",
-    opusModel: "deepseek-v4-fp8",
+    opusModel: "nemochonk-95b-fp8",
     authMode: "bearer",
-    note: "Zero-log US/EU VPC setup: self-host Qwen 4 or DeepSeek V4 on a dedicated RunPod or Vultr GPU with LiteLLM's native /v1/messages endpoint so code never leaves your instance.",
-    noteZh: "私有云零日志方案：在 RunPod 或 Vultr 独享云 GPU 上部署 Qwen 4 / DeepSeek V4 + LiteLLM 原生 /v1/messages 接口，代码绝不出私有环境。",
+    cacheBadge: "vLLM Prefix KV",
+    estTurnUsd: 0.006,
+    note: "Zero-log US/EU VPC setup: self-host Qwen 4 or Mistral 5 NemoChonk on a dedicated Vultr ($300 credit) or RunPod GPU with LiteLLM /v1/messages.",
+    noteZh: "私有云零日志方案：在 Vultr（新号送 $300）或 RunPod 独享云 GPU 上部署 Qwen 4 / Mistral 5 + LiteLLM 原生 /v1/messages 接口，代码绝不出境。",
+  },
+  ollama: {
+    label: "Ollama Local (v0.14+ Native Anthropic API)",
+    shortName: "Ollama Local",
+    subTag: "localhost:11434 · $0",
+    subTagZh: "纯本地离线显卡 · $0",
+    icon: "ollama",
+    baseUrl: "http://localhost:11434",
+    envKeyName: "OLLAMA_AUTH_TOKEN",
+    placeholderKey: "ollama",
+    primaryModel: "qwen4:35b-a3b",
+    fastModel: "qwen4:8b",
+    opusModel: "nemochonk:95b",
+    authMode: "bearer",
+    cacheBadge: "Local KV Cache",
+    estTurnUsd: 0.0,
+    note: "Ollama v0.14+ natively implements /v1/messages on port 11434 with zero external proxy required.",
+    noteZh: "Ollama v0.14+ 已在本地 11434 端口原生实现 /v1/messages 协议，无需额外挂载转换代理。",
+  },
+  litellm: {
+    label: "LiteLLM Self-Hosted Proxy",
+    shortName: "LiteLLM Proxy",
+    subTag: "localhost:4000 · Multi-Cloud",
+    subTagZh: "自建多云聚合网关",
+    icon: "byok",
+    baseUrl: "http://localhost:4000",
+    envKeyName: "LITELLM_VIRTUAL_KEY",
+    placeholderKey: "sk-litellm-virtual-key",
+    primaryModel: "claude-sonnet-5-5",
+    fastModel: "qwen4-35b-coder",
+    opusModel: "claude-opus-5-5",
+    authMode: "bearer",
+    cacheBadge: "Pass-Through",
+    estTurnUsd: 0.019,
+    note: "LiteLLM exposes native /v1/messages pass-through and translates open-weight models into Anthropic tool_use blocks.",
+    noteZh: "LiteLLM 原生支持 /v1/messages 透传，并可将 Qwen 4、GLM 6、DeepSeek V4.1 等模型自动转换为 Anthropic tool_use 工具调用格式。",
+  },
+  zai: {
+    label: "Z.ai GLM-6 Global (/api/anthropic)",
+    shortName: "Z.ai Global",
+    subTag: "api.z.ai · GLM-6",
+    subTagZh: "智谱海外站 api.z.ai",
+    icon: "zai",
+    baseUrl: "https://api.z.ai/api/anthropic",
+    envKeyName: "ZAI_API_KEY",
+    placeholderKey: "your_zai_coding_key",
+    primaryModel: "glm-6",
+    fastModel: "glm-6-flash",
+    opusModel: "glm-6",
+    authMode: "bearer",
+    cacheBadge: "Supported",
+    estTurnUsd: 0.01,
+    note: "Z.ai hosts an official Anthropic-compatible /v1/messages endpoint tuned for Claude Code CLI tool calling.",
+    noteZh: "智谱海外站 Z.ai 提供针对 Claude Code CLI 适配的 /api/anthropic 接口（国内用户建议直接选上方「智谱 GLM 国内」）。",
+  },
+  dashscope: {
+    label: "Alibaba Model Studio Intl (Singapore)",
+    shortName: "Alibaba Intl",
+    subTag: "dashscope-intl · Qwen 4",
+    subTagZh: "百炼国际站 dashscope-intl",
+    icon: "qwen",
+    baseUrl: "https://dashscope-intl.aliyuncs.com/apps/anthropic",
+    envKeyName: "DASHSCOPE_API_KEY",
+    placeholderKey: "sk-YOUR_DASHSCOPE_KEY",
+    primaryModel: "qwen4-max",
+    fastModel: "qwen4-coder-plus",
+    opusModel: "qwen4-max",
+    authMode: "bearer",
+    cacheBadge: "Supported",
+    estTurnUsd: 0.011,
+    note: "Alibaba Cloud Model Studio International supports native Anthropic Messages API routing for Qwen 4 Max and Qwen 4 Coder.",
+    noteZh: "阿里云百炼国际站（新加坡节点）支持原生 Anthropic Messages API（国内直连专票用户请选「阿里云百炼」国内版）。",
   },
 };
+
+function readSavedCcrProfiles() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(CCR_SAVED_KEY) || "[]");
+    return Array.isArray(arr) ? arr.slice(0, 6) : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSavedCcrProfiles(list) {
+  try {
+    localStorage.setItem(CCR_SAVED_KEY, JSON.stringify(list.slice(0, 6)));
+  } catch {}
+}
+
+function estimateModelUnitCost(modelId = "") {
+  const m = modelId.toLowerCase();
+  if (!m || m.includes("ollama") || m.includes(":35b") || m.includes(":8b") || m.includes(":95b")) return 0.002;
+  if (m.includes("opus")) return 0.095;
+  if (m.includes("sonnet")) return 0.036;
+  if (m.includes("haiku")) return 0.011;
+  if (m.includes("flash") || m.includes("coder") || m.includes("nano")) return 0.005;
+  if (m.includes("deepseek") || m.includes("qwen") || m.includes("glm") || m.includes("kimi") || m.includes("mistral")) return 0.009;
+  return 0.025;
+}
 
 function initClaudeCodeRouter() {
   const root = document.querySelector("[data-cc-router-widget]");
   if (!root) return;
 
+  const zh = isZh();
   const gwSelect = root.querySelector("[data-cc-gateway]");
+  const gwWall = root.querySelector("[data-cc-gw-wall]");
   const primaryInput = root.querySelector("[data-cc-primary-model]");
   const fastInput = root.querySelector("[data-cc-fast-model]");
+  const opusInput = root.querySelector("[data-cc-opus-model]");
   const baseInput = root.querySelector("[data-cc-base-url]");
   const formatBtns = root.querySelectorAll("[data-cc-format]");
   const codePre = root.querySelector("[data-cc-code-pre]");
   const copyBtn = root.querySelector("[data-cc-copy]");
+  const downloadBtn = root.querySelector("[data-cc-download]");
   const noteEl = root.querySelector("[data-cc-note]");
+  const linterEl = root.querySelector("[data-cc-linter]");
+  const savingsBar = root.querySelector("[data-cc-savings-bar]");
+  const savingsLabel = root.querySelector("[data-cc-savings-label]");
+  const profilesBar = root.querySelector("[data-cc-profiles-bar]");
+  const saveProfileBtn = root.querySelector("[data-cc-save-profile]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
 
   let activeFormat = "zsh";
 
+  const WALL_KEYS = zh
+    ? ["bailian_cn", "bigmodel_cn", "deepseek", "kimi_cn", "openrouter", "ollama", "vllm_gpu", "anthropic"]
+    : ["openrouter", "anthropic", "cloudflare", "bedrock", "deepseek", "vllm_gpu", "ollama", "zai"];
+
+  // Ensure <select> contains all keys in WALL_KEYS + presets so syncing never drops a value
+  if (gwSelect) {
+    Object.entries(CC_GATEWAY_PRESETS).forEach(([k, p]) => {
+      if (!gwSelect.querySelector(`option[value="${k}"]`)) {
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = p.label;
+        gwSelect.appendChild(opt);
+      }
+    });
+  }
+
+  const renderGwWall = () => {
+    if (!gwWall) return;
+    const cur = gwSelect?.value || "openrouter";
+    gwWall.innerHTML = WALL_KEYS.map((k) => {
+      const p = CC_GATEWAY_PRESETS[k];
+      if (!p) return "";
+      return `<button type="button" class="v3-gw-tile${cur === k ? " is-active" : ""}" data-gw-tile="${k}">
+        <span class="v3-gw-tile-logo"><img src="/icons/${p.icon}.svg" alt="${escHtml(p.shortName)} logo" width="18" height="18" decoding="async" /></span>
+        <span class="v3-gw-tile-meta">
+          <span class="v3-gw-tile-name">${escHtml(p.shortName)}</span>
+          <span class="v3-gw-tile-sub">${escHtml(zh ? p.subTagZh : p.subTag)}</span>
+        </span>
+      </button>`;
+    }).join("");
+
+    gwWall.querySelectorAll("[data-gw-tile]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.gwTile;
+        if (gwSelect && CC_GATEWAY_PRESETS[k]) {
+          gwSelect.value = k;
+          gwSelect.dispatchEvent(new Event("change"));
+        }
+      });
+    });
+  };
+
+  const renderSavedProfiles = () => {
+    if (!profilesBar) return;
+    const list = readSavedCcrProfiles();
+    if (!list.length) {
+      profilesBar.hidden = true;
+      return;
+    }
+    profilesBar.hidden = false;
+    profilesBar.innerHTML =
+      `<span style="font-size:11.5px;color:#556062">${zh ? "★ 我的收藏路由：" : "★ Saved Setups:"}</span>` +
+      list
+        .map(
+          (item, i) =>
+            `<button type="button" class="v3-profile-pill" data-load-prof="${i}"><span>${escHtml(item.title)}</span><span class="v3-profile-del" data-del-prof="${i}" title="Remove">×</span></button>`
+        )
+        .join("");
+
+    profilesBar.querySelectorAll("[data-load-prof]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        const delIdx = e.target?.dataset?.delProf;
+        if (delIdx !== undefined) {
+          e.stopPropagation();
+          const cur = readSavedCcrProfiles();
+          cur.splice(Number(delIdx), 1);
+          writeSavedCcrProfiles(cur);
+          renderSavedProfiles();
+          return;
+        }
+        const item = readSavedCcrProfiles()[Number(btn.dataset.loadProf)];
+        if (!item) return;
+        if (gwSelect && CC_GATEWAY_PRESETS[item.gw]) gwSelect.value = item.gw;
+        if (baseInput) baseInput.value = item.baseUrl || "";
+        if (primaryInput) primaryInput.value = item.primary || "";
+        if (fastInput) fastInput.value = item.fast || "";
+        if (opusInput) opusInput.value = item.opus || "";
+        renderConfig();
+      });
+    });
+  };
+
+  const updateLinterAndSavings = (gwKey, preset, baseUrl, opus, primary, fast) => {
+    const clean = baseUrl.replace(/\/+$/, "");
+    const hasTrailingV1Trap =
+      gwKey !== "cloudflare" &&
+      (clean.endsWith("/v1") || clean.endsWith("/v1/messages") || clean.endsWith("/chat/completions"));
+    const isLocal = clean.includes("localhost") || clean.includes("127.0.0.1");
+    const needsEmptyApiKey = gwKey !== "anthropic" && gwKey !== "cloudflare" && gwKey !== "bedrock";
+
+    if (linterEl) {
+      const pathPill = hasTrailingV1Trap
+        ? `<span class="v3-lint-pill is-warn">⚠ ${zh ? "末尾多了 /v1（会导致 404）" : "Trailing /v1 trap (causes 404)"}<button type="button" class="v3-lint-fix-btn" data-cc-autofix-url>${zh ? "一键修剪" : "Auto-Fix"}</button></span>`
+        : `<span class="v3-lint-pill">✓ ${zh ? "根路径格式正确（免 /v1 拼接冲突）" : "Clean Anthropic Root URL"}</span>`;
+
+      const authPill = needsEmptyApiKey
+        ? `<span class="v3-lint-pill">✓ ${zh ? '已注入 ANTHROPIC_API_KEY="" 防冲突' : 'ANTHROPIC_API_KEY="" Clash Shield'}</span>`
+        : `<span class="v3-lint-pill">✓ ${zh ? "原厂一级鉴权" : "Native 1st-Party Auth"}</span>`;
+
+      const cachePill = `<span class="v3-lint-pill">✓ ${zh ? "缓存：" : "Cache: "}${escHtml(preset.cacheBadge || "Supported")}</span>`;
+      const proxyPill = `<span class="v3-lint-pill">${isLocal ? "⚙ Local Port" : zh ? "✓ 免本地转换守护进程" : "✓ Zero Local Proxy Needed"}</span>`;
+
+      linterEl.innerHTML = pathPill + authPill + cachePill + proxyPill;
+      linterEl.querySelector("[data-cc-autofix-url]")?.addEventListener("click", () => {
+        if (!baseInput) return;
+        baseInput.value = clean
+          .replace(/\/v1\/chat\/completions$/i, "")
+          .replace(/\/v1\/messages$/i, "")
+          .replace(/\/v1$/i, "");
+        renderConfig();
+      });
+    }
+
+    // 100-turn blended cost comparison (15% Opus architect + 45% Primary + 40% Fast subagent) vs pure Anthropic unsplit baseline ($5.20 / 100 turns)
+    const pureBaseline100 = 5.2;
+    const blended100 =
+      (estimateModelUnitCost(opus) * 15 + estimateModelUnitCost(primary) * 45 + estimateModelUnitCost(fast) * 40);
+    const savePct = Math.max(0, Math.min(96, Math.round((1 - blended100 / pureBaseline100) * 100)));
+    const barPct = Math.max(6, Math.min(100, Math.round((blended100 / pureBaseline100) * 100)));
+
+    if (savingsBar) {
+      savingsBar.style.width = `${barPct}%`;
+      savingsBar.style.background = savePct >= 35 ? "#16a34a" : "#2563eb";
+    }
+    if (savingsLabel) {
+      savingsLabel.innerHTML = zh
+        ? `当前三槽分流预估：每 100 轮编码约 <strong>$${blended100.toFixed(2)}</strong>（相比全走满血 Opus/Sonnet 基准 $5.20 <strong>立省 ${savePct}%</strong>）`
+        : `3-Slot Split Estimate: <strong>$${blended100.toFixed(2)} / 100 turns</strong> vs $5.20 unsplit frontier baseline (<strong>saves ${savePct}%</strong>)`;
+    }
+    if (hookNoteEl) {
+      hookNoteEl.textContent = zh
+        ? `当前路由：${preset.shortName} · 子代理走 ${fast}（预估立省 ${savePct}% Token 成本）`
+        : `Active route: ${preset.shortName} · Fast subagents on ${fast} (~${savePct}% lower token spend)`;
+    }
+  };
+
   const renderConfig = () => {
-    const gwKey = gwSelect?.value || "openrouter";
+    const gwKey = gwSelect?.value || (zh ? "bailian_cn" : "openrouter");
     const preset = CC_GATEWAY_PRESETS[gwKey] || CC_GATEWAY_PRESETS.openrouter;
     const baseUrl = (baseInput?.value || preset.baseUrl).trim();
     const primary = (primaryInput?.value || preset.primaryModel).trim();
     const fast = (fastInput?.value || preset.fastModel).trim();
+    const opus = (opusInput?.value || preset.opusModel || primary).trim();
 
-    if (noteEl) noteEl.textContent = isZh() ? (preset.noteZh || preset.note) : preset.note;
+    renderGwWall();
+    updateLinterAndSavings(gwKey, preset, baseUrl, opus, primary, fast);
+
+    if (noteEl) noteEl.textContent = zh ? preset.noteZh || preset.note : preset.note;
     if (!codePre) return;
 
     if (gwKey === "bedrock" && activeFormat !== "ccr") {
@@ -492,6 +1241,7 @@ function initClaudeCodeRouter() {
               AWS_REGION: "us-east-1",
               AWS_PROFILE: preset.placeholderKey,
               ANTHROPIC_MODEL: primary,
+              ANTHROPIC_DEFAULT_OPUS_MODEL: opus,
               ANTHROPIC_SMALL_FAST_MODEL: fast,
             },
           },
@@ -505,6 +1255,7 @@ function initClaudeCodeRouter() {
           `$env:AWS_REGION = "us-east-1"`,
           `$env:AWS_PROFILE = "${preset.placeholderKey}"`,
           `$env:ANTHROPIC_MODEL = "${primary}"`,
+          `$env:ANTHROPIC_DEFAULT_OPUS_MODEL = "${opus}"`,
           `$env:ANTHROPIC_SMALL_FAST_MODEL = "${fast}"`,
           `claude`,
         ].join("\n");
@@ -515,6 +1266,7 @@ function initClaudeCodeRouter() {
           `export AWS_REGION="us-east-1"`,
           `export AWS_PROFILE="${preset.placeholderKey}"`,
           `export ANTHROPIC_MODEL="${primary}"`,
+          `export ANTHROPIC_DEFAULT_OPUS_MODEL="${opus}"`,
           `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
         ].join("\n");
       }
@@ -530,6 +1282,7 @@ function initClaudeCodeRouter() {
               ...(includeBase ? { ANTHROPIC_BASE_URL: baseUrl } : {}),
               ANTHROPIC_API_KEY: preset.placeholderKey,
               ANTHROPIC_MODEL: primary,
+              ANTHROPIC_DEFAULT_OPUS_MODEL: opus,
               ANTHROPIC_SMALL_FAST_MODEL: fast,
             },
           },
@@ -542,6 +1295,7 @@ function initClaudeCodeRouter() {
           ...(includeBase ? [`$env:ANTHROPIC_BASE_URL = "${baseUrl}"`] : []),
           `$env:ANTHROPIC_API_KEY = "${preset.placeholderKey}"`,
           `$env:ANTHROPIC_MODEL = "${primary}"`,
+          `$env:ANTHROPIC_DEFAULT_OPUS_MODEL = "${opus}"`,
           `$env:ANTHROPIC_SMALL_FAST_MODEL = "${fast}"`,
           `claude`,
         ].join("\n");
@@ -551,6 +1305,7 @@ function initClaudeCodeRouter() {
           ...(includeBase ? [`export ANTHROPIC_BASE_URL="${baseUrl}"`] : []),
           `export ANTHROPIC_API_KEY="${preset.placeholderKey}"`,
           `export ANTHROPIC_MODEL="${primary}"`,
+          `export ANTHROPIC_DEFAULT_OPUS_MODEL="${opus}"`,
           `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
         ].join("\n");
       }
@@ -565,6 +1320,7 @@ function initClaudeCodeRouter() {
           ANTHROPIC_API_KEY: "",
           ANTHROPIC_MODEL: primary,
           ANTHROPIC_DEFAULT_SONNET_MODEL: primary,
+          ANTHROPIC_DEFAULT_OPUS_MODEL: opus,
           ANTHROPIC_SMALL_FAST_MODEL: fast,
           ANTHROPIC_DEFAULT_HAIKU_MODEL: fast,
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1",
@@ -573,12 +1329,13 @@ function initClaudeCodeRouter() {
       codePre.textContent = JSON.stringify(obj, null, 2);
     } else if (activeFormat === "ps1") {
       codePre.textContent = [
-        `# Windows PowerShell — Persist Claude Code Custom Gateway`,
+        `# Windows PowerShell — Persist Claude Code Custom Gateway (${preset.shortName})`,
         `[Environment]::SetEnvironmentVariable("ANTHROPIC_BASE_URL", "${baseUrl}", "User")`,
         `[Environment]::SetEnvironmentVariable("ANTHROPIC_AUTH_TOKEN", "${preset.placeholderKey}", "User")`,
         `# CRITICAL: Must be empty string so Claude Code does not collide with native login`,
         `[Environment]::SetEnvironmentVariable("ANTHROPIC_API_KEY", "", "User")`,
         `[Environment]::SetEnvironmentVariable("ANTHROPIC_MODEL", "${primary}", "User")`,
+        `[Environment]::SetEnvironmentVariable("ANTHROPIC_DEFAULT_OPUS_MODEL", "${opus}", "User")`,
         `[Environment]::SetEnvironmentVariable("ANTHROPIC_SMALL_FAST_MODEL", "${fast}", "User")`,
       ].join("\n");
     } else if (activeFormat === "ccr") {
@@ -591,13 +1348,13 @@ function initClaudeCodeRouter() {
               ? "https://openrouter.ai/api/v1/chat/completions"
               : `${baseUrl.replace(/\/+$/, "")}/v1/chat/completions`,
             api_key: preset.placeholderKey,
-            models: [primary, fast, preset.opusModel],
+            models: Array.from(new Set([primary, fast, opus])),
           },
         ],
         Router: {
           default: `${gwKey},${primary}`,
           background: `${gwKey},${fast}`,
-          think: `${gwKey},${preset.opusModel}`,
+          think: `${gwKey},${opus}`,
           longContext: `${gwKey},${primary}`,
         },
       };
@@ -609,11 +1366,34 @@ function initClaudeCodeRouter() {
         `export ANTHROPIC_AUTH_TOKEN="${preset.placeholderKey}"`,
         `export ANTHROPIC_API_KEY="" # CRITICAL: Leave explicitly empty to prevent auth clash`,
         `export ANTHROPIC_MODEL="${primary}"`,
+        `export ANTHROPIC_DEFAULT_OPUS_MODEL="${opus}"`,
         `export ANTHROPIC_SMALL_FAST_MODEL="${fast}"`,
         `export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"`,
       ].join("\n");
     }
   };
+
+  // Restore query params if present
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    const qGw = sp.get("gw");
+    if (qGw && CC_GATEWAY_PRESETS[qGw] && gwSelect) {
+      gwSelect.value = qGw;
+      const p = CC_GATEWAY_PRESETS[qGw];
+      if (baseInput) baseInput.value = sp.get("base") || p.baseUrl;
+      if (primaryInput) primaryInput.value = sp.get("primary") || p.primaryModel;
+      if (fastInput) fastInput.value = sp.get("fast") || p.fastModel;
+      if (opusInput) opusInput.value = sp.get("opus") || p.opusModel;
+    } else if (zh && gwSelect && !window.location.search) {
+      // Default Chinese visitors to domestic Bailian Coding Plan or keep synced
+      const curP = CC_GATEWAY_PRESETS[gwSelect.value] || CC_GATEWAY_PRESETS.openrouter;
+      if (opusInput && !opusInput.value) opusInput.value = curP.opusModel;
+    }
+    if (sp.get("fmt")) {
+      activeFormat = sp.get("fmt");
+      formatBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.ccFormat === activeFormat));
+    }
+  } catch {}
 
   if (gwSelect) {
     gwSelect.addEventListener("change", () => {
@@ -621,10 +1401,23 @@ function initClaudeCodeRouter() {
       if (baseInput) baseInput.value = preset.baseUrl;
       if (primaryInput) primaryInput.value = preset.primaryModel;
       if (fastInput) fastInput.value = preset.fastModel;
+      if (opusInput) opusInput.value = preset.opusModel || preset.primaryModel;
       renderConfig();
     });
   }
-  [baseInput, primaryInput, fastInput].forEach((el) => el?.addEventListener("input", renderConfig));
+  [baseInput, primaryInput, fastInput, opusInput].forEach((el) => el?.addEventListener("input", renderConfig));
+
+  // Quick-fill model slot chips
+  root.querySelectorAll("[data-slot-target]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const targetSlot = chip.dataset.slotTarget;
+      const modelVal = chip.dataset.slotModel || "";
+      if (targetSlot === "opus" && opusInput) opusInput.value = modelVal;
+      if (targetSlot === "primary" && primaryInput) primaryInput.value = modelVal;
+      if (targetSlot === "fast" && fastInput) fastInput.value = modelVal;
+      renderConfig();
+    });
+  });
 
   formatBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -639,6 +1432,111 @@ function initClaudeCodeRouter() {
     copyBtn.addEventListener("click", () => copyTextWithFeedback(copyBtn, codePre.textContent));
   }
 
+  downloadBtn?.addEventListener("click", () => {
+    const content = codePre?.textContent || "";
+    const fname =
+      activeFormat === "settings"
+        ? "settings.local.json"
+        : activeFormat === "ccr"
+          ? "claude-code-router.config.json"
+          : activeFormat === "ps1"
+            ? "claude-code-env.ps1"
+            : "claude-code-env.sh";
+    const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+
+  saveProfileBtn?.addEventListener("click", () => {
+    const gw = gwSelect?.value || "openrouter";
+    const p = CC_GATEWAY_PRESETS[gw] || CC_GATEWAY_PRESETS.openrouter;
+    const fast = (fastInput?.value || p.fastModel).split("/").pop();
+    const title = `${p.shortName} (${fast})`;
+    const list = readSavedCcrProfiles().filter((x) => x.title !== title);
+    list.unshift({
+      title,
+      gw,
+      baseUrl: baseInput?.value || p.baseUrl,
+      primary: primaryInput?.value || p.primaryModel,
+      fast: fastInput?.value || p.fastModel,
+      opus: opusInput?.value || p.opusModel,
+    });
+    writeSavedCcrProfiles(list);
+    renderSavedProfiles();
+    const orig = saveProfileBtn.textContent;
+    saveProfileBtn.textContent = zh ? "★ 已存入收藏夹" : "★ Saved!";
+    setTimeout(() => {
+      saveProfileBtn.textContent = orig;
+    }, 1400);
+  });
+
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("gw", gwSelect?.value || "openrouter");
+    if (baseInput?.value) u.searchParams.set("base", baseInput.value);
+    if (primaryInput?.value) u.searchParams.set("primary", primaryInput.value);
+    if (fastInput?.value) u.searchParams.set("fast", fastInput.value);
+    if (opusInput?.value) u.searchParams.set("opus", opusInput.value);
+    u.searchParams.set("fmt", activeFormat);
+    window.history.replaceState(null, "", u.toString());
+    copyTextWithFeedback(shareBtn, u.toString());
+  });
+
+  pingBtn?.addEventListener("click", async () => {
+    pingBtn.disabled = true;
+    pingBtn.textContent = zh ? "⚡ 正在实测各家延迟..." : "⚡ Probing Endpoints...";
+    const probes = {
+      openrouter: "https://openrouter.ai/api/v1/models",
+      anthropic: "https://api.anthropic.com/",
+      cloudflare: "https://gateway.ai.cloudflare.com/",
+      deepseek: "https://api.deepseek.com/",
+      zai: "https://api.z.ai/",
+      bigmodel_cn: "https://open.bigmodel.cn/",
+      bailian_cn: "https://dashscope.aliyuncs.com/",
+      dashscope: "https://dashscope-intl.aliyuncs.com/",
+      kimi_cn: "https://api.moonshot.cn/",
+      vllm_gpu: "https://www.vultr.com/favicon.ico",
+    };
+    const res = {};
+    await Promise.all(
+      Object.entries(probes).map(async ([k, url]) => {
+        const t0 = performance.now();
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          await fetch(`${url}?_t=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+          res[k] = Math.max(16, Math.round(performance.now() - t0));
+        } catch {
+          res[k] = null;
+        } finally {
+          clearTimeout(tm);
+        }
+      })
+    );
+    const fastest = Object.entries(res).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[1] - b[1])[0]?.[0] || "";
+    root.querySelectorAll("[data-select-cc-gw]").forEach((btn) => {
+      const k = btn.dataset.selectCcGw;
+      const tr = btn.closest("tr");
+      const titleBox = tr?.querySelector(".pa-entity-title");
+      if (!titleBox || !Number.isFinite(res[k])) return;
+      let pill = titleBox.querySelector("[data-ccr-ping]");
+      if (!pill) {
+        pill = document.createElement("span");
+        pill.dataset.ccrPing = "1";
+        pill.className = "v3-ping-pill";
+        titleBox.appendChild(pill);
+      }
+      pill.textContent = k === fastest ? `🥇 ${res[k]}ms` : `⚡ ${res[k]}ms`;
+    });
+    pingBtn.disabled = false;
+    pingBtn.textContent = zh ? "⚡ 重新实测延迟" : "⚡ Re-Ping Gateways";
+  });
+
   // Quick load buttons from gateway table below
   root.querySelectorAll("[data-select-cc-gw]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -651,25 +1549,37 @@ function initClaudeCodeRouter() {
     });
   });
 
+  renderSavedProfiles();
   renderConfig();
 
-  // Live Anthropic /v1/messages Probe
+  // Live Anthropic /v1/messages SSE Waterfall & Terminal Typewriter
   const probeForm = root.querySelector("[data-anth-probe-form]");
   const probeKeyInput = root.querySelector("[data-anth-key]");
   const probeAuthSelect = root.querySelector("[data-anth-auth]");
   const probeDemoBtn = root.querySelector("[data-anth-demo]");
   const probeOut = root.querySelector("[data-anth-out]");
+  let streamTypeTimer = null;
 
   const runAnthropicProbe = async (isDemo = false) => {
     if (!probeOut) return;
+    if (streamTypeTimer) clearInterval(streamTypeTimer);
     const baseUrl = isDemo ? window.location.origin : (baseInput?.value || "").trim();
     const model = isDemo ? "claude-sonnet-5-5" : (primaryInput?.value || "claude-sonnet-5-5").trim();
     const apiKey = isDemo ? "" : (probeKeyInput?.value || "").trim();
     const authMode = isDemo ? "auto" : probeAuthSelect?.value || "auto";
 
     probeOut.hidden = false;
-    probeOut.className = "pa-probe-result-card";
-    probeOut.innerHTML = `Probing Anthropic Messages SSE stream on <code>${escHtml(baseUrl)}/v1/messages</code>...`;
+    probeOut.className = "v3-sse-console";
+    probeOut.innerHTML = `
+      <div style="font-family:var(--mono);font-size:12px;color:#93c5fd">
+        → POST ${escHtml(baseUrl.replace(/\/+$/, ""))}/v1/messages (stream: true · model: ${escHtml(model)})...
+      </div>
+      <div class="v3-sse-stages">
+        <span class="v3-sse-pill">message_start</span>
+        <span class="v3-sse-pill">content_block_start</span>
+        <span class="v3-sse-pill">content_block_delta</span>
+        <span class="v3-sse-pill">message_stop</span>
+      </div>`;
 
     try {
       const res = await fetch("/api/test-anthropic", {
@@ -679,24 +1589,66 @@ function initClaudeCodeRouter() {
       });
       const data = await res.json();
       if (data.ok) {
-        probeOut.className = "pa-probe-result-card is-ok";
+        const ttft = data.ttftMs || 120;
+        const tot = Math.max(ttft + 20, data.totalMs || ttft + 180);
+        const ttftPct = Math.max(12, Math.min(82, Math.round((ttft / tot) * 100)));
+        const decPct = 100 - ttftPct;
+        const stages = ["message_start", "content_block_start", "content_block_delta", "message_delta", "message_stop"];
+        const seen = new Set(data.eventsSeen || stages);
+
         probeOut.innerHTML = `
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px">
-            <strong>${isZh() ? "200 OK · Anthropic /v1/messages 流式协议通过" : "200 OK · Anthropic /v1/messages SSE Verified"}</strong>
-            <span class="pa-pill pa-pill-emerald">TTFT ${data.ttftMs} ms${data.tps ? ` · ${data.tps} tok/s` : ""} · ${data.chunkCount} chunks</span>
+            <strong style="color:#6ee7b7;font-size:13px">${zh ? "✓ 200 OK · Anthropic /v1/messages 原生流式握手通过" : "✓ 200 OK · Anthropic /v1/messages SSE Stream Verified"}</strong>
+            <span class="pa-pill pa-pill-emerald">TTFT ${ttft} ms${data.tps ? ` · ${data.tps} tok/s` : ""} · ${data.chunkCount} chunks</span>
           </div>
-          <div style="margin-top:6px;font-size:12.5px;color:#4f5758">
-            ${isZh() ? "实际地址" : "Resolved"}: <code>${escHtml(data.resolvedUrl)}</code> · ${isZh() ? "鉴权头" : "Auth"}: <code>${escHtml(data.authHeaderUsed)}</code> · ${isZh() ? "事件序列" : "Events"}: <code>${escHtml((data.eventsSeen || []).join(" → "))}</code>
+          <div class="v3-sse-stages" data-sse-pills>
+            ${stages
+              .map(
+                (st) =>
+                  `<span class="v3-sse-pill" data-stage-pill="${st}">${st === "content_block_delta" ? `content_block_delta ×${data.chunkCount}` : st}</span>`
+              )
+              .join(" → ")}
           </div>
-          ${data.outputText ? `<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#ffffff;border:1px solid #dfe4e5;font-family:var(--mono);font-size:12px;color:#202829">${escHtml(data.outputText)}</div>` : ""}
-        `;
+          <div style="margin:8px 0">
+            <div class="v3-stack-bar" style="height:12px;background:#1f292c">
+              <div class="v3-stack-seg" style="width:${ttftPct}%;background:#3b82f6" title="TTFT ${ttft} ms"></div>
+              <div class="v3-stack-seg" style="width:${decPct}%;background:${data.bufferedWarning ? "#f59e0b" : "#10b981"}" title="Stream Decode ${tot - ttft} ms"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:#9fb0b3;margin-top:4px">
+              <span>🔵 TTFT: ${ttft} ms (${escHtml(data.authHeaderUsed)})</span>
+              <span>${data.bufferedWarning ? "🟠 Single-Chunk Buffered Proxy Warning" : `🟢 Unbuffered Stream: ${tot - ttft} ms`}</span>
+            </div>
+          </div>
+          <div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:#0c1012;border:1px solid #263235;font-family:var(--mono);font-size:12px;color:#e2f1ec">
+            <span data-sse-typewriter></span><i class="v3-stream-cursor"></i>
+          </div>`;
+
+        // Sequentially light up SSE lifecycle stage pills
+        const pillEls = Array.from(probeOut.querySelectorAll("[data-stage-pill]"));
+        pillEls.forEach((el, idx) => {
+          setTimeout(() => {
+            const st = el.dataset.stagePill;
+            if (data.bufferedWarning && st === "content_block_delta") el.classList.add("is-warn");
+            else if (seen.has(st) || data.chunkCount > 0) el.classList.add("is-lit");
+          }, idx * 85);
+        });
+
+        const replyTxt = data.outputText || `[200 OK] Verified ${data.resolvedUrl} (${data.model})`;
+        const target = probeOut.querySelector("[data-sse-typewriter]");
+        let pos = 0;
+        streamTypeTimer = setInterval(() => {
+          pos += 3;
+          if (target) target.textContent = replyTxt.slice(0, pos);
+          if (pos >= replyTxt.length) {
+            clearInterval(streamTypeTimer);
+            streamTypeTimer = null;
+          }
+        }, 22);
       } else {
-        probeOut.className = "pa-probe-result-card is-err";
-        probeOut.innerHTML = `<strong>/v1/messages Probe Failed</strong> — ${escHtml(data.diagnosis || data.error || "Incompatible endpoint.")}`;
+        probeOut.innerHTML = `<div style="color:#fca5a5;font-weight:700">✕ /v1/messages Probe Rejected</div><div style="margin-top:6px;font-size:12.5px;color:#cbd5e1">${escHtml(data.diagnosis || data.error || "Incompatible endpoint.")}</div>`;
       }
     } catch (err) {
-      probeOut.className = "pa-probe-result-card is-err";
-      probeOut.textContent = `Probe request failed: ${err.message}`;
+      probeOut.innerHTML = `<div style="color:#fca5a5;font-weight:700">✕ Probe Request Failed</div><div style="margin-top:4px;font-size:12px">${escHtml(err.message)}</div>`;
     }
   };
 

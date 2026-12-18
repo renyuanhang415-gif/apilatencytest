@@ -220,7 +220,10 @@
       <section class="pa-header-zone" data-mcp-inspector-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">免 npx 安装 · 只读安全握手探测</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/mcp.svg" alt="MCP 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/claudecode.svg" alt="Claude Code 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/cursor.svg" alt="Cursor 图标" width="18" height="18" /><span>免 npx 安装 · 在线试调 tools/call</span></span>
+              <span class="v3-crest"><img src="/icons/cloudflare.svg" alt="Cloudflare 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/github.svg" alt="GitHub 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/stripe.svg" alt="Stripe 图标" width="18" height="18" /><span>12 款官方远程 MCP 实测</span></span>
+            </div>
             <h1>在线 MCP Inspector 远程服务器检测与导航目录</h1>
             <p class="pa-subtitle">直接在浏览器测试任意 Streamable-HTTP 或 SSE 远程 MCP 端点，无需本地安装 Node 环境。一键验证 JSON-RPC 2.0 握手延迟、OAuth 2.1 <code>WWW-Authenticate</code> 响应头与 <code>tools/list</code> 输入参数 Schema，并支持直连测试 12 款主流官方远程 MCP。</p>
             <div class="pa-sync-meta">
@@ -258,12 +261,27 @@
         </div>
 
         <div class="pa-control-dock">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>JSON-RPC 2.0 在线沙盒已就绪 —— 支持握手测速、在线试调 tools/call 与裁剪臃肿工具</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-mcp-batch-ping>⚡ 一键批量测活 (12)</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制检测链接</button>
+            </div>
+          </div>
+
+          <div class="v3-recent-bar" data-mcp-recent-bar hidden></div>
+
           <div class="pa-dock-top">
             <div class="pa-filter-chips">
-              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp">示例：本站测速 MCP</button>
-              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp">DeepWiki 开源文档 MCP</button>
-              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp">Cloudflare 官方文档 MCP</button>
-              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/">GitHub MCP（401 OAuth 检测）</button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://apilatencytest.com/api/mcp"><img src="/icons/mcp.svg" alt="MCP 图标" width="14" height="14" /><span>本站免密沙盒 MCP</span></button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://mcp.deepwiki.com/mcp"><img src="/icons/github.svg" alt="DeepWiki 图标" width="14" height="14" /><span>DeepWiki 仓库文档</span></button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://mcp.context7.com/mcp"><img src="/icons/context7.svg" alt="Context7 图标" width="14" height="14" /><span>Context7 最新文档</span></button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://docs.mcp.cloudflare.com/mcp"><img src="/icons/cloudflare.svg" alt="Cloudflare 图标" width="14" height="14" /><span>Cloudflare 官方 MCP</span></button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://huggingface.co/mcp"><img src="/icons/huggingface.svg" alt="Hugging Face 图标" width="14" height="14" /><span>Hugging Face</span></button>
+              <button type="button" class="pa-btn-soft" style="height:30px;font-size:12px;display:inline-flex;align-items:center;gap:5px" data-inspect-mcp-url="https://api.githubcopilot.com/mcp/"><img src="/icons/copilot.svg" alt="GitHub Copilot 图标" width="14" height="14" /><span>GitHub (401 OAuth)</span></button>
             </div>
           </div>
 
@@ -280,16 +298,26 @@
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
               <button type="submit" class="pa-btn-dark" style="height:36px">立即检测 MCP 端点 ↗</button>
-              <button type="button" class="pa-btn-soft" style="height:36px" data-mcp-demo>测试本站内置免密 MCP</button>
+              <button type="button" class="pa-btn-soft" style="height:36px" data-mcp-demo>重置内置免密沙盒 (4 工具)</button>
             </div>
           </form>
+
+          <div class="v3-step-timeline" data-mcp-timeline></div>
 
           <div data-mcp-out hidden></div>
 
           <div class="pa-code-panel">
-            <div class="pa-code-head">
-              <span>即粘即用 <code>mcp.json</code> / <code>.cursor/mcp.json</code> / Claude Code 接入配置</span>
-              <button type="button" class="pa-code-copy-btn" data-mcp-copy-cfg>复制 mcp.json</button>
+            <div class="pa-code-head" style="flex-wrap:wrap;gap:8px">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                <span>一键导出客户端配置：</span>
+                <div class="pa-segmented" role="tablist" aria-label="选择 MCP 客户端导出格式">
+                  <button type="button" class="pa-seg-btn is-active" data-mcp-cfg-fmt="cursor">Cursor (.cursor/mcp.json)</button>
+                  <button type="button" class="pa-seg-btn" data-mcp-cfg-fmt="claude_cli">Claude Code CLI 命令</button>
+                  <button type="button" class="pa-seg-btn" data-mcp-cfg-fmt="vscode">VS Code (.vscode/mcp.json)</button>
+                  <button type="button" class="pa-seg-btn" data-mcp-cfg-fmt="windsurf">Windsurf</button>
+                </div>
+              </div>
+              <button type="button" class="pa-code-copy-btn" data-mcp-copy-cfg>复制配置</button>
             </div>
             <pre class="pa-code-pre" data-mcp-config-pre></pre>
           </div>
@@ -363,7 +391,7 @@
                 <tr data-mcp-row data-mcp-tags="docs,open">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle is-top" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle is-top" style="background:#ecfdf5;border-color:rgba(16, 185, 129, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/context7.svg" alt="Context7 icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Context7 Up-to-Date SDK Docs MCP</span>
@@ -420,7 +448,7 @@
                 <tr data-mcp-row data-mcp-tags="code,devops,oauth">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle" style="background:#eef0ff;border-color:rgba(94, 106, 210, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/linear.svg" alt="Linear icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Linear Official Remote MCP</span>
@@ -439,7 +467,7 @@
                 <tr data-mcp-row data-mcp-tags="data,oauth">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle" style="background:#f1f0ff;border-color:rgba(99, 91, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/stripe.svg" alt="Stripe icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Stripe Official Remote MCP</span>
@@ -458,7 +486,7 @@
                 <tr data-mcp-row data-mcp-tags="devops,oauth">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle" style="background:#f3f1f8;border-color:rgba(54, 45, 89, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/sentry.svg" alt="Sentry icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Sentry Issue Diagnostics MCP</span>
@@ -496,7 +524,7 @@
                 <tr data-mcp-row data-mcp-tags="data,docs,open">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle is-top" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle is-top" style="background:#fffbeb;border-color:rgba(245, 158, 11, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Hugging Face Hub Official MCP</span>
@@ -515,7 +543,7 @@
                 <tr data-mcp-row data-mcp-tags="data,oauth">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle" style="background:#eff6ff;border-color:rgba(0, 69, 124, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/paypal.svg" alt="PayPal icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>PayPal Commerce Remote MCP</span>
@@ -534,7 +562,7 @@
                 <tr data-mcp-row data-mcp-tags="code,devops,open">
                   <td>
                     <div class="pa-entity">
-                      <span class="pa-logo-circle is-top" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.20)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="20" height="20" decoding="async" /></span>
+                      <span class="pa-logo-circle is-top" style="background:#ecfdf5;border-color:rgba(19, 191, 149, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/semgrep.svg" alt="Semgrep icon" width="20" height="20" decoding="async" /></span>
                       <div class="pa-entity-meta">
                         <div class="pa-entity-title">
                           <span>Semgrep Code Security MCP</span>

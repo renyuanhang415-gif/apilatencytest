@@ -220,7 +220,10 @@
       <section class="pa-header-zone" data-cc-router-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">适配 2026 Claude Code CLI · 自动防鉴权冲突</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/claudecode.svg" alt="Claude Code 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/zhipu.svg" alt="智谱 GLM 图标" width="18" height="18" /><span>三槽分流省钱工作台</span></span>
+              <span class="v3-crest"><img src="/icons/deepseek.svg" alt="DeepSeek 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/openrouter.svg" alt="OpenRouter 图标" width="18" height="18" /><span>原生 /v1/messages · 自动防登录态冲突</span></span>
+            </div>
             <h1>Claude Code 路由配置生成器与 /v1/messages 在线测速台</h1>
             <p class="pa-subtitle">一键生成零鉴权冲突的 Claude Code 第三方网关配置（支持 <code>~/.zshrc</code>、项目级 <code>.claude/settings.local.json</code>、Windows PowerShell 与 <code>claude-code-router</code>），并在浏览器直接实测 Anthropic <code>/v1/messages</code> 流式首字延迟（TTFT）。</p>
             <div class="pa-sync-meta">
@@ -235,7 +238,87 @@
         </div>
 
         <div class="pa-control-dock">
-          <div class="pa-dock-top">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>当前路由：阿里云百炼国内版 · 子代理走 qwen4-coder-plus（预估立省 83% Token 成本）</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-cc-save-profile>💾 收藏这套路由</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测各家网关延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制配置链接</button>
+            </div>
+          </div>
+
+          <div class="v3-saved-profiles" data-cc-profiles-bar hidden></div>
+
+          <div style="font-size:12px;font-weight:700;color:#232c2e;margin-bottom:4px">1. 点选国内直连或海外原生兼容网关（自动匹配无冲突根路径）</div>
+          <div class="v3-gw-wall" data-cc-gw-wall aria-label="快捷选择 Claude Code 兼容网关"></div>
+
+          <div class="pa-inputs-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:8px">
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccGwSelect">全部 13 款兼容网关预设</label><span class="pa-pill pa-pill-emerald">原生 /v1/messages</span></div>
+              <select id="ccGwSelect" data-cc-gateway>
+                <option value="bailian_cn" selected>阿里云百炼国内版 (Token Plan / Qwen 4)</option>
+                <option value="bigmodel_cn">智谱 BigModel 国内版 (GLM-6 Coding)</option>
+                <option value="deepseek">DeepSeek 官方兼容入口 (/anthropic)</option>
+                <option value="kimi_cn">Kimi Code 官方 (/coding)</option>
+                <option value="openrouter">OpenRouter (支付宝可充 · 免代理)</option>
+                <option value="ollama">本地 Ollama (:11434 离线显卡)</option>
+                <option value="vllm_gpu">私有云 GPU (Vultr 送$300 / RunPod)</option>
+                <option value="litellm">自建 LiteLLM (:4000)</option>
+                <option value="anthropic">Anthropic 官方直连</option>
+              </select>
+            </div>
+            <div class="pa-input-box">
+              <div class="pa-input-head"><label for="ccBaseInput">ANTHROPIC_BASE_URL</label><span class="pa-pill pa-pill-neutral">实时防 /v1 校验</span></div>
+              <input id="ccBaseInput" type="text" value="https://coding.dashscope.aliyuncs.com/apps/anthropic" data-cc-base-url />
+            </div>
+          </div>
+
+          <div class="v3-linter-strip" data-cc-linter aria-live="polite"></div>
+
+          <div style="font-size:12px;font-weight:700;color:#232c2e;margin:12px 0 4px">2. 配置 Claude Code 三槽分流模型（点击下方小胶囊可一键把打杂子代理切到低价模型）</div>
+          <div class="v3-slot-topology">
+            <div class="v3-slot-lane">
+              <div class="v3-slot-head"><span>🧠 架构规划 / 深度思考槽</span><span class="pa-pill pa-pill-slate">OPUS_MODEL</span></div>
+              <input id="ccOpusInputZh" class="v3-slot-input" type="text" value="deepseek-v4.1" aria-label="架构思考槽模型 ID" data-cc-opus-model />
+              <div class="v3-slot-chips">
+                <button type="button" class="v3-slot-chip" data-slot-target="opus" data-slot-model="deepseek-reasoner">deepseek-reasoner</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="opus" data-slot-model="qwen4-max">qwen4-max</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="opus" data-slot-model="anthropic/claude-opus-5.5">claude-opus-5.5</button>
+              </div>
+            </div>
+            <div class="v3-slot-lane">
+              <div class="v3-slot-head"><span>⚡ 主力日常改码槽</span><span class="pa-pill pa-pill-emerald">ANTHROPIC_MODEL</span></div>
+              <input id="ccPrimaryInput" class="v3-slot-input" type="text" value="qwen4-max" aria-label="主编程模型 ID" data-cc-primary-model />
+              <div class="v3-slot-chips">
+                <button type="button" class="v3-slot-chip" data-slot-target="primary" data-slot-model="qwen4-max">qwen4-max</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="primary" data-slot-model="glm-6">glm-6</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="primary" data-slot-model="anthropic/claude-sonnet-5.5">claude-sonnet-5.5</button>
+              </div>
+            </div>
+            <div class="v3-slot-lane">
+              <div class="v3-slot-head"><span>🔍 高频检索 / 子代理槽</span><span class="pa-pill pa-pill-amber">SMALL_FAST_MODEL</span></div>
+              <input id="ccFastInput" class="v3-slot-input" type="text" value="qwen4-coder-plus" aria-label="轻量快速子代理模型 ID" data-cc-fast-model />
+              <div class="v3-slot-chips">
+                <button type="button" class="v3-slot-chip" data-slot-target="fast" data-slot-model="qwen4-coder-plus">qwen4-coder-plus</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="fast" data-slot-model="deepseek-flash">deepseek-flash (5折)</button>
+                <button type="button" class="v3-slot-chip" data-slot-target="fast" data-slot-model="glm-6-flash">glm-6-flash</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="v3-think-card" style="margin:8px 0 12px">
+            <div style="font-size:12px;color:#263032;margin-bottom:6px" data-cc-savings-label>当前三槽分流预估：每 100 轮编码约 <strong>$0.74</strong>（相比全走满血 Opus/Sonnet 基准 $5.20 <strong>立省 86%</strong>）</div>
+            <div class="v3-mbar-track" style="height:10px"><div class="v3-mbar-fill" data-cc-savings-bar style="width:14%"></div></div>
+          </div>
+
+          <div class="pa-amber-note" style="margin:10px 0" data-cc-note>
+            阿里云百炼国内 Token Plan 专属兼容入口为 https://coding.dashscope.aliyuncs.com/apps/anthropic，免代理直连且支持国内专票。
+          </div>
+
+          <div class="pa-dock-top" style="margin-top:12px">
             <div class="pa-segmented" role="tablist" aria-label="选择导出配置格式">
               <button type="button" class="pa-seg-btn is-active" data-cc-format="zsh">macOS / Linux (.zshrc)</button>
               <button type="button" class="pa-seg-btn" data-cc-format="settings">.claude/settings.local.json</button>
@@ -244,41 +327,13 @@
             </div>
           </div>
 
-          <div class="pa-inputs-grid">
-            <div class="pa-input-box">
-              <div class="pa-input-head"><label for="ccGwSelect">选择接入网关 / 服务商</label><span class="pa-pill pa-pill-emerald">7 款预设</span></div>
-              <select id="ccGwSelect" data-cc-gateway>
-                <option value="openrouter">OpenRouter (Anthropic 兼容)</option>
-                <option value="zai">智谱 Z.ai / GLM-6 Coding</option>
-                <option value="deepseek">DeepSeek 官方兼容入口</option>
-                <option value="dashscope">阿里云百炼 (Qwen 4)</option>
-                <option value="litellm">自建 LiteLLM (:4000)</option>
-                <option value="ollama">本地 Ollama (:11434)</option>
-                <option value="anthropic">Anthropic 官方直连</option>
-              </select>
-            </div>
-            <div class="pa-input-box">
-              <div class="pa-input-head"><label for="ccBaseInput">ANTHROPIC_BASE_URL</label><span class="pa-pill pa-pill-neutral">勿加 /v1 后缀</span></div>
-              <input id="ccBaseInput" type="text" value="https://openrouter.ai/api" data-cc-base-url />
-            </div>
-            <div class="pa-input-box">
-              <div class="pa-input-head"><label for="ccPrimaryInput">主编程模型 ID</label><span class="pa-pill pa-pill-neutral">ANTHROPIC_MODEL</span></div>
-              <input id="ccPrimaryInput" type="text" value="anthropic/claude-sonnet-5.5" data-cc-primary-model />
-            </div>
-            <div class="pa-input-box">
-              <div class="pa-input-head"><label for="ccFastInput">轻量快速子代理模型</label><span class="pa-pill pa-pill-neutral">SMALL_FAST_MODEL</span></div>
-              <input id="ccFastInput" type="text" value="anthropic/claude-haiku-5.5" data-cc-fast-model />
-            </div>
-          </div>
-
-          <div class="pa-amber-note" style="margin-top:12px" data-cc-note>
-            关键避坑：OpenRouter 的 Anthropic 兼容根路径为 https://openrouter.ai/api（千万不要在末尾加 /v1），同时必须把 ANTHROPIC_API_KEY 置为空字符串 ""，防止 CLI 回退到官方登录态报错。
-          </div>
-
           <div class="pa-code-panel">
             <div class="pa-code-head">
               <span>自动生成的零冲突 Claude Code 配置代码</span>
-              <button type="button" class="pa-code-copy-btn" data-cc-copy>复制配置代码</button>
+              <div style="display:inline-flex;gap:6px">
+                <button type="button" class="pa-code-copy-btn" data-cc-download>⬇ 下载配置文件</button>
+                <button type="button" class="pa-code-copy-btn" data-cc-copy>复制配置代码</button>
+              </div>
             </div>
             <pre class="pa-code-pre" data-cc-code-pre></pre>
           </div>
@@ -326,32 +381,39 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>OpenRouter Anthropic 兼容入口</span></div><span class="pa-entity-sub">单 Key 切换 Claude、Qwen 4、GLM 6、DeepSeek</span></div></div></td>
-                  <td class="mono">https://openrouter.ai/api</td>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#fff7ed"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>阿里云百炼国内版（Token Plan / Qwen 4）</span></div><span class="pa-entity-sub">国内直连免代理 · <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="ccr_zh_table">领百炼官方 9 折券 ↗</a></span></div></div></td>
+                  <td class="mono">https://coding.dashscope.aliyuncs.com/apps/anthropic</td>
                   <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
-                  <td><span class="pa-pill pa-pill-emerald">支持透传</span></td>
-                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="openrouter">载入 ↑</button></td>
+                  <td><span class="pa-pill pa-pill-emerald">自动前缀缓存</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="bailian_cn">载入 ↑</button></td>
                 </tr>
                 <tr>
-                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>智谱 Z.ai GLM-6 Anthropic 接口</span></div><span class="pa-entity-sub">官方针对 Claude Code 工具调用优化</span></div></div></td>
-                  <td class="mono">https://api.z.ai/api/anthropic</td>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#eff6ff"><img class="brand-icon-img" src="/icons/zhipu.svg" alt="智谱 BigModel 图标" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>智谱 BigModel 国内版（GLM-6 Coding）</span></div><span class="pa-entity-sub">针对 Claude Code 原生优化 · <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="ccr_zh_table">拼团立减 10% ↗</a></span></div></div></td>
+                  <td class="mono">https://open.bigmodel.cn/api/anthropic</td>
                   <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
                   <td><span class="pa-pill pa-pill-emerald">原生支持</span></td>
-                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="zai">载入 ↑</button></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="bigmodel_cn">载入 ↑</button></td>
                 </tr>
                 <tr>
-                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>DeepSeek 官方 Anthropic 根路径</span></div><span class="pa-entity-sub">极低成本自动前缀缓存</span></div></div></td>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top" style="background:#f1f5f9"><img class="brand-icon-img" src="/icons/kimi.svg" alt="Kimi Code 图标" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Kimi Code 官方 Anthropic 接口</span></div><span class="pa-entity-sub">长上下文大仓库读取强项 · 与会员共享额度</span></div></div></td>
+                  <td class="mono">https://api.kimi.com/coding</td>
+                  <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
+                  <td><span class="pa-pill pa-pill-emerald">支持缓存</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="kimi_cn">载入 ↑</button></td>
+                </tr>
+                <tr>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>DeepSeek 官方 Anthropic 根路径</span></div><span class="pa-entity-sub">5 折错峰 + $0.003 自动前缀缓存</span></div></div></td>
                   <td class="mono">https://api.deepseek.com/anthropic</td>
                   <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
                   <td><span class="pa-pill pa-pill-emerald">自动前缀缓存</span></td>
                   <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="deepseek">载入 ↑</button></td>
                 </tr>
                 <tr>
-                  <td><div class="pa-entity"><span class="pa-logo-circle"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>阿里云百炼（Qwen 4 Coding）</span></div><span class="pa-entity-sub">支持百炼按量与 Coding 套餐接入</span></div></div></td>
-                  <td class="mono">https://dashscope.aliyuncs.com/apps/anthropic</td>
+                  <td><div class="pa-entity"><span class="pa-logo-circle is-top"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>OpenRouter Anthropic 兼容入口</span></div><span class="pa-entity-sub">支付宝可充 · 单 Key 切换 Claude、Qwen 4、GLM 6</span></div></div></td>
+                  <td class="mono">https://openrouter.ai/api</td>
                   <td><span class="pa-pill pa-pill-slate">ANTHROPIC_AUTH_TOKEN</span></td>
-                  <td><span class="pa-pill pa-pill-emerald">支持</span></td>
-                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="dashscope">载入 ↑</button></td>
+                  <td><span class="pa-pill pa-pill-emerald">支持透传</span></td>
+                  <td class="is-num"><button type="button" class="pa-btn-dark" style="height:30px;padding:0 12px;font-size:11.5px" data-select-cc-gw="openrouter">载入 ↑</button></td>
                 </tr>
                 <tr>
                   <td><div class="pa-entity"><span class="pa-logo-circle"><img class="brand-icon-img" src="/icons/ollama.svg" alt="Ollama icon" width="20" height="20" decoding="async" /></span><div class="pa-entity-meta"><div class="pa-entity-title"><span>Ollama 本地服务 (v0.14+)</span></div><span class="pa-entity-sub">断网本地跑 Qwen 4 35B GGUF</span></div></div></td>

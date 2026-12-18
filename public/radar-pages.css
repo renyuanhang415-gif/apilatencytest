@@ -5882,3 +5882,515 @@ body.is-radar-page .content-section {
     font-size: 11px;
   }
 }
+
+/* ==========================================================================
+   Interactive Craft v3.2 — MCP Inspector Sandbox & Claude Code Router Studio
+   ========================================================================== */
+.v3-recent-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: #556062;
+}
+
+.v3-recent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid #d7e0e1;
+  background: #ffffff;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #1f2829;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.v3-recent-chip:hover {
+  border-color: #16884e;
+  background: #f0fdf4;
+  color: #14532d;
+}
+
+.v3-step-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.v3-step-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid #dfe6e7;
+  background: #f9fbfb;
+  font-size: 12px;
+  color: #4b5557;
+  transition: all 0.2s ease;
+}
+
+.v3-step-node .v3-step-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e2e8e9;
+  color: #3f494b;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v3-step-node.is-running {
+  border-color: #60a5fa;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+.v3-step-node.is-running .v3-step-badge {
+  background: #2563eb;
+  color: #ffffff;
+  animation: v3Pulse 1.1s infinite;
+}
+
+.v3-step-node.is-done {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #14532d;
+}
+.v3-step-node.is-done .v3-step-badge {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.v3-step-node.is-warn {
+  border-color: #fcd34d;
+  background: #fffbeb;
+  color: #92400e;
+}
+.v3-step-node.is-warn .v3-step-badge {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.v3-step-node.is-err {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.v3-step-node.is-err .v3-step-badge {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.v3-token-budget-card {
+  padding: 11px 14px;
+  margin: 10px 0 12px;
+  border-radius: 10px;
+  border: 1px solid #dce5e5;
+  background: #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.v3-tool-card {
+  border: 1px solid #dce4e5;
+  border-radius: 11px;
+  background: #ffffff;
+  padding: 12px 13px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.v3-tool-card:hover {
+  border-color: #b7c9cb;
+  box-shadow: 0 3px 10px rgba(16, 24, 26, 0.04);
+}
+
+.v3-tool-card.is-muted {
+  opacity: 0.55;
+  background: #f8fafa;
+}
+
+.v3-tool-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.v3-tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px dashed #e6ecec;
+}
+
+.v3-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid #d4dddd;
+  background: #f8fafa;
+  color: #1f2829;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.v3-mini-btn:hover {
+  border-color: #16884e;
+  background: #ecfdf5;
+  color: #14532d;
+}
+
+.v3-mini-btn.is-primary {
+  background: #182022;
+  color: #ffffff;
+  border-color: #182022;
+}
+
+.v3-mini-btn.is-primary:hover {
+  background: #16884e;
+  border-color: #16884e;
+}
+
+.v3-tool-drawer {
+  margin-top: 10px;
+  padding: 10px 11px;
+  border-radius: 9px;
+  background: #f6f9f9;
+  border: 1px solid #dfe7e8;
+}
+
+.v3-arg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.v3-arg-field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #344042;
+  margin-bottom: 3px;
+}
+
+.v3-arg-field input {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid #cfd8d9;
+  background: #ffffff;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: #182022;
+}
+
+.v3-rpc-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.v3-rpc-pane {
+  border-radius: 8px;
+  background: #13191b;
+  color: #d7e3e4;
+  padding: 8px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  max-height: 210px;
+  overflow: auto;
+}
+
+.v3-rpc-pane-head {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6ee7b7;
+  margin-bottom: 4px;
+}
+
+/* --- Claude Code Router Studio: Brand Wall, 3-Slot Topology & Linter --- */
+.v3-gw-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.v3-gw-tile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid #dce4e5;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.v3-gw-tile:hover {
+  border-color: #9cb3b5;
+  transform: translateY(-1px);
+}
+
+.v3-gw-tile.is-active {
+  border-color: #16884e;
+  background: #f2fbf6;
+  box-shadow: 0 0 0 1px #16884e;
+}
+
+.v3-gw-tile-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f4f7f7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v3-gw-tile-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.v3-gw-tile-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #182022;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v3-gw-tile-sub {
+  font-size: 10.5px;
+  color: #616c6e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.v3-slot-topology {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+
+.v3-slot-lane {
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid #dce4e5;
+  background: #fcfdfd;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.v3-slot-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1e282a;
+}
+
+.v3-slot-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid #cfd8d9;
+  background: #ffffff;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #182022;
+}
+
+.v3-slot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.v3-slot-chip {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid #dfe6e7;
+  background: #f4f7f7;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #3d484a;
+  cursor: pointer;
+}
+
+.v3-slot-chip:hover {
+  border-color: #16884e;
+  background: #ecfdf5;
+  color: #14532d;
+}
+
+.v3-linter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #dfe6e7;
+  background: #f8fbfb;
+}
+
+.v3-lint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #ecfdf5;
+  color: #14532d;
+  border: 1px solid #bbf7d0;
+}
+
+.v3-lint-pill.is-warn {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.v3-lint-fix-btn {
+  margin-left: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 0;
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.v3-sse-console {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 11px;
+  background: #13191b;
+  color: #e4ecee;
+  border: 1px solid #263235;
+}
+
+.v3-sse-stages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0;
+}
+
+.v3-sse-pill {
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  background: #1f292c;
+  color: #829396;
+  border: 1px solid #2f3d41;
+  transition: all 0.18s ease;
+}
+
+.v3-sse-pill.is-lit {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.v3-sse-pill.is-warn {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  border-color: rgba(251, 191, 36, 0.5);
+}
+
+.v3-saved-profiles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.v3-profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #cfe0d7;
+  background: #f2fbf6;
+  color: #14532d;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v3-profile-del {
+  margin-left: 2px;
+  opacity: 0.65;
+  font-weight: 700;
+}
+.v3-profile-del:hover {
+  opacity: 1;
+  color: #dc2626;
+}
+
+@media (max-width: 760px) {
+  .v3-step-timeline,
+  .v3-slot-topology,
+  .v3-rpc-split {
+    grid-template-columns: 1fr;
+  }
+  .v3-gw-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
