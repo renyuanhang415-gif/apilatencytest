@@ -46,12 +46,12 @@ function initQwen4VramCalculator() {
   if (!root) return;
 
   const GPUS = {
-    rtx3060_12: { label: "RTX 3060 / 4070", vram: 12, bw: 360, unified: false, defaultRam: 32 },
-    rtx4070ti_16: { label: "RTX 4070 Ti / 5070", vram: 16, bw: 504, unified: false, defaultRam: 32 },
-    rtx4090_24: { label: "RTX 3090 / 4090", vram: 24, bw: 1008, unified: false, defaultRam: 64 },
-    mac_16: { label: "Mac M3/M4 (16G)", vram: 12.5, bw: 120, unified: true, defaultRam: 16 },
-    mac_36: { label: "MacBook Pro (36G)", vram: 28, bw: 300, unified: true, defaultRam: 36 },
-    a100_80: { label: "Cloud L40S / A100", vram: 80, bw: 2039, unified: false, defaultRam: 128 },
+    rtx3060_12: { label: "RTX 3060 / 4070", vram: 12, bw: 360, unified: false, defaultRam: 32, family: "desktop_12g" },
+    rtx4070ti_16: { label: "RTX 4070 Ti / 5070", vram: 16, bw: 504, unified: false, defaultRam: 32, family: "desktop_16g" },
+    rtx4090_24: { label: "RTX 3090 / 4090", vram: 24, bw: 1008, unified: false, defaultRam: 64, family: "desktop_24g" },
+    mac_16: { label: "Mac M3/M4 (16G)", vram: 12.5, bw: 120, unified: true, defaultRam: 16, family: "mac_16g" },
+    mac_36: { label: "MacBook Pro (36G)", vram: 28, bw: 300, unified: true, defaultRam: 36, family: "mac_unified" },
+    a100_80: { label: "Cloud L40S / A100", vram: 80, bw: 2039, unified: false, defaultRam: 128, family: "cloud_h100" },
   };
 
   const QUANTS = {
@@ -142,6 +142,77 @@ function initQwen4VramCalculator() {
   const cmdPre = root.querySelector("[data-q4-cmd-pre]");
   const copyCmdBtn = root.querySelector("[data-q4-copy-cmd]");
   const tbody = root.querySelector("[data-q4-matrix-tbody]");
+  const pinRigBtn = root.querySelector("[data-v3-pin-rig]");
+  const rigLabelEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  const QUANT_ICONS = {
+    ud_iq4_xs: { icon: "huggingface", bg: "#fffbeb" },
+    gsq_iq3_xxs: { icon: "huggingface", bg: "#ecfdf5" },
+    tablefree_q4: { icon: "qwen", bg: "#eef2ff" },
+    q4_k_m: { icon: "qwen", bg: "#f1f5f9" },
+    fp8: { icon: "vllm", bg: "#f5f3ff" },
+  };
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("hw") && GPUS[sp.get("hw")]) {
+      curGpuKey = sp.get("hw");
+    } else {
+      const savedFam = v3ReadSavedRig();
+      if (savedFam === "workstation_ddr5") {
+        curGpuKey = "rtx4090_24";
+        if (ramSlider) ramSlider.value = "128";
+      } else if (savedFam === "cloud_cluster") {
+        curGpuKey = "a100_80";
+      } else if (savedFam) {
+        const mEntry = Object.entries(GPUS).find(([, v]) => v.family === savedFam);
+        if (mEntry) {
+          curGpuKey = mEntry[0];
+          if (ramSlider) ramSlider.value = String(mEntry[1].defaultRam);
+        }
+      }
+    }
+    if (sp.get("q") && QUANTS[sp.get("q")]) curQuantKey = sp.get("q");
+    if (sp.get("ram") && ramSlider) ramSlider.value = sp.get("ram");
+    if (sp.get("ctx") && ctxSlider) ctxSlider.value = sp.get("ctx");
+    if (sp.get("offload") !== null && offloadChk) offloadChk.checked = sp.get("offload") !== "0";
+  } catch {}
+
+  hwBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.q4Hw === curGpuKey));
+  qBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.q4Qpill === curQuantKey));
+
+  const syncRigHeader = () => {
+    const zh = isZh();
+    const savedFam = v3ReadSavedRig();
+    const curFam = GPUS[curGpuKey]?.family || "";
+    const isPinned = Boolean(
+      savedFam &&
+        (savedFam === curFam ||
+          (savedFam === "workstation_ddr5" && curGpuKey === "rtx4090_24") ||
+          (savedFam === "cloud_cluster" && curGpuKey === "a100_80"))
+    );
+    if (pinRigBtn) {
+      pinRigBtn.classList.toggle("is-pinned", isPinned);
+      pinRigBtn.textContent = isPinned
+        ? zh
+          ? "★ 已绑定我的设备"
+          : "★ My Rig Pinned"
+        : zh
+          ? "📌 记住当前设备"
+          : "📌 Pin My Rig";
+    }
+    if (rigLabelEl) {
+      rigLabelEl.textContent = isPinned
+        ? zh
+          ? `已自动载入你的常用设备：${GPUS[curGpuKey].label}`
+          : `Auto-loaded your pinned rig: ${GPUS[curGpuKey].label}`
+        : zh
+          ? "点「记住当前设备」，跨页面查看 Mistral 5 / DeepSeek V4.1 自动匹配你的显卡"
+          : "Pin your GPU or Mac once to auto-check fit across Qwen 4, Mistral 5 & DeepSeek";
+    }
+  };
 
   let lastTickerSig = "";
   let tickerDebounce = null;
@@ -183,6 +254,20 @@ function initQwen4VramCalculator() {
     const sysOverhead = 0.8;
 
     const zh = isZh();
+    hwBtns.forEach((btn) => {
+      const hk = btn.dataset.q4Hw;
+      const hg = GPUS[hk];
+      const dot = btn.querySelector("[data-q4-hw-dot]");
+      if (!hg || !dot) return;
+      const hMoe = q.coreGb + (!hg.unified && !offload ? q.ngramGb : hg.unified ? q.ngramGb : 0);
+      const hGpuNeed = hMoe + ctxObj.kvGb + sysOverhead;
+      const hSaved = !hg.unified && offload ? q.ngramGb : 0;
+      const hRamCap = hk === curGpuKey ? sysRam : hg.defaultRam;
+      const hRamNeed = hg.unified ? hGpuNeed + 3.5 : hSaved + 3.5;
+      const ok = hGpuNeed <= hg.vram && hRamNeed <= hRamCap;
+      dot.className = `v3-hw-fit-dot${ok ? "" : " is-oom"}`;
+      dot.textContent = ok ? (zh ? "✓ 可跑" : "✓ Fits") : "OOM";
+    });
     if (ramValEl) ramValEl.textContent = zh ? `${sysRam} GB 内存` : `${sysRam} GB RAM`;
     if (ctxValEl) ctxValEl.textContent = `${ctxObj.label} (+${ctxObj.kvGb}G)`;
     if (offloadValEl) offloadValEl.textContent = zh ? (offload ? "开启（省显存）" : "关闭（全放显卡）") : (offload ? "ON (Saves VRAM)" : "OFF (All on GPU)");
@@ -317,12 +402,13 @@ function initQwen4VramCalculator() {
           const ok = needG <= g.vram && needR <= sysRam;
           let rowTps = Math.round((g.bw * 0.62) / item.activeReadGb);
           if (!g.unified && offload && item.ngramGb > 0) rowTps = Math.round(rowTps * 0.86);
+          const qi = QUANT_ICONS[k] || { icon: "qwen", bg: "#eef2ff" };
           const action = ok
             ? `<span class="mono" style="color:#16884e;font-weight:700">✓ ~${rowTps} tok/s</span>`
-            : `<a class="pa-pill pa-pill-emerald" style="text-decoration:none" data-aff-provider="runpod" data-aff-placement="qwen4_row_${k}" href="${esc(resolveProviderUrl("runpod", "qwen4_row"))}">${zh ? "按时租用" : "Rent"} ${needG <= 24 ? "24G ($0.59/h)" : "48G ($0.89/h)"} ↗</a>`;
+            : `<a class="pa-pill pa-pill-emerald" style="text-decoration:none" data-aff-provider="runpod" data-aff-placement="qwen4_row_${k}" href="${esc(resolveProviderUrl("runpod", "qwen4_row"))}" target="_blank" rel="sponsored nofollow noopener">${zh ? "按时租用" : "Rent"} ${needG <= 24 ? "24G ($0.59/h)" : "48G ($0.89/h)"} ↗</a>`;
           return `<tr${k === curQuantKey ? ' style="background:#f3faf6"' : ""}>
-            <td><strong>${esc(item.label)}</strong><br><span style="font-size:12px;color:#5f6768">${esc(item.quality)}</span></td>
-            <td class="is-num mono">${needG.toFixed(1)} GB</td>
+            <td>${v3ProvCell({ icon: qi.icon, bg: qi.bg, name: esc(item.label), sub: esc(item.quality), pingKey: ok ? "" : "runpod" })}</td>
+            <td class="is-num mono">${v3BillCell(`${needG.toFixed(1)} GB`, needG, Math.max(g.vram, 40), !ok)}</td>
             <td class="is-num mono">${item.ngramGb > 0 ? `${item.ngramGb.toFixed(1)} GB` : "0 GB"}</td>
             <td><span class="pa-pill ${ok ? "pa-pill-emerald" : "pa-pill-slate"}">${ok ? (zh ? "当前硬件可装下 ✓" : "Fits Your Setup ✓") : `${zh ? "显存差" : "Short"} +${Math.max(0.1, needG - g.vram).toFixed(1)}G`}</span></td>
             <td class="is-num">${action}</td>
@@ -330,7 +416,9 @@ function initQwen4VramCalculator() {
         })
         .join("");
       bindAffiliateLinks(tbody);
+      root._v3ReapplyPing?.();
     }
+    syncRigHeader();
   };
 
   hwBtns.forEach((btn) => {
@@ -358,6 +446,23 @@ function initQwen4VramCalculator() {
     el?.addEventListener("change", render);
   });
 
+  pinRigBtn?.addEventListener("click", () => {
+    const fam = GPUS[curGpuKey]?.family || "";
+    if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
+    else v3WriteSavedRig(fam);
+    syncRigHeader();
+  });
+  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["runpod", "vast", "vultr", "aliyun", "siliconflow"]));
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("hw", curGpuKey);
+    u.searchParams.set("q", curQuantKey);
+    if (ramSlider) u.searchParams.set("ram", ramSlider.value);
+    if (ctxSlider) u.searchParams.set("ctx", ctxSlider.value);
+    if (offloadChk) u.searchParams.set("offload", offloadChk.checked ? "1" : "0");
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
+  });
   copyCmdBtn?.addEventListener("click", () => copyWithFeedback(copyCmdBtn, cmdPre?.textContent || ""));
   render();
 }
@@ -782,6 +887,16 @@ function initGpt63AstraCalculator() {
   const priceHybrid = root.querySelector("[data-astra-price-hybrid]");
   const verdictBanner = root.querySelector("[data-astra-verdict-banner]");
   const tbody = root.querySelector("[data-astra-tbody]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("in") && inRange) inRange.value = sp.get("in");
+    if (sp.get("out") && outRange) outRange.value = sp.get("out");
+    if (sp.get("cache") && cacheRange) cacheRange.value = sp.get("cache");
+  } catch {}
 
   const render = () => {
     const inM = Number(inRange?.value || 40);
@@ -809,6 +924,12 @@ function initGpt63AstraCalculator() {
     if (priceHybrid) priceHybrid.textContent = fmtUsd(hybrid);
 
     const zh = isZh();
+    const cacheSaved = Math.max(0, uncached - direct);
+    if (hookNoteEl) {
+      hookNoteEl.textContent = zh
+        ? `${Math.round(cachePct * 100)}% 前缀缓存每月比无缓存直省 ${fmtUsd(cacheSaved)}（${fmtUsd(uncached)} → ${fmtUsd(direct)}）`
+        : `${Math.round(cachePct * 100)}% Prefix Cache saves ${fmtUsd(cacheSaved)}/mo vs uncached list rate (${fmtUsd(uncached)} → ${fmtUsd(direct)})`;
+    }
     if (verdictBanner) {
       if (direct < 200) {
         verdictBanner.innerHTML = zh
@@ -821,75 +942,122 @@ function initGpt63AstraCalculator() {
       }
     }
 
+    const maxBillScale = Math.max(opus, uncached * 0.5, direct, 220);
     if (tbody) {
       if (zh) {
         const greyPoolUncached = inM * 1.2 + outM * 6.0;
         const bailianUrl = resolveProviderUrl("aliyun_bailian", "astra_zh_table");
         const vultrUrl = resolveProviderUrl("vultr_gpu", "astra_zh_table");
+        const netVultr = Math.max(0, direct - 300);
         tbody.innerHTML = `
           <tr style="background:#f3faf6">
-            <td><strong>★ 混合路由最省方案（25% Astra 规划 + 75% 百炼 Qwen 4 9折）</strong></td>
+            <td>${v3ProvCell({ icon: "alibabacloud", bg: "#fff7ed", name: "★ 混合路由最省（25% Astra + 75% 百炼 Qwen 4）", sub: "主模型负责架构拆解 · 国内 9 折模型执行改码", pingKey: "aliyun" })}</td>
             <td class="mono" style="font-size:12.5px">主模型架构 + 国内 9 折模型改码</td>
             <td><a href="${esc(bailianUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">立省约 68% · 领百炼 9折 ↗</a></td>
             <td class="is-num mono">215 ms</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(hybrid))}</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtUsd(hybrid)), hybrid, maxBillScale)}</td>
           </tr>
           <tr style="background:#f3faf6">
-            <td><strong>自建独享 New-API 中转网关（Vultr 海外纯净 IP）</strong></td>
+            <td>${v3ProvCell({ icon: "vultr", bg: "#eff6ff", name: "自建独享 New-API 网关（Vultr 海外纯净 IP）", sub: "独享固定出口防封号 · 完整透传 95% 官方缓存", pingKey: "vultr" })}</td>
             <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 0% 抽成</td>
             <td><a href="${esc(vultrUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="astra_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">新号送 $300 赠金 ↗</a></td>
             <td class="is-num mono">295 ms</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(Math.max(0, direct - 300)))}（赠金抵扣）</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtUsd(netVultr))}（赠金抵扣）`, netVultr, maxBillScale)}</td>
           </tr>
           <tr${direct <= 200 ? ' style="background:#f3faf6"' : ""}>
-            <td><strong>OpenAI 官方直连 API (api.openai.com/v1)</strong></td>
+            <td>${v3ProvCell({ icon: "openai", bg: "#f4f4f5", name: "OpenAI 官方直连 API", sub: "api.openai.com/v1 · 1.05M 原生上下文", pingKey: "openai" })}</td>
             <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · $40.00 输出</td>
             <td><span class="pa-pill ${direct <= 200 ? "pa-pill-emerald" : "pa-pill-slate"}">0% 加价 · 95% 缓存折扣</span></td>
             <td class="is-num mono">290 ms</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(direct))}</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtUsd(direct)), direct, maxBillScale)}</td>
           </tr>
           <tr>
-            <td><strong>OpenRouter 支付宝直充 (openai/gpt-6.3-astra)</strong></td>
+            <td>${v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter 支付宝直充", sub: "openai/gpt-6.3-astra · 免绑外币信用卡", pingKey: "openrouter" })}</td>
             <td class="mono" style="font-size:12.5px">$8.00 输入 · $0.40 缓存 · 免外币卡</td>
             <td><span class="pa-pill pa-pill-slate">支付宝扫码 (+5.5%)</span></td>
             <td class="is-num mono">345 ms</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(openrouter))}</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtUsd(openrouter)), openrouter, maxBillScale, true)}</td>
           </tr>
           <tr>
-            <td><strong>OpenAI 异步批处理 (gpt-6.3-astra:batch)</strong></td>
+            <td>${v3ProvCell({ icon: "openai", bg: "#eff6ff", name: "OpenAI 异步批处理 (Batch)", sub: "gpt-6.3-astra:batch · 24h 内异步返回", pingKey: "openai" })}</td>
             <td class="mono" style="font-size:12.5px">$4.00 输入 · $20.00 输出（24h 返回）</td>
             <td><span class="pa-pill pa-pill-slate">官方 5 折批处理</span></td>
             <td class="is-num mono">异步</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(uncached * 0.5))}</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtUsd(uncached * 0.5)), uncached * 0.5, maxBillScale)}</td>
           </tr>
           <tr style="background:#fdfcf9">
-            <td><strong>市面低倍率中转池（0.15x 无缓存行情参照）</strong></td>
+            <td>${v3ProvCell({ icon: "relay", bg: "#fef3c7", name: "市面低倍率中转池（0.15x 无缓存行情）", sub: "多数逆向渠道无前缀缓存且存在降智风险" })}</td>
             <td class="mono" style="font-size:12.5px">约 $1.20 输入（无缓存全价扣）· $6.00 输出</td>
             <td><a href="/zh?model=gpt-6.3-astra#test-tool" class="pa-pill pa-pill-amber" style="text-decoration:none">无税票易降智 · 测手头Key →</a></td>
             <td class="is-num mono">需自测</td>
-            <td class="is-num mono" style="font-weight:700">${esc(fmtUsd(greyPoolUncached))}</td>
+            <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtUsd(greyPoolUncached)), greyPoolUncached, maxBillScale, true)}</td>
           </tr>`;
         bindAffiliateLinks(tbody);
+        root._v3ReapplyPing?.();
       } else {
+        const netAzure = Math.max(0, direct - 200);
         const rowsData = [
-          ["OpenAI Direct API (api.openai.com/v1)", "$8.00 in · $0.40 cache · $40.00 out", "0% Markup", "290 ms", fmtUsd(direct), direct <= 200],
-          ["OpenAI Async Batch (gpt-6.3-astra:batch)", "$4.00 in · $20.00 out (24h SLA)", "50% Batch Off", "Async", fmtUsd(uncached * 0.5), false],
-          ["Azure AI Foundry (Enterprise ZDR)", "$8.00 in · $0.40 cache · $40.00 out", "$200 Trial Credit", "310 ms", `${fmtUsd(Math.max(0, direct - 200))} (Mo 1)`, false],
-          ["OpenRouter (openai/gpt-6.3-astra)", "$8.00 in · $0.40 cache · $40.00 out", "+5.5% Top-Up Fee", "345 ms", fmtUsd(openrouter), false],
-          ["Claude Opus 5.5 Equivalent", "$15.00 in · $1.50 cache · $75.00 out", "90% Cache Off", "640 ms", fmtUsd(opus), false],
-          ["Hybrid CLI (25% Astra + 75% Qwen 4)", "Blended Architect + Worker", "Saves ~68%", "215 ms", fmtUsd(hybrid), true],
+          {
+            cell: v3ProvCell({ icon: "qwen", bg: "#ecfdf5", name: "Hybrid CLI (25% Astra + 75% Qwen 4)", sub: "Astra architect + open-weight file edits", pingKey: "openrouter" }),
+            r: "Blended Architect + Worker",
+            f: "Saves ~68%",
+            t: "215 ms",
+            bHtml: v3BillCell(fmtUsd(hybrid), hybrid, maxBillScale),
+            best: true,
+          },
+          {
+            cell: v3ProvCell({ icon: "openai", bg: "#f4f4f5", name: "OpenAI Direct API", sub: "api.openai.com/v1 · 1.05M native context", pingKey: "openai" }),
+            r: "$8.00 in · $0.40 cache · $40.00 out",
+            f: "0% Markup",
+            t: "290 ms",
+            bHtml: v3BillCell(fmtUsd(direct), direct, maxBillScale),
+            best: direct <= 200,
+          },
+          {
+            cell: v3ProvCell({ icon: "openai", bg: "#eff6ff", name: "OpenAI Async Batch", sub: "gpt-6.3-astra:batch · 24h completion SLA", pingKey: "openai" }),
+            r: "$4.00 in · $20.00 out (24h SLA)",
+            f: "50% Batch Off",
+            t: "Async",
+            bHtml: v3BillCell(fmtUsd(uncached * 0.5), uncached * 0.5, maxBillScale),
+            best: false,
+          },
+          {
+            cell: v3ProvCell({ icon: "azure", bg: "#eff6ff", name: "Azure AI Foundry (Enterprise ZDR)", sub: "Zero Data Retention · SOC2 / HIPAA VPC", pingKey: "azure" }),
+            r: "$8.00 in · $0.40 cache · $40.00 out",
+            f: "$200 Trial Credit",
+            t: "310 ms",
+            bHtml: v3BillCell(`${fmtUsd(netAzure)} (Mo 1)`, netAzure, maxBillScale),
+            best: false,
+          },
+          {
+            cell: v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter Unified Gateway", sub: "openai/gpt-6.3-astra · Multi-cloud failover", pingKey: "openrouter" }),
+            r: "$8.00 in · $0.40 cache · $40.00 out",
+            f: "+5.5% Top-Up Fee",
+            t: "345 ms",
+            bHtml: v3BillCell(fmtUsd(openrouter), openrouter, maxBillScale, true),
+            best: false,
+          },
+          {
+            cell: v3ProvCell({ icon: "claude", bg: "#fdf2ed", name: "Claude Opus 5.5 Equivalent", sub: "Anthropic flagship benchmark at same volume", pingKey: "anthropic" }),
+            r: "$15.00 in · $1.50 cache · $75.00 out",
+            f: "90% Cache Off",
+            t: "640 ms",
+            bHtml: v3BillCell(fmtUsd(opus), opus, maxBillScale, true),
+            best: false,
+          },
         ];
         tbody.innerHTML = rowsData
           .map(
-            ([p, r, f, t, b, best]) => `<tr${best ? ' style="background:#f3faf6"' : ""}>
-              <td><strong>${esc(p)}</strong></td>
-              <td class="mono" style="font-size:12.5px">${esc(r)}</td>
-              <td><span class="pa-pill ${best ? "pa-pill-emerald" : "pa-pill-slate"}">${esc(f)}</span></td>
-              <td class="is-num mono">${esc(t)}</td>
-              <td class="is-num mono" style="font-weight:700">${esc(b)}</td>
+            (row) => `<tr${row.best ? ' style="background:#f3faf6"' : ""}>
+              <td>${row.cell}</td>
+              <td class="mono" style="font-size:12.5px">${esc(row.r)}</td>
+              <td><span class="pa-pill ${row.best ? "pa-pill-emerald" : "pa-pill-slate"}">${esc(row.f)}</span></td>
+              <td class="is-num mono">${esc(row.t)}</td>
+              <td class="is-num mono" style="font-weight:700">${row.bHtml}</td>
             </tr>`
           )
           .join("");
+        root._v3ReapplyPing?.();
       }
     }
   };
@@ -956,6 +1124,15 @@ function initGpt63AstraCalculator() {
     runProbe(false);
   });
   demoBtn?.addEventListener("click", () => runProbe(true));
+  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["openai", "azure", "openrouter", "anthropic", "aliyun", "vultr"]));
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    if (inRange) u.searchParams.set("in", inRange.value);
+    if (outRange) u.searchParams.set("out", outRange.value);
+    if (cacheRange) u.searchParams.set("cache", cacheRange.value);
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
+  });
 
   render();
 }
@@ -975,6 +1152,8 @@ const V3_PING_ENDPOINTS = {
   aliyun: "https://dashscope.aliyuncs.com/",
   deepinfra: "https://api.deepinfra.com/",
   openai: "https://api.openai.com/",
+  anthropic: "https://api.anthropic.com/",
+  azure: "https://models.inference.ai.azure.com/",
   vultr: "https://www.vultr.com/favicon.ico",
   runpod: "https://www.runpod.io/favicon.ico",
   vast: "https://cloud.vast.ai/favicon.ico",

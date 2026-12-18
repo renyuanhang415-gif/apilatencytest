@@ -5753,6 +5753,13 @@ body.is-radar-page .content-section {
   flex-shrink: 0;
 }
 
+.v3-mbar-row.is-wide .v3-mbar-label {
+  width: 172px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .v3-mbar-track {
   flex: 1;
   height: 14px;
@@ -5869,5 +5876,9 @@ body.is-radar-page .content-section {
   .v3-meter-cap {
     width: 68px;
     font-size: 10.5px;
+  }
+  .v3-mbar-row.is-wide .v3-mbar-label {
+    width: 120px;
+    font-size: 11px;
   }
 }

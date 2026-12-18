@@ -216,7 +216,10 @@
       <section class="pa-header-zone" data-qwen4-vram-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">支持 20.5B N-Gram 词表卸载精算 · 自动生成 llama.cpp / vLLM 命令</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/qwen.svg" alt="Qwen 4 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/huggingface.svg" alt="Hugging Face 图标" width="18" height="18" /><span>Qwen4-35B-A3B · GGUF / FP8</span></span>
+              <span class="v3-crest"><img src="/icons/vllm.svg" alt="vLLM llama.cpp 图标" width="18" height="18" /><span>20.5B N-Gram 内存卸载精算</span></span>
+            </div>
             <h1>Qwen 4 显存计算器：35B-A3B GGUF 量化、内存卸载与显卡适配</h1>
             <p class="pa-subtitle">点击下方的显卡或 Mac 型号，直观查看 <code>Qwen4-35B-A3B</code> 是否装得进你的显存、开启 20.5B N-Gram 词表内存卸载能省下多少 GB 显存，以及预估吐字速度（tok/s）与一键启动命令。</p>
           </div>
@@ -224,34 +227,52 @@
         </div>
 
         <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>点「记住当前设备」，跨页面查看 Mistral 5 / DeepSeek V4.1 自动匹配你的显卡</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-pin-rig>📌 记住当前设备</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测云算力延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制配置链接</button>
+            </div>
+          </div>
+
           <div class="p3-step-label"><span class="p3-step-num">1</span> 选择你的显卡或 Mac 统一内存机型</div>
           <div class="p3-hw-grid" role="group" aria-label="选择 GPU 或 Mac 硬件">
             <button type="button" class="p3-hw-card" data-q4-hw="rtx3060_12">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX 图标" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">12 GB</span>
               <span class="p3-hw-name">RTX 3060 / 4070</span>
               <span class="p3-hw-tag">主流入门独显</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="rtx4070ti_16">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX 图标" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">16 GB</span>
               <span class="p3-hw-name">RTX 4070 Ti / 5070</span>
               <span class="p3-hw-tag">可装 IQ3_XXS</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-q4-hw="rtx4090_24">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX 4090 图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-q4-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">24 GB</span>
               <span class="p3-hw-name">RTX 3090 / 4090</span>
               <span class="p3-hw-tag">本地甜点卡 ★</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="mac_16">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon 图标" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">16 GB</span>
               <span class="p3-hw-name">Mac M3 / M4</span>
               <span class="p3-hw-tag">统一内存</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="mac_36">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon Max 图标" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">36 GB</span>
               <span class="p3-hw-name">MacBook Pro Max</span>
               <span class="p3-hw-tag">统一内存</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="a100_80">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA A100 H100 图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-q4-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">80 GB</span>
               <span class="p3-hw-name">云端 A100 / H100</span>
               <span class="p3-hw-tag">满血无损 FP8</span>
@@ -312,7 +333,7 @@
 
             <div class="p3-rescue-alert" data-q4-rescue hidden>
               <div data-q4-rescue-text><strong>当前显卡显存不足。</strong>可按小时租用云端 RTX 4090（$0.59/小时）30 秒拉起满血实例：</div>
-              <a class="pa-aff-cta" data-q4-rescue-btn data-aff-provider="runpod" data-aff-placement="qwen4_oom_rescue_zh" href="https://runpod.io?ref=2vhev9ns" rel="sponsored noopener" target="_blank">按时租用云端 GPU ↗</a>
+              <a class="pa-aff-cta" data-q4-rescue-btn data-aff-provider="runpod" data-aff-placement="qwen4_oom_rescue_zh" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">按时租用云端 GPU ↗</a>
             </div>
 
             <div class="p3-speed-ticker">
@@ -378,6 +399,42 @@
             </table>
           </div>
         </div>
+
+        <div class="pa-aff-grid" aria-label="Qwen 4 云端 API 直连与按小时租显卡方案">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#fff7ed"><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /></span><span class="pa-aff-title">阿里云百炼 (官方 9 折)</span></span>
+                <span class="pa-pill pa-pill-emerald">免本地显卡</span>
+              </div>
+              <div class="pa-aff-price">官方直连 + 专票</div>
+              <p class="pa-aff-desc">显存不够无需硬买硬件，直接调用阿里云百炼满血 <code>Qwen 4</code> 按量接口或开通百炼 Token Plan 包月，支持开具企业增值税专票。</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="aliyun_bailian" data-aff-placement="qwen4_zh_card_bailian" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" rel="sponsored nofollow noopener" target="_blank">领阿里云百炼 9 折券 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/siliconcloud.svg" alt="硅基流动图标" width="18" height="18" /></span><span class="pa-aff-title">硅基流动 SiliconFlow</span></span>
+                <span class="pa-pill pa-pill-emerald">实名送 ¥16</span>
+              </div>
+              <div class="pa-aff-price">¥0 免费试跑</div>
+              <p class="pa-aff-desc">新户实名即赠 ¥16 算力金，9B 以下轻量模型永久免费，满血 Qwen 4 系列国内低延迟直连，用多少扣多少、余额永不清零。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="siliconflow" data-aff-placement="qwen4_zh_card_sf" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">领硅基流动 ¥16 额度 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai 图标" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai / RunPod 云显卡</span></span>
+                <span class="pa-pill pa-pill-amber">按秒计费</span>
+              </div>
+              <div class="pa-aff-price">4090 $0.48/h 起</div>
+              <p class="pa-aff-desc">需要完全私有的无日志容器环境时，可按小时随开随停租借 24G RTX 4090 或 80G A100/H100 节点一键跑满血 FP8。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="qwen4_zh_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">挑选 Vast.ai 4090 节点 ↗</a>
+          </div>
+        </div>
       </section>
 
       <section class="pa-ledger-block">
@@ -389,6 +446,42 @@
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">开启 q8_0 KV Cache 与 Flash Attention 防止长上下文掉速</h3>
             <div class="pa-qa-a"><p>上方自动生成的命令默认附带了 <code>-fa -ctk q8_0 -ctv q8_0</code>。将 KV Cache 从 FP16 压缩为 8-bit 在代码与推理任务上几乎零精度损失，却能把 32K 至 128K 长上下文的显存占用直接砍半。服务启动在本地 8080 或 8000 端口后，若通过公网隧道暴露给团队使用，可随时回到本站 <a href="/zh">接口测速台</a> 校验流式 TTFT 与 JSON Schema 兼容性。</p></div>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Qwen 4 云端 API 直连与按小时租显卡方案">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#fff7ed"><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /></span><span class="pa-aff-title">阿里云百炼 (官方 9 折)</span></span>
+                <span class="pa-pill pa-pill-emerald">免本地显卡</span>
+              </div>
+              <div class="pa-aff-price">官方直连 + 专票</div>
+              <p class="pa-aff-desc">显存不够无需硬买硬件，直接调用阿里云百炼满血 <code>Qwen 4</code> 按量接口或开通百炼 Token Plan 包月，支持开具企业增值税专票。</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="aliyun_bailian" data-aff-placement="qwen4_zh_card_bailian" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" rel="sponsored nofollow noopener" target="_blank">领阿里云百炼 9 折券 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/siliconcloud.svg" alt="硅基流动图标" width="18" height="18" /></span><span class="pa-aff-title">硅基流动 SiliconFlow</span></span>
+                <span class="pa-pill pa-pill-emerald">实名送 ¥16</span>
+              </div>
+              <div class="pa-aff-price">¥0 免费试跑</div>
+              <p class="pa-aff-desc">新户实名即赠 ¥16 算力金，9B 以下轻量模型永久免费，满血 Qwen 4 系列国内低延迟直连，用多少扣多少、余额永不清零。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="siliconflow" data-aff-placement="qwen4_zh_card_sf" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">领硅基流动 ¥16 额度 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai 图标" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai / RunPod 云显卡</span></span>
+                <span class="pa-pill pa-pill-amber">按秒计费</span>
+              </div>
+              <div class="pa-aff-price">4090 $0.48/h 起</div>
+              <p class="pa-aff-desc">需要完全私有的无日志容器环境时，可按小时随开随停租借 24G RTX 4090 或 80G A100/H100 节点一键跑满血 FP8。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="qwen4_zh_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">挑选 Vast.ai 4090 节点 ↗</a>
           </div>
         </div>
       </section>
@@ -410,6 +503,42 @@
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">16GB 显存显卡（如 RTX 4070 Ti Super / 5070）能本地跑 Qwen 4 35B 吗？</h3>
             <div class="pa-qa-a"><p>可以。在上方量化档位里点选「GSQ-RCO IQ3_XXS（14.2G）」并保持开启「N-Gram 卸载到内存」，加上 8K–16K 上下文 KV Cache 后总显存刚好控制在 15.6 GB 以内，配合 32GB 以上电脑内存即可单卡运行。</p></div>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Qwen 4 云端 API 直连与按小时租显卡方案">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#fff7ed"><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /></span><span class="pa-aff-title">阿里云百炼 (官方 9 折)</span></span>
+                <span class="pa-pill pa-pill-emerald">免本地显卡</span>
+              </div>
+              <div class="pa-aff-price">官方直连 + 专票</div>
+              <p class="pa-aff-desc">显存不够无需硬买硬件，直接调用阿里云百炼满血 <code>Qwen 4</code> 按量接口或开通百炼 Token Plan 包月，支持开具企业增值税专票。</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="aliyun_bailian" data-aff-placement="qwen4_zh_card_bailian" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" rel="sponsored nofollow noopener" target="_blank">领阿里云百炼 9 折券 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/siliconcloud.svg" alt="硅基流动图标" width="18" height="18" /></span><span class="pa-aff-title">硅基流动 SiliconFlow</span></span>
+                <span class="pa-pill pa-pill-emerald">实名送 ¥16</span>
+              </div>
+              <div class="pa-aff-price">¥0 免费试跑</div>
+              <p class="pa-aff-desc">新户实名即赠 ¥16 算力金，9B 以下轻量模型永久免费，满血 Qwen 4 系列国内低延迟直连，用多少扣多少、余额永不清零。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="siliconflow" data-aff-placement="qwen4_zh_card_sf" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">领硅基流动 ¥16 额度 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai 图标" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai / RunPod 云显卡</span></span>
+                <span class="pa-pill pa-pill-amber">按秒计费</span>
+              </div>
+              <div class="pa-aff-price">4090 $0.48/h 起</div>
+              <p class="pa-aff-desc">需要完全私有的无日志容器环境时，可按小时随开随停租借 24G RTX 4090 或 80G A100/H100 节点一键跑满血 FP8。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="qwen4_zh_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">挑选 Vast.ai 4090 节点 ↗</a>
           </div>
         </div>
       </section>

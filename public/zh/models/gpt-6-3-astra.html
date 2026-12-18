@@ -220,7 +220,10 @@
       <section class="pa-header-zone" data-astra-calc-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">OpenAI 2026-12 旗舰推理模型 · 1.05M 上下文 · 官方 / 中转 / 自建全渠道算账</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/openai.svg" alt="OpenAI 图标" width="18" height="18" /><span>gpt-6.3-astra · 1.05M 上下文</span></span>
+              <span class="v3-crest"><img src="/icons/alibabacloud.svg" alt="阿里云百炼混合路由图标" width="18" height="18" /><span>95% 前缀缓存 ($0.40/1M) + 混合分流</span></span>
+            </div>
             <h1>GPT-6.3 Astra 价格与最便宜调用方案：95% 缓存 vs 中转折算与 $200 Pro</h1>
             <p class="pa-subtitle">拖动下方输入量、输出思考量与 95% 缓存命中率滑块，同屏对比 <code>gpt-6.3-astra</code> 官方直连、OpenRouter 支付宝、市面低倍率无缓存中转站行情、Vultr <code>$300</code> 自建独享中转与百炼 Qwen 4 混合路由的真实月账单，并一键校验手头接口是否被静默降级。</p>
           </div>
@@ -228,6 +231,17 @@
         </div>
 
         <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>80% 前缀缓存每月比无缓存直省 $243（$440 → $197）</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测我当前网络延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制算账链接</button>
+            </div>
+          </div>
+
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
             <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> 按量付费 API vs $200/月 ChatGPT Pro 盈亏滑块</span>
             <div class="pa-segmented" aria-label="GPT-6.3 Astra 典型负载预设">
@@ -254,22 +268,22 @@
 
           <div class="p3-bar-race" aria-label="月度账单柱状对比">
             <div class="p3-race-row">
-              <span class="p3-race-label">无缓存原价直调 (0% 缓存)</span>
+              <span class="p3-race-label" style="display:inline-flex;align-items:center;gap:6px"><img src="/icons/openai.svg" alt="OpenAI 无缓存图标" width="15" height="15" /><span>无缓存原价直调 (0%)</span></span>
               <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-uncached style="width:92%;background:#94a3b8"></div></div>
               <span class="p3-race-price" data-astra-price-uncached>$440</span>
             </div>
             <div class="p3-race-row">
-              <span class="p3-race-label">OpenAI 官方直连 API（含缓存）</span>
+              <span class="p3-race-label" style="display:inline-flex;align-items:center;gap:6px"><img src="/icons/openai.svg" alt="OpenAI 缓存图标" width="15" height="15" /><span>OpenAI 官方直连（含缓存）</span></span>
               <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-direct style="width:41%;background:#2563eb"></div></div>
               <span class="p3-race-price" data-astra-price-direct>$196.80</span>
             </div>
             <div class="p3-race-row">
-              <span class="p3-race-label">ChatGPT Pro 包月封顶价</span>
+              <span class="p3-race-label" style="display:inline-flex;align-items:center;gap:6px"><img src="/icons/openai.svg" alt="ChatGPT Pro 图标" width="15" height="15" /><span>ChatGPT Pro 包月封顶</span></span>
               <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-pro style="width:45%;background:#d97706"></div></div>
               <span class="p3-race-price">$200.00</span>
             </div>
             <div class="p3-race-row">
-              <span class="p3-race-label" style="color:#16884e">★ 混合路由（25% Astra + 75% Qwen 4）</span>
+              <span class="p3-race-label" style="color:#16884e;display:inline-flex;align-items:center;gap:6px"><img src="/icons/qwen.svg" alt="Qwen 4 混合路由图标" width="15" height="15" /><span>★ 混合路由（25% Astra + 75% Qwen 4）</span></span>
               <div class="p3-race-track"><div class="p3-race-fill" data-astra-bar-hybrid style="width:17%;background:#16884e"></div></div>
               <span class="p3-race-price" style="color:#16884e" data-astra-price-hybrid>$78.10</span>
             </div>

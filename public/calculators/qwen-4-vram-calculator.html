@@ -172,6 +172,10 @@
       <section class="pa-header-zone" data-qwen4-vram-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/qwen.svg" alt="Qwen 4 logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/huggingface.svg" alt="Hugging Face logo" width="18" height="18" /><span>Qwen4-35B-A3B · GGUF / FP8</span></span>
+              <span class="v3-crest"><img src="/icons/vllm.svg" alt="vLLM llama.cpp logo" width="18" height="18" /><span>20.5B N-Gram RAM Offload</span></span>
+            </div>
             <h1>Qwen 4 VRAM Calculator: 35B-A3B GGUF, N-Gram Offload &amp; GPU Fit</h1>
             <p class="pa-subtitle">Click your GPU or Mac below in this interactive Qwen 4 VRAM calculator to see visually whether Qwen4-35B-A3B fits inside your graphics memory, how much VRAM you save by shifting the 20.5B N-gram table to regular PC RAM, and your live token speed.</p>
           </div>
@@ -179,34 +183,52 @@
         </div>
 
         <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>Pin your GPU or Mac once to auto-check fit across Qwen 4, Mistral 5 &amp; DeepSeek</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-pin-rig>📌 Pin My Rig</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ Test Cloud GPU Latency</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 Share Config</button>
+            </div>
+          </div>
+
           <div class="p3-step-label"><span class="p3-step-num">1</span> Pick Your Graphics Card or Mac</div>
           <div class="p3-hw-grid" role="group" aria-label="Select GPU or Mac hardware">
             <button type="button" class="p3-hw-card" data-q4-hw="rtx3060_12">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">12 GB</span>
               <span class="p3-hw-name">RTX 3060 / 4070</span>
               <span class="p3-hw-tag">Mid-range PC</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="rtx4070ti_16">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">16 GB</span>
               <span class="p3-hw-name">RTX 4070 Ti / 5070</span>
               <span class="p3-hw-tag">Fits IQ3_XXS</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-q4-hw="rtx4090_24">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX 4090 icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-q4-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">24 GB</span>
               <span class="p3-hw-name">RTX 3090 / 4090</span>
               <span class="p3-hw-tag">Sweet Spot ★</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="mac_16">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">16 GB</span>
               <span class="p3-hw-name">Mac M3 / M4</span>
               <span class="p3-hw-tag">Unified RAM</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="mac_36">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon Max icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-q4-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">36 GB</span>
               <span class="p3-hw-name">MacBook Pro Max</span>
               <span class="p3-hw-tag">Unified RAM</span>
             </button>
             <button type="button" class="p3-hw-card" data-q4-hw="a100_80">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA A100 H100 icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-q4-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">80 GB</span>
               <span class="p3-hw-name">Cloud A100 / H100</span>
               <span class="p3-hw-tag">Full FP8 Speed</span>
@@ -267,7 +289,7 @@
 
             <div class="p3-rescue-alert" data-q4-rescue hidden>
               <div data-q4-rescue-text><strong>Your GPU is short on VRAM.</strong> Boot Qwen 4 on an instant cloud RTX 4090 ($0.59/hr) in 30 seconds:</div>
-              <a class="pa-aff-cta" data-q4-rescue-btn data-aff-provider="runpod" data-aff-placement="qwen4_oom_rescue" href="https://runpod.io?ref=2vhev9ns" rel="sponsored noopener" target="_blank">Rent Cloud GPU ($5–$500 Bonus) ↗</a>
+              <a class="pa-aff-cta" data-q4-rescue-btn data-aff-provider="runpod" data-aff-placement="qwen4_oom_rescue" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">Rent Cloud GPU ($5–$500 Bonus) ↗</a>
             </div>
 
             <div class="p3-speed-ticker">
@@ -313,27 +335,36 @@
         <div class="pa-aff-grid" aria-label="On-demand Cloud GPU rental options for Qwen 4">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Instant GPU Pods</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/runpod.svg" alt="RunPod logo" width="18" height="18" /></span><span class="pa-aff-title">RunPod GPU Pods</span></span>
+                <span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span>
+              </div>
               <div class="pa-aff-price">$0.59–$1.39/hr</div>
               <p class="pa-aff-desc">Don't have a 24GB+ card? Boot an RTX 4090 (24GB), L40S (48GB), or A100 (80GB) in 30 seconds, billed per second—plus a $5–$500 first-top-up credit bonus.</p>
             </div>
-            <a class="pa-aff-cta" data-aff-provider="runpod" data-aff-placement="qwen4_card_runpod" href="https://runpod.io?ref=2vhev9ns" rel="sponsored noopener" target="_blank">Deploy Qwen 4 on RunPod ↗</a>
+            <a class="pa-aff-cta" data-aff-provider="runpod" data-aff-placement="qwen4_card_runpod" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">Deploy Qwen 4 on RunPod ↗</a>
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai On-Demand GPUs</span><span class="pa-pill pa-pill-amber">Lowest 4090 Rate</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai logo" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai On-Demand</span></span>
+                <span class="pa-pill pa-pill-amber">Lowest 4090 Rate</span>
+              </div>
               <div class="pa-aff-price">$0.17–$0.48/hr</div>
               <p class="pa-aff-desc">Rent verified RTX 5070 Ti (16GB), RTX 4090 (24GB), or A100 (80GB) marketplace instances at the lowest hourly rates with 1-click llama.cpp &amp; vLLM templates.</p>
             </div>
-            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="qwen4_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored noopener" target="_blank">Browse Vast.ai $0.48/h 4090s ↗</a>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="qwen4_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Browse Vast.ai $0.48/h 4090s ↗</a>
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU (NVIDIA)</span><span class="pa-pill pa-pill-emerald">$300 Free Credit</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr logo" width="18" height="18" /></span><span class="pa-aff-title">Vultr Cloud GPU</span></span>
+                <span class="pa-pill pa-pill-emerald">$300 Free Credit</span>
+              </div>
               <div class="pa-aff-price">A100 / A40 / L40S</div>
               <p class="pa-aff-desc">New accounts unlock $300 in 30-day promotional cloud credit across 32 global regions for low-latency OpenAI-compatible <code>/v1</code> serving.</p>
             </div>
-            <a class="pa-aff-cta is-outline" data-aff-provider="vultr_gpu" data-aff-placement="qwen4_card_vultr_300" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored noopener" target="_blank">Claim $300 Vultr GPU Credit ↗</a>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vultr_gpu" data-aff-placement="qwen4_card_vultr_300" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Claim $300 Vultr GPU Credit ↗</a>
           </div>
         </div>
         <p class="pa-disclosure-note">Transparency note: Cloud deployment links above may earn a partner referral commission at zero added cost to you. Prefer serverless per-token billing? Check our <a href="/models/qwen-4">0%-markup Qwen 4 API Pricing table ($0.06–$0.35/1M)</a>.</p>

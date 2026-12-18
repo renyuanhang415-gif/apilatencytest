@@ -172,6 +172,10 @@
       <section class="pa-header-zone" data-cc-pricing-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/claudecode.svg" alt="Claude Code logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/anthropic.svg" alt="Anthropic logo" width="18" height="18" /><span>5h Rolling Cap &amp; 90% Cache</span></span>
+              <span class="v3-crest"><img src="/icons/openrouter.svg" alt="OpenRouter logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/qwen.svg" alt="Qwen 4 logo" width="18" height="18" /><span>Hybrid Subagent Split</span></span>
+            </div>
             <h1>Claude Code Pricing Calculator: 5-Hour Limits vs Anthropic API</h1>
             <p class="pa-subtitle">Model real monthly Claude Code pricing across Claude Pro ($20), Max 5x ($100), Max 20x ($200), and direct Anthropic API pricing—accounting for 5-hour rolling caps, parallel subagent fan-out, and 90% prompt cache reads.</p>
             <div class="pa-sync-meta">
@@ -209,6 +213,17 @@
         </div>
 
         <div class="pa-control-dock">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>Peak 5h burst: ~74 quota units · Hybrid Router cuts API spend by ~29%</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ Test /v1/messages Latency</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 Share Workload</button>
+            </div>
+          </div>
+
           <div class="pa-dock-top">
             <div class="pa-segmented" aria-label="Claude Code developer workload presets">
               <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="28" data-ctx="35" data-sub="1" data-mix="sonnet_cache90">Light CLI · 28/day</button>
@@ -247,6 +262,11 @@
               </div>
             </div>
           </form>
+
+          <div class="v3-think-card" style="margin:12px 0 0">
+            <div style="font-size:12px;font-weight:700;color:#1e292b;margin-bottom:8px" data-ccp-battery-title>🔋 Peak 5-Hour Rolling Window Burst (~74 units) vs Subscription Lockout Caps</div>
+            <div class="v3-dual-meters" data-ccp-battery-bars></div>
+          </div>
         </div>
 
         <div class="pa-board-card">

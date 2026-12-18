@@ -577,6 +577,19 @@ function initCodingPlanCalculator() {
   const claudeCostEl = root.querySelector("[data-calc-claude-cost]");
   const tbody = root.querySelector("[data-calc-tbody]");
   const presetBtns = root.querySelectorAll("[data-coding-preset]");
+  const raceBarsEl = root.querySelector("[data-coding-race-bars]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("seats") && seatsEl) seatsEl.value = sp.get("seats");
+    if (sp.get("runs") && runsEl) runsEl.value = sp.get("runs");
+    if (sp.get("ctx") && ctxEl) ctxEl.value = sp.get("ctx");
+    if (sp.get("tier") && tierEl) tierEl.value = sp.get("tier");
+    if (sp.get("cache") && cacheEl) cacheEl.value = sp.get("cache");
+  } catch {}
 
   const rates = {
     open: { inUsd: 0.45, outUsd: 1.35 },
@@ -640,6 +653,7 @@ function initCodingPlanCalculator() {
     const options = [
       {
         brand: "byok",
+        pingKey: "openrouter",
         name: "BYOK Direct API",
         sub: "Cline · Roo Code · OpenCode",
         chips: ["0% Markup", `${Math.round(cacheHit * 100)}% Cache`, `${monthlyInputMPerDev.toFixed(0)}M In`],
@@ -649,6 +663,7 @@ function initCodingPlanCalculator() {
       },
       {
         brand: "claude",
+        pingKey: "anthropic",
         name: claudeTierName,
         sub: "Claude Code CLI & Web",
         chips: claudeChips,
@@ -658,6 +673,7 @@ function initCodingPlanCalculator() {
       },
       {
         brand: "cursor",
+        pingKey: "openai",
         name: cursorTierName,
         sub: "Cursor IDE · Dec 2026 Tiers",
         chips: cursorChips,
@@ -667,6 +683,7 @@ function initCodingPlanCalculator() {
       },
       {
         brand: "windsurf",
+        pingKey: "deepseek",
         name: "Windsurf Pro",
         sub: "Cascade IDE + Credit Packs",
         chips: ["$15 Base", "Add-on Packs"],
@@ -676,16 +693,38 @@ function initCodingPlanCalculator() {
       },
     ].sort((a, b) => a.total - b.total);
 
+    const maxTotal = Math.max(options[options.length - 1].total, 40);
+    const saveVsWorst = Math.max(0, options[options.length - 1].total - options[0].total);
+
     if (winnerEl) winnerEl.textContent = options[0].name;
     if (apiCostEl) apiCostEl.textContent = `${fmtUsd(byokTotal)}/mo`;
     if (cursorCostEl) cursorCostEl.textContent = `${fmtUsd(cursorTotal)}/mo`;
     if (claudeCostEl) claudeCostEl.textContent = `${fmtUsd(claudeTotal)}/mo`;
+    if (hookNoteEl) {
+      hookNoteEl.textContent = `${options[0].name} saves ${fmtUsd(saveVsWorst)}/mo vs ${options[options.length - 1].name} across ${seats} ${seats === 1 ? "seat" : "seats"}`;
+    }
+
+    if (raceBarsEl) {
+      const iconMap = { byok: "qwen", claude: "claudecode", cursor: "cursor", windsurf: "windsurf" };
+      raceBarsEl.innerHTML = options
+        .map((o, idx) => {
+          const pct = Math.max(8, Math.min(100, Math.round((o.total / maxTotal) * 100)));
+          const isWorst = idx === options.length - 1 && options.length > 1;
+          return `<div class="v3-mbar-row is-wide">
+            <span class="v3-mbar-label" style="display:inline-flex;align-items:center;gap:6px"><img src="/icons/${iconMap[o.brand] || "byok"}.svg" alt="${o.brand} icon" width="15" height="15" /><span>${o.name.split(" (")[0]}</span></span>
+            <div class="v3-mbar-track"><div class="v3-mbar-fill${isWorst ? " is-loss" : ""}" style="width:${pct}%"></div></div>
+            <span class="v3-mbar-val" style="color:${idx === 0 ? "#15803d" : "#273032"}">${fmtUsd(o.total)}</span>
+          </div>`;
+        })
+        .join("");
+    }
 
     if (tbody) {
       tbody.innerHTML = options
         .map((o, idx) => {
           const chipsHtml = o.chips.map((ch) => `<span class="pa-pill pa-pill-emerald">${ch}</span>`).join(" ");
-          return `<tr>
+          const pct = Math.max(8, Math.min(100, Math.round((o.total / maxTotal) * 100)));
+          return `<tr${idx === 0 ? ' style="background:#f3faf6"' : ""}>
             <td>
               <div class="pa-entity">
                 ${brandCircleHtml(o.brand, idx === 0 ? "is-top" : "")}
@@ -693,6 +732,7 @@ function initCodingPlanCalculator() {
                   <div class="pa-entity-title">
                     <span>${o.name}</span>
                     ${idx === 0 ? `<span class="pa-pill pa-pill-emerald">Lowest Spend</span>` : ""}
+                    <span class="v3-ping-pill" data-v3-ping-slot="${o.pingKey}" hidden></span>
                   </div>
                   <span class="pa-entity-sub">${o.sub}</span>
                 </div>
@@ -705,10 +745,16 @@ function initCodingPlanCalculator() {
               </div>
             </td>
             <td class="is-num mono">${seats} ${seats === 1 ? "seat" : "seats"}</td>
-            <td class="is-num"><span class="pa-price-num ${idx === 0 ? "is-best" : ""}">${fmtUsd(o.total)}/mo</span></td>
+            <td class="is-num">
+              <div class="v3-bill-wrap">
+                <span class="pa-price-num ${idx === 0 ? "is-best" : ""}">${fmtUsd(o.total)}/mo</span>
+                <div class="v3-bill-mini-track"><div class="v3-bill-mini-fill${idx === options.length - 1 ? " is-expensive" : ""}" style="width:${pct}%"></div></div>
+              </div>
+            </td>
           </tr>`;
         })
         .join("");
+      root._v3ReapplyPing?.();
     }
   };
 
@@ -727,6 +773,67 @@ function initCodingPlanCalculator() {
       if (tierEl && btn.dataset.tier) tierEl.value = btn.dataset.tier;
       render();
     });
+  });
+
+  pingBtn?.addEventListener("click", async () => {
+    pingBtn.disabled = true;
+    pingBtn.textContent = "⚡ Probing RTT...";
+    const probes = {
+      openrouter: "https://openrouter.ai/api/v1/models",
+      anthropic: "https://api.anthropic.com/",
+      openai: "https://api.openai.com/",
+      deepseek: "https://api.deepseek.com/",
+    };
+    const res = {};
+    await Promise.all(
+      Object.entries(probes).map(async ([k, url]) => {
+        const t0 = performance.now();
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          await fetch(`${url}?_t=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+          res[k] = Math.max(18, Math.round(performance.now() - t0));
+        } catch {
+          res[k] = null;
+        } finally {
+          clearTimeout(tm);
+        }
+      })
+    );
+    const fastest = Object.entries(res).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[1] - b[1])[0]?.[0] || "";
+    const apply = () => {
+      root.querySelectorAll("[data-v3-ping-slot]").forEach((el) => {
+        const k = el.dataset.v3PingSlot;
+        if (Number.isFinite(res[k])) {
+          el.hidden = false;
+          el.textContent = k === fastest ? `🥇 ${res[k]}ms` : `⚡ ${res[k]}ms`;
+        }
+      });
+    };
+    apply();
+    root._v3ReapplyPing = apply;
+    pingBtn.disabled = false;
+    pingBtn.textContent = "⚡ Re-Ping RTT";
+  });
+
+  shareBtn?.addEventListener("click", async () => {
+    const u = new URL(window.location.href);
+    if (seatsEl) u.searchParams.set("seats", seatsEl.value);
+    if (runsEl) u.searchParams.set("runs", runsEl.value);
+    if (ctxEl) u.searchParams.set("ctx", ctxEl.value);
+    if (tierEl) u.searchParams.set("tier", tierEl.value);
+    if (cacheEl) u.searchParams.set("cache", cacheEl.value);
+    window.history.replaceState(null, "", u.toString());
+    const orig = shareBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      shareBtn.textContent = "Copied ✓";
+    } catch {
+      shareBtn.textContent = "URL Updated ✓";
+    }
+    setTimeout(() => {
+      shareBtn.textContent = orig;
+    }, 1500);
   });
 
   render();

@@ -212,7 +212,10 @@
       <section class="pa-header-zone" data-cc-pricing-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">2026 年 12 月最新资费 · 含 5 小时滚动限额与缓存精算</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/claudecode.svg" alt="Claude Code 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/anthropic.svg" alt="Anthropic 图标" width="18" height="18" /><span>5h 滚动限额与 90% 缓存精算</span></span>
+              <span class="v3-crest"><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/zhipu.svg" alt="智谱 GLM 图标" width="18" height="18" /><span>子代理开源混合分流</span></span>
+            </div>
             <h1>Claude Code 价格与套餐盈亏计算器：5 小时限额 vs 按量 API</h1>
             <p class="pa-subtitle">输入你每天的终端提问次数、仓库平均上下文大小与并行子代理（Subagents）使用强度，实时对比 Claude Pro ($20)、Max 5x ($100)、Max 20x ($200)、官方 90% 缓存 API 以及「Claude + 开源模型」混合路由的真实月支出。</p>
             <div class="pa-sync-meta">
@@ -250,6 +253,17 @@
         </div>
 
         <div class="pa-control-dock">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>当前 5h 峰值约 74 单元 · 混合路由可节省约 29% API 账单</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测 /v1/messages 网关延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制算账链接</button>
+            </div>
+          </div>
+
           <div class="pa-dock-top">
             <div class="pa-segmented" aria-label="开发者日常工作强度预设">
               <button type="button" class="pa-seg-btn" data-ccp-preset data-prompts="28" data-ctx="35" data-sub="1" data-mix="sonnet_cache90">轻度辅助 · 28 轮/天</button>
@@ -288,6 +302,11 @@
               </div>
             </div>
           </form>
+
+          <div class="v3-think-card" style="margin:12px 0 0">
+            <div style="font-size:12px;font-weight:700;color:#1e292b;margin-bottom:8px" data-ccp-battery-title>🔋 5 小时滚动窗口峰值负载（当前约 74 单元）vs 各订阅档位锁死红线</div>
+            <div class="v3-dual-meters" data-ccp-battery-bars></div>
+          </div>
         </div>
 
         <div class="pa-board-card">

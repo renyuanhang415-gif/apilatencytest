@@ -729,6 +729,19 @@ function initClaudeCodePricingCalc() {
   const kpiApi = root.querySelector("[data-ccp-api-bill]");
   const kpiWindow = root.querySelector("[data-ccp-window-status]");
   const kpiHybrid = root.querySelector("[data-ccp-hybrid-bill]");
+  const batteryBarsEl = root.querySelector("[data-ccp-battery-bars]");
+  const batteryTitleEl = root.querySelector("[data-ccp-battery-title]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("prompts") && promptsEl) promptsEl.value = sp.get("prompts");
+    if (sp.get("ctx") && ctxEl) ctxEl.value = sp.get("ctx");
+    if (sp.get("sub") && subEl) subEl.value = sp.get("sub");
+    if (sp.get("mix") && mixEl) mixEl.value = sp.get("mix");
+  } catch {}
 
   const MIX_PROFILES = {
     "sonnet_cache90": { label: "Sonnet 5.5 ($3/$15) · 90% Cache Hit", inUsd: 3.0, outUsd: 15.0, cacheHit: 0.9 },
@@ -797,6 +810,38 @@ function initClaudeCodePricingCalc() {
       kpiWindow.textContent = zh
         ? (proFits ? "Pro ($20) 够用" : max5Fits ? "需升 Max 5x" : "需升 Max 20x")
         : (proFits ? "Fits Pro ($20)" : max5Fits ? "Needs Max 5x" : "Needs Max 20x");
+    }
+    if (hookNoteEl) {
+      const cacheSaved = Math.max(0, uncachedApiMonthly - directApiMonthly);
+      hookNoteEl.textContent = zh
+        ? `当前 5h 峰值约 ${peak5hTurns} 单元 · 提示词缓存每月省 ${fmtUsd(cacheSaved)}，混合路由可再降至 ${fmtUsd(hybridMonthly)}/月`
+        : `Peak 5h burst: ~${peak5hTurns} quota units · Prompt cache saves ${fmtUsd(cacheSaved)}/mo; Hybrid Router drops spend to ${fmtUsd(hybridMonthly)}/mo`;
+    }
+    if (batteryTitleEl) {
+      batteryTitleEl.textContent = zh
+        ? `🔋 5 小时滚动窗口峰值负载（当前约 ${peak5hTurns} 单元）vs 各订阅档位锁死红线`
+        : `🔋 Peak 5-Hour Rolling Window Burst (~${peak5hTurns} units) vs Subscription Lockout Caps`;
+    }
+    if (batteryBarsEl) {
+      const tiers = [
+        { name: zh ? "Pro ($20)" : "Claude Pro ($20)", cap: 45 },
+        { name: zh ? "Max 5x ($100)" : "Max 5x ($100)", cap: 225 },
+        { name: zh ? "Max 20x ($200)" : "Max 20x ($200)", cap: 900 },
+      ];
+      batteryBarsEl.innerHTML = tiers
+        .map((t) => {
+          const pct = Math.max(6, Math.min(100, Math.round((peak5hTurns / t.cap) * 100)));
+          const over = peak5hTurns > t.cap;
+          const tight = !over && pct >= 82;
+          const color = over ? "#dc2626" : tight ? "#d97706" : "#16a34a";
+          const status = over ? (zh ? "触顶锁死!" : "LOCKOUT") : `${pct}%`;
+          return `<div class="v3-meter-line">
+            <span class="v3-meter-name">${t.name}</span>
+            <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${pct}%;background:${color}">${status}</div></div>
+            <span class="v3-meter-cap">${peak5hTurns}/${t.cap}u</span>
+          </div>`;
+        })
+        .join("");
     }
 
     if (!tbody) return;
@@ -896,17 +941,22 @@ function initClaudeCodePricingCalc() {
           },
         ];
 
+    const maxRowSpend = Math.max(directApiMonthly, 200);
+    const pingSlotFor = (brand) => (brand === "OpenRouter" ? "openrouter" : "anthropic");
     tbody.innerHTML = rows
-      .map(
-        (r) => `
-        <tr>
+      .map((r) => {
+        const isBest = Math.abs(r.price - bestCost) < 0.5;
+        const barPct = Math.max(8, Math.min(100, Math.round((r.price / maxRowSpend) * 100)));
+        return `
+        <tr${isBest ? ' style="background:#f3faf6"' : ""}>
           <td>
             <div class="pa-entity">
-              ${brandCircleHtml(r.brand, r.price === bestCost ? "is-top" : "")}
+              ${brandCircleHtml(r.brand, isBest ? "is-top" : "")}
               <div class="pa-entity-meta">
                 <div class="pa-entity-title">
                   <span>${escHtml(r.name)}</span>
-                  ${Math.abs(r.price - bestCost) < 0.5 ? `<span class="pa-pill pa-pill-emerald">${zh ? "最低合规成本" : "Lowest Valid Fit"}</span>` : ""}
+                  ${isBest ? `<span class="pa-pill pa-pill-emerald">${zh ? "最低合规成本" : "Lowest Valid Fit"}</span>` : ""}
+                  <span class="v3-ping-pill" data-v3-ping-slot="${pingSlotFor(r.brand)}" hidden></span>
                 </div>
                 <span class="pa-entity-sub">${escHtml(r.subNote)}</span>
               </div>
@@ -914,10 +964,16 @@ function initClaudeCodePricingCalc() {
           </td>
           <td><span class="pa-pill ${r.windowOk ? "pa-pill-emerald" : "pa-pill-amber"}">${escHtml(r.window)}</span></td>
           <td><span class="pa-pill pa-pill-slate">${escHtml(r.verdict)}</span></td>
-          <td class="is-num"><span class="pa-price-num ${Math.abs(r.price - bestCost) < 0.5 ? "is-best" : ""}">${fmtUsd(r.price)}</span></td>
-        </tr>`
-      )
+          <td class="is-num">
+            <div class="v3-bill-wrap">
+              <span class="pa-price-num ${isBest ? "is-best" : ""}">${fmtUsd(r.price)}</span>
+              <div class="v3-bill-mini-track"><div class="v3-bill-mini-fill${!r.windowOk || r.price > 200 ? " is-expensive" : ""}" style="width:${barPct}%"></div></div>
+            </div>
+          </td>
+        </tr>`;
+      })
       .join("");
+    root._v3ReapplyPing?.();
   };
 
   root.querySelectorAll("[data-ccp-preset]").forEach((btn) => {
@@ -932,7 +988,71 @@ function initClaudeCodePricingCalc() {
     });
   });
 
-  [promptsEl, ctxEl, subEl, mixEl].forEach((el) => el?.addEventListener("input", recalc));
+  [promptsEl, ctxEl, subEl, mixEl].forEach((el) => {
+    el?.addEventListener("input", recalc);
+    el?.addEventListener("change", recalc);
+  });
+
+  pingBtn?.addEventListener("click", async () => {
+    const zh = isZh();
+    pingBtn.disabled = true;
+    pingBtn.textContent = zh ? "⚡ 正在实测延迟..." : "⚡ Probing RTT...";
+    const probes = {
+      anthropic: "https://api.anthropic.com/",
+      openrouter: "https://openrouter.ai/api/v1/models",
+    };
+    const res = {};
+    await Promise.all(
+      Object.entries(probes).map(async ([k, url]) => {
+        const t0 = performance.now();
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          await fetch(`${url}?_t=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+          res[k] = Math.max(18, Math.round(performance.now() - t0));
+        } catch {
+          res[k] = null;
+        } finally {
+          clearTimeout(tm);
+        }
+      })
+    );
+    const fastest = Object.entries(res).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[1] - b[1])[0]?.[0] || "";
+    const apply = () => {
+      root.querySelectorAll("[data-v3-ping-slot]").forEach((el) => {
+        const k = el.dataset.v3PingSlot;
+        if (Number.isFinite(res[k])) {
+          el.hidden = false;
+          el.textContent = k === fastest ? `🥇 ${res[k]}ms` : `⚡ ${res[k]}ms`;
+        }
+      });
+    };
+    apply();
+    root._v3ReapplyPing = apply;
+    pingBtn.disabled = false;
+    pingBtn.textContent = zh ? "⚡ 重新实测延迟" : "⚡ Re-Ping RTT";
+  });
+
+  shareBtn?.addEventListener("click", async () => {
+    const zh = isZh();
+    const u = new URL(window.location.href);
+    if (promptsEl) u.searchParams.set("prompts", promptsEl.value);
+    if (ctxEl) u.searchParams.set("ctx", ctxEl.value);
+    if (subEl) u.searchParams.set("sub", subEl.value);
+    if (mixEl) u.searchParams.set("mix", mixEl.value);
+    window.history.replaceState(null, "", u.toString());
+    const orig = shareBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      shareBtn.textContent = zh ? "已复制 ✓" : "Copied ✓";
+    } catch {
+      shareBtn.textContent = zh ? "已更新链接 ✓" : "URL Updated ✓";
+    }
+    setTimeout(() => {
+      shareBtn.textContent = orig;
+    }, 1500);
+  });
+
   recalc();
 }
 

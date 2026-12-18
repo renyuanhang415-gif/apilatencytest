@@ -904,6 +904,18 @@ function initZhCodingPlanWidget() {
   const kpiBurstSubEl = root.querySelector("[data-zcp-burst-sub]");
   const kpiPaygEl = root.querySelector("[data-zcp-payg]");
   const tbody = root.querySelector("[data-zcp-tbody]");
+  const raceBarsEl = root.querySelector("[data-zcp-race-bars]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("runs") && runsInp) runsInp.value = sp.get("runs");
+    if (sp.get("ctx") && ctxInp) ctxInp.value = sp.get("ctx");
+    if (sp.get("tool") && toolSel) toolSel.value = sp.get("tool");
+    if (sp.get("scope") && scopeSel) scopeSel.value = sp.get("scope");
+  } catch {}
 
   const cfgBox = root.querySelector("[data-zcp-cfg-box]");
   const cfgTitleEl = root.querySelector("[data-zcp-cfg-title]");
@@ -1034,6 +1046,8 @@ function initZhCodingPlanWidget() {
         name: "阿里云百炼 Token Plan",
         sub: bailianTier,
         icon: "/icons/alibabacloud.svg",
+        bg: "#fff7ed",
+        pingKey: "aliyun",
         affKey: "aliyun_bailian",
         ctaLabel: "领官方9折券 ↗",
         cfgKey: "aliyun_bailian",
@@ -1051,7 +1065,9 @@ function initZhCodingPlanWidget() {
         id: "zhipu",
         name: "智谱 GLM Coding Plan",
         sub: zhipuTier,
-        icon: "/icons/glm.svg",
+        icon: "/icons/zhipu.svg",
+        bg: "#eff6ff",
+        pingKey: "zhipu",
         affKey: "zhipu_coding",
         ctaLabel: "拼团立减10% ↗",
         cfgKey: "zhipu_coding",
@@ -1070,6 +1086,8 @@ function initZhCodingPlanWidget() {
         name: "硅基流动 (按量直连)",
         sub: "0 月租按 Token 扣费 · 余额不清零",
         icon: "/icons/siliconcloud.svg",
+        bg: "#f5f3ff",
+        pingKey: "siliconflow",
         affKey: "siliconflow",
         ctaLabel: "领¥16代金券 ↗",
         cfgKey: "siliconflow",
@@ -1087,7 +1105,9 @@ function initZhCodingPlanWidget() {
         id: "volcengine",
         name: "字节火山方舟 Coding Plan",
         sub: volcTier,
-        icon: "/icons/all.svg",
+        icon: "/icons/volcengine.svg",
+        bg: "#eff6ff",
+        pingKey: "",
         affKey: "",
         officialUrl: "https://www.volcengine.com/product/ark",
         ctaLabel: "官网查看 ↗",
@@ -1106,6 +1126,8 @@ function initZhCodingPlanWidget() {
         name: "Kimi Coding Plan (Kimi Code)",
         sub: kimiTier,
         icon: "/icons/kimi.svg",
+        bg: "#f1f5f9",
+        pingKey: "kimi",
         affKey: "",
         officialUrl: "https://www.kimi.com/",
         ctaLabel: "官网查看 ↗",
@@ -1123,7 +1145,9 @@ function initZhCodingPlanWidget() {
         id: "qianfan_tencent",
         name: "百度千帆 / 腾讯云 Token Plan",
         sub: qfTier,
-        icon: "/icons/byok.svg",
+        icon: "/icons/baiducloud.svg",
+        bg: "#eff6ff",
+        pingKey: "",
         affKey: "",
         officialUrl: "https://cloud.baidu.com/product/wenxinworkshop",
         ctaLabel: "官网查看 ↗",
@@ -1142,6 +1166,8 @@ function initZhCodingPlanWidget() {
         name: "Cursor IDE 官方订阅",
         sub: cursorTier,
         icon: "/icons/cursor.svg",
+        bg: "#f4f4f5",
+        pingKey: "openai",
         affKey: "",
         officialUrl: "https://www.cursor.com/pricing",
         ctaLabel: "官方定价 ↗",
@@ -1160,6 +1186,8 @@ function initZhCodingPlanWidget() {
         name: "Claude Code 官方 (Pro / Max)",
         sub: claudeTier,
         icon: "/icons/claudecode.svg",
+        bg: "#fdf2ed",
+        pingKey: "anthropic",
         affKey: "",
         officialUrl: "https://claude.ai/upgrade",
         ctaLabel: "防封指南 →",
@@ -1219,11 +1247,34 @@ function initZhCodingPlanWidget() {
     if (kpiBurstEl) kpiBurstEl.textContent = `~${peak5hTurns} 次 / 5h`;
     if (kpiBurstSubEl) kpiBurstSubEl.textContent = `月折算约 ${(estBailianCredits / 1000).toFixed(0)}K 百炼 Credits`;
     if (kpiPaygEl) kpiPaygEl.textContent = `¥${overseasClaudePaygCny}/月`;
+    if (hookNoteEl && winner) {
+      hookNoteEl.textContent = `当前 ${runs} 轮/天 × ${ctx}K 上下文：${winner.name}（¥${winner.netCny}/月）比纯按量海外 API 月省 ¥${savedCny}（-${savedPct}%）`;
+    }
+
+    const maxScaleCny = Math.max(overseasClaudePaygCny, filtered[filtered.length - 1]?.netCny || 200, 180);
+    if (raceBarsEl) {
+      const topThree = filtered.slice(0, 3);
+      const raceItems = [
+        ...topThree.map((r, i) => ({ label: r.name.replace(" Token Plan", "").replace(" Coding Plan", ""), icon: r.icon, val: r.netCny, loss: false, best: i === 0 })),
+        { label: "纯按量海外 API 基线", icon: "/icons/anthropic.svg", val: overseasClaudePaygCny, loss: true, best: false },
+      ];
+      raceBarsEl.innerHTML = raceItems
+        .map((it) => {
+          const pct = Math.max(6, Math.min(100, Math.round((it.val / maxScaleCny) * 100)));
+          return `<div class="v3-mbar-row is-wide">
+            <span class="v3-mbar-label" style="display:inline-flex;align-items:center;gap:6px"><img src="${it.icon}" alt="${it.label} icon" width="15" height="15" /><span>${it.label}</span></span>
+            <div class="v3-mbar-track"><div class="v3-mbar-fill${it.loss ? " is-loss" : ""}" style="width:${pct}%"></div></div>
+            <span class="v3-mbar-val" style="color:${it.loss ? "#dc2626" : it.best ? "#15803d" : "#273032"}">¥${it.val}/月</span>
+          </div>`;
+        })
+        .join("");
+    }
 
     if (tbody) {
       tbody.innerHTML = filtered
         .map((r, idx) => {
           const isBest = idx === 0;
+          const barPct = Math.max(8, Math.min(100, Math.round((r.netCny / maxScaleCny) * 100)));
           const priceHtml =
             r.stickerCny > r.netCny
               ? `<div style="font-weight:800;color:${isBest ? "#059669" : "#202829"};font-family:var(--font-mono,monospace);font-size:15px">¥${r.netCny}<span style="font-size:11.5px;font-weight:600">/月</span></div>
@@ -1243,16 +1294,17 @@ function initZhCodingPlanWidget() {
             ? `<button type="button" class="pa-btn-soft" data-zcp-show-cfg="${r.cfgKey}" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>`
             : "";
 
-          return `<tr${isBest ? ' style="background:rgba(16,185,129,0.04)"' : ""}>
+          return `<tr${isBest ? ' style="background:rgba(16,185,129,0.05)"' : ""}>
             <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="${r.icon}" alt="${r.name} icon" width="22" height="22" decoding="async" />
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">${r.name}</span>
+              <div class="v3-prov-cell">
+                <span class="v3-prov-logo" style="background:${r.bg || "#f6f8f9"}"><img src="${r.icon}" alt="${r.name} icon" width="20" height="20" decoding="async" /></span>
+                <div class="v3-prov-meta">
+                  <div class="v3-prov-name-row">
+                    <strong>${r.name}</strong>
                     ${isBest ? '<span class="pa-pill pa-pill-emerald">当前最省</span>' : r.recommended ? '<span class="pa-pill pa-pill-slate">官方折扣</span>' : ""}
+                    ${r.pingKey ? `<span class="v3-ping-pill" data-v3-ping-slot="${r.pingKey}" hidden></span>` : ""}
                   </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">${r.sub}</div>
+                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:1px">${r.sub}</div>
                 </div>
               </div>
             </td>
@@ -1265,8 +1317,11 @@ function initZhCodingPlanWidget() {
               <div style="font-size:11.5px;color:#5c6668;margin-top:3px">${r.compat}</div>
             </td>
             <td class="is-num" style="white-space:nowrap">
-              ${priceHtml}
-              <div style="font-size:11px;color:#047857;margin-top:2px">${r.discountTag}</div>
+              <div class="v3-bill-wrap">
+                ${priceHtml}
+                <div class="v3-bill-mini-track"><div class="v3-bill-mini-fill${r.isOverseas ? " is-expensive" : ""}" style="width:${barPct}%"></div></div>
+              </div>
+              <div style="font-size:11px;color:#047857;margin-top:3px">${r.discountTag}</div>
             </td>
             <td class="is-num" style="white-space:nowrap">
               <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
@@ -1279,6 +1334,7 @@ function initZhCodingPlanWidget() {
         .join("");
 
       bindAffiliateLinks(tbody);
+      root._v3ReapplyPing?.();
       tbody.querySelectorAll("[data-zcp-show-cfg]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.dataset.zcpShowCfg || "aliyun_bailian";
@@ -1314,6 +1370,59 @@ function initZhCodingPlanWidget() {
       const key = tab.dataset.zcpCfgTab || "aliyun_bailian";
       applyConfigPreview(key);
     });
+  });
+
+  pingBtn?.addEventListener("click", async () => {
+    pingBtn.disabled = true;
+    pingBtn.textContent = "⚡ 正在实测直连延迟...";
+    const probes = {
+      aliyun: "https://dashscope.aliyuncs.com/",
+      zhipu: "https://open.bigmodel.cn/",
+      siliconflow: "https://api.siliconflow.cn/",
+      kimi: "https://api.moonshot.cn/",
+      openai: "https://api.openai.com/",
+      anthropic: "https://api.anthropic.com/",
+    };
+    const res = {};
+    await Promise.all(
+      Object.entries(probes).map(async ([k, url]) => {
+        const t0 = performance.now();
+        const ctrl = new AbortController();
+        const tm = setTimeout(() => ctrl.abort(), 3500);
+        try {
+          await fetch(`${url}?_t=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: ctrl.signal });
+          res[k] = Math.max(15, Math.round(performance.now() - t0));
+        } catch {
+          res[k] = null;
+        } finally {
+          clearTimeout(tm);
+        }
+      })
+    );
+    const fastest = Object.entries(res).filter(([, v]) => Number.isFinite(v)).sort((a, b) => a[1] - b[1])[0]?.[0] || "";
+    const apply = () => {
+      root.querySelectorAll("[data-v3-ping-slot]").forEach((el) => {
+        const k = el.dataset.v3PingSlot;
+        if (Number.isFinite(res[k])) {
+          el.hidden = false;
+          el.textContent = k === fastest ? `🥇 ${res[k]}ms` : `⚡ ${res[k]}ms`;
+        }
+      });
+    };
+    apply();
+    root._v3ReapplyPing = apply;
+    pingBtn.disabled = false;
+    pingBtn.textContent = "⚡ 重新实测延迟";
+  });
+
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    if (runsInp) u.searchParams.set("runs", runsInp.value);
+    if (ctxInp) u.searchParams.set("ctx", ctxInp.value);
+    if (toolSel) u.searchParams.set("tool", toolSel.value);
+    if (scopeSel) u.searchParams.set("scope", scopeSel.value);
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
   });
 
   applyConfigPreview(activeCfgKey);
