@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mistral 5 &amp; NemoChonk Pricing, 95B/422B VRAM &amp; API Calculator</title>
+    <meta name="description" content="Compare Mistral 5 Nano (95B-A7B, $0.042/1M) &amp; Mistral 5 Flash (422B-A24B) API pricing, reasoning effort token multipliers, and NemoChonk GPU VRAM offload." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/models/mistral-5" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/mistral-5" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/mistral-5" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/mistral-5" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Mistral 5 (NemoChonk 95B & 422B) API Pricing & VRAM Calculator",
+  "url": "https://apilatencytest.com/models/mistral-5",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive API cost and GPU VRAM calculator for Mistral 5 Nano (NemoChonk-Nano-95B-A7B-Preview) and Mistral 5 Flash (NemoChonk-Flash-422B-A24B-Preview), modeling low/high/max reasoning effort multipliers and local Mac/RTX 4090 MoE offload."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the relationship between Mistral 5 and NemoChonk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NemoChonk is the official open-weight family codename for Mistral 5, jointly pretrained by Mistral AI and NVIDIA through the Nemotron Coalition. NemoChonk-Nano-95B-A7B-Preview corresponds to Mistral 5 Nano (95.2B total MoE parameters, 6.7B active per token), while NemoChonk-Flash-422B-A24B-Preview corresponds to Mistral 5 Flash (422.1B total MoE parameters, 24.1B active per token)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does Mistral 5 Nano and Mistral 5 Flash cost via API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On open-weight inference pools via OpenRouter, mistralai/mistral-5-nano starts at $0.042 per 1M input tokens ($0.005/1M cached) and $0.120 per 1M output tokens, while mistralai/mistral-5-flash bills $0.084/1M input ($0.010/1M cached) and $0.240/1M output. Direct first-party EU GDPR hosting on Mistral La Plateforme bills $0.105/$0.30 for Nano ($0.0125 cached) and $0.21/$0.60 for Flash ($0.025 cached)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Mistral 5 Nano (NemoChonk 95B) run locally on a MacBook Pro or single RTX 4090?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A 64GB Apple M3/M4 Max MacBook Pro or Mac Studio runs 4-bit quantized NemoChonk-Nano-95B-A7B (53 GB in UD-IQ4_XS or 41 GB in IQ3_XXS) at roughly 48 to 60 tokens/sec because only 6.7B parameters activate per token. A single 24GB RTX 4090 cannot hold 95B weights in VRAM alone unless paired with 96GB–128GB of DDR5 system RAM for CPU expert offload, or deployed on a single 80GB cloud H100/A100."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the Mistral 5 reasoning_effort setting affect token bills?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mistral 5 defaults to reasoning_effort='high', which emits hidden internal reasoning chains billed at the full completion rate (typically 2x to 2.5x visible output tokens). Passing reasoning_effort='low' for routine routing, extraction, or autocomplete cuts total completion spend by more than 50% while lowering TTFT."
+      }
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ Analytics opt-out enabled for this browser";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "Analytics tracking restored";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a class="active" href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh/models/mistral-5">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/nano-banana-3-api-pricing"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Nano Banana 3</span></a>
+        <a class="pa-brand-chip" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/pricing"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>API Pricing</span></a>
+        <a class="pa-brand-chip" href="/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor icon" width="16" height="16" decoding="async" /><span>Coding Plans</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-m5-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Mistral AI × NVIDIA Nemotron Coalition · 95.2B (6.7B Active) &amp; 422.1B (24.1B Active) · 1M Context</p>
+            <h1>Mistral 5 (NemoChonk) API Pricing &amp; 95B / 422B VRAM Calculator</h1>
+            <p class="pa-subtitle">Mistral 5 Nano (<code>NemoChonk-Nano-95B-A7B</code>) starts at <strong>$0.042/1M input ($0.005 cached)</strong> and <strong>$0.120/1M output</strong> on open-weight inference clouds ($0.105/$0.30 on EU La Plateforme), while Mistral 5 Flash (<code>NemoChonk-Flash-422B-A24B</code>) starts at <strong>$0.084/$0.240 per 1M</strong>. Model hidden <code>low / high / max</code> reasoning-token bills and check local Mac or GPU VRAM fit below.</p>
+          </div>
+          <a class="pa-btn-dark" href="/?model=mistral-5-flash#test-tool">Test Mistral 5 Endpoint ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Mistral 5 Nano Floor</span><span class="pa-pill pa-pill-emerald">$0.005 Cache Hit</span></div>
+            <div class="pa-kpi-num">$0.042 / $0.12</div>
+            <span class="pa-kpi-sub">La Plateforme EU: $0.105 / $0.30</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Mistral 5 Flash Floor</span><span class="pa-pill pa-pill-emerald">$0.010 Cache Hit</span></div>
+            <div class="pa-kpi-num">$0.084 / $0.24</div>
+            <span class="pa-kpi-sub">La Plateforme EU: $0.21 / $0.60</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Nano 95B Sparse MoE</span><span class="pa-pill pa-pill-slate">1× H100 / 64G Mac</span></div>
+            <div class="pa-kpi-num">95.2B (6.7B)</div>
+            <span class="pa-kpi-sub">41 GB in IQ3 · 53 GB in 4-bit</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Flash 422B Flagship</span><span class="pa-pill pa-pill-slate">1M Vision + 262K Out</span></div>
+            <div class="pa-kpi-num">422.1B (24.1B)</div>
+            <span class="pa-kpi-sub">n4-v6 tokenizer · 50+ languages</span>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+            <div class="pa-segmented" role="group" aria-label="Switch Mistral 5 model variant">
+              <button type="button" class="pa-seg-btn is-active" data-m5-model="nano">Mistral 5 Nano (NemoChonk 95B-A7B)</button>
+              <button type="button" class="pa-seg-btn" data-m5-model="flash">Mistral 5 Flash (NemoChonk 422B-A24B)</button>
+            </div>
+            <div class="pa-segmented" aria-label="Workload presets">
+              <button type="button" class="pa-seg-btn" data-m5-preset data-in="40" data-out="8" data-effort="low">Fast Copilot · 40M</button>
+              <button type="button" class="pa-seg-btn is-active" data-m5-preset data-in="100" data-out="15" data-effort="high">Default Agent · 100M</button>
+              <button type="button" class="pa-seg-btn" data-m5-preset data-in="250" data-out="35" data-effort="max">Deep Research · 250M</button>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> Reasoning Effort (<code>low</code> / <code>high</code> / <code>max</code>) &amp; Cached API Bill Simulator</span>
+            <div class="pa-segmented" role="group" aria-label="Select reasoning_effort parameter">
+              <button type="button" class="pa-seg-btn" data-m5-effort="low">Effort: low (1.15×)</button>
+              <button type="button" class="pa-seg-btn is-active" data-m5-effort="high">Effort: high (Default · 2.35×)</button>
+              <button type="button" class="pa-seg-btn" data-m5-effort="max">Effort: max (4.6×)</button>
+            </div>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="m5In">Monthly Input Tokens</label><span class="p3-slider-val" data-m5-in-val>100M tok/mo</span></div>
+              <input id="m5In" class="p3-range" type="range" min="10" max="500" step="10" value="100" data-m5-in />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="m5Out">Visible Output Tokens</label><span class="p3-slider-val" data-m5-out-val>15M visible (35.3M w/ thinking)</span></div>
+              <input id="m5Out" class="p3-range" type="range" min="2" max="100" step="2" value="15" data-m5-out />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
+                <input type="checkbox" checked data-m5-cache style="accent-color:#16884e" />
+                <span>Apply 75% prompt cache hit ($0.005–$0.025/1M)</span>
+              </label>
+            </div>
+          </form>
+
+          <div style="font-size:12.5px;color:#5a6061;margin:8px 0 12px" data-m5-effort-note>
+            Reasoning "high" (default): 15M visible output × 2.35x thinking multiplier = 35.3M billed completion tokens.
+          </div>
+
+          <div class="pa-board-card" style="margin:0 0 22px">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>Mistral 5 Gateway / Comparison Route</th>
+                    <th>Per-1M Token Rate Structure</th>
+                    <th>Compliance &amp; Tier</th>
+                    <th class="is-num">Est. Monthly Cost</th>
+                  </tr>
+                </thead>
+                <tbody data-m5-api-tbody>
+                  <tr style="background:#f3faf6">
+                    <td><strong>OpenRouter Open-Weight Pool (mistralai/mistral-5-nano)</strong></td>
+                    <td class="mono">$0.042/1M in ($0.005 cache) · $0.12/1M out (+5.5% fee)</td>
+                    <td><span class="pa-pill pa-pill-emerald">Lowest Token Floor</span></td>
+                    <td class="is-num mono" style="font-weight:700">$5.97/mo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">2</span> NemoChonk 95B &amp; 422B Local Mac / GPU VRAM &amp; DDR5 Offload Checker</div>
+          <div class="p3-hw-grid" role="group" aria-label="Select GPU or Mac hardware">
+            <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_32">
+              <span class="p3-hw-vram">24G + 32G RAM</span>
+              <span class="p3-hw-name">Gaming RTX 4090 PC</span>
+              <span class="p3-hw-tag">Standard Desktop</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-m5-hw="mac_64">
+              <span class="p3-hw-vram">64 GB Unified</span>
+              <span class="p3-hw-name">Mac M3/M4 Max</span>
+              <span class="p3-hw-tag">Fits Nano 95B 4-Bit ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_128">
+              <span class="p3-hw-vram">24G + 128G DDR5</span>
+              <span class="p3-hw-name">RTX 4090 Workstation</span>
+              <span class="p3-hw-tag">Hybrid MoE Offload</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-m5-hw="h100_80">
+              <span class="p3-hw-vram">80 GB VRAM</span>
+              <span class="p3-hw-name">1× Cloud H100 / A100</span>
+              <span class="p3-hw-tag">Official Nano Spec</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-m5-hw="h100_8x">
+              <span class="p3-hw-vram">640 GB VRAM</span>
+              <span class="p3-hw-name">8× H100 / 4× H200</span>
+              <span class="p3-hw-tag">Official Flash 422B</span>
+            </button>
+          </div>
+
+          <div class="p3-quant-pills" role="group" aria-label="Select NemoChonk quantization">
+            <button type="button" class="p3-q-pill" data-m5-q="iq3">IQ3_XXS (41 GB)</button>
+            <button type="button" class="p3-q-pill is-active" data-m5-q="q4">UD-IQ4_XS / AWQ (53 GB)</button>
+            <button type="button" class="p3-q-pill" data-m5-q="fp8">vLLM FP8 / NVFP4 (74–96 GB)</button>
+          </div>
+
+          <div class="p3-gauge-panel" data-m5-vram-panel>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-m5-vram-title>Mistral 5 Nano (NemoChonk-95B-A7B) · Fits in Unified RAM (53 GB weights)</span>
+              <span class="pa-pill pa-pill-emerald" data-m5-vram-badge>✓ Fits (~54 tok/s)</span>
+            </div>
+            <div class="p3-rescue-alert" data-m5-rescue hidden>
+              <div><strong>Checkpoint exceeds local VRAM/RAM capacity.</strong> Launch an 80GB H100/A100 cloud node with $300 free credit:</div>
+              <a class="pa-aff-cta" data-aff-provider="vultr_gpu" data-aff-placement="m5_oom_rescue" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Boot Vultr H100/A100 ($300 Free) ↗</a>
+            </div>
+            <div class="p3-speed-ticker">
+              <span data-m5-speed><strong style="color:#16884e">⚡ Estimated Throughput: ~54 tok/s</strong> (95.2B total MoE, only 6.7B active per token)</span>
+            </div>
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Auto-Generated vLLM / llama.cpp Serve Command for NemoChonk</span>
+              <button type="button" class="pa-code-copy-btn" data-m5-copy>Copy Command</button>
+            </div>
+            <pre class="pa-code-pre" data-m5-cmd>llama-server -hf unsloth/NemoChonk-Nano-95B-A7B-GGUF:UD-IQ4_XS -ngl 99 --mmap -c 65536 -fa -ctk q8_0 -ctv q8_0 --port 8080</pre>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Cloud GPU providers for self-hosting Mistral 5 NemoChonk">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU (EU &amp; US Regions)</span><span class="pa-pill pa-pill-emerald">$300 Free Credit</span></div>
+              <div class="pa-aff-price">$300 Trial Credit</div>
+              <p class="pa-aff-desc">Deploy <code>NemoChonk-Nano-95B-A7B</code> on dedicated Paris, Frankfurt, Amsterdam, or US NVIDIA H100/A100 instances with $300 in new-account compute credit.</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="vultr_gpu" data-aff-placement="m5_card_vultr" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Claim $300 Vultr GPU Credit ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">RunPod 1× H100 / A100 vLLM Pods</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-price">80 GB Single-Card Fit</div>
+              <p class="pa-aff-desc">Boot a single 80GB H100 SXM or A100 pod in 30 seconds with preinstalled vLLM prefix caching and zero per-token reasoning surcharges.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="runpod" data-aff-placement="m5_card_runpod" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">Launch RunPod 80GB Pod ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Multi-H100 &amp; H200 Clusters</span><span class="pa-pill pa-pill-amber">Lowest $/hr</span></div>
+              <div class="pa-aff-price">From $1.49/hr H100</div>
+              <p class="pa-aff-desc">Rent 1× H100 for Nano 95B or 4× H200 / 8× H100 NVLink nodes to serve full-precision <code>NemoChonk-Flash-422B-A24B</code> inside an isolated container.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="m5_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Browse Vast.ai H100 Nodes ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Official Specifications</span>
+          <h2>Mistral 5 Nano (95B) vs Mistral 5 Flash (422B) Architecture &amp; Rate Table</h2>
+        </div>
+        <p style="margin:0 0 14px;color:#3f4849;line-height:1.65">Jointly pretrained by Mistral AI and NVIDIA under the <strong>Nemotron Coalition</strong>, both NemoChonk checkpoints ship under the <em>Mistral 5 Ecosystem Open-Weight License</em> with a <code>1,048,576</code>-token context window, multimodal image + text inputs, <code>262,144</code> max output tokens, the <code>n4-v6</code> (~262k vocab) tokenizer across ~50 languages, and per-request <code>reasoning_effort</code> control.</p>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Model / HF Checkpoint</th>
+                  <th class="is-num">Total / Active MoE</th>
+                  <th>OpenRouter Open-Weight Rate</th>
+                  <th>Mistral La Plateforme EU</th>
+                  <th>Official Datacenter GPU</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Mistral 5 Nano</strong><br /><span class="mono" style="font-size:11.5px;color:#5a6061">NemoChonk-Nano-95B-A7B-Preview</span></td>
+                  <td class="is-num mono">95.2B / 6.7B</td>
+                  <td class="mono">$0.042 in · $0.005 cache · $0.12 out</td>
+                  <td class="mono">$0.105 in · $0.0125 cache · $0.30 out</td>
+                  <td class="mono">1× H100 (80G) or 1× H200</td>
+                </tr>
+                <tr>
+                  <td><strong>Mistral 5 Flash</strong><br /><span class="mono" style="font-size:11.5px;color:#5a6061">NemoChonk-Flash-422B-A24B-Preview</span></td>
+                  <td class="is-num mono">422.1B / 24.1B</td>
+                  <td class="mono">$0.084 in · $0.010 cache · $0.24 out</td>
+                  <td class="mono">$0.210 in · $0.0250 cache · $0.60 out</td>
+                  <td class="mono">8× H100, 4× H200, or 2× B200</td>
+                </tr>
+                <tr>
+                  <td><strong>DeepSeek V4.1 Flash (1214)</strong><br /><span class="mono" style="font-size:11.5px;color:#5a6061">Reference 552B MoE</span></td>
+                  <td class="is-num mono">552B / 8B–16B</td>
+                  <td class="mono">$0.034–$0.15 in · $0.46–$0.60 out</td>
+                  <td class="mono">$0.15 in ($0.003 cache) off-peak</td>
+                  <td class="mono">8× H100 or 4090 + 256G DDR5</td>
+                </tr>
+                <tr>
+                  <td><strong>Qwen4-35B-A3B</strong><br /><span class="mono" style="font-size:11.5px;color:#5a6061">Single-24GB Card Alternative</span></td>
+                  <td class="is-num mono">35B (+20.5B) / 3.8B</td>
+                  <td class="mono">$0.060 in · $0.360 out</td>
+                  <td class="mono">Model Studio / DeepInfra</td>
+                  <td class="mono">1× RTX 4090 (24G) + 64G RAM</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Deployment &amp; Billing Engineering Notes</span>
+          <h2>Two Traps Developers Hit Deploying NemoChonk 95B &amp; Mistral 5 APIs</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">1. The 80GB H100 FP8 Headroom Nuance on NemoChonk-Nano-95B</h3>
+            <div class="pa-qa-a"><p>Mistral's model card notes that <code>NemoChonk-Nano-95B-A7B</code> runs on a single H100 or H200. Keep in mind that raw 8-bit weights for 95.2 billion parameters occupy ~88.6 GiB before KV cache—which fits comfortably on a <strong>141 GB H200</strong>, but requires <strong>NVFP4 / W4A16 compressed-tensors quantization (~51–55 GB)</strong> to fit inside a single <strong>80 GB H100 or A100</strong> alongside a 64K–128K KV cache. On Apple Silicon, a 64 GB M3/M4 Max runs 4-bit <code>UD-IQ4_XS</code> (53 GB) or <code>IQ3_XXS</code> (41 GB) smoothly at ~50+ tokens/sec thanks to its tiny 6.7B active footprint.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">2. Why OpenRouter Is 60% Cheaper Than La Plateforme (and When to Pick Each)</h3>
+            <div class="pa-qa-a"><p>Because Mistral released both NemoChonk checkpoints as open weights, competitive GPU inference providers on OpenRouter price <code>mistralai/mistral-5-nano</code> at <strong>$0.042/$0.12 per 1M</strong> vs <strong>$0.105/$0.30</strong> on Mistral's first-party La Plateforme. Choose La Plateforme when European enterprise DPOs require direct first-party EU GDPR data processing agreements; choose OpenRouter or self-hosted Vultr/RunPod pods when optimizing raw agent throughput per dollar.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">3. Don't Leave reasoning_effort on "high" for Simple Tool Routing</h3>
+            <div class="pa-qa-a"><p>Unlike models that default to non-thinking mode, Mistral 5 defaults to <code>reasoning_effort: "high"</code> (recommended sampling: <code>temperature=1.0, top_p=1.0, min_p=0.005</code>). Explicitly pass <code>reasoning_effort: "low"</code> on classification, JSON extraction, and latency-sensitive UI calls to avoid paying 2.3× completion tokens on internal scratchpads.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What is the relationship between Mistral 5 and NemoChonk?</h3>
+            <div class="pa-qa-a"><p>NemoChonk is the open-weight family codename for Mistral 5, jointly pretrained with NVIDIA. <code>NemoChonk-Nano-95B-A7B-Preview</code> is Mistral 5 Nano (95.2B total, 6.7B active), and <code>NemoChonk-Flash-422B-A24B-Preview</code> is Mistral 5 Flash (422.1B total, 24.1B active).</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How much does Mistral 5 Nano and Mistral 5 Flash cost via API?</h3>
+            <div class="pa-qa-a"><p>Via OpenRouter open-weight hosts, Mistral 5 Nano starts at $0.042/1M input ($0.005 cached) and $0.12/1M output, and Mistral 5 Flash starts at $0.084/1M input ($0.010 cached) and $0.24/1M output. First-party Mistral La Plateforme bills $0.105/$0.30 for Nano and $0.21/$0.60 for Flash.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Can Mistral 5 Nano (NemoChonk 95B) run locally on a MacBook Pro or single RTX 4090?</h3>
+            <div class="pa-qa-a"><p>Yes on a 64GB+ Apple M3/M4 Max Mac using 4-bit GGUF/MLX (~53 GB, ~50+ tok/s). On a 24GB RTX 4090 desktop, 95B weights overflow GPU VRAM unless you have 96GB–128GB of DDR5 host RAM to offload cold MoE experts via <code>-ot ".ffn_.*_exps.=CPU"</code>.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How does the Mistral 5 reasoning_effort setting affect token bills?</h3>
+            <div class="pa-qa-a"><p>Mistral 5 defaults to <code>high</code> reasoning effort (~2.3× total completion tokens including hidden thinking). Switching simple tasks to <code>low</code> cuts output latency and halves completion charges, while <code>max</code> should be reserved for multi-step debugging and math.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Developer Tools</span>
+          <h2>Compare MoE VRAM, Off-Peak Pricing &amp; Multimodal APIs</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/models/deepseek-v4-1-flash"><strong>DeepSeek V4.1 Flash Off-Peak &amp; 552B</strong><span>Live 50%-off UTC clock ($0.15/1M) &amp; 552B MoE DDR5 offload calculator.</span></a>
+          <a class="pa-dir-item" href="/calculators/qwen-4-vram-calculator"><strong>Qwen 4 35B-A3B VRAM Calculator</strong><span>Single 24GB RTX 4090 GGUF fit &amp; 20.5B N-gram table RAM offload.</span></a>
+          <a class="pa-dir-item" href="/models/nano-banana-3-api-pricing"><strong>Nano Banana 3 Per-Image Cost Calc</strong><span>1K–8K image token math ($0.0336–$0.34) vs self-hosted GPU breakeven.</span></a>
+          <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Configurator</strong><span>Route coding agents across Anthropic, OpenRouter, DeepSeek &amp; local vLLM.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/models/mistral-5">Mistral 5 Pricing</a>
+          <a href="/models/nano-banana-3-api-pricing">Nano Banana 3 Pricing</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM</a>
+          <a href="/pricing">Model Pricing</a>
+          <a href="/contact">Contact</a>
+          <a href="/zh/models/mistral-5">中文</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

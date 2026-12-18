@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nano Banana 3 API Pricing &amp; Per-Image Cost Calculator (1K–8K)</title>
+    <meta name="description" content="Calculate real Gemini Nano Banana 3 API cost per image across 1K–8K resolutions ($0.0336–$0.3402), 50% Batch discounts, $300 Vertex AI credits &amp; cloud GPUs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/nano-banana-3-api-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nano Banana 3 API Pricing & Per-Image Cost Calculator",
+  "url": "https://apilatencytest.com/models/nano-banana-3-api-pricing",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Interactive Gemini Nano Banana 3 (gemini-nano-banana-3) API cost calculator covering 1K to 8K image output tokens, multi-turn editing, search grounding surcharges, 50% Batch mode, and self-hosted GPU breakeven."
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does Nano Banana 3 API cost per generated image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google bills gemini-nano-banana-3 by output image tokens ($30.00 per 1M image tokens on Standard tier, $15.00 per 1M on 24h Batch tier) plus $1.50/1M input tokens and $7.50/1M thinking/text output tokens. Excluding long text prompts, image output tokens alone cost $0.0336 per 1K image (1,120 tokens), $0.0504 per 2K image (1,680 tokens), $0.1134 per 4K image (3,780 tokens), and $0.3402 per 8K image (11,340 tokens)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a free tier or cloud credit for Gemini Nano Banana 3 API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "New Google Cloud accounts receive $300 in Vertex AI trial credits valid for 90 days, which covers roughly 8,000 standard 1K generations or over 15,000 Batch 1K generations on gemini-nano-banana-3 at $0 out-of-pocket before standard billing starts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Nano Banana 3 API bill higher than $0.034 per image?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three hidden multipliers raise real unit cost above the base 1K rate: enabling Google Search grounding adds $0.014 per request, higher resolutions (2K/4K/8K) consume 1.5x to 10.1x more image output tokens, and multi-turn iterative edits re-send the previous canvas as input tokens while running a fresh reasoning and image output pass."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When is self-hosting open-weight image models on a cloud GPU cheaper than Nano Banana 3 API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An on-demand RTX 4090 or L40S pod ($0.59–$0.89/hr on RunPod, Vast.ai, or Vultr with $300 trial credit) generates 250 to 480 1K–2K images per hour using FLUX or Qwen-Image-Edit (~$0.0012–$0.0024 per image). Self-hosting breaks even once steady production volume exceeds roughly 500 to 800 finished images per month."
+      }
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ Analytics opt-out enabled for this browser";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "Analytics tracking restored";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a href="/">API Tester</a>
+            <a href="/mcp-inspector">MCP Inspector</a>
+            <a href="/tools/claude-code-router">Claude Code</a>
+            <a href="/free-llm-api">Free APIs</a>
+            <a href="/directory/llm-gateways">Gateways</a>
+            <a class="active" href="/pricing">Model Pricing</a>
+            <a href="/calculators/claude-code-pricing">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/zh/models/nano-banana-3-api-pricing">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/models/nano-banana-3-api-pricing"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Nano Banana 3</span></a>
+        <a class="pa-brand-chip" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/status/gemini"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Vertex AI icon" width="16" height="16" decoding="async" /><span>Gemini Status</span></a>
+        <a class="pa-brand-chip" href="/pricing"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>API Pricing</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-nb3-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">Model ID gemini-nano-banana-3 · 131K Multimodal Context · Native 1K–8K &amp; SVG Layering</p>
+            <h1>Nano Banana 3 API Pricing &amp; Per-Image Cost Calculator (1K to 8K)</h1>
+            <p class="pa-subtitle">Google Nano Banana 3 API pricing combines <strong>$30.00/1M image output tokens</strong> ($0.0336 per 1K image up to $0.3402 per 8K image), <strong>$1.50/1M input tokens</strong>, <strong>$7.50/1M thinking tokens</strong>, and an optional <strong>$0.014 search-grounding fee</strong>. Select your resolution and edit depth below to see your exact landed cost per finished asset vs self-hosted GPUs.</p>
+          </div>
+          <a class="pa-btn-dark" href="/status/gemini">Check Gemini API Status ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>Landed Cost / Final Asset</span><span class="pa-pill pa-pill-emerald">Live Formula</span></div>
+            <div class="pa-kpi-num" data-nb3-unit-cost>$0.1135</div>
+            <span class="pa-kpi-sub">Includes thinking, edits &amp; grounding</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Direct Monthly API Spend</span><span class="pa-pill pa-pill-slate">0% Markup</span></div>
+            <div class="pa-kpi-num" data-nb3-monthly-cost>$908.08/mo</div>
+            <span class="pa-kpi-sub">Updates live with volume &amp; Batch</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>$300 Vertex Trial Coverage</span><span class="pa-pill pa-pill-emerald">$0 Out-of-Pocket</span></div>
+            <div class="pa-kpi-num" data-nb3-free-count>~2,642 imgs</div>
+            <span class="pa-kpi-sub">90-day Google Cloud new-account credit</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>1K Batch Floor (50% Off)</span><span class="pa-pill pa-pill-amber">1,120 Img Tok</span></div>
+            <div class="pa-kpi-num">$0.0168</div>
+            <span class="pa-kpi-sub">Standard 1K: $0.0336 · 4K: $0.1134</span>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> Pick Output Resolution &amp; SaaS Workload Preset</span>
+            <div class="pa-segmented" aria-label="Nano Banana 3 workload presets">
+              <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="1000" data-turns="1" data-search="0" data-res="1k">Indie App · 1,000</button>
+              <button type="button" class="pa-seg-btn is-active" data-nb3-preset data-imgs="8000" data-turns="2" data-search="10" data-res="2k">SaaS Studio · 8,000</button>
+              <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="30000" data-turns="1" data-search="0" data-res="4k">4K Catalog · 30,000</button>
+            </div>
+          </div>
+
+          <div class="p3-hw-grid" role="group" aria-label="Select Nano Banana 3 output resolution" style="margin-bottom:14px">
+            <button type="button" class="p3-hw-card" data-nb3-res="1k">
+              <span class="p3-hw-vram">1K (1024²)</span>
+              <span class="p3-hw-name">1,120 Image Tokens</span>
+              <span class="p3-hw-tag">$0.0336 std · $0.0168 batch</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-nb3-res="2k">
+              <span class="p3-hw-vram">2K (2048²)</span>
+              <span class="p3-hw-name">1,680 Image Tokens</span>
+              <span class="p3-hw-tag">$0.0504 std · $0.0252 batch ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-nb3-res="4k">
+              <span class="p3-hw-vram">4K (4096²)</span>
+              <span class="p3-hw-name">3,780 Image Tokens</span>
+              <span class="p3-hw-tag">$0.1134 std · $0.0567 batch</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-nb3-res="8k">
+              <span class="p3-hw-vram">8K (8192²)</span>
+              <span class="p3-hw-name">11,340 Image Tokens</span>
+              <span class="p3-hw-tag">$0.3402 std · $0.1701 batch</span>
+            </button>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3Imgs">Finished Assets / Month</label><span class="p3-slider-val" data-nb3-imgs-val>8,000 imgs/mo</span></div>
+              <input id="nb3Imgs" class="p3-range" type="range" min="200" max="60000" step="200" value="8000" data-nb3-imgs />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3Turns">Render + Edit Passes / Asset</label><span class="p3-slider-val" data-nb3-turns-val>2 passes (gen + edit)</span></div>
+              <input id="nb3Turns" class="p3-range" type="range" min="1" max="5" step="1" value="2" data-nb3-turns />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3Search">Web Search Grounded (+$0.014)</label><span class="p3-slider-val" data-nb3-search-val>10%</span></div>
+              <input id="nb3Search" class="p3-range" type="range" min="0" max="100" step="5" value="10" data-nb3-search />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
+                <input type="checkbox" data-nb3-batch style="accent-color:#16884e" />
+                <span>Use 24h Batch API (-50% off all tokens)</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="pa-board-card" style="margin:14px 0">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>Nano Banana 3 Gateway / GPU Alternative</th>
+                    <th>Effective Token &amp; Hourly Math</th>
+                    <th>Credits &amp; Terms</th>
+                    <th class="is-num">Est. Monthly Cost</th>
+                  </tr>
+                </thead>
+                <tbody data-nb3-tbody>
+                  <tr style="background:#f3faf6">
+                    <td><strong>Google Gemini API Direct (gemini-nano-banana-3)</strong></td>
+                    <td class="mono">$30/1M img tok (1,680 tok/img) + $1.50/1M in</td>
+                    <td><span class="pa-pill pa-pill-emerald">0% Markup · Native 8K</span></td>
+                    <td class="is-num mono" style="font-weight:700">$908.08/mo</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin:0 0 14px" data-nb3-breakeven>
+            <strong>GPU Breakeven Verdict:</strong> At 8,000 assets/mo (2× passes at 2K), self-hosting open-weight <code>Qwen-Image-Edit</code> or <code>FLUX</code> on a cloud RTX 4090 pod cuts monthly spend by over 90%.
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Ready-to-Run Gemini Nano Banana 3 API Request (Auto-Configured Resolution)</span>
+              <button type="button" class="pa-code-copy-btn" data-nb3-copy>Copy cURL</button>
+            </div>
+            <pre class="pa-code-pre" data-nb3-cmd>curl -s "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent?key=$GEMINI_API_KEY" -H "Content-Type: application/json"</pre>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="Cloud GPU alternatives for high-volume image generation">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU ($300 Free Credit)</span><span class="pa-pill pa-pill-emerald">$300 Trial</span></div>
+              <div class="pa-aff-price">$0 First $300</div>
+              <p class="pa-aff-desc">Spin up dedicated NVIDIA L40S, A100, or H100 nodes across 32 global regions to serve ComfyUI, <code>Qwen-Image-Edit</code>, or <code>FLUX</code> at ~$0.0015/image.</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="vultr_gpu" data-aff-placement="nb3_card_vultr" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Claim $300 Vultr GPU Credit ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Serverless ComfyUI &amp; 4090</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-price">From $0.59/hr</div>
+              <p class="pa-aff-desc">Autoscale serverless image workers to zero between bursts with prebuilt FLUX &amp; Qwen-Image templates and per-second GPU billing.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="runpod" data-aff-placement="nb3_card_runpod" href="https://runpod.io?ref=2vhev9ns" rel="sponsored nofollow noopener" target="_blank">Deploy RunPod Image Worker ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Spot RTX 4090 Market</span><span class="pa-pill pa-pill-amber">Lowest $/Image</span></div>
+              <div class="pa-aff-price">From $0.34/hr</div>
+              <p class="pa-aff-desc">Batch-render tens of thousands of 2K–4K catalog assets overnight on spot RTX 4090 and A6000 instances at 95% below per-token API rates.</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vast" data-aff-placement="nb3_card_vast" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Rent Vast.ai RTX 4090 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Official Token Schedule</span>
+          <h2>Gemini Nano Banana 3 Resolution Token Table &amp; Hidden Multipliers</h2>
+        </div>
+        <p style="margin:0 0 14px;color:#3f4849;line-height:1.65">Unlike flat per-image APIs, <code>gemini-nano-banana-3</code> bills four separate meters on every request: prompt and reference-image input tokens (<strong>$1.50/1M</strong>), internal thinking and text completion tokens (<strong>$7.50/1M</strong>), generated image output tokens (<strong>$30.00/1M</strong> standard, <strong>$15.00/1M</strong> Batch), and optional Google Search grounding (<strong>$0.014 per grounded request</strong>).</p>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Resolution Tier</th>
+                  <th>Pixel Dimensions</th>
+                  <th class="is-num">Output Image Tokens</th>
+                  <th class="is-num">Standard Image Cost</th>
+                  <th class="is-num">24h Batch Cost (-50%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1K Default</strong></td>
+                  <td class="mono">1024 × 1024 px</td>
+                  <td class="is-num mono">1,120 tokens</td>
+                  <td class="is-num mono">$0.0336 / img</td>
+                  <td class="is-num mono">$0.0168 / img</td>
+                </tr>
+                <tr>
+                  <td><strong>2K High-Def</strong></td>
+                  <td class="mono">2048 × 2048 px</td>
+                  <td class="is-num mono">1,680 tokens</td>
+                  <td class="is-num mono">$0.0504 / img</td>
+                  <td class="is-num mono">$0.0252 / img</td>
+                </tr>
+                <tr>
+                  <td><strong>4K Print / E-Com</strong></td>
+                  <td class="mono">4096 × 4096 px</td>
+                  <td class="is-num mono">3,780 tokens</td>
+                  <td class="is-num mono">$0.1134 / img</td>
+                  <td class="is-num mono">$0.0567 / img</td>
+                </tr>
+                <tr>
+                  <td><strong>8K Ultra Canvas</strong></td>
+                  <td class="mono">8192 × 8192 px</td>
+                  <td class="is-num mono">11,340 tokens</td>
+                  <td class="is-num mono">$0.3402 / img</td>
+                  <td class="is-num mono">$0.1701 / img</td>
+                </tr>
+                <tr>
+                  <td><strong>SVG Layering / Multi-Layer</strong></td>
+                  <td class="mono">Editable Layers + Text</td>
+                  <td class="is-num mono">1,120–3,780 × layers</td>
+                  <td class="is-num mono">$30/1M img + $7.50/1M text</td>
+                  <td class="is-num mono">50% Off Standard</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">SaaS Unit Economics &amp; Cost Traps</span>
+          <h2>How to Price Your AI Image App Without Losing Margin on Nano Banana 3</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">1. How to Use This Nano Banana 3 API Cost Calculator</h3>
+            <div class="pa-qa-a"><p>Click your target output resolution (<code>1K</code> through <code>8K</code>), set your monthly finished asset count, and adjust <strong>Render + Edit Passes</strong> to match how many conversational tweaks a typical user runs before downloading. Toggle <strong>24h Batch API</strong> for asynchronous catalog jobs to cut all token charges in half, then copy the generated <code>imageSize</code> cURL payload.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">2. Why Multi-Turn Scene Editing &amp; Layer Splitting Multiply API Spend</h3>
+            <div class="pa-qa-a"><p>Nano Banana 3 excels at conversational product recontextualization, transparent background extraction, and multi-layer scene decomposition across its 131K context window. However, every follow-up edit re-uploads the prior canvas (~1,120 input tokens), triggers ~500–800 reasoning tokens at $7.50/1M, and emits a brand-new image token payload. A 3-turn user session at 4K burns roughly <strong>$0.36</strong>—meaning a $9/month subscription with 100 "free edits" instantly goes underwater unless you cap 4K/8K exports or route background passes to self-hosted GPUs.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">3. Hybrid Routing: Nano Banana 3 for Typography, Self-Hosted GPU for Bulk Variations</h3>
+            <div class="pa-qa-a"><p>Production studios keep gross margins above 80% by splitting traffic: route complex English/CJK poster typography and 1-shot conversational layout prompts to <code>gemini-nano-banana-3</code>, while offloading high-volume background removal, upscaling, and style variations to open-weight <code>Qwen-Image-Edit</code> or <code>FLUX</code> workers on RunPod or Vultr (~$0.0015 per 2K frame).</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Architecture Comparison</span>
+          <h2>Nano Banana 3 API vs OpenRouter vs Self-Hosted Cloud GPU</h2>
+        </div>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Best Workload</th>
+                  <th class="is-num">2K Unit Cost</th>
+                  <th>Rate Limits &amp; Content Policy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Gemini API / Vertex AI Direct</strong></td>
+                  <td>Typography, UI mockups, layered SVG</td>
+                  <td class="is-num mono">$0.055 ($0.028 Batch)</td>
+                  <td>Strict safety filters; $300 Vertex trial credit</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenRouter (google/gemini-nano-banana-3)</strong></td>
+                  <td>Multi-model fallback with GPT Image &amp; Flux</td>
+                  <td class="is-num mono">~$0.058 (+5.5% fee)</td>
+                  <td>Single API key across 300+ text &amp; image models</td>
+                </tr>
+                <tr>
+                  <td><strong>Google Lyria 4 Audio Companion</strong></td>
+                  <td>Full 45s–5m 48kHz soundtrack generation</td>
+                  <td class="is-num mono">$0.10 / full song</td>
+                  <td>Flat per-request billing on same Gemini API key</td>
+                </tr>
+                <tr>
+                  <td><strong>Private Cloud GPU (RunPod / Vultr / Vast)</strong></td>
+                  <td>&gt;800 imgs/mo, custom LoRAs, zero retention</td>
+                  <td class="is-num mono">~$0.0024 / img</td>
+                  <td>Full weight control, zero prompt logging, no RPM cap</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How much does Nano Banana 3 API cost per generated image?</h3>
+            <div class="pa-qa-a"><p>Google bills <code>gemini-nano-banana-3</code> at $30.00 per 1M image output tokens ($15.00/1M in Batch mode), plus $1.50/1M input tokens and $7.50/1M thinking/text tokens. Pure image output tokens equal $0.0336 at 1K (1,120 tokens), $0.0504 at 2K (1,680 tokens), $0.1134 at 4K (3,780 tokens), and $0.3402 at 8K (11,340 tokens).</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Is there a free tier or cloud credit for Gemini Nano Banana 3 API?</h3>
+            <div class="pa-qa-a"><p>Yes. New Google Cloud accounts receive $300 in Vertex AI credits valid for 90 days, covering roughly 8,000 standard 1K images or over 15,000 Batch 1K images before paid billing begins.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why is my Nano Banana 3 API bill higher than $0.034 per image?</h3>
+            <div class="pa-qa-a"><p>Enabling Google Search grounding adds $0.014 per request, stepping up from 1K to 4K/8K triples or 10×s image token output, and multi-turn conversational edits re-bill both input reference tokens and a fresh thinking + image generation pass.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">When is self-hosting open-weight image models on a cloud GPU cheaper?</h3>
+            <div class="pa-qa-a"><p>Once monthly output passes 500 to 800 images, renting an on-demand RTX 4090 or L40S on Vultr ($300 free credit), RunPod ($0.59/hr), or Vast.ai drops unit cost to ~$0.0015–$0.0025 per image while removing API rate limits.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Related Developer Calculators</span>
+          <h2>Compare Frontier Model APIs, VRAM &amp; Live Latency</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/models/mistral-5"><strong>Mistral 5 (NemoChonk) VRAM &amp; API</strong><span>95B Nano ($0.042/1M) &amp; 422B Flash reasoning + GPU fit calculator.</span></a>
+          <a class="pa-dir-item" href="/models/deepseek-v4-1-flash"><strong>DeepSeek V4.1 Flash Off-Peak Clock</strong><span>Live 50%-off UTC window ($0.15/1M) &amp; 552B MoE VRAM offload math.</span></a>
+          <a class="pa-dir-item" href="/status/gemini"><strong>Gemini API Live Status &amp; TTFT</strong><span>Check real-time Google AI Studio vs Vertex AI latency &amp; 429 health.</span></a>
+          <a class="pa-dir-item" href="/calculators/qwen-4-vram-calculator"><strong>Qwen 4 Local VRAM Calculator</strong><span>Size 35B-A3B GGUF &amp; 20.5B N-gram RAM offload across GPUs &amp; Macs.</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/models/nano-banana-3-api-pricing">Nano Banana 3 Pricing</a>
+          <a href="/models/mistral-5">Mistral 5 Pricing</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM</a>
+          <a href="/status/gemini">Gemini Status</a>
+          <a href="/pricing">Model Pricing</a>
+          <a href="/contact">Contact</a>
+          <a href="/zh/models/nano-banana-3-api-pricing">中文</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>

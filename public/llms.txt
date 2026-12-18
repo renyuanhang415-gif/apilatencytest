@@ -23,6 +23,8 @@
 
 ## Multi-Gateway Model Pricing, Free Tiers & Calculators
 
+- [Nano Banana 3 API Pricing & Per-Image Cost Calculator (1K to 8K)](https://apilatencytest.com/models/nano-banana-3-api-pricing): Calculate Gemini Nano Banana 3 (`gemini-nano-banana-3`) per-image token costs ($0.0336 at 1K to $0.3402 at 8K, 50% Batch discount, $0.014 search grounding), $300 Vertex AI trial coverage, and self-hosted GPU breakeven.
+- [Mistral 5 (NemoChonk 95B & 422B) API Pricing & VRAM Calculator](https://apilatencytest.com/models/mistral-5): Compare Mistral 5 Nano (`NemoChonk-Nano-95B-A7B`, $0.042/1M in, $0.005 cached) and Mistral 5 Flash (`NemoChonk-Flash-422B-A24B`, $0.084/1M in), `low`/`high`/`max` reasoning-token multipliers, and local 64GB Mac / H100 VRAM fit.
 - [DeepSeek V4.1 Flash Pricing, 50% Off-Peak UTC Clock & 552B VRAM Calculator](https://apilatencytest.com/models/deepseek-v4-1-flash): Live UTC 50%-off off-peak rate tracker ($0.15/$0.60, $0.003 cached vs $0.30/$1.20 peak), 98% cache bill simulator, and 552B MoE (8B/16B active) hybrid GPU + DDR5 RAM offload calculator.
 - [Qwen 4 VRAM & GGUF N-Gram Offload Calculator](https://apilatencytest.com/calculators/qwen-4-vram-calculator): Size GPU VRAM and DDR4/5 host RAM for Qwen4-35B-A3B across Unsloth UD-IQ4_XS, GSQ-RCO IQ3_XXS, Tablefree GGUF, and vLLM FP8.
 - [Claude Duet Pricing & 5-Hour Shared Quota Calculator](https://apilatencytest.com/calculators/claude-duet-pricing): Model background email/calendar/cloud-VM agent quota burn across Claude Pro ($20), Max 5x ($100), Ultra ($200 uncapped 5h), and self-hosted VPS APIs.
@@ -66,6 +68,8 @@
 - [Claude Code 费用计算器（Pro / Max 5x·20x 5小时限额 vs 按量 API）](https://apilatencytest.com/zh/calculators/claude-code-pricing)
 - [免费大模型 API 渠道汇总与 429 拥堵在线实测](https://apilatencytest.com/zh/free-llm-api)
 - [AI API 网关选型目录与 LiteLLM 高性能替代方案](https://apilatencytest.com/zh/directory/llm-gateways)
+- [Nano Banana 3 API 价格计算器（1K-8K 单张成本与自租云显卡对比）](https://apilatencytest.com/zh/models/nano-banana-3-api-pricing)
+- [Mistral 5 (NemoChonk 95B/422B) 显存计算器与推理账单对比](https://apilatencytest.com/zh/models/mistral-5)
 - [DeepSeek V4.1 Flash 错峰半价时刻表与 552B 混合显存计算器](https://apilatencytest.com/zh/models/deepseek-v4-1-flash)
 - [Qwen 4 本地部署显存计算器（GGUF 量化与 20.5B N-Gram 内存卸载）](https://apilatencytest.com/zh/calculators/qwen-4-vram-calculator)
 - [GPT-6.3 Astra API 价格与 95% 提示词缓存账单计算器](https://apilatencytest.com/zh/models/gpt-6-3-astra)

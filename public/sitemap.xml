@@ -129,6 +129,14 @@
     <lastmod>2026-12-17</lastmod>
   </url>
   <url>
+    <loc>https://apilatencytest.com/models/nano-banana-3-api-pricing</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/models/mistral-5</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
     <loc>https://apilatencytest.com/load-test</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
@@ -187,6 +195,14 @@
   <url>
     <loc>https://apilatencytest.com/zh/models/deepseek-v4-1-flash</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/models/nano-banana-3-api-pricing</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
+  <url>
+    <loc>https://apilatencytest.com/zh/models/mistral-5</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://apilatencytest.com/zh/tools/new-api-deploy</loc>

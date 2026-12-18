@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nano Banana 3 API 价格计算器：1K-8K 单张成本与云显卡对比</title>
+    <meta name="description" content="按 Google Gemini Nano Banana 3 官方混合计费公式（$30/百万图像 Token、+$0.014 联网检索与 Batch 半价），实时测算 1K 至 8K 单张与多轮改图成本，对比 $300 赠金与自租显卡盈亏线。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/models/nano-banana-3-api-pricing" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/models/nano-banana-3-api-pricing" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Nano Banana 3 API 单张成本与自租云显卡盈亏计算器",
+  "url": "https://apilatencytest.com/zh/models/nano-banana-3-api-pricing",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "description": "在线测算 Google Gemini Nano Banana 3 (gemini-nano-banana-3) 在 1K/2K/4K/8K 分辨率、多轮局部改图、联网搜索附加费与 Batch 半价模式下的真实单张成本，对比 OpenRouter 支付宝、国内专票云与自租显卡成本。"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Nano Banana 3 API 生成一张图片到底多少钱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google gemini-nano-banana-3 按图像输出 Token 计费（标准档 $30/百万 Token，24小时异步 Batch 档 $15/百万 Token），外加 $1.50/百万输入与 $7.50/百万思考文本输出。仅算图像输出部分：1K（1,120 Token）约 $0.0336/张（Batch $0.0168），2K（1,680 Token）约 $0.0504/张，4K（3,780 Token）约 $0.1134/张，8K（11,340 Token）约 $0.3402/张。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "国内没有外币信用卡怎么调用 Nano Banana 3 API 或拿免费额度？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有外币卡的开发者可申请 Google Cloud 新账号 $300 Vertex AI 试用赠金（约合 8,000 张 1K 标准图免费）；无外币卡个人开发者可通过 OpenRouter 支付宝直充调用 google/gemini-nano-banana-3（加收 5.5% 充值手续费）；企业需国内增值税专票或高频批量出图，可结合阿里云百炼、硅基流动或按小时租云端 RTX 4090 部署开源 Qwen-Image-Edit。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "为什么实际账单比官方宣传的 $0.034/张贵了两三倍？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "常见有三个原因：① 开启了 Google Search 联网参考（每请求额外加收 $0.014，约合人民币 1 毛钱）；② 输出设成了 2K/4K/8K 高清档，图像 Token 消耗翻了 1.5 至 10 倍；③ 多轮对话连续改图会把上一轮底图重新作为输入计费，并再次触发隐藏思考 Token 与新一轮全额图像输出。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "每月生成多少张图片时自己租云显卡比调 Nano Banana 3 API 更省钱？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "按云端 RTX 4090（约 $0.59/小时）运行开源 Qwen-Image-Edit 或 FLUX 测算，每小时可产出约 250 张 2K 图（单张成本仅 $0.0024，不到官方 API 的二十分之一）。当月出图量稳定超过 600～800 张时，自租云显卡就能明显跑赢按 Token 计费的商业生图接口。"
+      }
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
+                <a class="is-sub-active" href="/zh/models/nano-banana-3-api-pricing"><img class="pa-nav-dd-icon" src="/icons/gemini.svg" alt="Nano Banana 3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Nano Banana 3 生图 API 算账</strong><small>1K-8K 单张成本与自租显卡回本线</small></span></a>
+                <a href="/zh/models/mistral-5"><img class="pa-nav-dd-icon" src="/icons/mistral.svg" alt="Mistral 5 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Mistral 5 (NemoChonk) 显存与价格</strong><small>95B/422B 显存卸载与推理倍率测算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 错峰与显存</strong><small>5折时段时钟、$0.003缓存与552B卸载</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/ai-coding-plan-calculator"><img class="pa-nav-dd-icon" src="/icons/alibabacloud.svg" alt="Coding Plan Calc icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内外 AI Coding Plan 包月计算器</strong><small>百炼9折 / 智谱立减10% / Kimi / Cursor 比价</small></span></a>
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a href="/zh/models/mistral-5"><img class="pa-nav-dd-icon" src="/icons/mistral.svg" alt="Mistral 5 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Mistral 5 / NemoChonk 95B 显存</strong><small>Mac 64G / 4090+DDR5 / H100 拟合测算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 552B 显存测算</strong><small>单卡 4090 + DDR5 稀疏专家卸载与错峰</small></span></a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" href="/models/nano-banana-3-api-pricing">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip is-current" href="/zh/models/nano-banana-3-api-pricing"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Gemini icon" width="16" height="16" decoding="async" /><span>Nano Banana 3</span></a>
+        <a class="pa-brand-chip" href="/zh/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5</span></a>
+        <a class="pa-brand-chip" href="/zh/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding 包月比价</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/pricing"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="16" height="16" decoding="async" /><span>中转与API比价</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-nb3-widget>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <p class="eyebrow">官方模型 ID gemini-nano-banana-3 · 131K 多模态上下文 · 原生 1K–8K 与图层拆解计费</p>
+            <h1>Nano Banana 3 API 价格计算器：1K–8K 单张成本与云显卡对比</h1>
+            <p class="pa-subtitle">Google <code>gemini-nano-banana-3</code> 不按固定每张一口价收费，而是把<strong>图像输出 Token（$30/百万，1K 约 $0.0336/张，8K 高达 $0.3402/张）</strong>、<strong>提示词与参考底图输入（$1.50/百万）</strong>、<strong>思考与文字输出（$7.50/百万）</strong>以及<strong>联网检索附加费（+$0.014/次）</strong>叠加计费。点选下方分辨率与改图轮数，实时看清每张成品真实到手成本与自租显卡回本线。</p>
+          </div>
+          <a class="pa-btn-dark" href="/zh#test-tool">在线测兼容生图网关 ↗</a>
+        </div>
+
+        <div class="pa-kpi-ledger">
+          <div class="pa-kpi-cell is-highlight">
+            <div class="pa-kpi-top"><span>单张成品综合成本</span><span class="pa-pill pa-pill-emerald">含思考+改图</span></div>
+            <div class="pa-kpi-num" data-nb3-unit-cost>$0.1135</div>
+            <span class="pa-kpi-sub">随分辨率、改图轮数与联网开关变动</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>官方直连预估月账单</span><span class="pa-pill pa-pill-slate">0 加价基准</span></div>
+            <div class="pa-kpi-num" data-nb3-monthly-cost>$908.08 (≈¥6402)</div>
+            <span class="pa-kpi-sub">勾选 Batch 批处理可直接打 5 折</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>Vertex $300 赠金可抵</span><span class="pa-pill pa-pill-emerald">新号免费额度</span></div>
+            <div class="pa-kpi-num" data-nb3-free-count>≈ 2,642 张免费</div>
+            <span class="pa-kpi-sub">Google Cloud 90 天新用户试用金</span>
+          </div>
+          <div class="pa-kpi-cell">
+            <div class="pa-kpi-top"><span>1K 异步 Batch 底价</span><span class="pa-pill pa-pill-amber">1,120 图像Token</span></div>
+            <div class="pa-kpi-num">$0.0168/张</div>
+            <span class="pa-kpi-sub">约 ¥0.12/张（1K 实时标准档 $0.0336）</span>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> 选择出图分辨率与业务场景预设</span>
+            <div class="pa-segmented" aria-label="Nano Banana 3 场景预设">
+              <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="1000" data-turns="1" data-search="0" data-res="1k">独立小工具 · 1,000张</button>
+              <button type="button" class="pa-seg-btn is-active" data-nb3-preset data-imgs="8000" data-turns="2" data-search="10" data-res="2k">出海生图站 · 8,000张</button>
+              <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="30000" data-turns="1" data-search="0" data-res="4k">电商 4K 批跑 · 3万张</button>
+            </div>
+          </div>
+
+          <div class="p3-hw-grid" role="group" aria-label="选择输出图片分辨率" style="margin-bottom:14px">
+            <button type="button" class="p3-hw-card" data-nb3-res="1k">
+              <span class="p3-hw-vram">1K (1024²)</span>
+              <span class="p3-hw-name">消耗 1,120 图像 Token</span>
+              <span class="p3-hw-tag">标准 $0.0336 · Batch $0.0168</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-nb3-res="2k">
+              <span class="p3-hw-vram">2K (2048²)</span>
+              <span class="p3-hw-name">消耗 1,680 图像 Token</span>
+              <span class="p3-hw-tag">标准 $0.0504 · Batch $0.0252 ★</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-nb3-res="4k">
+              <span class="p3-hw-vram">4K (4096²)</span>
+              <span class="p3-hw-name">消耗 3,780 图像 Token</span>
+              <span class="p3-hw-tag">标准 $0.1134 · Batch $0.0567</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-nb3-res="8k">
+              <span class="p3-hw-vram">8K (8192²)</span>
+              <span class="p3-hw-name">消耗 11,340 图像 Token</span>
+              <span class="p3-hw-tag">标准 $0.3402 · Batch $0.1701</span>
+            </button>
+          </div>
+
+          <form onsubmit="return false;" class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3ImgsZh">每月成品图片数量</label><span class="p3-slider-val" data-nb3-imgs-val>8,000 张/月</span></div>
+              <input id="nb3ImgsZh" class="p3-range" type="range" min="200" max="60000" step="200" value="8000" data-nb3-imgs />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3TurnsZh">每张成品平均生成/改图轮数</label><span class="p3-slider-val" data-nb3-turns-val>2 轮生成/局部改图</span></div>
+              <input id="nb3TurnsZh" class="p3-range" type="range" min="1" max="5" step="1" value="2" data-nb3-turns />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="nb3SearchZh">启用 Google 联网参考占比 (+$0.014)</label><span class="p3-slider-val" data-nb3-search-val>10%</span></div>
+              <input id="nb3SearchZh" class="p3-range" type="range" min="0" max="100" step="5" value="10" data-nb3-search />
+              <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
+                <input type="checkbox" data-nb3-batch style="accent-color:#16884e" />
+                <span>启用 24h Batch 异步批处理（全项 Token 打 5 折）</span>
+              </label>
+            </div>
+          </form>
+
+          <div class="pa-board-card" style="margin:14px 0">
+            <div class="pa-table-scroll">
+              <table class="pa-table">
+                <thead>
+                  <tr>
+                    <th>接入渠道 / 开源生图显卡替代方案</th>
+                    <th>计费单价与耗时折算</th>
+                    <th>支付与票据特征</th>
+                    <th class="is-num">预估月花费</th>
+                  </tr>
+                </thead>
+                <tbody data-nb3-tbody>
+                  <tr style="background:#f3faf6">
+                    <td><strong>Google Gemini API 官方直连 (gemini-nano-banana-3)</strong></td>
+                    <td class="mono">$30/1M 图像Token (1,680 tok/张) + $1.5 输入</td>
+                    <td><span class="pa-pill pa-pill-emerald">原生图层 / 8K 支持</span></td>
+                    <td class="is-num mono" style="font-weight:700">$908.08 (≈¥6402)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="pa-amber-note" style="margin:0 0 14px" data-nb3-breakeven>
+            <strong>自租显卡盈亏提示：</strong>月出图超过 800 张后，把背景抠图、高清放大与批量风格化分流到自租 RTX 4090（跑 <code>Qwen-Image-Edit</code> 或 <code>FLUX</code>），单张成本可从 ¥0.35+ 压低至 ¥0.015 左右。
+          </div>
+
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>Gemini Nano Banana 3 官方请求示例（已按所选分辨率填好 imageSize）</span>
+              <button type="button" class="pa-code-copy-btn" data-nb3-copy>复制命令</button>
+            </div>
+            <pre class="pa-code-pre" data-nb3-cmd>curl -s "https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-3:generateContent?key=$GEMINI_API_KEY" -H "Content-Type: application/json"</pre>
+          </div>
+        </div>
+
+        <div class="pa-aff-grid" aria-label="国内合规多模态接口与低成本云显卡方案">
+          <div class="pa-aff-card is-recommended">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">硅基流动 SiliconFlow（送 ¥16 代金券）</span><span class="pa-pill pa-pill-emerald">免部署秒调</span></div>
+              <div class="pa-aff-price">注册即送 ¥16</div>
+              <p class="pa-aff-desc">国内高速直连调用 <code>Qwen-Image-Edit</code>、<code>FLUX.1</code> 与多模态视觉模型，免跨境网络、支持支付宝充值与企业发票。</p>
+            </div>
+            <a class="pa-aff-cta" data-aff-provider="siliconflow" data-aff-placement="zh_nb3_silicon" href="https://cloud.siliconflow.cn/i/6HaFhJBg" rel="sponsored nofollow noopener" target="_blank">领 ¥16 硅基流动生图额度 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">阿里云百炼（通义万相 / Token Plan 9折）</span><span class="pa-pill pa-pill-emerald">大厂专票</span></div>
+              <div class="pa-aff-price">官方大使 9 折</div>
+              <p class="pa-aff-desc">企业级商用生图、局部重绘与多模态工作流直连通道，支持高并发 SLA 与自助开具国内增值税专用发票。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="aliyun_bailian" data-aff-placement="zh_nb3_aliyun" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" rel="sponsored nofollow noopener" target="_blank">查看阿里云百炼 9 折优惠 ↗</a>
+          </div>
+          <div class="pa-aff-card">
+            <div>
+              <div class="pa-aff-head"><span class="pa-aff-title">Vultr / Vast.ai 海外独享云 GPU</span><span class="pa-pill pa-pill-amber">送 $300 赠金</span></div>
+              <div class="pa-aff-price">低至 $0.34/小时</div>
+              <p class="pa-aff-desc">出海生图独立站后端首选：新号领 Vultr $300 试用金或按秒租 RTX 4090 跑 ComfyUI 队列，单张 2K 成本压至 1 分钱。</p>
+            </div>
+            <a class="pa-aff-cta is-outline" data-aff-provider="vultr_gpu" data-aff-placement="zh_nb3_vultr" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">领 Vultr $300 云显卡赠金 ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">官方 Token 折算标准</span>
+          <h2>Nano Banana 3 各分辨率图像 Token 消耗与单张实付价格表</h2>
+        </div>
+        <p style="margin:0 0 14px;color:#3f4849;line-height:1.7">很多开发者按旧版生图模型“每张固定 3 美分”去估算会员套餐，上线后才发现亏损。<code>gemini-nano-banana-3</code> 采用四项叠加计费：提示词与参考底图输入 <strong>$1.50/百万 Token</strong>、内部思考与文字回复 <strong>$7.50/百万 Token</strong>、输出图像 <strong>$30.00/百万 Token</strong>（24 小时异步 Batch 档半价 <strong>$15.00/百万</strong>），开启 Google 实时网页搜索参考时每请求额外加收 <strong>$0.014</strong>。</p>
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>输出分辨率档位</th>
+                  <th>像素尺寸</th>
+                  <th class="is-num">单张图像输出 Token</th>
+                  <th class="is-num">实时标准单价</th>
+                  <th class="is-num">24h Batch 半价档</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1K 默认档</strong></td>
+                  <td class="mono">1024 × 1024 px</td>
+                  <td class="is-num mono">1,120 tokens</td>
+                  <td class="is-num mono">$0.0336 / 张 (≈¥0.24)</td>
+                  <td class="is-num mono">$0.0168 / 张 (≈¥0.12)</td>
+                </tr>
+                <tr>
+                  <td><strong>2K 高清档</strong></td>
+                  <td class="mono">2048 × 2048 px</td>
+                  <td class="is-num mono">1,680 tokens</td>
+                  <td class="is-num mono">$0.0504 / 张 (≈¥0.36)</td>
+                  <td class="is-num mono">$0.0252 / 张 (≈¥0.18)</td>
+                </tr>
+                <tr>
+                  <td><strong>4K 电商印刷档</strong></td>
+                  <td class="mono">4096 × 4096 px</td>
+                  <td class="is-num mono">3,780 tokens</td>
+                  <td class="is-num mono">$0.1134 / 张 (≈¥0.80)</td>
+                  <td class="is-num mono">$0.0567 / 张 (≈¥0.40)</td>
+                </tr>
+                <tr>
+                  <td><strong>8K 超清巨幅档</strong></td>
+                  <td class="mono">8192 × 8192 px</td>
+                  <td class="is-num mono">11,340 tokens</td>
+                  <td class="is-num mono">$0.3402 / 张 (≈¥2.40)</td>
+                  <td class="is-num mono">$0.1701 / 张 (≈¥1.20)</td>
+                </tr>
+                <tr>
+                  <td><strong>SVG 矢量分层 / 多图层拆解</strong></td>
+                  <td class="mono">分层图层 + 文本</td>
+                  <td class="is-num mono">按输出图层数累加</td>
+                  <td class="is-num mono">$30/M 图像 + $7.5/M 文本</td>
+                  <td class="is-num mono">全项 5 折</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">独立站与团队防亏本实战</span>
+          <h2>做 AI 生图应用接入 Nano Banana 3 最容易踩的三个成本暗坑</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">1. 连续多轮对话改图会让成本翻倍</h3>
+            <div class="pa-qa-a"><p>Nano Banana 3 支持 131K 上下文多轮对话改图与透明背景剥离，但用户每发一句“把背景换成木桌”或“改一下海报标题字号”，系统都会把上一轮图片重新作为输入 Token 送入，再跑一遍内部思考链并按全价吐出一张新图。一个用户在 4K 档连续改 3 次就会烧掉约 <strong>$0.36（¥2.5+）</strong>——因此免费试用区务必锁死 <code>1K</code> 分辨率且默认关闭 <code>googleSearch</code> 联网工具，把 <code>4K/8K</code> 留给付费积分包。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">2. 高低搭配路由：文字排版调 Nano Banana 3，批量抠图/放大走开源显卡</h3>
+            <div class="pa-qa-a"><p>成熟生图站不会把所有步骤都扔给高价闭源 API。遇到需要精准中英文海报排版、复杂多物体空间理解的首图生成时调用 <code>gemini-nano-banana-3</code>；而后续的透明抠图、批量换背景、超分放大与风格微调，统一切到硅基流动或自租云端 RTX 4090 上的 <code>Qwen-Image-Edit</code> / <code>FLUX</code>，整体毛利率可从 30% 拉回 85% 以上。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">3. 离线商品图库一律走 Batch 异步接口省 50%</h3>
+            <div class="pa-qa-a"><p>只要不是用户在网页前实时等待的交互请求（例如跨境电商夜间批量生成 5,000 张商品场景图、游戏素材库预渲染），改调 <code>batchGenerateContent</code> 异步队列即可让输入、思考和图像输出三项单价同步打 5 折。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题</span>
+          <h2>Nano Banana 3 API 计费与接入 FAQ</h2>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Nano Banana 3 API 生成一张图片到底多少钱？</h3>
+            <div class="pa-qa-a"><p>按官方 $30/百万图像输出 Token 计算：1K 图（1,120 Token）为 $0.0336/张，2K 图（1,680 Token）为 $0.0504/张，4K 图（3,780 Token）为 $0.1134/张，8K 图（11,340 Token）为 $0.3402/张；开启 24 小时 Batch 模式全部减半。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">国内没有外币卡怎么调用 Nano Banana 3 或拿免费额度？</h3>
+            <div class="pa-qa-a"><p>有外币卡可领 Google Cloud 新客 $300 Vertex AI 试用金（可免费跑约 8,000 张 1K 图）；无外币卡可直接用 OpenRouter 支付宝扫码充值调用 <code>google/gemini-nano-banana-3</code>；需要国内企业专票或极低单张成本，可改调硅基流动、阿里云百炼或自租 RTX 4090 云显卡。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Google 同批发布的 Lyria 4 音乐生成 API 怎么收费？</h3>
+            <div class="pa-qa-a"><p><code>google/lyria-4</code> 按请求次数固定收费：每生成一首完整 48kHz 歌曲（时长 45 秒至 5 分钟）统一收取 <strong>$0.10 / 首</strong>，与 Gemini 文本接口共用同一个 API Key。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">关联开发者工具</span>
+          <h2>继续测算新模型显存、错峰时段与网关延迟</h2>
+        </div>
+        <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/zh/models/mistral-5"><strong>Mistral 5 (NemoChonk) 显存与价格</strong><span>95B/422B 开源显存卸载与 $0.042/M 推理账单测算。</span></a>
+          <a class="pa-dir-item" href="/zh/models/deepseek-v4-1-flash"><strong>DeepSeek V4.1 Flash 错峰时钟</strong><span>北京时间 5 折时段倒计时、$0.003 缓存与 552B 显存计算。</span></a>
+          <a class="pa-dir-item" href="/zh/calculators/ai-coding-plan-calculator"><strong>AI Coding 包月套餐比价器</strong><span>阿里云百炼 9 折、智谱立减 10%、Kimi 与 Cursor 实盘算账。</span></a>
+          <a class="pa-dir-item" href="/zh/calculators/qwen-4-vram-calculator"><strong>Qwen 4 本地部署显存计算器</strong><span>35B-A3B 量化精度与 20.5B N-Gram 内存卸载拟合。</span></a>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/models/nano-banana-3-api-pricing">Nano Banana 3 算账</a>
+          <a href="/zh/models/mistral-5">Mistral 5 显存</a>
+          <a href="/zh/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存</a>
+          <a href="/zh/pricing">价格对比</a>
+          <a href="/zh/contact">联系我们</a>
+          <a href="/models/nano-banana-3-api-pricing">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/affiliate-config.js"></script>
+    <script type="module" src="/phase3-widgets.js"></script>
+  </body>
+</html>
