@@ -207,7 +207,10 @@
       <section class="pa-header-zone" data-m5-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">Mistral AI × NVIDIA Nemotron 联合预训练 · 95.2B（激活 6.7B）与 422.1B（激活 24.1B）· 1M 多模态上下文</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/mistral.svg" alt="Mistral AI 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/nvidia.svg" alt="NVIDIA 图标" width="18" height="18" /><span>Nemotron 联合预训练</span></span>
+              <span class="v3-crest"><img src="/icons/huggingface.svg" alt="Hugging Face 图标" width="18" height="18" /><span>开源 MoE 权重 · 1M 上下文</span></span>
+            </div>
             <h1>Mistral 5 (NemoChonk) 显存计算器与 95B / 422B API 价格对比</h1>
             <p class="pa-subtitle">法国 Mistral 联手英伟达发布的 <code>NemoChonk</code> 开源 MoE 系列已同步上线商业 API：<strong>Mistral 5 Nano（95B-A7B）</strong>在开源算力池低至 <strong>$0.042/百万输入（缓存命中 $0.005）</strong>、<strong>$0.12/百万输出</strong>；<strong>Mistral 5 Flash（422B-A24B）</strong>低至 <strong>$0.084/$0.24</strong>。下方可切换三档思考深度测算隐藏推理账单，并验证 64G Mac、RTX 4090 或云端 H100 显存是否够用。</p>
           </div>
@@ -238,34 +241,58 @@
         </div>
 
         <div class="p3-workbench">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <div class="pa-segmented" role="group" aria-label="切换 Mistral 5 模型尺寸">
-              <button type="button" class="pa-seg-btn is-active" data-m5-model="nano">Mistral 5 Nano (NemoChonk 95B-A7B)</button>
-              <button type="button" class="pa-seg-btn" data-m5-model="flash">Mistral 5 Flash (NemoChonk 422B-A24B)</button>
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>点「记住当前设备」，下次打开任何新模型页自动高亮你能否本地运行</span>
             </div>
-            <div class="pa-segmented" aria-label="调用场景预设">
-              <button type="button" class="pa-seg-btn" data-m5-preset data-in="40" data-out="8" data-effort="low">极速补全 · 40M</button>
-              <button type="button" class="pa-seg-btn is-active" data-m5-preset data-in="100" data-out="15" data-effort="high">默认 Agent · 100M</button>
-              <button type="button" class="pa-seg-btn" data-m5-preset data-in="250" data-out="35" data-effort="max">重度推理 · 250M</button>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-pin-rig>📌 记住当前设备</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测我当前网络延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制算账链接</button>
             </div>
+          </div>
+
+          <div class="v3-model-deck" role="group" aria-label="切换 Mistral 5 模型尺寸">
+            <button type="button" class="v3-model-card is-active" data-m5-model="nano">
+              <span class="v3-model-avatar" style="background:#fff7ed"><img src="/icons/mistral.svg" alt="Mistral 5 Nano 图标" width="22" height="22" /></span>
+              <span class="v3-model-copy">
+                <span class="v3-model-title"><span>Mistral 5 Nano</span><span class="pa-pill pa-pill-emerald">$0.042/1M</span></span>
+                <span class="v3-model-sub">NemoChonk-95B-A7B · 总参 95.2B / 激活 6.7B</span>
+              </span>
+            </button>
+            <button type="button" class="v3-model-card" data-m5-model="flash">
+              <span class="v3-model-avatar" style="background:#f0fdf4"><img src="/icons/nvidia.svg" alt="Mistral 5 Flash NVIDIA 图标" width="22" height="22" /></span>
+              <span class="v3-model-copy">
+                <span class="v3-model-title"><span>Mistral 5 Flash</span><span class="pa-pill pa-pill-slate">$0.084/1M</span></span>
+                <span class="v3-model-sub">NemoChonk-422B-A24B · 总参 422.1B / 激活 24.1B</span>
+              </span>
+            </button>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
             <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span><span>推理强度（low / high / max）与缓存月账单模拟器</span></span>
-            <div class="pa-segmented" role="group" aria-label="切换 reasoning_effort 推理深度">
-              <button type="button" class="pa-seg-btn" data-m5-effort="low">low 轻量 (1.15×)</button>
-              <button type="button" class="pa-seg-btn is-active" data-m5-effort="high">high 默认 (2.35×)</button>
-              <button type="button" class="pa-seg-btn" data-m5-effort="max">max 深度 (4.6×)</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <div class="pa-segmented" role="group" aria-label="切换 reasoning_effort 推理深度">
+                <button type="button" class="pa-seg-btn" data-m5-effort="low">low 轻量 (1.15×)</button>
+                <button type="button" class="pa-seg-btn is-active" data-m5-effort="high">high 默认 (2.35×)</button>
+                <button type="button" class="pa-seg-btn" data-m5-effort="max">max 深度 (4.6×)</button>
+              </div>
+              <div class="pa-segmented" aria-label="调用场景预设">
+                <button type="button" class="pa-seg-btn" data-m5-preset data-in="40" data-out="8" data-effort="low">40M</button>
+                <button type="button" class="pa-seg-btn is-active" data-m5-preset data-in="100" data-out="15" data-effort="high">100M</button>
+                <button type="button" class="pa-seg-btn" data-m5-preset data-in="250" data-out="35" data-effort="max">250M</button>
+              </div>
             </div>
           </div>
 
-          <form onsubmit="return false;" class="p3-sliders-row">
+          <form onsubmit="return false;" class="p3-sliders-row" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:10px">
             <div class="p3-slider-box">
               <div class="p3-slider-head"><label for="m5InZh">每月输入调用量</label><span class="p3-slider-val" data-m5-in-val>100M tok/mo</span></div>
               <input id="m5InZh" class="p3-range" type="range" min="10" max="500" step="10" value="100" data-m5-in />
             </div>
             <div class="p3-slider-box">
-              <div class="p3-slider-head"><label for="m5OutZh">每月可见输出量（不含隐藏思考）</label><span class="p3-slider-val" data-m5-out-val>15M visible (35.3M w/ thinking)</span></div>
+              <div class="p3-slider-head"><label for="m5OutZh">每月可见输出量（不含隐藏思考）</label><span class="p3-slider-val" data-m5-out-val>15M visible (35.3M billed)</span></div>
               <input id="m5OutZh" class="p3-range" type="range" min="2" max="100" step="2" value="15" data-m5-out />
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
                 <input type="checkbox" checked data-m5-cache style="accent-color:#16884e" />
@@ -274,8 +301,14 @@
             </div>
           </form>
 
-          <div style="font-size:12.5px;color:#5a6061;margin:8px 0 12px" data-m5-effort-note>
-            当前推理档位 HIGH：可见输出 15M × 2.35x 思考膨胀 = 实际计费输出 35.3M Tokens
+          <div class="v3-think-card">
+            <div class="v3-stack-bar" style="height:16px;margin-bottom:7px" data-m5-think-bar>
+              <div class="v3-stack-seg" style="width:22%;background:#2563eb"></div>
+              <div class="v3-stack-seg" style="width:29%;background:#f59e0b"></div>
+            </div>
+            <div style="font-size:12px;color:#485254" data-m5-effort-note>
+              当前推理档位 high：可见回复 15M + 隐藏思考税 +20.3M = 实际计费 35.3M Tokens
+            </div>
           </div>
 
           <div class="pa-board-card" style="margin:0 0 22px">
@@ -302,28 +335,33 @@
           </div>
 
           <div class="p3-step-label"><span class="p3-step-num">2</span> NemoChonk 95B / 422B 本地显卡、Mac 统一内存与云 GPU 拟合检测</div>
-          <div class="p3-hw-grid" role="group" aria-label="选择本地电脑或云端显卡配置">
+          <div class="p3-hw-grid" role="group" aria-label="选择本地电脑或云端显卡配置" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
             <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_32">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX 图标" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-m5-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">24G + 32G 内存</span>
               <span class="p3-hw-name">常规 RTX 4090 主机</span>
               <span class="p3-hw-tag">普通游戏台式机</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-m5-hw="mac_64">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon 图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">64 GB 统一内存</span>
               <span class="p3-hw-name">Mac M3 / M4 Max</span>
               <span class="p3-hw-tag">刚好跑 Nano 95B ★</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_128">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/amd.svg" alt="工作站处理器图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">24G + 128G DDR5</span>
               <span class="p3-hw-name">4090 大内存工作站</span>
               <span class="p3-hw-tag">MoE 稀疏专家卸载</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="h100_80">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA H100 图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">80 GB 显存</span>
               <span class="p3-hw-name">单卡 H100 / A100</span>
               <span class="p3-hw-tag">Nano 95B 官方推荐</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="h100_8x">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA H100 集群图标" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ 可跑</span></div>
               <span class="p3-hw-vram">640 GB 显存池</span>
               <span class="p3-hw-name">8× H100 / 4× H200</span>
               <span class="p3-hw-tag">Flash 422B 满血</span>
@@ -333,14 +371,15 @@
           <div class="p3-quant-pills" role="group" aria-label="选择量化权重精度">
             <button type="button" class="p3-q-pill" data-m5-q="iq3">IQ3_XXS (41 GB)</button>
             <button type="button" class="p3-q-pill is-active" data-m5-q="q4">UD-IQ4_XS / AWQ (53 GB)</button>
-            <button type="button" class="p3-q-pill" data-m5-q="fp8">vLLM FP8 / NVFP4 (74–96 GB)</button>
+            <button type="button" class="p3-q-pill" data-m5-q="fp8">vLLM FP8 / NVFP4 (74 GB)</button>
           </div>
 
-          <div class="p3-gauge-panel" data-m5-vram-panel>
-            <div class="p3-gauge-top">
+          <div class="p3-gauge-panel is-ok" data-m5-vram-panel>
+            <div class="p3-gauge-top" style="margin-bottom:10px">
               <span class="p3-gauge-title" data-m5-vram-title>Mistral 5 Nano (NemoChonk-95B-A7B) · 统一内存直装 53 GB</span>
               <span class="pa-pill pa-pill-emerald" data-m5-vram-badge>✓ 可运行 (~54 tok/s)</span>
             </div>
+            <div class="v3-dual-meters" data-m5-dual-meters></div>
             <div class="p3-rescue-alert" data-m5-rescue hidden>
               <div><strong>当前本机显存/内存装不下该权重：</strong>可领 Vultr $300 赠金或用 Vast.ai 按小时租 80GB H100/A100 节点：</div>
               <a class="pa-aff-cta" data-aff-provider="vultr_gpu" data-aff-placement="zh_m5_oom_rescue" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">领 Vultr $300 云 GPU 赠金 ↗</a>
@@ -362,7 +401,10 @@
         <div class="pa-aff-grid" aria-label="云端显卡租赁与国内合规替代方案">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr 海外独享云 GPU（送 $300）</span><span class="pa-pill pa-pill-emerald">$300 试用金</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr 图标" width="18" height="18" /></span><span class="pa-aff-title">Vultr 海外云 GPU</span></span>
+                <span class="pa-pill pa-pill-emerald">$300 试用金</span>
+              </div>
               <div class="pa-aff-price">新号送 $300</div>
               <p class="pa-aff-desc">覆盖欧美日新 32 个机房，可直接起 80GB A100/H100 或 L40S 私有部署 <code>NemoChonk-Nano-95B</code>，兼顾出海业务 GDPR 合规。</p>
             </div>
@@ -370,7 +412,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai 单卡/多卡 H100 算力市场</span><span class="pa-pill pa-pill-amber">按秒地板价</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai 图标" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai H100 算力市场</span></span>
+                <span class="pa-pill pa-pill-amber">按秒地板价</span>
+              </div>
               <div class="pa-aff-price">H100 $1.49/h 起</div>
               <p class="pa-aff-desc">按小时随用随停租借单卡 80GB H100（跑 95B）或 8×H100 NVLink 节点（跑满血 422B Flash），适合临时压测与离线批跑。</p>
             </div>
@@ -378,7 +423,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">阿里云百炼 / 硅基流动（国内直连替代）</span><span class="pa-pill pa-pill-emerald">9折 / 送 ¥16</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/siliconcloud.svg" alt="硅基流动图标" width="18" height="18" /></span><span class="pa-aff-title">硅基流动 / 百炼直连</span></span>
+                <span class="pa-pill pa-pill-emerald">送 ¥16 / 9折</span>
+              </div>
               <div class="pa-aff-price">免跨境直连</div>
               <p class="pa-aff-desc">若业务在国内且需企业增值税专票，可直接用百炼 9 折 Token Plan 或硅基流动调用同档位开源 MoE（Qwen 4 / DeepSeek V4.1）。</p>
             </div>

@@ -215,7 +215,10 @@
       <section class="pa-header-zone" data-nb3-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">官方模型 ID gemini-nano-banana-3 · 131K 多模态上下文 · 原生 1K–8K 与图层拆解计费</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/gemini.svg" alt="Google Gemini logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/vertexai.svg" alt="Vertex AI logo" width="18" height="18" /><span>Google 多模态生图 API</span></span>
+              <span class="v3-crest"><span class="v3-live-dot"></span><span>131K 上下文 · 原生 1K–8K 与图层拆解</span></span>
+            </div>
             <h1>Nano Banana 3 API 价格计算器：1K–8K 单张成本与云显卡对比</h1>
             <p class="pa-subtitle">Google <code>gemini-nano-banana-3</code> 不按固定每张一口价收费，而是把<strong>图像输出 Token（$30/百万，1K 约 $0.0336/张，8K 高达 $0.3402/张）</strong>、<strong>提示词与参考底图输入（$1.50/百万）</strong>、<strong>思考与文字输出（$7.50/百万）</strong>以及<strong>联网检索附加费（+$0.014/次）</strong>叠加计费。点选下方分辨率与改图轮数，实时看清每张成品真实到手成本与自租显卡回本线。</p>
           </div>
@@ -246,8 +249,19 @@
         </div>
 
         <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span>生图 Token 账单拆解 + 独立站毛利反推台 · 拖动滑块实时看每分钱花在哪</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测我当前网络延迟</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制算账链接</button>
+            </div>
+          </div>
+
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> 选择出图分辨率与业务场景预设</span>
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span><span>选择出图分辨率与业务场景预设</span></span>
             <div class="pa-segmented" aria-label="Nano Banana 3 场景预设">
               <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="1000" data-turns="1" data-search="0" data-res="1k">独立小工具 · 1,000张</button>
               <button type="button" class="pa-seg-btn is-active" data-nb3-preset data-imgs="8000" data-turns="2" data-search="10" data-res="2k">出海生图站 · 8,000张</button>
@@ -255,26 +269,30 @@
             </div>
           </div>
 
-          <div class="p3-hw-grid" role="group" aria-label="选择输出图片分辨率" style="margin-bottom:14px">
+          <div class="p3-hw-grid" role="group" aria-label="选择输出图片分辨率" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
             <button type="button" class="p3-hw-card" data-nb3-res="1k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 1K icon" width="18" height="18" /><span class="v3-hw-fit-dot">1,120 tok</span></div>
               <span class="p3-hw-vram">1K (1024²)</span>
-              <span class="p3-hw-name">消耗 1,120 图像 Token</span>
-              <span class="p3-hw-tag">标准 $0.0336 · Batch $0.0168</span>
+              <span class="p3-hw-name">标准 $0.0336/张</span>
+              <span class="p3-hw-tag">Batch 5折：$0.0168/张</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-nb3-res="2k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 2K icon" width="18" height="18" /><span class="v3-hw-fit-dot">1,680 tok ★</span></div>
               <span class="p3-hw-vram">2K (2048²)</span>
-              <span class="p3-hw-name">消耗 1,680 图像 Token</span>
-              <span class="p3-hw-tag">标准 $0.0504 · Batch $0.0252 ★</span>
+              <span class="p3-hw-name">标准 $0.0504/张</span>
+              <span class="p3-hw-tag">Batch 5折：$0.0252/张</span>
             </button>
             <button type="button" class="p3-hw-card" data-nb3-res="4k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 4K icon" width="18" height="18" /><span class="v3-hw-fit-dot">3,780 tok</span></div>
               <span class="p3-hw-vram">4K (4096²)</span>
-              <span class="p3-hw-name">消耗 3,780 图像 Token</span>
-              <span class="p3-hw-tag">标准 $0.1134 · Batch $0.0567</span>
+              <span class="p3-hw-name">标准 $0.1134/张</span>
+              <span class="p3-hw-tag">Batch 5折：$0.0567/张</span>
             </button>
             <button type="button" class="p3-hw-card" data-nb3-res="8k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 8K icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom">11,340 tok</span></div>
               <span class="p3-hw-vram">8K (8192²)</span>
-              <span class="p3-hw-name">消耗 11,340 图像 Token</span>
-              <span class="p3-hw-tag">标准 $0.3402 · Batch $0.1701</span>
+              <span class="p3-hw-name">标准 $0.3402/张</span>
+              <span class="p3-hw-tag">Batch 5折：$0.1701/张</span>
             </button>
           </div>
 
@@ -296,6 +314,31 @@
               </label>
             </div>
           </form>
+
+          <div class="v3-visual-split">
+            <div class="v3-vis-box">
+              <div class="v3-vis-head">
+                <span>单张成品成本结构拆解（四项计费占比）</span>
+                <span class="pa-pill pa-pill-neutral">实时比例</span>
+              </div>
+              <div class="v3-stack-bar" data-nb3-stack-bar>
+                <div class="v3-stack-seg" style="width:45%;background:#16a34a"></div>
+                <div class="v3-stack-seg" style="width:45%;background:#2563eb"></div>
+                <div class="v3-stack-seg" style="width:8%;background:#7c3aed"></div>
+                <div class="v3-stack-seg" style="width:2%;background:#f59e0b"></div>
+              </div>
+              <div class="v3-stack-legend" data-nb3-stack-legend></div>
+            </div>
+
+            <div class="v3-vis-box">
+              <div class="v3-vis-head">
+                <label for="nb3SaasPriceZh">生图独立站毛利反推（卖 100 张积分包定价）</label>
+                <span class="p3-slider-val" data-nb3-saas-price-val>$12 / 100 imgs</span>
+              </div>
+              <input id="nb3SaasPriceZh" class="p3-range" type="range" min="5" max="49" step="1" value="12" data-nb3-saas-price />
+              <div class="v3-margin-bars" data-nb3-margin-bars></div>
+            </div>
+          </div>
 
           <div class="pa-board-card" style="margin:14px 0">
             <div class="pa-table-scroll">
@@ -336,7 +379,10 @@
         <div class="pa-aff-grid" aria-label="国内合规多模态接口与低成本云显卡方案">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">硅基流动 SiliconFlow（送 ¥16 代金券）</span><span class="pa-pill pa-pill-emerald">免部署秒调</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/siliconcloud.svg" alt="硅基流动 logo" width="18" height="18" /></span><span class="pa-aff-title">硅基流动 SiliconFlow</span></span>
+                <span class="pa-pill pa-pill-emerald">送 ¥16 代金券</span>
+              </div>
               <div class="pa-aff-price">注册即送 ¥16</div>
               <p class="pa-aff-desc">国内高速直连调用 <code>Qwen-Image-Edit</code>、<code>FLUX.1</code> 与多模态视觉模型，免跨境网络、支持支付宝充值与企业发票。</p>
             </div>
@@ -344,7 +390,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">阿里云百炼（通义万相 / Token Plan 9折）</span><span class="pa-pill pa-pill-emerald">大厂专票</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#fff7ed"><img src="/icons/alibabacloud.svg" alt="阿里云百炼 logo" width="18" height="18" /></span><span class="pa-aff-title">阿里云百炼</span></span>
+                <span class="pa-pill pa-pill-emerald">官方 9 折专票</span>
+              </div>
               <div class="pa-aff-price">官方大使 9 折</div>
               <p class="pa-aff-desc">企业级商用生图、局部重绘与多模态工作流直连通道，支持高并发 SLA 与自助开具国内增值税专用发票。</p>
             </div>
@@ -352,9 +401,12 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr / Vast.ai 海外独享云 GPU</span><span class="pa-pill pa-pill-amber">送 $300 赠金</span></div>
-              <div class="pa-aff-price">低至 $0.34/小时</div>
-              <p class="pa-aff-desc">出海生图独立站后端首选：新号领 Vultr $300 试用金或按秒租 RTX 4090 跑 ComfyUI 队列，单张 2K 成本压至 1 分钱。</p>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr logo" width="18" height="18" /></span><span class="pa-aff-title">Vultr 独享云 GPU</span></span>
+                <span class="pa-pill pa-pill-amber">送 $300 赠金</span>
+              </div>
+              <div class="pa-aff-price">新号送 $300</div>
+              <p class="pa-aff-desc">出海生图独立站后端首选：新号领 Vultr $300 试用金起云端显卡跑 ComfyUI 队列，单张 2K 成本压至 1 分钱。</p>
             </div>
             <a class="pa-aff-cta is-outline" data-aff-provider="vultr_gpu" data-aff-placement="zh_nb3_vultr" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">领 Vultr $300 云显卡赠金 ↗</a>
           </div>

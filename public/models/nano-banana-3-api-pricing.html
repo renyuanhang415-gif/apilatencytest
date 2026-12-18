@@ -168,7 +168,10 @@
       <section class="pa-header-zone" data-nb3-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">Model ID gemini-nano-banana-3 · 131K Multimodal Context · Native 1K–8K &amp; SVG Layering</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/gemini.svg" alt="Google Gemini logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/vertexai.svg" alt="Google Vertex AI logo" width="18" height="18" /><span>Google Multimodal Image API</span></span>
+              <span class="v3-crest"><span class="v3-live-dot"></span><span>131K Context · 1K–8K &amp; SVG Layers</span></span>
+            </div>
             <h1>Nano Banana 3 API Pricing &amp; Per-Image Cost Calculator (1K to 8K)</h1>
             <p class="pa-subtitle">Google Nano Banana 3 API pricing combines <strong>$30.00/1M image output tokens</strong> ($0.0336 per 1K image up to $0.3402 per 8K image), <strong>$1.50/1M input tokens</strong>, <strong>$7.50/1M thinking tokens</strong>, and an optional <strong>$0.014 search-grounding fee</strong>. Select your resolution and edit depth below to see your exact landed cost per finished asset vs self-hosted GPUs.</p>
           </div>
@@ -199,8 +202,19 @@
         </div>
 
         <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span>Interactive Token + SaaS Gross Margin Workbench · Drag sliders to inspect unit breakdown</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ Test My Network Latency</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 Share Calculation</button>
+            </div>
+          </div>
+
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
-            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span> Pick Output Resolution &amp; SaaS Workload Preset</span>
+            <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span><span>Pick Output Resolution &amp; SaaS Workload Preset</span></span>
             <div class="pa-segmented" aria-label="Nano Banana 3 workload presets">
               <button type="button" class="pa-seg-btn" data-nb3-preset data-imgs="1000" data-turns="1" data-search="0" data-res="1k">Indie App · 1,000</button>
               <button type="button" class="pa-seg-btn is-active" data-nb3-preset data-imgs="8000" data-turns="2" data-search="10" data-res="2k">SaaS Studio · 8,000</button>
@@ -208,26 +222,30 @@
             </div>
           </div>
 
-          <div class="p3-hw-grid" role="group" aria-label="Select Nano Banana 3 output resolution" style="margin-bottom:14px">
+          <div class="p3-hw-grid" role="group" aria-label="Select Nano Banana 3 output resolution" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-bottom:14px">
             <button type="button" class="p3-hw-card" data-nb3-res="1k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 1K icon" width="18" height="18" /><span class="v3-hw-fit-dot">1,120 tok</span></div>
               <span class="p3-hw-vram">1K (1024²)</span>
-              <span class="p3-hw-name">1,120 Image Tokens</span>
-              <span class="p3-hw-tag">$0.0336 std · $0.0168 batch</span>
+              <span class="p3-hw-name">$0.0336 Standard</span>
+              <span class="p3-hw-tag">Batch 50%: $0.0168 / img</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-nb3-res="2k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 2K icon" width="18" height="18" /><span class="v3-hw-fit-dot">1,680 tok ★</span></div>
               <span class="p3-hw-vram">2K (2048²)</span>
-              <span class="p3-hw-name">1,680 Image Tokens</span>
-              <span class="p3-hw-tag">$0.0504 std · $0.0252 batch ★</span>
+              <span class="p3-hw-name">$0.0504 Standard</span>
+              <span class="p3-hw-tag">Batch 50%: $0.0252 / img</span>
             </button>
             <button type="button" class="p3-hw-card" data-nb3-res="4k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 4K icon" width="18" height="18" /><span class="v3-hw-fit-dot">3,780 tok</span></div>
               <span class="p3-hw-vram">4K (4096²)</span>
-              <span class="p3-hw-name">3,780 Image Tokens</span>
-              <span class="p3-hw-tag">$0.1134 std · $0.0567 batch</span>
+              <span class="p3-hw-name">$0.1134 Standard</span>
+              <span class="p3-hw-tag">Batch 50%: $0.0567 / img</span>
             </button>
             <button type="button" class="p3-hw-card" data-nb3-res="8k">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/gemini.svg" alt="Gemini 8K icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom">11,340 tok</span></div>
               <span class="p3-hw-vram">8K (8192²)</span>
-              <span class="p3-hw-name">11,340 Image Tokens</span>
-              <span class="p3-hw-tag">$0.3402 std · $0.1701 batch</span>
+              <span class="p3-hw-name">$0.3402 Standard</span>
+              <span class="p3-hw-tag">Batch 50%: $0.1701 / img</span>
             </button>
           </div>
 
@@ -249,6 +267,31 @@
               </label>
             </div>
           </form>
+
+          <div class="v3-visual-split">
+            <div class="v3-vis-box">
+              <div class="v3-vis-head">
+                <span>Where Your Per-Image Dollars Go (Live Cost Breakdown)</span>
+                <span class="pa-pill pa-pill-neutral">4 Meters</span>
+              </div>
+              <div class="v3-stack-bar" data-nb3-stack-bar>
+                <div class="v3-stack-seg" style="width:45%;background:#16a34a"></div>
+                <div class="v3-stack-seg" style="width:45%;background:#2563eb"></div>
+                <div class="v3-stack-seg" style="width:8%;background:#7c3aed"></div>
+                <div class="v3-stack-seg" style="width:2%;background:#f59e0b"></div>
+              </div>
+              <div class="v3-stack-legend" data-nb3-stack-legend></div>
+            </div>
+
+            <div class="v3-vis-box">
+              <div class="v3-vis-head">
+                <label for="nb3SaasPrice">SaaS Margin Simulator (100-Image User Pack)</label>
+                <span class="p3-slider-val" data-nb3-saas-price-val>$12 / 100 imgs</span>
+              </div>
+              <input id="nb3SaasPrice" class="p3-range" type="range" min="5" max="49" step="1" value="12" data-nb3-saas-price />
+              <div class="v3-margin-bars" data-nb3-margin-bars></div>
+            </div>
+          </div>
 
           <div class="pa-board-card" style="margin:14px 0">
             <div class="pa-table-scroll">
@@ -289,7 +332,10 @@
         <div class="pa-aff-grid" aria-label="Cloud GPU alternatives for high-volume image generation">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU ($300 Free Credit)</span><span class="pa-pill pa-pill-emerald">$300 Trial</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr logo" width="18" height="18" /></span><span class="pa-aff-title">Vultr Cloud GPU</span></span>
+                <span class="pa-pill pa-pill-emerald">$300 Free Credit</span>
+              </div>
               <div class="pa-aff-price">$0 First $300</div>
               <p class="pa-aff-desc">Spin up dedicated NVIDIA L40S, A100, or H100 nodes across 32 global regions to serve ComfyUI, <code>Qwen-Image-Edit</code>, or <code>FLUX</code> at ~$0.0015/image.</p>
             </div>
@@ -297,7 +343,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Serverless ComfyUI &amp; 4090</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/runpod.svg" alt="RunPod logo" width="18" height="18" /></span><span class="pa-aff-title">RunPod ComfyUI &amp; 4090</span></span>
+                <span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span>
+              </div>
               <div class="pa-aff-price">From $0.59/hr</div>
               <p class="pa-aff-desc">Autoscale serverless image workers to zero between bursts with prebuilt FLUX &amp; Qwen-Image templates and per-second GPU billing.</p>
             </div>
@@ -305,7 +354,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Spot RTX 4090 Market</span><span class="pa-pill pa-pill-amber">Lowest $/Image</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai logo" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai Spot 4090</span></span>
+                <span class="pa-pill pa-pill-amber">Lowest $/Image</span>
+              </div>
               <div class="pa-aff-price">From $0.34/hr</div>
               <p class="pa-aff-desc">Batch-render tens of thousands of 2K–4K catalog assets overnight on spot RTX 4090 and A6000 instances at 95% below per-token API rates.</p>
             </div>

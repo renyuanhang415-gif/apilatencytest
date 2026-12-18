@@ -961,7 +961,139 @@ function initGpt63AstraCalculator() {
 }
 
 /* ==========================================================================
-   5. /models/deepseek-v4-1-flash — UTC Off-Peak 50% Clock + 552B MoE VRAM Calc
+   Shared Interactive Craft v3 Helpers: Brand Avatars, Rig Pin, Share & Ping
+   ========================================================================== */
+const V3_RIG_KEY = "apilatency_my_rig_v1";
+
+const V3_PING_ENDPOINTS = {
+  deepseek: "https://api.deepseek.com/",
+  openrouter: "https://openrouter.ai/api/v1/models",
+  mistral: "https://api.mistral.ai/",
+  gemini: "https://generativelanguage.googleapis.com/",
+  vertex: "https://aiplatform.googleapis.com/",
+  siliconflow: "https://api.siliconflow.cn/",
+  aliyun: "https://dashscope.aliyuncs.com/",
+  deepinfra: "https://api.deepinfra.com/",
+  openai: "https://api.openai.com/",
+  vultr: "https://www.vultr.com/favicon.ico",
+  runpod: "https://www.runpod.io/favicon.ico",
+  vast: "https://cloud.vast.ai/favicon.ico",
+};
+
+function v3ProvCell({ icon, bg = "#f6f8f9", name, sub = "", pingKey = "" }) {
+  return `<div class="v3-prov-cell">
+    <span class="v3-prov-logo" style="background:${bg}"><img src="/icons/${esc(icon)}.svg" alt="${esc(icon)} logo" width="20" height="20" decoding="async" /></span>
+    <div class="v3-prov-meta">
+      <div class="v3-prov-name-row">
+        <strong>${name}</strong>
+        ${pingKey ? `<span class="v3-ping-pill" data-v3-ping-slot="${esc(pingKey)}" hidden></span>` : ""}
+      </div>
+      ${sub ? `<span class="v3-prov-sub">${sub}</span>` : ""}
+    </div>
+  </div>`;
+}
+
+function v3BillCell(billLabel, valNum, maxNum, isExpensive = false) {
+  const pct = maxNum > 0 ? Math.max(8, Math.min(100, Math.round((valNum / maxNum) * 100))) : 15;
+  return `<div class="v3-bill-wrap">
+    <span>${billLabel}</span>
+    <div class="v3-bill-mini-track"><div class="v3-bill-mini-fill${isExpensive ? " is-expensive" : ""}" style="width:${pct}%"></div></div>
+  </div>`;
+}
+
+function v3ReadSavedRig() {
+  try {
+    return localStorage.getItem(V3_RIG_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function v3WriteSavedRig(rigFamily) {
+  try {
+    if (rigFamily) localStorage.setItem(V3_RIG_KEY, rigFamily);
+    else localStorage.removeItem(V3_RIG_KEY);
+  } catch {}
+}
+
+async function v3RunLiveGatewayPing(root, btn, keys) {
+  const zh = isZh();
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = zh ? "⚡ 正在实测延迟..." : "⚡ Probing RTT...";
+  }
+  const results = {};
+  await Promise.all(
+    keys.map(async (k) => {
+      const url = V3_PING_ENDPOINTS[k];
+      if (!url) return;
+      const t0 = performance.now();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      try {
+        await fetch(`${url}${url.includes("?") ? "&" : "?"}_t=${Date.now()}`, {
+          mode: "no-cors",
+          cache: "no-store",
+          signal: ctrl.signal,
+        });
+        results[k] = Math.max(18, Math.round(performance.now() - t0));
+      } catch {
+        results[k] = null;
+      } finally {
+        clearTimeout(timer);
+      }
+    })
+  );
+
+  const validEntries = Object.entries(results).filter(([, ms]) => Number.isFinite(ms));
+  const fastestKey = validEntries.sort((a, b) => a[1] - b[1])[0]?.[0] || "";
+
+  const applyBadges = () => {
+    root.querySelectorAll("[data-v3-ping-slot]").forEach((el) => {
+      const k = el.dataset.v3PingSlot;
+      const ms = results[k];
+      if (Number.isFinite(ms)) {
+        el.hidden = false;
+        el.textContent = k === fastestKey ? `🥇 ${ms}ms` : `⚡ ${ms}ms`;
+      }
+    });
+  };
+  applyBadges();
+  root._v3ReapplyPing = applyBadges;
+
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = zh ? "⚡ 重新实测延迟" : "⚡ Re-Ping RTT";
+  }
+}
+
+function v3BindStreamPreview(el, getState) {
+  if (!el) return () => {};
+  let timer = null;
+  let idx = 0;
+  return () => {
+    if (timer) clearInterval(timer);
+    const { fits, tps, headerHtml, streamSample, oomHtml } = getState();
+    if (!fits || !tps) {
+      el.innerHTML = oomHtml;
+      return;
+    }
+    idx = 4;
+    const stepChars = tps >= 140 ? 5 : tps >= 70 ? 3 : 2;
+    const intervalMs = Math.max(26, Math.round((1000 / Math.max(20, tps)) * stepChars * 0.85));
+    const paint = () => {
+      const slice = streamSample.slice(0, idx);
+      el.innerHTML = `${headerHtml} <span class="p3-speed-stream">${esc(slice)}<i class="v3-stream-cursor"></i></span>`;
+      idx += stepChars;
+      if (idx > streamSample.length + 12) idx = 4;
+    };
+    paint();
+    timer = setInterval(paint, intervalMs);
+  };
+}
+
+/* ==========================================================================
+   5. /models/deepseek-v4-1-flash — 24h Live Ribbon + Dual VRAM/RAM Offload
    ========================================================================== */
 function initDeepSeekV41FlashWidget() {
   const root = document.querySelector("[data-ds41-widget]");
@@ -970,16 +1102,50 @@ function initDeepSeekV41FlashWidget() {
   const zh = isZh();
   const clockBanner = root.querySelector("[data-ds41-clock-banner]");
   const localTzNote = root.querySelector("[data-ds41-tz-note]");
+  const hoursBar = root.querySelector("[data-ds41-hours-bar]");
+  const hourHoverEl = root.querySelector("[data-ds41-hour-hover]");
 
-  // Peak windows: Mon-Fri 01:00-04:00 UTC and 06:00-10:00 UTC. Everything else + Sat/Sun = 50% Off-Peak.
-  const updateUtcClock = () => {
-    if (!clockBanner) return;
+  const isUtcMinutePeak = (utcDay, utcMin) => {
+    if (utcDay === 0 || utcDay === 6) return false;
+    return (utcMin >= 60 && utcMin < 240) || (utcMin >= 360 && utcMin < 600);
+  };
+
+  const build24hRibbon = () => {
+    if (!hoursBar) return;
     const now = new Date();
-    const utcDay = now.getUTCDay(); // 0=Sun, 6=Sat
+    const curLocalHour = now.getHours();
+    const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "Local";
+    let html = "";
+    for (let lh = 0; lh < 24; lh++) {
+      const probe = new Date(now.getFullYear(), now.getMonth(), now.getDate(), lh, 30, 0);
+      const peak = isUtcMinutePeak(probe.getUTCDay(), probe.getUTCHours() * 60 + probe.getUTCMinutes());
+      const hStr = `${String(lh).padStart(2, "0")}:00`;
+      const tip = peak
+        ? zh
+          ? `${hStr} (${tzName}) · 工作日原价时段：输入 $0.30 / 缓存 $0.006 / 输出 $1.20`
+          : `${hStr} (${tzName}) · Peak Rate: $0.30 in / $0.006 cache / $1.20 out`
+        : zh
+          ? `${hStr} (${tzName}) · 🟢 5折半价窗口：输入 $0.15 / 缓存 $0.003 / 输出 $0.60`
+          : `${hStr} (${tzName}) · 🟢 50% OFF Window: $0.15 in / $0.003 cache / $0.60 out`;
+      html += `<div class="v3-hour-seg${peak ? " is-peak" : ""}${lh === curLocalHour ? " is-now" : ""}" data-tip="${esc(tip)}" title="${esc(tip)}"></div>`;
+    }
+    hoursBar.innerHTML = html;
+    hoursBar.querySelectorAll(".v3-hour-seg").forEach((seg) => {
+      const showTip = () => {
+        if (hourHoverEl) hourHoverEl.textContent = seg.dataset.tip || "";
+      };
+      seg.addEventListener("mouseenter", showTip);
+      seg.addEventListener("click", showTip);
+    });
+  };
+
+  const updateUtcClock = () => {
+    const now = new Date();
+    const utcDay = now.getUTCDay();
     const utcMinOfDay = now.getUTCHours() * 60 + now.getUTCMinutes();
     const isWeekend = utcDay === 0 || utcDay === 6;
-    const inPeak1 = !isWeekend && utcMinOfDay >= 60 && utcMinOfDay < 240;   // 01:00-04:00 UTC
-    const inPeak2 = !isWeekend && utcMinOfDay >= 360 && utcMinOfDay < 600;  // 06:00-10:00 UTC
+    const inPeak1 = !isWeekend && utcMinOfDay >= 60 && utcMinOfDay < 240;
+    const inPeak2 = !isWeekend && utcMinOfDay >= 360 && utcMinOfDay < 600;
     const isOffPeak = !inPeak1 && !inPeak2;
 
     let minsLeft = 60;
@@ -988,9 +1154,8 @@ function initDeepSeekV41FlashWidget() {
     else if (!isWeekend && utcMinOfDay < 60) minsLeft = 60 - utcMinOfDay;
     else if (!isWeekend && utcMinOfDay >= 240 && utcMinOfDay < 360) minsLeft = 360 - utcMinOfDay;
     else {
-      // Until next weekday 01:00 UTC
       const daysUntilNextWeekday = utcDay === 5 ? 3 : utcDay === 6 ? 2 : 1;
-      minsLeft = (1440 - utcMinOfDay) + (daysUntilNextWeekday - 1) * 1440 + 60;
+      minsLeft = 1440 - utcMinOfDay + (daysUntilNextWeekday - 1) * 1440 + 60;
     }
     const hrs = Math.floor(minsLeft / 60);
     const mins = minsLeft % 60;
@@ -1006,30 +1171,26 @@ function initDeepSeekV41FlashWidget() {
     const p2Start = fmtUtcHourInLocal(6);
     const p2End = fmtUtcHourInLocal(10);
 
-    if (isOffPeak) {
-      clockBanner.style.background = "#ecfdf3";
-      clockBanner.style.borderColor = "#a7f3d0";
-      clockBanner.style.color = "#065f46";
-      clockBanner.innerHTML = zh
-        ? `<strong>🟢 当前正处于官方 5 折错峰窗口（Off-Peak Active）</strong> · 输入 <strong>$0.15/1M</strong>（缓存命中 <strong>$0.003/1M</strong>）· 输出 <strong>$0.60/1M</strong> · 距下一原价时段还有 <strong>${durStr}</strong>`
-        : `<strong>🟢 50% OFF Off-Peak Window Active Right Now</strong> · Input <strong>$0.15/1M</strong> (Cache Hit <strong>$0.003/1M</strong>) · Output <strong>$0.60/1M</strong> · Next peak window in <strong>${durStr}</strong>`;
-    } else {
-      clockBanner.style.background = "#fff7e8";
-      clockBanner.style.borderColor = "#efdfbd";
-      clockBanner.style.color = "#7a541b";
-      clockBanner.innerHTML = zh
-        ? `<strong>🟠 当前为工作日峰值原价时段（Peak Window）</strong> · 输入 $0.30/1M（缓存 $0.006）· 输出 $1.20/1M · 再过 <strong>${durStr}</strong> 自动切入 5 折半价（或直接走硅基流动/百炼全天固定价）`
-        : `<strong>🟠 Standard Peak Window Active Now</strong> · Input $0.30/1M ($0.006 cached) · Output $1.20/1M · 50%-off Off-Peak resumes in <strong>${durStr}</strong>`;
+    if (clockBanner) {
+      if (isOffPeak) {
+        clockBanner.innerHTML = zh
+          ? `<span class="v3-live-dot"></span> <strong>当前正处于官方 5 折错峰窗口</strong> · 输入 <strong>$0.15/1M</strong>（缓存 <strong>$0.003</strong>）· 输出 <strong>$0.60/1M</strong> · 距下一原价时段还有 <strong>${durStr}</strong>`
+          : `<span class="v3-live-dot"></span> <strong>50% OFF Off-Peak Window Active Now</strong> · Input <strong>$0.15/1M</strong> (Cache <strong>$0.003</strong>) · Output <strong>$0.60/1M</strong> · Next peak in <strong>${durStr}</strong>`;
+      } else {
+        clockBanner.innerHTML = zh
+          ? `<strong>🟠 当前为工作日峰值原价时段</strong> · 输入 $0.30/1M（缓存 $0.006）· 输出 $1.20/1M · 再过 <strong>${durStr}</strong> 切入 5 折半价`
+          : `<strong>🟠 Standard Peak Window Now</strong> · Input $0.30/1M ($0.006 cached) · Output $1.20/1M · 50% OFF resumes in <strong>${durStr}</strong>`;
+      }
     }
 
     if (localTzNote) {
       localTzNote.textContent = zh
-        ? `已按您的本地时区 (${tzName}) 换算：仅工作日 ${p1Start}–${p1End} 与 ${p2Start}–${p2End} 为原价（共7小时），其余 17 小时及周末全天自动享受 5 折。`
-        : `Converted to your local timezone (${tzName}): Peak pricing applies only Mon–Fri ${p1Start}–${p1End} & ${p2Start}–${p2End}; the other 17 hrs/day + all weekend are 50% off.`;
+        ? `已换算至本地时区 (${tzName})：绿色格 = 5折半价（每日 17h + 周末全天），橙色格 = 工作日原价（${p1Start}–${p1End} 与 ${p2Start}–${p2End}），黑框为当前小时。`
+        : `Local timezone (${tzName}): Green = 50% OFF (17 hrs/day + all weekend); Amber = Peak (${p1Start}–${p1End} & ${p2Start}–${p2End} Mon–Fri); Dark outline = Current hour.`;
     }
+    build24hRibbon();
   };
 
-  // Part A: API Cost Simulator
   const inRange = root.querySelector("[data-ds41-in]");
   const inVal = root.querySelector("[data-ds41-in-val]");
   const outRange = root.querySelector("[data-ds41-out]");
@@ -1057,11 +1218,11 @@ function initDeepSeekV41FlashWidget() {
     const dsBlendedIn = offRatio * offInEff + peakRatio * peakInEff;
     const dsBlendedOut = offRatio * 0.60 + peakRatio * 1.20;
     const dsDirectBill = inM * dsBlendedIn + outM * dsBlendedOut;
-
     const dsPureOffPeakBill = inM * offInEff + outM * 0.60;
     const openRouterBill = (inM * ((1 - cacheRatio) * 0.28 + cacheRatio * 0.03) + outM * 0.95) * 1.055;
     const domesticCloudBill = inM * ((1 - cacheRatio) * 0.25 + cacheRatio * 0.04) + outM * 0.90;
     const gpt62SolBill = inM * ((1 - cacheRatio) * 2.0 + cacheRatio * 0.2) + outM * 10.0;
+    const maxScale = Math.max(openRouterBill * 1.35, domesticCloudBill * 1.35, 30);
 
     if (!apiTbody) return;
     if (zh) {
@@ -1069,79 +1230,80 @@ function initDeepSeekV41FlashWidget() {
       const blUrl = resolveProviderUrl("aliyun_bailian", "ds41_zh_table");
       apiTbody.innerHTML = `
         <tr style="background:#f3faf6">
-          <td><strong>DeepSeek 官方直连 (deepseek-flash 峰谷混合)</strong></td>
+          <td>${v3ProvCell({ icon: "deepseek", bg: "#edf2ff", name: "DeepSeek 官方直连 (峰谷混合)", sub: "api.deepseek.com · 原生兼容 /anthropic", pingKey: "deepseek" })}</td>
           <td class="mono" style="font-size:12.5px">谷 $0.15 (缓存$0.003) / 峰 $0.30 · 输出 $0.60~$1.20</td>
           <td><span class="pa-pill pa-pill-emerald">98% 缓存折扣 · 专票</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsDirectBill))} (≈¥${Math.round(dsDirectBill * 7)})</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(dsDirectBill))} (≈¥${Math.round(dsDirectBill * 7)})`, dsDirectBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>纯错峰批跑 (18:00 后及周末 100% 5折)</strong></td>
+          <td>${v3ProvCell({ icon: "deepseek", bg: "#ecfdf5", name: "纯错峰批跑 (18:00后/周末 100% 5折)", sub: "定时离线任务 · 全周 133 小时半价", pingKey: "deepseek" })}</td>
           <td class="mono" style="font-size:12.5px">$0.15 输入 ($0.003 缓存) · $0.60 输出</td>
-          <td><span class="pa-pill pa-pill-emerald">夜间/周末最低</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsPureOffPeakBill))} (≈¥${Math.round(dsPureOffPeakBill * 7)})</td>
+          <td><span class="pa-pill pa-pill-emerald">夜间/周末地板价</span></td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(dsPureOffPeakBill))} (≈¥${Math.round(dsPureOffPeakBill * 7)})`, dsPureOffPeakBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>硅基流动 / 阿里云百炼 (全天固定价不排队)</strong></td>
-          <td class="mono" style="font-size:12.5px">白天高峰不涨价 · 国内高并发免限流</td>
+          <td>${v3ProvCell({ icon: "siliconcloud", bg: "#f3f0ff", name: "硅基流动 / 阿里云百炼 (全天固定价)", sub: "白天高峰不涨价 · 国内高并发企业直连", pingKey: "siliconflow" })}</td>
+          <td class="mono" style="font-size:12.5px">全天恒定费率 · 免盯峰谷窗口</td>
           <td><a href="${esc(sfUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="ds41_zh_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">硅基送 ¥16 ↗</a> <a href="${esc(blUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="ds41_zh_table" class="pa-pill pa-pill-slate" style="text-decoration:none">百炼 9折 ↗</a></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(domesticCloudBill))} (≈¥${Math.round(domesticCloudBill * 7)})</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(domesticCloudBill))} (≈¥${Math.round(domesticCloudBill * 7)})`, domesticCloudBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>OpenRouter (deepseek/deepseek-v4.1-flash)</strong></td>
-          <td class="mono" style="font-size:12.5px">支付宝直连 · 多节点自动容灾 (+5.5%)</td>
+          <td>${v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter 多节点容灾池", sub: "deepseek/deepseek-v4.1-flash · 支持支付宝", pingKey: "openrouter" })}</td>
+          <td class="mono" style="font-size:12.5px">多上游自动故障切换 (+5.5% 充值费)</td>
           <td><span class="pa-pill pa-pill-slate">海外多云备份</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(openRouterBill))}</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtSmallUsd(openRouterBill)), openRouterBill, maxScale, true)}</td>
         </tr>
         <tr>
-          <td><strong>对照：OpenAI GPT-6.2 Sol 同等调用量</strong></td>
+          <td>${v3ProvCell({ icon: "openai", bg: "#f4f4f5", name: "同量级对照：OpenAI GPT-6.2 Sol", sub: "闭源主力编程模型同调用量基准", pingKey: "openai" })}</td>
           <td class="mono" style="font-size:12.5px">$2.00 输入 ($0.20 缓存) · $10.00 输出</td>
           <td><span class="pa-pill pa-pill-amber">贵约 ${Math.max(2, Math.round(gpt62SolBill / Math.max(0.5, dsDirectBill)))} 倍</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(gpt62SolBill))}</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(esc(fmtSmallUsd(gpt62SolBill)), maxScale, maxScale, true)}</td>
         </tr>`;
     } else {
       const vastUrl = resolveProviderUrl("vast", "ds41_en_table");
       apiTbody.innerHTML = `
         <tr style="background:#f3faf6">
-          <td><strong>DeepSeek Direct API (deepseek-flash Blended)</strong></td>
+          <td>${v3ProvCell({ icon: "deepseek", bg: "#edf2ff", name: "DeepSeek Direct API (Blended)", sub: "api.deepseek.com · Native /anthropic endpoint", pingKey: "deepseek" })}</td>
           <td class="mono" style="font-size:12.5px">$0.15–$0.30 in ($0.003–$0.006 cache) · $0.60–$1.20 out</td>
           <td><span class="pa-pill pa-pill-emerald">98% Cache Off</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsDirectBill))}/mo</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(dsDirectBill))}/mo`, dsDirectBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>100% Off-Peak Async / Weekend Schedule</strong></td>
+          <td>${v3ProvCell({ icon: "huggingface", bg: "#fffbeb", name: "100% Off-Peak Async / Weekend", sub: "133 of 168 hrs/wk · Scheduled batch jobs", pingKey: "deepseek" })}</td>
           <td class="mono" style="font-size:12.5px">$0.15 in ($0.003 cache hit) · $0.60 out</td>
           <td><span class="pa-pill pa-pill-emerald">50% Off Floor</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(dsPureOffPeakBill))}/mo</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(dsPureOffPeakBill))}/mo`, dsPureOffPeakBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>US/EU Serverless Flat-Rate (DeepInfra / Together)</strong></td>
-          <td class="mono" style="font-size:12.5px">~$0.25 in · ~$0.90 out · Zero peak surge</td>
+          <td>${v3ProvCell({ icon: "deepinfra", bg: "#f0fdf4", name: "US/EU Serverless Flat-Rate", sub: "DeepInfra / Together · Zero weekday surge", pingKey: "deepinfra" })}</td>
+          <td class="mono" style="font-size:12.5px">~$0.25 in · ~$0.90 out · Flat 24/7 rate</td>
           <td><span class="pa-pill pa-pill-slate">US/EU ZDR</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(domesticCloudBill))}/mo</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(domesticCloudBill))}/mo`, domesticCloudBill, maxScale)}</td>
         </tr>
         <tr>
-          <td><strong>OpenRouter (deepseek/deepseek-v4.1-flash)</strong></td>
+          <td>${v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter Multi-Cloud Pool", sub: "deepseek/deepseek-v4.1-flash-1214", pingKey: "openrouter" })}</td>
           <td class="mono" style="font-size:12.5px">Multi-provider fallback (+5.5% credit fee)</td>
           <td><span class="pa-pill pa-pill-slate">Unified /v1</span></td>
-          <td class="is-num mono" style="font-weight:700">${esc(fmtSmallUsd(openRouterBill))}/mo</td>
+          <td class="is-num mono" style="font-weight:700">${v3BillCell(`${esc(fmtSmallUsd(openRouterBill))}/mo`, openRouterBill, maxScale, true)}</td>
         </tr>
         <tr>
-          <td><strong>Private Cloud GPU (Vast.ai / RunPod Zero-Log)</strong></td>
-          <td class="mono" style="font-size:12.5px">Dedicated 552B MoE instance · 0 token cap</td>
+          <td>${v3ProvCell({ icon: "vastai", bg: "#eff6ff", name: "Private Cloud GPU (Vast.ai / RunPod)", sub: "Dedicated 552B MoE pod · Zero prompt logs", pingKey: "vast" })}</td>
+          <td class="mono" style="font-size:12.5px">Hourly EPYC+4090 or Multi-H100 cluster</td>
           <td><a href="${esc(vastUrl)}" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="ds41_en_table" class="pa-pill pa-pill-emerald" style="text-decoration:none">Rent GPU ↗</a></td>
           <td class="is-num mono" style="font-weight:700">From $0.48/hr</td>
         </tr>`;
     }
     bindAffiliateLinks(apiTbody);
+    root._v3ReapplyPing?.();
   };
 
-  // Part B: 552B MoE Hybrid GPU + System RAM Offload VRAM Calculator
   const HW_PROFILES = {
-    rtx4090_64: { label: "RTX 4090 (24G) + 64G PC RAM", vram: 24, ram: 64, unified: false, epyc: false },
-    rtx4090_256: { label: "RTX 4090 (24G) + 256G DDR5", vram: 24, ram: 256, unified: false, epyc: true },
-    mac_192: { label: "Mac Studio Ultra (192G)", vram: 156, ram: 192, unified: true, epyc: false },
-    h100_dual: { label: "2× Cloud H100 / B200 (160G–288G)", vram: 280, ram: 512, unified: false, epyc: true },
+    rtx4090_64: { label: "RTX 4090 (24G) + 64G PC RAM", vram: 24, ram: 64, unified: false, family: "desktop_24g" },
+    rtx4090_256: { label: "RTX 4090 (24G) + 256G DDR5", vram: 24, ram: 256, unified: false, family: "workstation_ddr5" },
+    mac_192: { label: "Mac Studio Ultra (192G)", vram: 192, ram: 192, unified: true, family: "mac_unified" },
+    h100_dual: { label: "Multi-H100 / B200 (288G VRAM)", vram: 288, ram: 512, unified: false, family: "cloud_h100" },
   };
+
   const DS_QUANTS = {
     gsq_iq2: {
       label: "GSQ-RCO IQ2_XXS (182 GB)",
@@ -1163,8 +1325,8 @@ function initDeepSeekV41FlashWidget() {
     },
     q4_km: {
       label: "Standard Q4_K_M (318 GB)",
-      gpuCoreGb: 24.5,
-      cpuExpGb: 293.5,
+      gpuCoreGb: 23.0,
+      cpuExpGb: 295.0,
       totalGb: 318,
       tpsHybrid: 42,
       tpsFull: 155,
@@ -1183,6 +1345,7 @@ function initDeepSeekV41FlashWidget() {
 
   let curHw = "rtx4090_64";
   let curQ = "gsq_iq2";
+  let streamState = { fits: false, tps: 0, headerHtml: "", streamSample: "", oomHtml: "" };
 
   const hwBtns = root.querySelectorAll("[data-ds41-hw]");
   const qBtns = root.querySelectorAll("[data-ds41-q]");
@@ -1191,38 +1354,135 @@ function initDeepSeekV41FlashWidget() {
   const vramBadge = root.querySelector("[data-ds41-vram-badge]");
   const vramRescue = root.querySelector("[data-ds41-rescue]");
   const vramSpeed = root.querySelector("[data-ds41-speed]");
+  const dualMeters = root.querySelector("[data-ds41-dual-meters]");
   const cmdPre = root.querySelector("[data-ds41-cmd]");
   const copyBtn = root.querySelector("[data-ds41-copy]");
+  const pinRigBtn = root.querySelector("[data-v3-pin-rig]");
+  const rigLabelEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  // Restore URL query params or saved rig
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("hw") && HW_PROFILES[sp.get("hw")]) curHw = sp.get("hw");
+    else {
+      const savedFam = v3ReadSavedRig();
+      const matchEntry = Object.entries(HW_PROFILES).find(([, v]) => v.family === savedFam);
+      if (matchEntry) curHw = matchEntry[0];
+    }
+    if (sp.get("q") && DS_QUANTS[sp.get("q")]) curQ = sp.get("q");
+    if (sp.get("in") && inRange) inRange.value = sp.get("in");
+    if (sp.get("out") && outRange) outRange.value = sp.get("out");
+    if (sp.get("off") && offpeakRange) offpeakRange.value = sp.get("off");
+  } catch {}
+
+  hwBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.ds41Hw === curHw));
+  qBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.ds41Q === curQ));
+
+  const syncRigHeader = () => {
+    const savedFam = v3ReadSavedRig();
+    const curFam = HW_PROFILES[curHw]?.family || "";
+    const isPinned = Boolean(savedFam && savedFam === curFam);
+    if (pinRigBtn) {
+      pinRigBtn.classList.toggle("is-pinned", isPinned);
+      pinRigBtn.textContent = isPinned
+        ? zh
+          ? "★ 已绑定我的设备"
+          : "★ My Rig Pinned"
+        : zh
+          ? "📌 记住当前设备"
+          : "📌 Pin My Rig";
+    }
+    if (rigLabelEl) {
+      rigLabelEl.textContent = isPinned
+        ? zh
+          ? `已记住你的常用配置：${HW_PROFILES[curHw].label}`
+          : `Auto-loaded your pinned rig: ${HW_PROFILES[curHw].label}`
+        : zh
+          ? "点「记住当前设备」，下次看任何新模型自动匹配你的显卡"
+          : "Pin your GPU/Mac once to auto-check fit across every new model";
+    }
+  };
+
+  const refreshStream = v3BindStreamPreview(vramSpeed, () => streamState);
 
   const renderVram = () => {
     const h = HW_PROFILES[curHw] || HW_PROFILES.rtx4090_64;
     const q = DS_QUANTS[curQ] || DS_QUANTS.gsq_iq2;
 
+    hwBtns.forEach((btn) => {
+      const hk = btn.dataset.ds41Hw;
+      const hp = HW_PROFILES[hk];
+      const dot = btn.querySelector("[data-ds41-hw-dot]");
+      if (!hp || !dot) return;
+      const ok = hp.unified
+        ? q.totalGb <= hp.ram - 8
+        : hp.vram >= q.totalGb || (q.gpuCoreGb + 2.0 <= hp.vram && q.cpuExpGb + 12 <= hp.ram);
+      dot.className = `v3-hw-fit-dot${ok ? "" : " is-oom"}`;
+      dot.textContent = ok ? (zh ? "✓ 可跑" : "✓ Fits") : "OOM";
+    });
+
     let fits = false;
     let tps = 0;
     let summary = "";
+    let gpuUsed = 0;
+    let gpuCap = h.vram;
+    let ramUsed = 0;
+    let ramCap = h.ram;
 
     if (h.unified) {
       fits = q.totalGb <= h.ram - 8;
       tps = fits ? Math.round(q.tpsHybrid * 0.72) : 0;
+      gpuUsed = q.totalGb;
+      gpuCap = h.ram - 8;
       summary = zh
-        ? `${h.label}：权重共需 ${q.totalGb} GB 统一内存（可用约 ${h.ram - 8} GB）`
-        : `${h.label}: ${q.totalGb} GB total weights vs ~${h.ram - 8} GB usable Unified Memory`;
+        ? `${h.label}：权重需 ${q.totalGb} GB 统一内存（可用约 ${h.ram - 8} GB）`
+        : `${h.label}: ${q.totalGb} GB weights vs ~${h.ram - 8} GB usable Unified Memory`;
     } else if (h.vram >= q.totalGb) {
       fits = true;
       tps = q.tpsFull;
+      gpuUsed = q.totalGb;
+      ramUsed = 4;
       summary = zh
         ? `${h.label}：全显存原生装入 ${q.totalGb} GB（零内存卸载损耗）`
-        : `${h.label}: Full ${q.totalGb} GB fits natively in GPU VRAM (zero CPU offload bottleneck)`;
+        : `${h.label}: Full ${q.totalGb} GB fits natively in GPU VRAM`;
     } else {
-      // Hybrid GPU + CPU MoE expert offload
       const gpuOk = q.gpuCoreGb + 2.0 <= h.vram;
       const ramOk = q.cpuExpGb + 12 <= h.ram;
       fits = gpuOk && ramOk;
       tps = fits ? q.tpsHybrid : 0;
+      gpuUsed = +(q.gpuCoreGb + 2.0).toFixed(1);
+      ramUsed = +(q.cpuExpGb + 12).toFixed(1);
       summary = zh
-        ? `${h.label}：显存需常驻 ${q.gpuCoreGb}G 共享注意力层 + 系统内存需卸载 ${q.cpuExpGb}G 稀疏专家层（当前内存 ${h.ram}G）`
-        : `${h.label}: Needs ${q.gpuCoreGb}G GPU VRAM (attention/KV) + ${q.cpuExpGb}G System RAM (536B cold MoE experts; you have ${h.ram}G RAM)`;
+        ? `${h.label}：显存常驻 ${q.gpuCoreGb}G 注意力层 + 内存卸载 ${q.cpuExpGb}G 稀疏专家`
+        : `${h.label}: ${q.gpuCoreGb}G GPU VRAM (attention) + ${q.cpuExpGb}G DDR5 RAM (MoE experts)`;
+    }
+
+    if (dualMeters) {
+      const gpuPct = Math.min(100, Math.round((gpuUsed / Math.max(1, gpuCap)) * 100));
+      const gpuOver = gpuUsed > gpuCap;
+      if (h.unified) {
+        dualMeters.innerHTML = `<div class="v3-meter-line">
+          <span class="v3-meter-name">${zh ? "Mac 统一内存" : "Unified RAM"}</span>
+          <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${gpuPct}%;background:${gpuOver ? "#dc2626" : "#0d9488"}">${gpuUsed}G</div></div>
+          <span class="v3-meter-cap">${gpuUsed}/${gpuCap}G</span>
+        </div>`;
+      } else {
+        const ramPct = Math.min(100, Math.round((ramUsed / Math.max(1, ramCap)) * 100));
+        const ramOver = ramUsed > ramCap;
+        dualMeters.innerHTML = `
+          <div class="v3-meter-line">
+            <span class="v3-meter-name">${zh ? "GPU 显存占用" : "GPU VRAM"}</span>
+            <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${gpuPct}%;background:${gpuOver ? "#dc2626" : "#2b50aa"}">${gpuUsed}G</div></div>
+            <span class="v3-meter-cap">${gpuUsed}/${gpuCap}G</span>
+          </div>
+          <div class="v3-meter-line">
+            <span class="v3-meter-name">${zh ? "DDR5 内存卸载" : "DDR5 Offload"}</span>
+            <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${ramPct}%;background:${ramOver ? "#dc2626" : "#0d9488"}">${ramUsed}G</div></div>
+            <span class="v3-meter-cap">${ramUsed}/${ramCap}G</span>
+          </div>`;
+      }
     }
 
     if (vramTitle) vramTitle.textContent = summary;
@@ -1235,22 +1495,28 @@ function initDeepSeekV41FlashWidget() {
       vramBadge.textContent = fits
         ? zh
           ? `✓ 可流畅运行 (~${tps} tok/s)`
-          : `✓ Fits via MoE Offload (~${tps} tok/s)`
+          : `✓ Fits (~${tps} tok/s)`
         : zh
-          ? `✗ 内存/显存不足（需 ≥${Math.ceil(q.totalGb + 16)}G 总容量或租云 GPU）`
-          : `✗ OOM — Short by ${Math.max(8, Math.round(q.totalGb - (h.vram + h.ram - 14)))} GB`;
+          ? `✗ 容量溢出 (缺约 ${Math.max(8, Math.ceil(q.totalGb - (h.unified ? h.ram - 8 : h.vram + h.ram - 14)))}G)`
+          : `✗ OOM — Short by ~${Math.max(8, Math.ceil(q.totalGb - (h.unified ? h.ram - 8 : h.vram + h.ram - 14)))} GB`;
     }
     if (vramRescue) vramRescue.hidden = fits;
-    if (vramSpeed) {
-      vramSpeed.innerHTML = fits
-        ? zh
-          ? `<strong style="color:#34d399">⚡ 预估解码吞吐：~${tps} tok/s</strong>（仅激活 8B 输入 / 16B 输出稀疏参数）`
-          : `<strong style="color:#34d399">⚡ Estimated Decode Speed: ~${tps} tok/s</strong> (only 8B input / 16B output active per token)`
-        : zh
-          ? `<strong style="color:#fbbf24">⚠️ 普通 32G/64G 台式机内存装不下 552B 稀疏专家层</strong> —— 建议直接调 $0.15 错峰 API 或按小时租云端大显存实例`
-          : `<strong style="color:#fbbf24">⚠️ Standard 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent an on-demand cloud GPU pod or use the $0.15 off-peak API`;
-    }
+
+    streamState = {
+      fits,
+      tps,
+      headerHtml: zh
+        ? `<strong style="color:#34d399">⚡ ~${tps} tok/s 实时模拟</strong>`
+        : `<strong style="color:#34d399">⚡ ~${tps} tok/s Live Sim</strong>`,
+      streamSample: `>>> deepseek-flash (active=8B/16B) streaming response: def route_offpeak(utc_hr): return 0.5 if off_peak else 1.0`,
+      oomHtml: zh
+        ? `<strong style="color:#fbbf24">⚠️ 64GB 普通台式机内存装不下 552B 专家层</strong> —— 建议直接调 $0.15 错峰 API 或租 Vast.ai / Vultr 云显卡`
+        : `<strong style="color:#fbbf24">⚠️ 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent a cloud GPU pod or call the $0.15 off-peak API`,
+    };
+    refreshStream();
+
     if (cmdPre) cmdPre.textContent = q.cmd;
+    syncRigHeader();
   };
 
   hwBtns.forEach((btn) => {
@@ -1268,6 +1534,23 @@ function initDeepSeekV41FlashWidget() {
       curQ = btn.dataset.ds41Q;
       renderVram();
     });
+  });
+  pinRigBtn?.addEventListener("click", () => {
+    const fam = HW_PROFILES[curHw]?.family || "";
+    if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
+    else v3WriteSavedRig(fam);
+    syncRigHeader();
+  });
+  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["deepseek", "siliconflow", "openrouter", "deepinfra", "vast", "openai"]));
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("in", inRange?.value || "80");
+    u.searchParams.set("out", outRange?.value || "15");
+    u.searchParams.set("off", offpeakRange?.value || "75");
+    u.searchParams.set("hw", curHw);
+    u.searchParams.set("q", curQ);
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
   });
   copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
 
@@ -1292,7 +1575,7 @@ function initDeepSeekV41FlashWidget() {
 }
 
 /* ==========================================================================
-   6. Nano Banana 3 (gemini-nano-banana-3) Per-Image API Cost & GPU Calculator
+   6. Nano Banana 3 — 4-Color Cost Stack + SaaS Margin Simulator + Brand Icons
    ========================================================================== */
 function initNanoBanana3Calculator() {
   const root = document.querySelector("[data-nb3-widget]");
@@ -1312,6 +1595,8 @@ function initNanoBanana3Calculator() {
   const turnsRange = root.querySelector("[data-nb3-turns]");
   const searchRange = root.querySelector("[data-nb3-search]");
   const batchChk = root.querySelector("[data-nb3-batch]");
+  const saasPriceRange = root.querySelector("[data-nb3-saas-price]");
+  const saasPriceVal = root.querySelector("[data-nb3-saas-price-val]");
 
   const imgsVal = root.querySelector("[data-nb3-imgs-val]");
   const turnsVal = root.querySelector("[data-nb3-turns-val]");
@@ -1319,10 +1604,25 @@ function initNanoBanana3Calculator() {
   const unitEl = root.querySelector("[data-nb3-unit-cost]");
   const monthEl = root.querySelector("[data-nb3-monthly-cost]");
   const freeCountEl = root.querySelector("[data-nb3-free-count]");
+  const stackBar = root.querySelector("[data-nb3-stack-bar]");
+  const stackLegend = root.querySelector("[data-nb3-stack-legend]");
+  const marginBars = root.querySelector("[data-nb3-margin-bars]");
   const breakevenEl = root.querySelector("[data-nb3-breakeven]");
   const tbody = root.querySelector("[data-nb3-tbody]");
   const cmdPre = root.querySelector("[data-nb3-cmd]");
   const copyBtn = root.querySelector("[data-nb3-copy]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("res") && RES_TIERS[sp.get("res")]) curRes = sp.get("res");
+    if (sp.get("imgs") && imgsRange) imgsRange.value = sp.get("imgs");
+    if (sp.get("turns") && turnsRange) turnsRange.value = sp.get("turns");
+    if (sp.get("search") && searchRange) searchRange.value = sp.get("search");
+    if (sp.get("batch") === "1" && batchChk) batchChk.checked = true;
+  } catch {}
+  resBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.nb3Res === curRes));
 
   const render = () => {
     const tier = RES_TIERS[curRes] || RES_TIERS["2k"];
@@ -1331,32 +1631,33 @@ function initNanoBanana3Calculator() {
     const searchPct = Number(searchRange?.value || 10) / 100;
     const isBatch = Boolean(batchChk?.checked);
     const mult = isBatch ? 0.5 : 1.0;
+    const saasPackPrice = Number(saasPriceRange?.value || 12);
 
     if (imgsVal) imgsVal.textContent = zh ? `${imgs.toLocaleString()} 张/月` : `${imgs.toLocaleString()} imgs/mo`;
     if (turnsVal) {
       turnsVal.textContent = zh
         ? turns === 1
           ? "1 轮直出"
-          : `${turns} 轮生成/局部改图`
+          : `${turns} 轮生成/改图`
         : turns === 1
-          ? "1-shot generation"
+          ? "1-shot render"
           : `${turns} passes (gen + edit)`;
     }
     if (searchVal) searchVal.textContent = `${Math.round(searchPct * 100)}%`;
+    if (saasPriceVal) saasPriceVal.textContent = `$${saasPackPrice} / 100 imgs`;
 
-    // Per-pass token math:
-    // Pass 1: ~220 prompt text tokens ($1.50/1M) + ~550 thinking/text out tokens ($7.50/1M) + tier.imgTokens ($30/1M)
-    // Subsequent edit passes (turns - 1): prior image fed back (~1120 input tokens + 180 text = 1300 in) + 600 thinking + tier.imgTokens
-    const firstPassTokenCost = ((220 * 1.5 + 550 * 7.5 + tier.imgTokens * 30.0) / 1e6) * mult;
-    const editPassTokenCost = ((1300 * 1.5 + 600 * 7.5 + tier.imgTokens * 30.0) / 1e6) * mult;
-    const groundingCost = isBatch ? 0 : searchPct * 0.014; // Search grounding applies to live interactive calls
-    const unitDirect = firstPassTokenCost + Math.max(0, turns - 1) * editPassTokenCost + groundingCost;
+    // Component breakdown per finished asset
+    const baseImgCost = ((tier.imgTokens * 30.0) / 1e6) * mult;
+    const editImgCost = Math.max(0, turns - 1) * (((tier.imgTokens * 30.0 + 1300 * 1.5) / 1e6) * mult);
+    const thinkAndPromptCost = (((220 * 1.5 + 550 * 7.5) + Math.max(0, turns - 1) * (600 * 7.5)) / 1e6) * mult;
+    const groundingCost = isBatch ? 0 : searchPct * 0.014;
+
+    const unitDirect = baseImgCost + editImgCost + thinkAndPromptCost + groundingCost;
     const monthlyDirect = unitDirect * imgs;
     const vertexNet = Math.max(0, monthlyDirect - 300);
     const freeImagesWith300 = Math.floor(300 / Math.max(0.0001, unitDirect));
     const openRouterMonthly = monthlyDirect * 1.055;
 
-    // Cloud GPU self-hosted open-weight image model (Qwen-Image-Edit / FLUX.1 on RTX 4090 $0.59/hr)
     const totalPasses = imgs * turns;
     const gpuHours = Math.max(1, totalPasses / tier.gpuPerHr);
     const runpodMonthly = gpuHours * 0.59;
@@ -1370,105 +1671,146 @@ function initNanoBanana3Calculator() {
         : `~${freeImagesWith300.toLocaleString()} imgs`;
     }
 
+    // Visual 4-color cost breakdown bar
+    if (stackBar && stackLegend) {
+      const tot = Math.max(0.0001, unitDirect);
+      const pBase = Math.round((baseImgCost / tot) * 100);
+      const pEdit = Math.round((editImgCost / tot) * 100);
+      const pThink = Math.round((thinkAndPromptCost / tot) * 100);
+      const pSearch = Math.max(0, 100 - pBase - pEdit - pThink);
+      stackBar.innerHTML = `
+        <div class="v3-stack-seg" style="width:${pBase}%;background:#16a34a" title="Base Image Tokens"></div>
+        <div class="v3-stack-seg" style="width:${pEdit}%;background:#2563eb" title="Multi-turn Edit Passes"></div>
+        <div class="v3-stack-seg" style="width:${pThink}%;background:#7c3aed" title="Thinking & Text Tokens"></div>
+        <div class="v3-stack-seg" style="width:${pSearch}%;background:#f59e0b" title="Search Grounding"></div>`;
+      stackLegend.innerHTML = zh
+        ? `<span><i class="v3-dot" style="background:#16a34a"></i>首图 Token $${baseImgCost.toFixed(4)} (${pBase}%)</span>
+           <span><i class="v3-dot" style="background:#2563eb"></i>多轮改图 $${editImgCost.toFixed(4)} (${pEdit}%)</span>
+           <span><i class="v3-dot" style="background:#7c3aed"></i>思考+提示词 $${thinkAndPromptCost.toFixed(4)}</span>
+           <span><i class="v3-dot" style="background:#f59e0b"></i>联网附加 $${groundingCost.toFixed(4)}</span>`
+        : `<span><i class="v3-dot" style="background:#16a34a"></i>1st Render $${baseImgCost.toFixed(4)} (${pBase}%)</span>
+           <span><i class="v3-dot" style="background:#2563eb"></i>Edit Passes $${editImgCost.toFixed(4)} (${pEdit}%)</span>
+           <span><i class="v3-dot" style="background:#7c3aed"></i>Thinking $${thinkAndPromptCost.toFixed(4)}</span>
+           <span><i class="v3-dot" style="background:#f59e0b"></i>Search $${groundingCost.toFixed(4)}</span>`;
+    }
+
+    // Indie SaaS 100-image pack gross margin simulator
+    if (marginBars) {
+      const api100Cost = unitDirect * 100;
+      const gpu100Cost = unitGpu * 100;
+      const apiMarginPct = Math.round(((saasPackPrice - api100Cost) / saasPackPrice) * 100);
+      const gpuMarginPct = Math.round(((saasPackPrice - gpu100Cost) / saasPackPrice) * 100);
+      const apiLoss = apiMarginPct < 0;
+      marginBars.innerHTML = `
+        <div class="v3-mbar-row">
+          <span class="v3-mbar-label">${zh ? "调官方 API 毛利" : "Gemini API"}</span>
+          <div class="v3-mbar-track"><div class="v3-mbar-fill${apiLoss ? " is-loss" : ""}" style="width:${apiLoss ? 100 : Math.max(6, apiMarginPct)}%"></div></div>
+          <span class="v3-mbar-val" style="color:${apiLoss ? "#dc2626" : "#15803d"}">${apiLoss ? (zh ? `亏 -$${(api100Cost - saasPackPrice).toFixed(1)}` : `-$${(api100Cost - saasPackPrice).toFixed(1)} loss`) : `+${apiMarginPct}%`}</span>
+        </div>
+        <div class="v3-mbar-row">
+          <span class="v3-mbar-label">${zh ? "自租显卡毛利" : "Cloud 4090"}</span>
+          <div class="v3-mbar-track"><div class="v3-mbar-fill" style="width:${Math.max(8, Math.min(100, gpuMarginPct))}%"></div></div>
+          <span class="v3-mbar-val" style="color:#15803d">+${gpuMarginPct}%</span>
+        </div>`;
+    }
+
     if (breakevenEl) {
       const savings = monthlyDirect - runpodMonthly;
       if (savings > 15) {
         breakevenEl.innerHTML = zh
-          ? `<strong>自租显卡盈亏提示：</strong>当前月产 ${imgs.toLocaleString()} 张（含 ${turns} 轮改图），官方 Nano Banana 3 API 需 <strong>$${monthlyDirect.toFixed(2)}/月</strong>；若改在云端 RTX 4090（约 ${gpuHours.toFixed(1)} 小时 × $0.59/h = <strong>$${runpodMonthly.toFixed(2)}/月</strong>）跑开源 <code>Qwen-Image-Edit</code> / <code>FLUX</code>，每月立省 <strong>$${savings.toFixed(0)}（约 ¥${Math.round(savings * 7.05)}）</strong>。`
-          : `<strong>GPU Breakeven Verdict:</strong> At ${imgs.toLocaleString()} assets/mo (${turns}× passes at ${tier.sizeFlag}), Nano Banana 3 API costs <strong>$${monthlyDirect.toFixed(2)}/mo</strong> vs <strong>$${runpodMonthly.toFixed(2)}/mo</strong> (${gpuHours.toFixed(1)} GPU hrs at $0.59/hr) self-hosting open-weight <code>Qwen-Image-Edit</code> or <code>FLUX</code> — saving <strong>$${savings.toFixed(0)}/mo</strong>.`;
+          ? `<strong>自租显卡盈亏结论：</strong>月产 ${imgs.toLocaleString()} 张（${turns} 轮 ${tier.sizeFlag}），官方 API 需 <strong>$${monthlyDirect.toFixed(2)}/月</strong>；把抠图、放大与批量变体切到云端 RTX 4090（约 ${gpuHours.toFixed(1)} 小时 = <strong>$${runpodMonthly.toFixed(2)}/月</strong>），每月立省 <strong>$${savings.toFixed(0)}（≈¥${Math.round(savings * 7.05)}）</strong>。`
+          : `<strong>GPU Breakeven Verdict:</strong> At ${imgs.toLocaleString()} assets/mo (${turns}× passes at ${tier.sizeFlag}), Nano Banana 3 API costs <strong>$${monthlyDirect.toFixed(2)}/mo</strong> vs <strong>$${runpodMonthly.toFixed(2)}/mo</strong> (${gpuHours.toFixed(1)} hrs on RTX 4090) — saving <strong>$${savings.toFixed(0)}/mo</strong>.`;
       } else {
         breakevenEl.innerHTML = zh
-          ? `<strong>低频按量更划算：</strong>当前调用量仅需 <strong>$${monthlyDirect.toFixed(2)}/月</strong>，直接走 Gemini 官方按量接口或领 Google Cloud $300 赠金即可，暂无需常驻云显卡。`
-          : `<strong>Stay Serverless at This Volume:</strong> At <strong>$${monthlyDirect.toFixed(2)}/mo</strong>, calling <code>gemini-nano-banana-3</code> directly (or claiming $300 Google Cloud Vertex AI trial credits) beats managing a dedicated GPU pod.`;
+          ? `<strong>低频按量更省心：</strong>当前月账单仅 <strong>$${monthlyDirect.toFixed(2)}</strong>，直接调官方按量 API 或领 Vertex AI $300 赠金即可，无需维护常驻显卡。`
+          : `<strong>Stay Serverless at Low Volume:</strong> At <strong>$${monthlyDirect.toFixed(2)}/mo</strong>, direct Gemini API or $300 Vertex AI trial credit beats managing a GPU pod.`;
       }
     }
 
+    const maxBill = Math.max(openRouterMonthly, 20);
     if (tbody) {
       const rows = zh
         ? [
             {
-              name: "Google Gemini API 官方直连 (gemini-nano-banana-3)",
-              rate: isBatch
-                ? `$15/1M 图像Token (Batch 5折 · ${tier.imgTokens} tok/张)`
-                : `$30/1M 图像Token (${tier.imgTokens} tok/张) + $1.5 输入`,
-              perk: isBatch ? "24h 异步半价" : "原生图层 / 8K 支持",
+              cell: v3ProvCell({ icon: "gemini", bg: "#eff6ff", name: "Google Gemini API 官方直连", sub: "gemini-nano-banana-3 · 原生 8K 与图层拆解", pingKey: "gemini" }),
+              rate: isBatch ? `$15/1M 图像Token (Batch 5折 · ${tier.imgTokens} tok/张)` : `$30/1M 图像Token (${tier.imgTokens} tok/张) + $1.5 输入`,
+              perk: isBatch ? "24h 异步半价" : "0 加价 · 原生8K",
               pill: "pa-pill-emerald",
-              bill: `$${monthlyDirect.toFixed(2)} (≈¥${Math.round(monthlyDirect * 7.05)})`,
+              billHtml: v3BillCell(`$${monthlyDirect.toFixed(2)} (≈¥${Math.round(monthlyDirect * 7.05)})`, monthlyDirect, maxBill),
               highlight: true,
             },
             {
-              name: "Google Vertex AI 企业云（新号送 $300 赠金）",
-              rate: `同官方单价 · $300 抵扣约 ${freeImagesWith300.toLocaleString()} 张`,
+              cell: v3ProvCell({ icon: "vertexai", bg: "#ecfdf5", name: "Google Cloud Vertex AI ($300 赠金)", sub: `新号可免费抵扣约 ${freeImagesWith300.toLocaleString()} 张当前规格图`, pingKey: "vertex" }),
+              rate: "同官方单价 · 90 天内优先扣试用赠金",
               perk: "前 $300 实付 $0",
               pill: "pa-pill-emerald",
-              bill: vertexNet === 0 ? "$0.00（赠金内）" : `$${vertexNet.toFixed(2)}（抵扣后）`,
+              billHtml: v3BillCell(vertexNet === 0 ? "$0.00（赠金内）" : `$${vertexNet.toFixed(2)}`, vertexNet, maxBill),
             },
             {
-              name: "OpenRouter 支付宝直充 (google/gemini-nano-banana-3)",
-              rate: `官方原价 + 5.5% 充值手续费（免外币卡）`,
+              cell: v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter 支付宝直充通道", sub: "google/gemini-nano-banana-3 · 免外币卡", pingKey: "openrouter" }),
+              rate: "官方原价 + 5.5% 充值手续费",
               perk: "国内支付宝可充",
               pill: "pa-pill-slate",
-              bill: `$${openRouterMonthly.toFixed(2)} (≈¥${Math.round(openRouterMonthly * 7.05)})`,
+              billHtml: v3BillCell(`$${openRouterMonthly.toFixed(2)} (≈¥${Math.round(openRouterMonthly * 7.05)})`, openRouterMonthly, maxBill, true),
             },
             {
-              name: "阿里云百炼 / 硅基流动（通义万相 / Qwen-Image 国内专票替代）",
-              rate: "国内人民币直连 · 支持增值税专票与新客礼金",
-              perk: "合规专票 · 免跨境网络",
+              cell: v3ProvCell({ icon: "siliconcloud", bg: "#f5f3ff", name: "硅基流动 / 阿里云百炼 (国内生图专票)", sub: "Qwen-Image-Edit / 通义万相 · 人民币直连", pingKey: "siliconflow" }),
+              rate: "国内低延迟直连 · 注册送 ¥16 / 大使 9折",
+              perk: "增值税专票",
               pill: "pa-pill-amber",
-              bill: `约 ¥${Math.max(12, Math.round(imgs * turns * 0.08)).toLocaleString()}/月`,
+              billHtml: v3BillCell(`≈ ¥${Math.max(12, Math.round(imgs * turns * 0.08)).toLocaleString()}/月`, imgs * turns * 0.011, maxBill),
             },
             {
-              name: `自租云端 RTX 4090 跑开源 Qwen-Image-Edit / FLUX (${gpuHours.toFixed(1)}h)`,
-              rate: `$0.59/小时按秒计费（折合 $${unitGpu.toFixed(4)}/张）`,
-              perk: "零审核 · 高频省 85%+",
+              cell: v3ProvCell({ icon: "vultr", bg: "#eff6ff", name: `自租云端 RTX 4090 跑开源生图 (${gpuHours.toFixed(1)}h)`, sub: "Vultr 送 $300 / RunPod / Vast.ai 按秒计费", pingKey: "vultr" }),
+              rate: `$0.59/小时（折合 $${unitGpu.toFixed(4)}/张成品）`,
+              perk: "高频省 90%+",
               pill: "pa-pill-emerald",
-              bill: `$${runpodMonthly.toFixed(2)} (≈¥${Math.round(runpodMonthly * 7.05)})`,
+              billHtml: v3BillCell(`$${runpodMonthly.toFixed(2)} (≈¥${Math.round(runpodMonthly * 7.05)})`, runpodMonthly, maxBill),
             },
           ]
         : [
             {
-              name: "Google Gemini API Direct (gemini-nano-banana-3)",
-              rate: isBatch
-                ? `$15/1M img tok (Batch 50% off · ${tier.imgTokens} tok/img)`
-                : `$30/1M img tok (${tier.imgTokens} tok/img) + $1.50/1M in`,
-              perk: isBatch ? "50% Batch Tier" : "0% Markup · Native 8K",
+              cell: v3ProvCell({ icon: "gemini", bg: "#eff6ff", name: "Google Gemini API Direct", sub: "gemini-nano-banana-3 · Native 1K–8K & SVG layers", pingKey: "gemini" }),
+              rate: isBatch ? `$15/1M img tok (Batch 50% off · ${tier.imgTokens} tok/img)` : `$30/1M img tok (${tier.imgTokens} tok/img) + $1.50/1M in`,
+              perk: isBatch ? "50% Batch Tier" : "0% Markup · 8K",
               pill: "pa-pill-emerald",
-              bill: `$${monthlyDirect.toFixed(2)}/mo`,
+              billHtml: v3BillCell(`$${monthlyDirect.toFixed(2)}/mo`, monthlyDirect, maxBill),
               highlight: true,
             },
             {
-              name: "Google Cloud Vertex AI ($300 Free Trial Credits)",
-              rate: `Same base rate · $300 covers ~${freeImagesWith300.toLocaleString()} finished assets`,
+              cell: v3ProvCell({ icon: "vertexai", bg: "#ecfdf5", name: "Google Cloud Vertex AI ($300 Credit)", sub: `$300 free covers ~${freeImagesWith300.toLocaleString()} finished assets`, pingKey: "vertex" }),
+              rate: "Same token rate · Deducts $300 trial credit first",
               perk: "$300 Free Credit",
               pill: "pa-pill-emerald",
-              bill: vertexNet === 0 ? "$0.00 (Covered)" : `$${vertexNet.toFixed(2)} net`,
+              billHtml: v3BillCell(vertexNet === 0 ? "$0.00 (Covered)" : `$${vertexNet.toFixed(2)} net`, vertexNet, maxBill),
             },
             {
-              name: "OpenRouter Unified Gateway (google/gemini-nano-banana-3)",
-              rate: `1.00x base token rate + 5.5% credit top-up fee`,
-              perk: "1 Key · Multi-Model",
+              cell: v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter Unified Multimodal", sub: "google/gemini-nano-banana-3 · 1 key for 300+ models", pingKey: "openrouter" }),
+              rate: "1.00x base token rate + 5.5% credit top-up fee",
+              perk: "Multi-Model Key",
               pill: "pa-pill-slate",
-              bill: `$${openRouterMonthly.toFixed(2)}/mo`,
+              billHtml: v3BillCell(`$${openRouterMonthly.toFixed(2)}/mo`, openRouterMonthly, maxBill, true),
             },
             {
-              name: `Self-Hosted Open-Weight GPU (Qwen-Image / FLUX · ${gpuHours.toFixed(1)} hrs)`,
+              cell: v3ProvCell({ icon: "runpod", bg: "#f5f3ff", name: `Self-Hosted Cloud GPU (${gpuHours.toFixed(1)} GPU hrs)`, sub: "Qwen-Image-Edit / FLUX on Vultr ($300 free) or RunPod", pingKey: "runpod" }),
               rate: `$0.59/hr RTX 4090 pod (~$${unitGpu.toFixed(4)} per finished asset)`,
               perk: "Vultr $300 / RunPod",
-              pill: "pa-pill-amber",
-              bill: `$${runpodMonthly.toFixed(2)}/mo`,
+              pill: "pa-pill-emerald",
+              billHtml: v3BillCell(`$${runpodMonthly.toFixed(2)}/mo`, runpodMonthly, maxBill),
             },
           ];
 
       tbody.innerHTML = rows
         .map(
           (r) => `<tr${r.highlight ? ' style="background:#f3faf6"' : ""}>
-            <td><strong>${r.name}</strong></td>
+            <td>${r.cell}</td>
             <td class="mono">${r.rate}</td>
             <td><span class="pa-pill ${r.pill}">${r.perk}</span></td>
-            <td class="is-num mono" style="font-weight:700">${r.bill}</td>
+            <td class="is-num mono" style="font-weight:700">${r.billHtml}</td>
           </tr>`
         )
         .join("");
+      root._v3ReapplyPing?.();
     }
 
     if (cmdPre) {
@@ -1508,9 +1850,21 @@ function initNanoBanana3Calculator() {
     });
   });
 
-  [imgsRange, turnsRange, searchRange, batchChk].forEach((el) => {
+  [imgsRange, turnsRange, searchRange, batchChk, saasPriceRange].forEach((el) => {
     el?.addEventListener("input", render);
     el?.addEventListener("change", render);
+  });
+  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["gemini", "vertex", "openrouter", "siliconflow", "runpod", "vultr"]));
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("res", curRes);
+    u.searchParams.set("imgs", imgsRange?.value || "8000");
+    u.searchParams.set("turns", turnsRange?.value || "2");
+    u.searchParams.set("search", searchRange?.value || "10");
+    if (batchChk?.checked) u.searchParams.set("batch", "1");
+    else u.searchParams.delete("batch");
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
   });
   copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
 
@@ -1518,7 +1872,7 @@ function initNanoBanana3Calculator() {
 }
 
 /* ==========================================================================
-   7. Mistral 5 (NemoChonk 95B Nano & 422B Flash) VRAM & Reasoning Cost Calc
+   7. Mistral 5 (NemoChonk 95B & 422B) — Thinking Expander + Live Stream + Logos
    ========================================================================== */
 function initMistral5Calculator() {
   const root = document.querySelector("[data-m5-widget]");
@@ -1539,9 +1893,9 @@ function initMistral5Calculator() {
       lpCache: 0.0125,
       lpOut: 0.30,
       quants: {
-        iq3: { label: "IQ3_XXS (41 GB)", totalGb: 41, gpuCoreGb: 15, tp: 1 },
-        q4: { label: "UD-IQ4_XS / AWQ (53 GB)", totalGb: 53, gpuCoreGb: 18, tp: 1 },
-        fp8: { label: "vLLM FP8 / NVFP4 (74–96 GB)", totalGb: 74, gpuCoreGb: 74, tp: 1 },
+        iq3: { label: "IQ3_XXS (41 GB)", totalGb: 41, gpuCoreGb: 15 },
+        q4: { label: "UD-IQ4_XS / AWQ (53 GB)", totalGb: 53, gpuCoreGb: 18 },
+        fp8: { label: "vLLM FP8 / NVFP4 (74 GB)", totalGb: 74, gpuCoreGb: 74 },
       },
     },
     flash: {
@@ -1557,9 +1911,9 @@ function initMistral5Calculator() {
       lpCache: 0.025,
       lpOut: 0.60,
       quants: {
-        iq3: { label: "IQ3_XXS (178 GB)", totalGb: 178, gpuCoreGb: 20, tp: 4 },
-        q4: { label: "UD-IQ4_XS / AWQ (236 GB)", totalGb: 236, gpuCoreGb: 22, tp: 4 },
-        fp8: { label: "vLLM FP8 Official (428 GB)", totalGb: 428, gpuCoreGb: 428, tp: 8 },
+        iq3: { label: "IQ3_XXS (178 GB)", totalGb: 178, gpuCoreGb: 20 },
+        q4: { label: "UD-IQ4_XS / AWQ (236 GB)", totalGb: 236, gpuCoreGb: 22 },
+        fp8: { label: "vLLM FP8 Official (428 GB)", totalGb: 428, gpuCoreGb: 428 },
       },
     },
   };
@@ -1567,17 +1921,18 @@ function initMistral5Calculator() {
   const EFFORT_MULTS = { low: 1.15, high: 2.35, max: 4.6 };
 
   const HW_PROFILES = {
-    rtx4090_32: { name: "RTX 4090 (24G) + 32G PC RAM", vram: 24, ram: 32, unified: false, baseTpsNano: 0, baseTpsFlash: 0 },
-    mac_64: { name: "Mac M3/M4 Max (64G Unified)", vram: 64, ram: 0, unified: true, baseTpsNano: 54, baseTpsFlash: 0 },
-    rtx4090_128: { name: "RTX 4090 (24G) + 128G DDR5", vram: 24, ram: 128, unified: false, baseTpsNano: 68, baseTpsFlash: 0 },
-    h100_80: { name: "1× Cloud H100 / A100 (80G)", vram: 80, ram: 128, unified: false, baseTpsNano: 192, baseTpsFlash: 0 },
-    h100_8x: { name: "8× H100 / 4× H200 Cluster (640G)", vram: 640, ram: 512, unified: false, baseTpsNano: 340, baseTpsFlash: 148 },
+    rtx4090_32: { name: "RTX 4090 (24G) + 32G PC RAM", vram: 24, ram: 32, unified: false, baseTpsNano: 0, baseTpsFlash: 0, family: "desktop_24g" },
+    mac_64: { name: "Mac M3/M4 Max (64G Unified)", vram: 64, ram: 0, unified: true, baseTpsNano: 54, baseTpsFlash: 0, family: "mac_unified" },
+    rtx4090_128: { name: "RTX 4090 (24G) + 128G DDR5", vram: 24, ram: 128, unified: false, baseTpsNano: 68, baseTpsFlash: 0, family: "workstation_ddr5" },
+    h100_80: { name: "1× Cloud H100 / A100 (80G)", vram: 80, ram: 128, unified: false, baseTpsNano: 192, baseTpsFlash: 0, family: "cloud_h100" },
+    h100_8x: { name: "8× H100 / 4× H200 Cluster (640G)", vram: 640, ram: 512, unified: false, baseTpsNano: 340, baseTpsFlash: 148, family: "cloud_cluster" },
   };
 
   let curModel = "nano";
   let curEffort = "high";
   let curHw = "mac_64";
   let curQ = "q4";
+  let streamState = { fits: true, tps: 54, headerHtml: "", streamSample: "", oomHtml: "" };
 
   const modelBtns = root.querySelectorAll("[data-m5-model]");
   const effortBtns = root.querySelectorAll("[data-m5-effort]");
@@ -1587,6 +1942,7 @@ function initMistral5Calculator() {
   const inVal = root.querySelector("[data-m5-in-val]");
   const outVal = root.querySelector("[data-m5-out-val]");
   const effortNote = root.querySelector("[data-m5-effort-note]");
+  const thinkBar = root.querySelector("[data-m5-think-bar]");
   const apiTbody = root.querySelector("[data-m5-api-tbody]");
 
   const hwBtns = root.querySelectorAll("[data-m5-hw]");
@@ -1596,8 +1952,58 @@ function initMistral5Calculator() {
   const vramBadge = root.querySelector("[data-m5-vram-badge]");
   const vramRescue = root.querySelector("[data-m5-rescue]");
   const vramSpeed = root.querySelector("[data-m5-speed]");
+  const dualMeters = root.querySelector("[data-m5-dual-meters]");
   const cmdPre = root.querySelector("[data-m5-cmd]");
   const copyBtn = root.querySelector("[data-m5-copy]");
+  const pinRigBtn = root.querySelector("[data-v3-pin-rig]");
+  const rigLabelEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("model") && MODELS[sp.get("model")]) curModel = sp.get("model");
+    if (sp.get("effort") && EFFORT_MULTS[sp.get("effort")]) curEffort = sp.get("effort");
+    if (sp.get("hw") && HW_PROFILES[sp.get("hw")]) curHw = sp.get("hw");
+    else {
+      const savedFam = v3ReadSavedRig();
+      const matchEntry = Object.entries(HW_PROFILES).find(([, v]) => v.family === savedFam);
+      if (matchEntry) curHw = matchEntry[0];
+    }
+    if (sp.get("q") && MODELS[curModel].quants[sp.get("q")]) curQ = sp.get("q");
+    if (sp.get("in") && inRange) inRange.value = sp.get("in");
+    if (sp.get("out") && outRange) outRange.value = sp.get("out");
+  } catch {}
+
+  modelBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m5Model === curModel));
+  effortBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m5Effort === curEffort));
+  hwBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m5Hw === curHw));
+  qBtns.forEach((b) => b.classList.toggle("is-active", b.dataset.m5Q === curQ));
+
+  const syncRigHeader = () => {
+    const savedFam = v3ReadSavedRig();
+    const curFam = HW_PROFILES[curHw]?.family || "";
+    const isPinned = Boolean(savedFam && savedFam === curFam);
+    if (pinRigBtn) {
+      pinRigBtn.classList.toggle("is-pinned", isPinned);
+      pinRigBtn.textContent = isPinned
+        ? zh
+          ? "★ 已绑定我的设备"
+          : "★ My Rig Pinned"
+        : zh
+          ? "📌 记住当前设备"
+          : "📌 Pin My Rig";
+    }
+    if (rigLabelEl) {
+      rigLabelEl.textContent = isPinned
+        ? zh
+          ? `已自动载入你的常用设备：${HW_PROFILES[curHw].name}`
+          : `Auto-loaded your pinned rig: ${HW_PROFILES[curHw].name}`
+        : zh
+          ? "点「记住当前设备」，下次打开任何新模型页自动高亮你能否本地运行"
+          : "Pin your GPU or Mac once to auto-check fit on every future model release";
+    }
+  };
 
   const syncQuantLabels = () => {
     const m = MODELS[curModel];
@@ -1605,7 +2011,22 @@ function initMistral5Calculator() {
       const k = btn.dataset.m5Q;
       if (m.quants[k]) btn.textContent = m.quants[k].label;
     });
+    // Live fit dots on every hardware card!
+    const q = m.quants[curQ] || m.quants.q4;
+    hwBtns.forEach((btn) => {
+      const hk = btn.dataset.m5Hw;
+      const h = HW_PROFILES[hk];
+      const dot = btn.querySelector("[data-m5-hw-dot]");
+      if (!h || !dot) return;
+      const ok =
+        h.vram >= q.totalGb + 4 ||
+        (!h.unified && curQ !== "fp8" && h.vram >= q.gpuCoreGb && h.vram + h.ram - 14 >= q.totalGb);
+      dot.className = `v3-hw-fit-dot${ok ? "" : " is-oom"}`;
+      dot.textContent = ok ? (zh ? "✓ 可跑" : "✓ Fits") : "OOM";
+    });
   };
+
+  const refreshStream = v3BindStreamPreview(vramSpeed, () => streamState);
 
   const renderApi = () => {
     const m = MODELS[curModel];
@@ -1615,100 +2036,116 @@ function initMistral5Calculator() {
     const hit = useCache ? 0.75 : 0;
     const effMult = EFFORT_MULTS[curEffort] || 2.35;
     const billedOutM = outM * effMult;
+    const hiddenThinkM = Math.max(0, billedOutM - outM);
 
     if (inVal) inVal.textContent = `${inM}M tok/mo`;
-    if (outVal) outVal.textContent = `${outM}M visible (${billedOutM.toFixed(1)}M w/ thinking)`;
+    if (outVal) outVal.textContent = `${outM}M visible (${billedOutM.toFixed(1)}M billed)`;
+
+    // Visual Thinking Tax Dual-Color Bar (scaled against max 4.6x)
+    const maxPossible = outM * 4.6;
+    const visPct = Math.round((outM / maxPossible) * 100);
+    const thinkPct = Math.round((hiddenThinkM / maxPossible) * 100);
+    if (thinkBar) {
+      thinkBar.innerHTML = `
+        <div class="v3-stack-seg" style="width:${visPct}%;background:#2563eb" title="Visible Output"></div>
+        <div class="v3-stack-seg" style="width:${thinkPct}%;background:repeating-linear-gradient(-45deg,#f59e0b,#f59e0b 7px,#d97706 7px,#d97706 14px)" title="Hidden Reasoning Tokens"></div>`;
+    }
+
+    const extraLowSave = (billedOutM - outM * 1.15) * m.orOut * 1.055;
     if (effortNote) {
-      effortNote.textContent = zh
-        ? `当前推理档位 ${curEffort.toUpperCase()}：可见输出 ${outM}M × ${effMult}x 思考膨胀 = 实际计费输出 ${billedOutM.toFixed(1)}M Tokens`
-        : `Reasoning "${curEffort}": ${outM}M visible output × ${effMult}x thinking multiplier = ${billedOutM.toFixed(1)}M billed completion tokens`;
+      effortNote.innerHTML = zh
+        ? `<i class="v3-dot" style="background:#2563eb"></i>可见回复 <strong>${outM}M</strong> + <i class="v3-dot" style="background:#f59e0b"></i>隐藏思考税 <strong>+${hiddenThinkM.toFixed(1)}M</strong> = 实际计费 <strong>${billedOutM.toFixed(1)}M</strong>${extraLowSave > 0.3 ? `（简单任务切回 <code>low</code> 每月立省 <strong>$${extraLowSave.toFixed(2)}</strong>）` : ""}`
+        : `<i class="v3-dot" style="background:#2563eb"></i>Visible reply <strong>${outM}M</strong> + <i class="v3-dot" style="background:#f59e0b"></i>Hidden thinking tax <strong>+${hiddenThinkM.toFixed(1)}M</strong> = <strong>${billedOutM.toFixed(1)}M billed</strong>${extraLowSave > 0.3 ? ` (switching routine calls to <code>low</code> saves <strong>$${extraLowSave.toFixed(2)}/mo</strong>)` : ""}`;
     }
 
     const orRaw = inM * ((1 - hit) * m.orIn + hit * m.orCache) + billedOutM * m.orOut;
-    const orLanded = orRaw * 1.055; // +5.5% OpenRouter top-up fee
+    const orLanded = orRaw * 1.055;
     const lpLanded = inM * ((1 - hit) * m.lpIn + hit * m.lpCache) + billedOutM * m.lpOut;
     const dsOffpeak = inM * ((1 - hit) * 0.15 + hit * 0.003) + billedOutM * 0.60;
     const privateGpuEst = curModel === "nano" ? Math.max(24, (inM + billedOutM) * 0.14) : Math.max(145, (inM + billedOutM) * 0.42);
+    const maxScale = Math.max(dsOffpeak, lpLanded, 20);
 
     if (apiTbody) {
       const rows = zh
         ? [
             {
-              name: `OpenRouter 开源算力池 (${m.orId})`,
-              rate: `$${m.orIn}/1M 输入 ($${m.orCache} 缓存) · $${m.orOut}/1M 输出 (+5.5% 充值费)`,
-              perk: "地板单价 · 支付宝可充",
+              cell: v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: `OpenRouter 开源算力池`, sub: `${m.orId} · 支付宝可充`, pingKey: "openrouter" }),
+              rate: `$${m.orIn}/1M 输入 ($${m.orCache} 缓存) · $${m.orOut}/1M 输出 (+5.5%)`,
+              perk: "开源池地板价",
               pill: "pa-pill-emerald",
-              bill: `$${orLanded.toFixed(2)} (≈¥${Math.round(orLanded * 7.05)})`,
+              billHtml: v3BillCell(`$${orLanded.toFixed(2)} (≈¥${Math.round(orLanded * 7.05)})`, orLanded, maxScale),
               highlight: true,
             },
             {
-              name: `Mistral La Plateforme 官方直连 (api.mistral.ai)`,
+              cell: v3ProvCell({ icon: "mistral", bg: "#fff7ed", name: "Mistral La Plateforme 欧盟官方", sub: "api.mistral.ai · 巴黎直连 GDPR 零留存", pingKey: "mistral" }),
               rate: `$${m.lpIn}/1M 输入 ($${m.lpCache} 缓存) · $${m.lpOut}/1M 输出`,
-              perk: "欧盟 GDPR 原生零留存",
+              perk: "欧盟官方直签",
               pill: "pa-pill-slate",
-              bill: `$${lpLanded.toFixed(2)} (≈¥${Math.round(lpLanded * 7.05)})`,
+              billHtml: v3BillCell(`$${lpLanded.toFixed(2)} (≈¥${Math.round(lpLanded * 7.05)})`, lpLanded, maxScale),
             },
             {
-              name: "同量级参照：DeepSeek V4.1 Flash（5折错峰时段）",
+              cell: v3ProvCell({ icon: "deepseek", bg: "#edf2ff", name: "同量级参照：DeepSeek V4.1 Flash", sub: "552B MoE · 5折错峰时段口径", pingKey: "deepseek" }),
               rate: "$0.15/1M 输入 ($0.003 缓存) · $0.60/1M 输出",
-              perk: "国内直连可开专票",
+              perk: "国内直连专票",
               pill: "pa-pill-amber",
-              bill: `$${dsOffpeak.toFixed(2)} (≈¥${Math.round(dsOffpeak * 7.05)})`,
+              billHtml: v3BillCell(`$${dsOffpeak.toFixed(2)} (≈¥${Math.round(dsOffpeak * 7.05)})`, dsOffpeak, maxScale, true),
             },
             {
-              name: curModel === "nano" ? "自租单卡 H100 / A100 跑 NemoChonk-95B (vLLM)" : "自租多卡 H100 集群跑 NemoChonk-422B (vLLM)",
-              rate: "按秒计费私有实例 · max 档推理零额外 Token 税",
-              perk: "Vultr 送 $300 / Vast.ai",
+              cell: v3ProvCell({ icon: "vultr", bg: "#eff6ff", name: curModel === "nano" ? "自租单卡 80G H100 跑 NemoChonk-95B" : "自租多卡 H100 集群跑 NemoChonk-422B", sub: "Vultr 送 $300 / Vast.ai · max 档零额外思考税", pingKey: "vultr" }),
+              rate: "按秒计费独享实例 · 无限思考不加价",
+              perk: "送 $300 试用金",
               pill: "pa-pill-emerald",
-              bill: `~$${privateGpuEst.toFixed(0)}/月 按需`,
+              billHtml: v3BillCell(`~$${privateGpuEst.toFixed(0)}/月 按需`, privateGpuEst, maxScale * 1.5),
             },
           ]
         : [
             {
-              name: `OpenRouter Open-Weight Pool (${m.orId})`,
+              cell: v3ProvCell({ icon: "openrouter", bg: "#f1f5f9", name: "OpenRouter Open-Weight Pool", sub: `${m.orId} · Competitive FP8 hosts`, pingKey: "openrouter" }),
               rate: `$${m.orIn}/1M in ($${m.orCache} cache) · $${m.orOut}/1M out (+5.5% fee)`,
               perk: "Lowest Token Floor",
               pill: "pa-pill-emerald",
-              bill: `$${orLanded.toFixed(2)}/mo`,
+              billHtml: v3BillCell(`$${orLanded.toFixed(2)}/mo`, orLanded, maxScale),
               highlight: true,
             },
             {
-              name: `Mistral La Plateforme Official (api.mistral.ai)`,
+              cell: v3ProvCell({ icon: "mistral", bg: "#fff7ed", name: "Mistral La Plateforme Official", sub: "api.mistral.ai · 1st-party EU GDPR ZDR", pingKey: "mistral" }),
               rate: `$${m.lpIn}/1M in ($${m.lpCache} cache) · $${m.lpOut}/1M out (0% fee)`,
-              perk: "EU GDPR · 1st-Party ZDR",
+              perk: "EU GDPR Direct",
               pill: "pa-pill-slate",
-              bill: `$${lpLanded.toFixed(2)}/mo`,
+              billHtml: v3BillCell(`$${lpLanded.toFixed(2)}/mo`, lpLanded, maxScale),
             },
             {
-              name: "Benchmark: DeepSeek V4.1 Flash (50% Off-Peak)",
+              cell: v3ProvCell({ icon: "deepseek", bg: "#edf2ff", name: "Benchmark: DeepSeek V4.1 Flash", sub: "552B MoE · 50%-off UTC off-peak rate", pingKey: "deepseek" }),
               rate: "$0.15/1M in ($0.003 cache) · $0.60/1M out",
-              perk: "552B MoE Reference",
+              perk: "552B Reference",
               pill: "pa-pill-amber",
-              bill: `$${dsOffpeak.toFixed(2)}/mo`,
+              billHtml: v3BillCell(`$${dsOffpeak.toFixed(2)}/mo`, dsOffpeak, maxScale, true),
             },
             {
-              name: curModel === "nano" ? "Private 1× H100 / A100 Pod (vLLM NemoChonk-95B)" : "Private Multi-H100 Pod (vLLM NemoChonk-422B)",
-              rate: "Hourly dedicated GPU · $0 extra reasoning-token surcharge",
+              cell: v3ProvCell({ icon: "vultr", bg: "#eff6ff", name: curModel === "nano" ? "Private 1× H100 80G Pod (NemoChonk-95B)" : "Private Multi-H100 Pod (NemoChonk-422B)", sub: "Vultr ($300 credit) / RunPod · $0 thinking tax", pingKey: "vultr" }),
+              rate: "Hourly dedicated vLLM · Unlimited max reasoning",
               perk: "Vultr $300 / RunPod",
               pill: "pa-pill-emerald",
-              bill: `~$${privateGpuEst.toFixed(0)}/mo on-demand`,
+              billHtml: v3BillCell(`~$${privateGpuEst.toFixed(0)}/mo`, privateGpuEst, maxScale * 1.5),
             },
           ];
 
       apiTbody.innerHTML = rows
         .map(
           (r) => `<tr${r.highlight ? ' style="background:#f3faf6"' : ""}>
-            <td><strong>${r.name}</strong></td>
+            <td>${r.cell}</td>
             <td class="mono">${r.rate}</td>
             <td><span class="pa-pill ${r.pill}">${r.perk}</span></td>
-            <td class="is-num mono" style="font-weight:700">${r.bill}</td>
+            <td class="is-num mono" style="font-weight:700">${r.billHtml}</td>
           </tr>`
         )
         .join("");
+      root._v3ReapplyPing?.();
     }
   };
 
   const renderVram = () => {
+    syncQuantLabels();
     const m = MODELS[curModel];
     const q = m.quants[curQ] || m.quants.q4;
     const h = HW_PROFILES[curHw] || HW_PROFILES.mac_64;
@@ -1716,35 +2153,73 @@ function initMistral5Calculator() {
     let fits = false;
     let modeText = "";
     let tps = 0;
+    let gpuUsed = 0;
+    let gpuCap = h.vram;
+    let ramUsed = 0;
+    let ramCap = Math.max(32, h.ram);
 
     if (h.vram >= q.totalGb + 4) {
       fits = true;
       tps = curModel === "nano" ? h.baseTpsNano : h.baseTpsFlash;
       if (curQ === "iq3") tps = Math.round(tps * 1.12);
+      gpuUsed = q.totalGb;
       modeText = h.unified
         ? zh
-          ? `统一内存直装 ${q.totalGb} GB（剩余 ${h.vram - q.totalGb} GB 供 1M 上下文 KV 缓存）`
-          : `Fits in Unified RAM (${q.totalGb} GB weights, ${h.vram - q.totalGb} GB free for KV cache)`
+          ? `统一内存直装 ${q.totalGb} GB（剩余 ${h.vram - q.totalGb} GB 供 KV 缓存）`
+          : `Fits in Unified RAM (${q.totalGb} GB weights, ${h.vram - q.totalGb} GB free for KV)`
         : zh
-          ? `全显存直装 ${q.totalGb} GB（无需 CPU 内存卸载）`
-          : `100% Pure GPU VRAM Fit (${q.totalGb} GB weights on ${h.vram} GB VRAM)`;
+          ? `全显存原生直装 ${q.totalGb} GB`
+          : `100% Pure GPU VRAM Fit (${q.totalGb} GB on ${h.vram} GB VRAM)`;
     } else if (!h.unified && curQ !== "fp8" && h.vram >= q.gpuCoreGb && h.vram + h.ram - 14 >= q.totalGb) {
       fits = true;
       const spilled = Math.max(0, q.totalGb - (h.vram - 4));
       tps = curModel === "nano" ? Math.max(38, h.baseTpsNano) : 28;
+      gpuUsed = h.vram - 4;
+      ramUsed = spilled + 8;
       modeText = zh
-        ? `显存驻留共享注意力层 + 卸载 ${spilled} GB 稀疏专家至 DDR5 内存`
-        : `Hybrid MoE Fit: Attention on ${h.vram}G GPU + ${spilled} GB routed experts in DDR5 RAM`;
+        ? `显存常驻共享注意力层 + 卸载 ${spilled} GB 专家至 DDR5`
+        : `Hybrid MoE Fit: ${gpuUsed}G GPU + ${spilled} GB routed experts in DDR5 RAM`;
     } else {
       fits = false;
-      const avail = h.unified ? h.vram - 6 : curQ === "fp8" ? h.vram : h.vram + h.ram - 14;
+      const avail = h.unified ? h.vram - 4 : curQ === "fp8" ? h.vram : h.vram + h.ram - 14;
       const deficit = Math.max(6, Math.ceil(q.totalGb - avail));
+      gpuUsed = h.unified ? q.totalGb : Math.min(q.totalGb, h.vram + 12);
+      ramUsed = h.unified ? 0 : Math.max(0, q.totalGb - h.vram + 10);
       modeText = zh
-        ? `${h.name} 容量不足（${m.totalB}B 权重需 ${q.totalGb} GB，缺口约 ${deficit} GB）`
-        : `${h.name}: Short by ~${deficit} GB (${m.totalB}B checkpoint needs ${q.totalGb} GB)`;
+        ? `${h.name} 容量不足（需 ${q.totalGb} GB，缺口约 ${deficit} GB）`
+        : `${h.name}: Short by ~${deficit} GB (needs ${q.totalGb} GB)`;
     }
 
-    if (vramPanel) vramPanel.classList.toggle("is-oom", !fits);
+    if (dualMeters) {
+      const gpuPct = Math.min(100, Math.round((gpuUsed / Math.max(1, gpuCap)) * 100));
+      const gpuOver = gpuUsed > gpuCap;
+      if (h.unified) {
+        dualMeters.innerHTML = `<div class="v3-meter-line">
+          <span class="v3-meter-name">${zh ? "Mac 统一内存" : "Unified RAM"}</span>
+          <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${gpuPct}%;background:${gpuOver ? "#dc2626" : "#0d9488"}">${gpuUsed}G</div></div>
+          <span class="v3-meter-cap">${gpuUsed}/${gpuCap}G</span>
+        </div>`;
+      } else {
+        const ramPct = Math.min(100, Math.round((ramUsed / Math.max(1, ramCap)) * 100));
+        const ramOver = ramUsed > ramCap;
+        dualMeters.innerHTML = `
+          <div class="v3-meter-line">
+            <span class="v3-meter-name">${zh ? "GPU 显存条" : "GPU VRAM"}</span>
+            <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${gpuPct}%;background:${gpuOver ? "#dc2626" : "#ea580c"}">${gpuUsed}G</div></div>
+            <span class="v3-meter-cap">${gpuUsed}/${gpuCap}G</span>
+          </div>
+          <div class="v3-meter-line">
+            <span class="v3-meter-name">${zh ? "系统内存条" : "System RAM"}</span>
+            <div class="v3-meter-track"><div class="v3-meter-fill" style="width:${ramPct}%;background:${ramOver ? "#dc2626" : "#0d9488"}">${ramUsed}G</div></div>
+            <span class="v3-meter-cap">${ramUsed}/${ramCap}G</span>
+          </div>`;
+      }
+    }
+
+    if (vramPanel) {
+      vramPanel.classList.toggle("is-oom", !fits);
+      vramPanel.classList.toggle("is-ok", fits);
+    }
     if (vramTitle) vramTitle.textContent = `${m.label} · ${modeText}`;
     if (vramBadge) {
       vramBadge.className = fits ? "pa-pill pa-pill-emerald" : "pa-pill pa-pill-amber";
@@ -1757,15 +2232,19 @@ function initMistral5Calculator() {
           : "✗ Out of Memory (OOM)";
     }
     if (vramRescue) vramRescue.hidden = fits;
-    if (vramSpeed) {
-      vramSpeed.innerHTML = fits
-        ? zh
-          ? `<strong style="color:#34d399">⚡ 预估生成速度：~${tps} tok/s</strong>（总参数 ${m.totalB}B，每 Token 仅稀疏激活 ${m.activeB}B 参数）`
-          : `<strong style="color:#34d399">⚡ Estimated Throughput: ~${tps} tok/s</strong> (${m.totalB}B total MoE, only ${m.activeB}B active per token)`
-        : zh
-          ? `<strong style="color:#fbbf24">⚠️ 单张 24GB 游戏显卡装不下 ${m.totalB}B 权重</strong> —— 可直接领 Vultr $300 赠金或用 RunPod 按秒起一张 80GB H100/A100`
-          : `<strong style="color:#fbbf24">⚠️ ${m.totalB}B weights exceed local memory</strong> — boot an 80GB H100/A100 pod on Vultr ($300 credit) or RunPod in 30s`;
-    }
+
+    streamState = {
+      fits,
+      tps,
+      headerHtml: zh
+        ? `<strong style="color:#34d399">⚡ ~${tps} tok/s 实时速度预览</strong>`
+        : `<strong style="color:#34d399">⚡ ~${tps} tok/s Live Speed Sim</strong>`,
+      streamSample: `>>> NemoChonk (${m.activeB}B active / ${m.totalB}B MoE) n4-v6 streaming: {"tool":"run_sql","reasoning_effort":"${curEffort}","ok":true}`,
+      oomHtml: zh
+        ? `<strong style="color:#fbbf24">⚠️ ${m.totalB}B 权重超出当前设备容量</strong> —— 领 Vultr $300 赠金或用 RunPod 30 秒起一张 80GB H100/A100`
+        : `<strong style="color:#fbbf24">⚠️ ${m.totalB}B weights exceed local memory</strong> — boot an 80GB H100/A100 pod on Vultr ($300 credit) or RunPod in 30s`,
+    };
+    refreshStream();
 
     if (cmdPre) {
       if (curQ === "fp8" || h.vram >= 80) {
@@ -1782,6 +2261,7 @@ function initMistral5Calculator() {
   -ngl 99${offloadFlag} --mmap -c 65536 -fa -ctk q8_0 -ctv q8_0 --port 8080`;
       }
     }
+    syncRigHeader();
   };
 
   modelBtns.forEach((btn) => {
@@ -1789,7 +2269,6 @@ function initMistral5Calculator() {
       modelBtns.forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
       curModel = btn.dataset.m5Model || "nano";
-      syncQuantLabels();
       renderApi();
       renderVram();
     });
@@ -1841,9 +2320,26 @@ function initMistral5Calculator() {
     });
   });
 
+  pinRigBtn?.addEventListener("click", () => {
+    const fam = HW_PROFILES[curHw]?.family || "";
+    if (v3ReadSavedRig() === fam) v3WriteSavedRig("");
+    else v3WriteSavedRig(fam);
+    syncRigHeader();
+  });
+  pingBtn?.addEventListener("click", () => v3RunLiveGatewayPing(root, pingBtn, ["openrouter", "mistral", "deepseek", "vultr", "runpod"]));
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    u.searchParams.set("model", curModel);
+    u.searchParams.set("effort", curEffort);
+    u.searchParams.set("in", inRange?.value || "100");
+    u.searchParams.set("out", outRange?.value || "15");
+    u.searchParams.set("hw", curHw);
+    u.searchParams.set("q", curQ);
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
+  });
   copyBtn?.addEventListener("click", () => copyWithFeedback(copyBtn, cmdPre?.textContent || ""));
 
-  syncQuantLabels();
   renderApi();
   renderVram();
 }

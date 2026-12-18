@@ -5261,3 +5261,613 @@ body.is-radar-page .content-section {
 .pt-rc-ctas a:hover {
   text-decoration: underline;
 }
+
+/* ==========================================================================
+   Interactive Craft v3: Brand Logos, Live Visualizers & Return-Visitor Hooks
+   ========================================================================== */
+@keyframes v3Pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+@keyframes v3Shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+@keyframes v3Blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.v3-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.v3-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(32, 40, 41, 0.12);
+  box-shadow: 0 2px 8px rgba(32, 40, 41, 0.04);
+  font-size: 12px;
+  font-weight: 700;
+  color: #202829;
+}
+
+.v3-crest img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.v3-crest-x {
+  color: #9aa4a6;
+  font-weight: 500;
+  font-size: 11px;
+}
+
+.v3-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  display: inline-block;
+  animation: v3Pulse 2s infinite ease-in-out;
+}
+
+/* --- Return-Visitor & Viral Share Toolbar --- */
+.v3-hook-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #f3faf6 0%, #f7f9fa 100%);
+  border: 1px solid rgba(22, 136, 78, 0.2);
+}
+
+.v3-rig-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #2b3536;
+  font-weight: 600;
+}
+
+.v3-hook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.v3-hook-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid #cfd9d7;
+  background: #ffffff;
+  color: #202829;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.v3-hook-btn:hover {
+  border-color: #16884e;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(22, 136, 78, 0.08);
+}
+
+.v3-hook-btn.is-pinned {
+  background: #e7f7ee;
+  border-color: #16884e;
+  color: #11663a;
+}
+
+/* --- Rich Model Switcher Cards (Replaces stacked grey pills) --- */
+.v3-model-deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.v3-model-card {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #dfe5e6;
+  background: #fafcfc;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.v3-model-card:hover {
+  border-color: #8c989a;
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.v3-model-card.is-active {
+  border-color: #16884e;
+  background: linear-gradient(180deg, #f3fbf6 0%, #ffffff 85%);
+  box-shadow: 0 6px 18px rgba(22, 136, 78, 0.1);
+}
+
+.v3-model-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(32, 40, 41, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v3-model-avatar img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.v3-model-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.v3-model-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #202829;
+}
+
+.v3-model-sub {
+  font-size: 11.5px;
+  color: #5c6668;
+  font-family: var(--mono);
+}
+
+/* --- Hardware Cards with Real Brand Icon & Fit Badge --- */
+.p3-hw-card {
+  position: relative;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.p3-hw-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(32, 40, 41, 0.06);
+}
+
+.v3-hw-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.v3-hw-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.v3-hw-fit-dot {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e7f6ed;
+  color: #157342;
+}
+
+.v3-hw-fit-dot.is-oom {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* --- Provider Table Row with Real Brand Avatar & Relative Cost Bar --- */
+.v3-prov-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.v3-prov-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #f8fafa;
+  border: 1px solid rgba(32, 40, 41, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v3-prov-logo img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.v3-prov-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.v3-prov-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.v3-prov-sub {
+  font-size: 11.5px;
+  color: #687375;
+}
+
+.v3-ping-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #047857;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.v3-bill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.v3-bill-mini-track {
+  width: 84px;
+  height: 5px;
+  border-radius: 999px;
+  background: #ebeef0;
+  overflow: hidden;
+}
+
+.v3-bill-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #16884e;
+  transition: width 0.25s ease;
+}
+
+.v3-bill-mini-fill.is-expensive {
+  background: #d97706;
+}
+
+/* --- Affiliate Card Brand Logo Header --- */
+.v3-aff-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.v3-aff-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f6f8f9;
+  border: 1px solid rgba(32, 40, 41, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v3-aff-logo img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+/* --- Visualizer A: DeepSeek 24h Live Local-Timezone Price Ribbon --- */
+.v3-clock-card {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 13px;
+  background: #f8fbf9;
+  border: 1px solid rgba(22, 136, 78, 0.24);
+}
+
+.v3-clock-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.v3-hours-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #e7eceb;
+}
+
+.v3-hour-seg {
+  position: relative;
+  height: 100%;
+  border-radius: 4px;
+  background: #22c55e;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+
+.v3-hour-seg.is-peak {
+  background: #f59e0b;
+}
+
+.v3-hour-seg:hover {
+  transform: scaleY(1.18);
+  z-index: 2;
+}
+
+.v3-hour-seg.is-now {
+  outline: 2px solid #111827;
+  outline-offset: 1px;
+  z-index: 3;
+}
+
+.v3-hours-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #647072;
+}
+
+/* --- Visualizer B: Nano Banana 3 Cost Breakdown + SaaS Profit Simulator --- */
+.v3-visual-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.v3-vis-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fafa;
+  border: 1px solid #e2e8e9;
+}
+
+.v3-vis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #202829;
+  margin-bottom: 9px;
+}
+
+.v3-stack-bar {
+  display: flex;
+  width: 100%;
+  height: 22px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #e6ecec;
+  margin-bottom: 9px;
+}
+
+.v3-stack-seg {
+  height: 100%;
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v3-stack-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #4b5557;
+}
+
+.v3-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.v3-margin-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.v3-mbar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+}
+
+.v3-mbar-label {
+  width: 96px;
+  font-weight: 600;
+  color: #3a4344;
+  flex-shrink: 0;
+}
+
+.v3-mbar-track {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: #e6ecec;
+  overflow: hidden;
+}
+
+.v3-mbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #16a34a;
+  transition: width 0.25s ease, background 0.2s ease;
+}
+
+.v3-mbar-fill.is-loss {
+  background: #dc2626;
+}
+
+.v3-mbar-val {
+  width: 78px;
+  text-align: right;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 11.5px;
+  flex-shrink: 0;
+}
+
+/* --- Visualizer C: Mistral 5 Thinking Tax Bar & Dual VRAM/RAM Gauges --- */
+.v3-think-card {
+  padding: 12px 15px;
+  margin: 8px 0 14px;
+  border-radius: 11px;
+  background: #f8fafa;
+  border: 1px solid #e2e8e9;
+}
+
+.v3-dual-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.v3-meter-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.v3-meter-name {
+  width: 115px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #394243;
+  flex-shrink: 0;
+}
+
+.v3-meter-track {
+  flex: 1;
+  height: 18px;
+  border-radius: 6px;
+  background: #e5ebeb;
+  overflow: hidden;
+  display: flex;
+}
+
+.v3-meter-fill {
+  height: 100%;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v3-meter-cap {
+  width: 86px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #556062;
+  flex-shrink: 0;
+}
+
+.p3-gauge-panel.is-oom .v3-meter-track {
+  animation: v3Shake 0.28s ease-in-out 1;
+}
+
+.v3-stream-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #34d399;
+  vertical-align: middle;
+  margin-left: 3px;
+  animation: v3Blink 0.9s infinite;
+}
+
+@media (max-width: 760px) {
+  .v3-model-deck,
+  .v3-visual-split {
+    grid-template-columns: 1fr;
+  }
+  .v3-meter-name {
+    width: 84px;
+    font-size: 11px;
+  }
+  .v3-meter-cap {
+    width: 68px;
+    font-size: 10.5px;
+  }
+}

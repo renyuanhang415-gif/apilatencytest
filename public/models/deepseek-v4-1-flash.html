@@ -158,6 +158,8 @@
         <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
         <a class="pa-brand-chip is-current" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
         <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/nano-banana-3-api-pricing"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="16" height="16" decoding="async" /><span>Nano Banana 3</span></a>
         <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
         <a class="pa-brand-chip" href="/models/fable-5-1"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Fable 5.2</span></a>
         <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="16" height="16" decoding="async" /><span>Claude Duet</span></a>
@@ -168,7 +170,10 @@
       <section class="pa-header-zone" data-ds41-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">Checkpoint DeepSeek-V4.1-Flash-1214 · 552B Total (8B/16B Active) · 1M Vision Context</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/deepseek.svg" alt="DeepSeek logo" width="18" height="18" /><span>DeepSeek-V4.1-Flash-1214</span></span>
+              <span class="v3-crest"><img src="/icons/huggingface.svg" alt="Hugging Face logo" width="18" height="18" /><span>552B MoE (8B/16B Active) · 1M Vision</span></span>
+            </div>
             <h1>DeepSeek V4.1 Flash API Pricing, 50%-Off Clock &amp; 552B VRAM Calculator</h1>
             <p class="pa-subtitle">DeepSeek V4.1 Flash (<code>deepseek-flash</code>) bills <strong>$0.15/1M input ($0.003 cache hit)</strong> and <strong>$0.60/1M output</strong> during 50%-off UTC off-peak hours (79% of the week), while open-weight <code>GSQ-RCO</code> and <code>Unsloth GGUF</code> builds span 552B total parameters with only 8B/16B active per token. Check your local timezone discount window and hardware fit below.</p>
           </div>
@@ -199,11 +204,31 @@
         </div>
 
         <div class="p3-workbench">
-          <div class="pa-amber-note" style="margin:0 0 10px" data-ds41-clock-banner>
-            <strong>🟢 Checking Live UTC Off-Peak Window...</strong> · Off-Peak (50% off): $0.15/1M input ($0.003 cached) · $0.60/1M output.
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>Pin your GPU/Mac once to auto-check fit across every new model</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-pin-rig>📌 Pin My Rig</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ Test My Network Latency</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 Share Config</button>
+            </div>
           </div>
-          <div style="font-size:12.5px;color:#5a6061;margin-bottom:16px" data-ds41-tz-note>
-            Peak windows apply only Monday–Friday 01:00–04:00 UTC and 06:00–10:00 UTC (7 hours/weekday). All other hours and weekends are 50% off.
+
+          <div class="v3-clock-card">
+            <div class="v3-clock-top">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#182022" data-ds41-clock-banner>
+                <strong>🟢 Checking Live UTC Off-Peak Window...</strong> · Off-Peak (50% off): $0.15/1M input ($0.003 cached) · $0.60/1M output.
+              </div>
+              <span class="pa-pill pa-pill-emerald">Hover / Tap Any Hour</span>
+            </div>
+            <div class="v3-hours-bar" data-ds41-hours-bar aria-label="24-hour local timezone peak vs off-peak pricing ribbon"></div>
+            <div class="v3-hours-scale"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>
+            <div style="font-size:12px;font-weight:600;color:#0f5132;margin-top:6px" data-ds41-hour-hover>Hover or tap any hour bar above to inspect exact local input, cache-hit, and output rates.</div>
+            <div style="font-size:11.5px;color:#5a6061;margin-top:3px" data-ds41-tz-note>
+              Peak windows apply only Monday–Friday 01:00–04:00 UTC and 06:00–10:00 UTC (7 hours/weekday). All other hours and weekends are 50% off.
+            </div>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
@@ -260,21 +285,25 @@
           <div class="p3-step-label"><span class="p3-step-num">2</span> 552B MoE Local Hardware &amp; CPU RAM Offload Fit Checker</div>
           <div class="p3-hw-grid" role="group" aria-label="Select GPU and System RAM profile">
             <button type="button" class="p3-hw-card is-active" data-ds41-hw="rtx4090_64">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-ds41-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">24G + 64G RAM</span>
               <span class="p3-hw-name">Desktop RTX 4090 PC</span>
               <span class="p3-hw-tag">Typical Gaming Rig</span>
             </button>
             <button type="button" class="p3-hw-card" data-ds41-hw="rtx4090_256">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/amd.svg" alt="AMD EPYC Threadripper icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-ds41-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">24G + 256G DDR5</span>
               <span class="p3-hw-name">RTX 4090 + EPYC/TR</span>
               <span class="p3-hw-tag">78 tok/s Reddit Build ★</span>
             </button>
             <button type="button" class="p3-hw-card" data-ds41-hw="mac_192">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-ds41-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">192 GB Unified</span>
               <span class="p3-hw-name">Mac Studio M3/M4 Ultra</span>
               <span class="p3-hw-tag">Fits IQ2_XXS</span>
             </button>
             <button type="button" class="p3-hw-card" data-ds41-hw="h100_dual">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA H100 Cluster icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-ds41-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">160G–288G VRAM</span>
               <span class="p3-hw-name">Cloud Multi-H100 / B200</span>
               <span class="p3-hw-tag">Full-VRAM vLLM</span>
@@ -289,10 +318,11 @@
           </div>
 
           <div class="p3-gauge-panel is-oom" data-ds41-vram-panel>
-            <div class="p3-gauge-top">
+            <div class="p3-gauge-top" style="margin-bottom:10px">
               <span class="p3-gauge-title" data-ds41-vram-title>RTX 4090 (24G) + 64G PC RAM: Needs 18.5G GPU VRAM + 163.5G System RAM</span>
               <span class="pa-pill pa-pill-amber" data-ds41-vram-badge>✗ OOM — Short by 108 GB</span>
             </div>
+            <div class="v3-dual-meters" data-ds41-dual-meters></div>
             <div class="p3-rescue-alert" data-ds41-rescue>
               <div><strong>552B MoE overflows 64GB desktop RAM.</strong> Spin up a multi-GPU cloud pod in 30 seconds or test with $300 free credit:</div>
               <a class="pa-aff-cta" data-aff-provider="vast" data-aff-placement="ds41_oom_rescue" href="https://cloud.vast.ai/?ref_id=913652" rel="sponsored nofollow noopener" target="_blank">Rent Vast.ai H100 / 4090 Cluster ↗</a>
@@ -314,7 +344,10 @@
         <div class="pa-aff-grid" aria-label="Cloud GPU hosting options for DeepSeek V4.1 Flash">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Multi-GPU &amp; EPYC Hosts</span><span class="pa-pill pa-pill-amber">Lowest Hourly Rate</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai logo" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai EPYC &amp; H100</span></span>
+                <span class="pa-pill pa-pill-amber">Lowest Hourly Rate</span>
+              </div>
               <div class="pa-aff-price">From $0.48/hr</div>
               <p class="pa-aff-desc">Filter verified 256GB–512GB DDR5 EPYC + RTX 4090 hybrid nodes or multi-H100 pods for private zero-log <code>DeepSeek-V4.1-Flash-1214</code> serving.</p>
             </div>
@@ -322,7 +355,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">RunPod Instant vLLM Pods</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/runpod.svg" alt="RunPod logo" width="18" height="18" /></span><span class="pa-aff-title">RunPod vLLM Pods</span></span>
+                <span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span>
+              </div>
               <div class="pa-aff-price">H100 / A100 / L40S</div>
               <p class="pa-aff-desc">Deploy dedicated US/EU SOC2 GPU pods billed by the second with prebuilt vLLM &amp; SGLang templates and zero token rate limits.</p>
             </div>
@@ -330,7 +366,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU &amp; Proxy VPC</span><span class="pa-pill pa-pill-emerald">$300 Free Credit</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr logo" width="18" height="18" /></span><span class="pa-aff-title">Vultr Cloud GPU</span></span>
+                <span class="pa-pill pa-pill-emerald">$300 Free Credit</span>
+              </div>
               <div class="pa-aff-price">$300 Trial Credit</div>
               <p class="pa-aff-desc">New accounts receive $300 in cloud compute &amp; NVIDIA GPU credit across 32 global regions—ideal for self-hosted LiteLLM edge gateways.</p>
             </div>

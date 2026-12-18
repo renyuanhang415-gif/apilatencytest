@@ -168,7 +168,10 @@
       <section class="pa-header-zone" data-m5-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">Mistral AI × NVIDIA Nemotron Coalition · 95.2B (6.7B Active) &amp; 422.1B (24.1B Active) · 1M Context</p>
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/mistral.svg" alt="Mistral AI logo" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/nvidia.svg" alt="NVIDIA logo" width="18" height="18" /><span>Nemotron Coalition</span></span>
+              <span class="v3-crest"><img src="/icons/huggingface.svg" alt="Hugging Face logo" width="18" height="18" /><span>Open-Weight MoE · 1M Context</span></span>
+            </div>
             <h1>Mistral 5 (NemoChonk) API Pricing &amp; 95B / 422B VRAM Calculator</h1>
             <p class="pa-subtitle">Mistral 5 Nano (<code>NemoChonk-Nano-95B-A7B</code>) starts at <strong>$0.042/1M input ($0.005 cached)</strong> and <strong>$0.120/1M output</strong> on open-weight inference clouds ($0.105/$0.30 on EU La Plateforme), while Mistral 5 Flash (<code>NemoChonk-Flash-422B-A24B</code>) starts at <strong>$0.084/$0.240 per 1M</strong>. Model hidden <code>low / high / max</code> reasoning-token bills and check local Mac or GPU VRAM fit below.</p>
           </div>
@@ -199,34 +202,58 @@
         </div>
 
         <div class="p3-workbench">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-            <div class="pa-segmented" role="group" aria-label="Switch Mistral 5 model variant">
-              <button type="button" class="pa-seg-btn is-active" data-m5-model="nano">Mistral 5 Nano (NemoChonk 95B-A7B)</button>
-              <button type="button" class="pa-seg-btn" data-m5-model="flash">Mistral 5 Flash (NemoChonk 422B-A24B)</button>
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status">
+              <span class="v3-live-dot"></span>
+              <span data-v3-rig-label>Pin your GPU or Mac once to auto-check fit on every future model release</span>
             </div>
-            <div class="pa-segmented" aria-label="Workload presets">
-              <button type="button" class="pa-seg-btn" data-m5-preset data-in="40" data-out="8" data-effort="low">Fast Copilot · 40M</button>
-              <button type="button" class="pa-seg-btn is-active" data-m5-preset data-in="100" data-out="15" data-effort="high">Default Agent · 100M</button>
-              <button type="button" class="pa-seg-btn" data-m5-preset data-in="250" data-out="35" data-effort="max">Deep Research · 250M</button>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-v3-pin-rig>📌 Pin My Rig</button>
+              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ Test My Network Latency</button>
+              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 Share Config</button>
             </div>
+          </div>
+
+          <div class="v3-model-deck" role="group" aria-label="Switch Mistral 5 model variant">
+            <button type="button" class="v3-model-card is-active" data-m5-model="nano">
+              <span class="v3-model-avatar" style="background:#fff7ed"><img src="/icons/mistral.svg" alt="Mistral 5 Nano logo" width="22" height="22" /></span>
+              <span class="v3-model-copy">
+                <span class="v3-model-title"><span>Mistral 5 Nano</span><span class="pa-pill pa-pill-emerald">$0.042/1M</span></span>
+                <span class="v3-model-sub">NemoChonk-95B-A7B · 95.2B Total / 6.7B Active</span>
+              </span>
+            </button>
+            <button type="button" class="v3-model-card" data-m5-model="flash">
+              <span class="v3-model-avatar" style="background:#f0fdf4"><img src="/icons/nvidia.svg" alt="Mistral 5 Flash NVIDIA logo" width="22" height="22" /></span>
+              <span class="v3-model-copy">
+                <span class="v3-model-title"><span>Mistral 5 Flash</span><span class="pa-pill pa-pill-slate">$0.084/1M</span></span>
+                <span class="v3-model-sub">NemoChonk-422B-A24B · 422.1B Total / 24.1B Active</span>
+              </span>
+            </button>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
             <span class="p3-step-label" style="margin:0"><span class="p3-step-num">1</span><span>Reasoning Effort (low / high / max) &amp; Cached API Bill Simulator</span></span>
-            <div class="pa-segmented" role="group" aria-label="Select reasoning_effort parameter">
-              <button type="button" class="pa-seg-btn" data-m5-effort="low">Effort: low (1.15×)</button>
-              <button type="button" class="pa-seg-btn is-active" data-m5-effort="high">Effort: high (Default · 2.35×)</button>
-              <button type="button" class="pa-seg-btn" data-m5-effort="max">Effort: max (4.6×)</button>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <div class="pa-segmented" role="group" aria-label="Select reasoning_effort parameter">
+                <button type="button" class="pa-seg-btn" data-m5-effort="low">low (1.15×)</button>
+                <button type="button" class="pa-seg-btn is-active" data-m5-effort="high">high (Default · 2.35×)</button>
+                <button type="button" class="pa-seg-btn" data-m5-effort="max">max (4.6×)</button>
+              </div>
+              <div class="pa-segmented" aria-label="Workload presets">
+                <button type="button" class="pa-seg-btn" data-m5-preset data-in="40" data-out="8" data-effort="low">40M</button>
+                <button type="button" class="pa-seg-btn is-active" data-m5-preset data-in="100" data-out="15" data-effort="high">100M</button>
+                <button type="button" class="pa-seg-btn" data-m5-preset data-in="250" data-out="35" data-effort="max">250M</button>
+              </div>
             </div>
           </div>
 
-          <form onsubmit="return false;" class="p3-sliders-row">
+          <form onsubmit="return false;" class="p3-sliders-row" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:10px">
             <div class="p3-slider-box">
               <div class="p3-slider-head"><label for="m5In">Monthly Input Tokens</label><span class="p3-slider-val" data-m5-in-val>100M tok/mo</span></div>
               <input id="m5In" class="p3-range" type="range" min="10" max="500" step="10" value="100" data-m5-in />
             </div>
             <div class="p3-slider-box">
-              <div class="p3-slider-head"><label for="m5Out">Visible Output Tokens</label><span class="p3-slider-val" data-m5-out-val>15M visible (35.3M w/ thinking)</span></div>
+              <div class="p3-slider-head"><label for="m5Out">Visible Output Tokens</label><span class="p3-slider-val" data-m5-out-val>15M visible (35.3M billed)</span></div>
               <input id="m5Out" class="p3-range" type="range" min="2" max="100" step="2" value="15" data-m5-out />
               <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#4f5758;margin-top:5px;cursor:pointer">
                 <input type="checkbox" checked data-m5-cache style="accent-color:#16884e" />
@@ -235,8 +262,14 @@
             </div>
           </form>
 
-          <div style="font-size:12.5px;color:#5a6061;margin:8px 0 12px" data-m5-effort-note>
-            Reasoning "high" (default): 15M visible output × 2.35x thinking multiplier = 35.3M billed completion tokens.
+          <div class="v3-think-card">
+            <div class="v3-stack-bar" style="height:16px;margin-bottom:7px" data-m5-think-bar>
+              <div class="v3-stack-seg" style="width:22%;background:#2563eb"></div>
+              <div class="v3-stack-seg" style="width:29%;background:#f59e0b"></div>
+            </div>
+            <div style="font-size:12px;color:#485254" data-m5-effort-note>
+              Reasoning "high" (default): 15M visible output + 20.3M hidden thinking tax = 35.3M billed completion tokens.
+            </div>
           </div>
 
           <div class="pa-board-card" style="margin:0 0 22px">
@@ -263,28 +296,33 @@
           </div>
 
           <div class="p3-step-label"><span class="p3-step-num">2</span> NemoChonk 95B &amp; 422B Local Mac / GPU VRAM &amp; DDR5 Offload Checker</div>
-          <div class="p3-hw-grid" role="group" aria-label="Select GPU or Mac hardware">
+          <div class="p3-hw-grid" role="group" aria-label="Select GPU or Mac hardware" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
             <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_32">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA RTX icon" width="18" height="18" /><span class="v3-hw-fit-dot is-oom" data-m5-hw-dot>OOM</span></div>
               <span class="p3-hw-vram">24G + 32G RAM</span>
               <span class="p3-hw-name">Gaming RTX 4090 PC</span>
               <span class="p3-hw-tag">Standard Desktop</span>
             </button>
             <button type="button" class="p3-hw-card is-active" data-m5-hw="mac_64">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple Silicon icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">64 GB Unified</span>
               <span class="p3-hw-name">Mac M3/M4 Max</span>
               <span class="p3-hw-tag">Fits Nano 95B 4-Bit ★</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="rtx4090_128">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/amd.svg" alt="Workstation CPU+GPU icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">24G + 128G DDR5</span>
               <span class="p3-hw-name">RTX 4090 Workstation</span>
               <span class="p3-hw-tag">Hybrid MoE Offload</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="h100_80">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA H100 icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">80 GB VRAM</span>
               <span class="p3-hw-name">1× Cloud H100 / A100</span>
               <span class="p3-hw-tag">Official Nano Spec</span>
             </button>
             <button type="button" class="p3-hw-card" data-m5-hw="h100_8x">
+              <div class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA H100 Cluster icon" width="18" height="18" /><span class="v3-hw-fit-dot" data-m5-hw-dot>✓ Fits</span></div>
               <span class="p3-hw-vram">640 GB VRAM</span>
               <span class="p3-hw-name">8× H100 / 4× H200</span>
               <span class="p3-hw-tag">Official Flash 422B</span>
@@ -294,14 +332,15 @@
           <div class="p3-quant-pills" role="group" aria-label="Select NemoChonk quantization">
             <button type="button" class="p3-q-pill" data-m5-q="iq3">IQ3_XXS (41 GB)</button>
             <button type="button" class="p3-q-pill is-active" data-m5-q="q4">UD-IQ4_XS / AWQ (53 GB)</button>
-            <button type="button" class="p3-q-pill" data-m5-q="fp8">vLLM FP8 / NVFP4 (74–96 GB)</button>
+            <button type="button" class="p3-q-pill" data-m5-q="fp8">vLLM FP8 / NVFP4 (74 GB)</button>
           </div>
 
-          <div class="p3-gauge-panel" data-m5-vram-panel>
-            <div class="p3-gauge-top">
+          <div class="p3-gauge-panel is-ok" data-m5-vram-panel>
+            <div class="p3-gauge-top" style="margin-bottom:10px">
               <span class="p3-gauge-title" data-m5-vram-title>Mistral 5 Nano (NemoChonk-95B-A7B) · Fits in Unified RAM (53 GB weights)</span>
               <span class="pa-pill pa-pill-emerald" data-m5-vram-badge>✓ Fits (~54 tok/s)</span>
             </div>
+            <div class="v3-dual-meters" data-m5-dual-meters></div>
             <div class="p3-rescue-alert" data-m5-rescue hidden>
               <div><strong>Checkpoint exceeds local VRAM/RAM capacity.</strong> Launch an 80GB H100/A100 cloud node with $300 free credit:</div>
               <a class="pa-aff-cta" data-aff-provider="vultr_gpu" data-aff-placement="m5_oom_rescue" href="https://www.vultr.com/?ref=9942066-9J" rel="sponsored nofollow noopener" target="_blank">Boot Vultr H100/A100 ($300 Free) ↗</a>
@@ -323,7 +362,10 @@
         <div class="pa-aff-grid" aria-label="Cloud GPU providers for self-hosting Mistral 5 NemoChonk">
           <div class="pa-aff-card is-recommended">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vultr Cloud GPU (EU &amp; US Regions)</span><span class="pa-pill pa-pill-emerald">$300 Free Credit</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vultr.svg" alt="Vultr logo" width="18" height="18" /></span><span class="pa-aff-title">Vultr Cloud GPU</span></span>
+                <span class="pa-pill pa-pill-emerald">$300 Free Credit</span>
+              </div>
               <div class="pa-aff-price">$300 Trial Credit</div>
               <p class="pa-aff-desc">Deploy <code>NemoChonk-Nano-95B-A7B</code> on dedicated Paris, Frankfurt, Amsterdam, or US NVIDIA H100/A100 instances with $300 in new-account compute credit.</p>
             </div>
@@ -331,7 +373,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">RunPod 1× H100 / A100 vLLM Pods</span><span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#f5f3ff"><img src="/icons/runpod.svg" alt="RunPod logo" width="18" height="18" /></span><span class="pa-aff-title">RunPod H100 / A100</span></span>
+                <span class="pa-pill pa-pill-emerald">$5–$500 Bonus</span>
+              </div>
               <div class="pa-aff-price">80 GB Single-Card Fit</div>
               <p class="pa-aff-desc">Boot a single 80GB H100 SXM or A100 pod in 30 seconds with preinstalled vLLM prefix caching and zero per-token reasoning surcharges.</p>
             </div>
@@ -339,7 +384,10 @@
           </div>
           <div class="pa-aff-card">
             <div>
-              <div class="pa-aff-head"><span class="pa-aff-title">Vast.ai Multi-H100 &amp; H200 Clusters</span><span class="pa-pill pa-pill-amber">Lowest $/hr</span></div>
+              <div class="pa-aff-head">
+                <span class="v3-aff-brand"><span class="v3-aff-logo" style="background:#eff6ff"><img src="/icons/vastai.svg" alt="Vast.ai logo" width="18" height="18" /></span><span class="pa-aff-title">Vast.ai H100 &amp; H200</span></span>
+                <span class="pa-pill pa-pill-amber">Lowest $/hr</span>
+              </div>
               <div class="pa-aff-price">From $1.49/hr H100</div>
               <p class="pa-aff-desc">Rent 1× H100 for Nano 95B or 4× H200 / 8× H100 NVLink nodes to serve full-precision <code>NemoChonk-Flash-422B-A24B</code> inside an isolated container.</p>
             </div>
