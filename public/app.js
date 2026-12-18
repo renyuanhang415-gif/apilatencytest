@@ -1087,8 +1087,9 @@ function buildRemediationNoteEl(checkKey) {
       lead = "<strong>Diagnostic note:</strong> Proxy buffering or broken SSE chunks detected. For unbuffered streaming, compare verified gateways or private vLLM: ";
     }
     linksHtml = [
-      `<a href="/directory/llm-gateways">Verified LLM Gateways</a>`,
+      `<a href="#" data-aff-provider="vultr_gpu" data-aff-placement="tester_diag_${checkKey}">Vultr Cloud GPU ($300 Free Credit) ↗</a>`,
       `<a href="#" data-aff-provider="runpod" data-aff-placement="tester_diag_${checkKey}">Private vLLM on RunPod ↗</a>`,
+      `<a href="/directory/llm-gateways">Verified LLM Gateways</a>`,
       `<a href="/calculators/ai-coding-plan-calculator">Coding Plan vs BYOK Calculator</a>`,
     ].join(" · ");
   }
