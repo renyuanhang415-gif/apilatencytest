@@ -1244,11 +1244,11 @@ function initDeepSeekV41FlashWidget() {
     if (vramSpeed) {
       vramSpeed.innerHTML = fits
         ? zh
-          ? `<strong style="color:#16884e">⚡ 预估解码吞吐：~${tps} tok/s</strong>（仅激活 8B 输入 / 16B 输出稀疏参数）`
-          : `<strong style="color:#16884e">⚡ Estimated Decode Speed: ~${tps} tok/s</strong> (only 8B input / 16B output active per token)`
+          ? `<strong style="color:#34d399">⚡ 预估解码吞吐：~${tps} tok/s</strong>（仅激活 8B 输入 / 16B 输出稀疏参数）`
+          : `<strong style="color:#34d399">⚡ Estimated Decode Speed: ~${tps} tok/s</strong> (only 8B input / 16B output active per token)`
         : zh
-          ? `<strong style="color:#b45309">⚠️ 普通 32G/64G 台式机内存装不下 552B 稀疏专家层</strong> —— 建议直接调 $0.15 错峰 API 或按小时租云端大显存实例`
-          : `<strong style="color:#b45309">⚠️ Standard 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent an on-demand cloud GPU pod or use the $0.15 off-peak API`;
+          ? `<strong style="color:#fbbf24">⚠️ 普通 32G/64G 台式机内存装不下 552B 稀疏专家层</strong> —— 建议直接调 $0.15 错峰 API 或按小时租云端大显存实例`
+          : `<strong style="color:#fbbf24">⚠️ Standard 64GB desktop RAM cannot hold 552B MoE experts</strong> — rent an on-demand cloud GPU pod or use the $0.15 off-peak API`;
     }
     if (cmdPre) cmdPre.textContent = q.cmd;
   };
@@ -1297,7 +1297,7 @@ function initDeepSeekV41FlashWidget() {
 function initNanoBanana3Calculator() {
   const root = document.querySelector("[data-nb3-widget]");
   if (!root) return;
-  const zh = isZhLocale();
+  const zh = isZh();
 
   const RES_TIERS = {
     "1k": { label: "1K (1024×1024)", imgTokens: 1120, gpuPerHr: 480, sizeFlag: "1K" },
@@ -1523,7 +1523,7 @@ function initNanoBanana3Calculator() {
 function initMistral5Calculator() {
   const root = document.querySelector("[data-m5-widget]");
   if (!root) return;
-  const zh = isZhLocale();
+  const zh = isZh();
 
   const MODELS = {
     nano: {
@@ -1760,11 +1760,11 @@ function initMistral5Calculator() {
     if (vramSpeed) {
       vramSpeed.innerHTML = fits
         ? zh
-          ? `<strong style="color:#16884e">⚡ 预估生成速度：~${tps} tok/s</strong>（总参数 ${m.totalB}B，每 Token 仅稀疏激活 ${m.activeB}B 参数）`
-          : `<strong style="color:#16884e">⚡ Estimated Throughput: ~${tps} tok/s</strong> (${m.totalB}B total MoE, only ${m.activeB}B active per token)`
+          ? `<strong style="color:#34d399">⚡ 预估生成速度：~${tps} tok/s</strong>（总参数 ${m.totalB}B，每 Token 仅稀疏激活 ${m.activeB}B 参数）`
+          : `<strong style="color:#34d399">⚡ Estimated Throughput: ~${tps} tok/s</strong> (${m.totalB}B total MoE, only ${m.activeB}B active per token)`
         : zh
-          ? `<strong style="color:#b45309">⚠️ 单张 24GB 游戏显卡装不下 ${m.totalB}B 权重</strong> —— 可直接领 Vultr $300 赠金或用 RunPod 按秒起一张 80GB H100/A100`
-          : `<strong style="color:#b45309">⚠️ ${m.totalB}B weights exceed local memory</strong> — boot an 80GB H100/A100 pod on Vultr ($300 credit) or RunPod in 30s`;
+          ? `<strong style="color:#fbbf24">⚠️ 单张 24GB 游戏显卡装不下 ${m.totalB}B 权重</strong> —— 可直接领 Vultr $300 赠金或用 RunPod 按秒起一张 80GB H100/A100`
+          : `<strong style="color:#fbbf24">⚠️ ${m.totalB}B weights exceed local memory</strong> — boot an 80GB H100/A100 pod on Vultr ($300 credit) or RunPod in 30s`;
     }
 
     if (cmdPre) {
