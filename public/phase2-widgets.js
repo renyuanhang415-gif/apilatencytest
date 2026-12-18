@@ -1565,7 +1565,7 @@ function initClaudeCodeRouter() {
     if (streamTypeTimer) clearInterval(streamTypeTimer);
     const baseUrl = isDemo ? window.location.origin : (baseInput?.value || "").trim();
     const model = isDemo ? "claude-sonnet-5-5" : (primaryInput?.value || "claude-sonnet-5-5").trim();
-    const apiKey = isDemo ? "" : (probeKeyInput?.value || "").trim();
+    const apiKey = isDemo ? "demo-anthropic-sandbox" : (probeKeyInput?.value || "").trim();
     const authMode = isDemo ? "auto" : probeAuthSelect?.value || "auto";
 
     probeOut.hidden = false;
