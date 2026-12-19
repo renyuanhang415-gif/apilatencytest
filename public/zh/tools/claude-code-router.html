@@ -113,6 +113,11 @@
           document.head.appendChild(gs);
           window.gtag("js", new Date());
           window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
         }
         if (toastMsg) {
           window.addEventListener("DOMContentLoaded", function () {
@@ -343,7 +348,7 @@
             <div class="pa-inputs-grid">
               <div class="pa-input-box" style="grid-column: span 2">
                 <div class="pa-input-head"><label for="anthKeyInput">网关或 Anthropic 测试密钥（仅内存即测即焚）</label><span class="pa-pill pa-pill-emerald">绝不留存</span></div>
-                <input id="anthKeyInput" type="password" placeholder="填入 sk-or-v1-... / sk-ant-... 或直接点右侧免 Key 沙盒" data-anth-key autocomplete="off" />
+                <input id="anthKeyInput" type="password" placeholder="填入 sk-or-v1-... / sk-ant-... 或直接点右侧免 Key 沙盒" data-anth-key autocomplete="off" data-clarity-mask="true" />
               </div>
               <div class="pa-input-box">
                 <div class="pa-input-head"><label for="anthAuthMode">鉴权 Header 模式</label><span class="pa-pill pa-pill-neutral">请求头</span></div>

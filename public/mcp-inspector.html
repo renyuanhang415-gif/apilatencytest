@@ -112,6 +112,11 @@
           document.head.appendChild(gs);
           window.gtag("js", new Date());
           window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
         }
         if (toastMsg) {
           window.addEventListener("DOMContentLoaded", function () {
@@ -245,7 +250,7 @@
               </div>
               <div class="pa-input-box">
                 <div class="pa-input-head"><label for="mcpTokenInput">Bearer Token (Optional)</label><span class="pa-pill pa-pill-neutral">Never Stored</span></div>
-                <input id="mcpTokenInput" type="password" placeholder="Optional for 401 OAuth servers" data-mcp-token autocomplete="off" />
+                <input id="mcpTokenInput" type="password" placeholder="Optional for 401 OAuth servers" data-mcp-token autocomplete="off" data-clarity-mask="true" />
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">

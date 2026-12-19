@@ -112,6 +112,11 @@
           document.head.appendChild(gs);
           window.gtag("js", new Date());
           window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
         }
         if (toastMsg) {
           window.addEventListener("DOMContentLoaded", function () {
@@ -246,7 +251,7 @@
           <div class="p3-step-label"><span class="p3-step-num">2</span> Live <code>gpt-6.3-astra</code> Streaming Speed &amp; Anti-Downgrade Verifier</div>
           <form data-astra-probe-form class="pa-filter-toolbar" style="margin-bottom:0">
             <input type="url" class="pa-search-inline" style="max-width:330px" value="https://api.openai.com/v1" aria-label="OpenAI Compatible Base URL" data-astra-base />
-            <input type="password" class="pa-search-inline" style="max-width:240px" placeholder="sk-... (optional for custom relay)" aria-label="API Key for live probe" data-astra-key />
+            <input type="password" class="pa-search-inline" style="max-width:240px" placeholder="sk-... (optional for custom relay)" aria-label="API Key for live probe" data-astra-key data-clarity-mask="true" />
             <div style="display:flex;flex-wrap:wrap;gap:8px">
               <button type="button" class="pa-aff-cta" style="height:36px;background:#16884e;border:0;cursor:pointer" data-astra-demo>▶ Run Instant Streaming Demo (No Key)</button>
               <button type="submit" class="pa-aff-cta is-outline" style="height:36px;cursor:pointer">Verify My Key</button>

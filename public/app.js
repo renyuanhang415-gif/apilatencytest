@@ -1,6 +1,6 @@
 import { mountUpstreamStatusStrip } from "/upstream-status.js";
 import { brandSvgFor, brandThemeFor, uiIconSvg } from "/brand-icons.js";
-import { bindAffiliateLinks } from "/affiliate-config.js";
+import { bindAffiliateLinks, getFirstTouchSource } from "/affiliate-config.js";
 
 const form = document.querySelector("[data-test-form]");
 const baseUrlInput = document.querySelector("#baseUrl");
@@ -924,11 +924,17 @@ function modelFamily(model) {
 }
 
 function trackEvent(name, params = {}) {
-  if (typeof window.gtag !== "function") return;
-  window.gtag("event", name, {
-    app_locale: locale,
-    ...params,
-  });
+  const firstSource = getFirstTouchSource();
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, {
+      app_locale: locale,
+      first_source: firstSource,
+      ...params,
+    });
+  }
+  if (typeof window.clarity === "function") {
+    window.clarity("event", name);
+  }
 }
 
 function injectDiagnosticAddonStyles() {
