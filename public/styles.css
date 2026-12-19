@@ -2942,7 +2942,7 @@ h1 {
   --warning-border: #efdfbd;
   --shadow-sm: 0 4px 14px rgba(45, 52, 53, 0.04);
   --shadow: 0 18px 48px rgba(45, 52, 53, 0.045);
-  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", serif;
+  --serif: var(--sans);
 }
 
 body {
@@ -3037,56 +3037,58 @@ body::before {
   padding: 0 11px;
 }
 
-/* Editorial Serif Headings — Balanced, Calm, Zero Crooked Orphan Wraps */
+/* Clean Developer-Product Sans-Serif Headings (OpenRouter / Helicone / Linear Cadence) */
 h1,
 .seo-hero h1,
 .contact-hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(26px, 2.55vw, 36px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  color: #202829;
-  max-width: 1140px;
+  font-family: var(--sans);
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.026em;
+  color: #0f172a;
+  max-width: 960px;
 }
 
 .eyebrow,
 .seo-kicker {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: #2f7a4b;
-  font-family: var(--sans);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  margin-bottom: 8px;
-}
-
-.eyebrow::before {
-  width: 6px;
-  height: 6px;
-  background: #2f7a4b;
+  display: none !important;
 }
 
 .lede,
 .seo-lede {
-  max-width: 76ch;
-  color: #5a6061;
+  margin: 7px 0 16px;
+  max-width: 68ch;
+  color: #64748b;
   font-size: 14.5px;
-  line-height: 1.75;
+  line-height: 1.56;
+}
+
+.lede strong,
+.seo-lede strong {
+  font-weight: 500;
+  color: #334155;
+}
+
+.lede code,
+.seo-lede code {
+  border: 0;
+  background: rgba(15, 23, 42, 0.055);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #334155;
+  font-size: 0.87em;
 }
 
 .content-section h2,
 .compact-copy h2,
 .guide-section h2,
 .page-band h2 {
-  font-family: var(--serif);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.005em;
-  color: #202829;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
 /* Clean Architectural Surfaces for Old Tool Cards, Tables, Tool Maps & FAQs */

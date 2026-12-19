@@ -185,17 +185,25 @@ body.is-radar-page .topbar {
   display: block;
 }
 
-/* ---------- Grounded Editorial Title Zone (Never Crooked or Orphan-Wrapped) ---------- */
+/* ---------- Clean Utility Title Zone (OpenRouter / Helicone / Linear Cadence) ---------- */
 .pa-header-zone {
-  padding: 26px 0 10px;
+  padding: 20px 0 8px;
+}
+
+.pa-header-zone + .pa-ledger-block {
+  margin-top: 10px;
 }
 
 .pa-hero-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
+}
+
+.pa-header-zone .pa-hero-head > .pa-btn-dark {
+  display: none !important;
 }
 
 .pa-hero-copy {
@@ -205,12 +213,12 @@ body.is-radar-page .topbar {
 
 .pa-hero-copy h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: clamp(27px, 2.45vw, 36px);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.005em;
-  color: #202829;
+  font-family: var(--sans);
+  font-size: clamp(23px, 2.2vw, 30px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.026em;
+  color: #0f172a;
   max-width: 100%;
 }
 
@@ -218,28 +226,35 @@ body.is-radar-page .topbar {
   font-family: var(--sans);
   font-size: 0.56em;
   font-weight: 500;
-  color: #5a6061;
+  color: #64748b;
   margin-left: 8px;
   vertical-align: middle;
 }
 
 .pa-subtitle {
-  margin: 10px 0 0;
-  max-width: 78ch;
-  font-size: 14px;
-  line-height: 1.8;
-  color: #5a6061;
+  margin: 6px 0 0;
+  max-width: 68ch;
+  font-size: 14.5px;
+  line-height: 1.56;
+  color: #64748b;
+}
+
+.pa-subtitle strong {
+  font-weight: 500;
+  color: #334155;
+}
+
+.pa-subtitle code {
+  border: 0;
+  background: rgba(15, 23, 42, 0.055);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: #334155;
+  font-size: 0.87em;
 }
 
 .pa-sync-meta {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 500;
-  color: #6f7778;
+  display: none !important;
 }
 
 .pa-meta-dot {
@@ -820,20 +835,16 @@ body.is-radar-page .topbar {
 }
 
 .pa-ledger-eyebrow {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #2f7a4b;
-  margin-bottom: 4px;
+  display: none !important;
 }
 
 .pa-ledger-header h2 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 26px;
-  font-weight: 600;
-  color: #202829;
-  letter-spacing: -0.005em;
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
 }
 
 /* Single Quiet White Panel Separated Solely by 1px Hairlines */
@@ -5282,11 +5293,7 @@ body.is-radar-page .content-section {
 }
 
 .v3-hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  display: none !important;
 }
 
 .v3-crest {
