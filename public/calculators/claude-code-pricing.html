@@ -432,7 +432,7 @@
             <h2 class="pa-qa-q">How Claude Code's 5-Hour Rolling Window &amp; Weekly Caps Work</h2>
             <div class="pa-qa-a">
               <p>Unlike IDE wrappers that meter fixed monthly request credits, consumer and Team Claude Code subscriptions enforce a <strong>5-hour rolling token budget</strong> paired with a weekly ceiling across Sonnet and Opus. Every time you run a multi-file refactor, the budget deducts weighted compute units based on uncached context size, generated output tokens, and model weight (Opus 5.5 consumes roughly 5× the quota per turn of Sonnet 5.5).</p>
-              <p>On the $20/month Claude Pro plan, a single intensive refactor across a 60K-token repository can exhaust the 5-hour window in 30 to 45 turns, locking terminal sessions until the window resets. Upgrading to Claude Max 5x ($100/month) expands that rolling buffer fivefold—comfortably covering a standard 6-to-8 hour solo engineering day on Sonnet 5.5—while Max 20x ($200/month) is built specifically for developers keeping Opus 5.5 active with parallel task subagents.</p>
+              <p>On the $20/month Claude Pro plan, a single intensive refactor across a 60K-token repository can exhaust the 5-hour window in 30 to 45 turns, locking terminal sessions until the window resets (and even faster if background tasks run simultaneously—check your combined load in our <a href="/calculators/claude-duet-pricing">Claude Duet price &amp; 5-hour quota calculator</a>). Upgrading to Claude Max 5x ($100/month) expands that rolling buffer fivefold—comfortably covering a standard 6-to-8 hour solo engineering day on Sonnet 5.5—while Max 20x ($200/month) is built specifically for developers keeping Opus 5.5 active with parallel task subagents.</p>
             </div>
           </article>
           <article class="pa-qa-row">
@@ -465,10 +465,10 @@
           <h2>Compare IDE Subscriptions, Frontier Models &amp; Routers</h2>
         </div>
         <div class="pa-dir-ledger">
+          <a class="pa-dir-item" href="/calculators/claude-duet-pricing"><strong>Claude Duet Price Calculator</strong><span>Compare $20 Pro, $100 Max 5x &amp; $200 Ultra shared 5-hour quota burn.</span></a>
           <a class="pa-dir-item" href="/calculators/ai-coding-plan-calculator"><strong>Cursor vs Claude Code vs Windsurf</strong><span>Multi-IDE seat calculator across Cursor ($8–$200) and Windsurf.</span></a>
           <a class="pa-dir-item" href="/tools/claude-code-router"><strong>Claude Code Router Config &amp; Tester</strong><span>Connect OpenRouter, Z.ai, DeepSeek, or Ollama to Claude Code.</span></a>
-          <a class="pa-dir-item" href="/compare/sonnet-5-vs-opus-4-8"><strong>Claude Sonnet vs Opus Showdown</strong><span>80/20 routing math and 10-step agent latency comparison.</span></a>
-          <a class="pa-dir-item" href="/free-llm-api"><strong>Free LLM API Directory</strong><span>12 no-card free API providers for zero-cost background agents.</span></a>
+          <a class="pa-dir-item" href="/guides/openai-api-base-url"><strong>OpenAI API Base URL List</strong><span>Verified <code>/v1</code> roots, Python <code>base_url</code>, JS <code>baseURL</code> &amp; env vars.</span></a>
         </div>
       </section>
 

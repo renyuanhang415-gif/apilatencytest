@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenAI Base URL List &amp; Live API Tester (Official, vLLM, Azure)</title>
+    <title>OpenAI API Base URL List: Python, JS &amp; OPENAI_BASE_URL</title>
     <meta
       name="description"
-      content="Copy-paste OpenAI base URL reference for Official OpenAI, OpenRouter, Azure, DeepSeek, Groq, Ollama, and vLLM, plus an instant browser endpoint tester."
+      content="Official OpenAI API base URL (https://api.openai.com/v1), Python base_url &amp; JavaScript baseURL examples, OPENAI_BASE_URL env vars, plus 14 /v1 endpoints."
     />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
@@ -22,8 +22,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "OpenAI Base URL Reference List and Live Endpoint Tester",
-        "description": "Copy-paste OpenAI base URL list for Official OpenAI, OpenRouter, Azure, Groq, DeepSeek, Ollama, and vLLM, with an embedded live endpoint tester.",
+        "headline": "OpenAI API Base URL List: Python, JavaScript & OPENAI_BASE_URL Guide",
+        "description": "Official OpenAI API base URL (https://api.openai.com/v1), Python base_url and JavaScript baseURL examples, OPENAI_BASE_URL vs OPENAI_API_BASE environment variables, and 14 verified /v1 endpoints.",
         "mainEntityOfPage": "https://apilatencytest.com/guides/openai-api-base-url"
       }
     </script>
@@ -70,6 +70,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "For OpenRouter, use https://openrouter.ai/api/v1. For CometAPI and standard OneAPI or NewAPI gateways, use https://api.cometapi.com/v1 (stop at /v1 and let the SDK append /chat/completions or /models automatically)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I set the OpenAI API base URL in Python and JavaScript?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the official Python SDK (openai>=1.0), pass snake_case base_url: OpenAI(base_url='https://api.openai.com/v1', api_key='sk-...'). In the official JavaScript and TypeScript SDK, pass camelCase baseURL: new OpenAI({ baseURL: 'https://api.openai.com/v1', apiKey: 'sk-...' })."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the environment variable OPENAI_BASE_URL or OPENAI_API_BASE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Official OpenAI Python and Node.js v1+ SDKs read OPENAI_BASE_URL automatically. OPENAI_API_BASE is the legacy v0.28 name still used by older LangChain scripts and third-party CLI wrappers. Export OPENAI_BASE_URL first, and alias OPENAI_API_BASE only when an older tool requires it."
             }
           }
         ]
@@ -184,17 +200,17 @@
       <section class="pa-header-zone">
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <p class="eyebrow">Endpoint reference &amp; instant connectivity check</p>
-            <h1>OpenAI Base URL Reference List and Live Endpoint Tester</h1>
+            <p class="eyebrow">Endpoint reference · Python, JS &amp; Env Vars · Live /v1 checker</p>
+            <h1>OpenAI API Base URL List: Python, JavaScript &amp; OPENAI_BASE_URL Guide</h1>
             <p class="pa-subtitle">
-              The standard OpenAI base URL is <code>https://api.openai.com/v1</code>. When connecting an OpenAI SDK, Cursor, Claude Code router, or agent framework to OpenRouter, Gemini, Groq, DeepSeek, Fireworks, Together, Ollama, or vLLM, replace <code>OPENAI_BASE_URL</code> with the verified <code>/v1</code> root below so requests resolve cleanly to <code>/models</code> and <code>/chat/completions</code>.
+              The official OpenAI API base URL is <code>https://api.openai.com/v1</code>. Pass it as <code>base_url</code> in Python, <code>baseURL</code> in JavaScript/TypeScript, or <code>OPENAI_BASE_URL</code> in your shell environment—or swap in any of the 14 verified OpenAI-compatible <code>/v1</code> gateway URLs below for OpenRouter, Gemini, Groq, DeepSeek, Azure, Ollama, and vLLM.
             </p>
             <div class="pa-sync-meta">
               <span>14 Verified /v1 Roots</span>
               <span class="pa-meta-dot"></span>
-              <span>1-Click Copy &amp; Live Probe</span>
+              <span>Python <code>base_url</code> &amp; JS <code>baseURL</code></span>
               <span class="pa-meta-dot"></span>
-              <span>No Trailing Slash Rule</span>
+              <span>1-Click Copy &amp; Live Probe</span>
             </div>
           </div>
           <a class="pa-btn-dark" href="#base-url-table">Jump to /v1 Table ↓</a>
@@ -482,6 +498,102 @@ export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
         </div>
       </section>
 
+      <section class="pa-ledger-block" id="sdk-env-examples">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Exact Parameter Names · Avoid Casing &amp; Legacy Variable Traps</span>
+          <h2>Set OpenAI API Base URL in Python, JavaScript &amp; Environment Variables</h2>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-bottom:16px">
+          <div class="pa-board-card" style="padding:14px 16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:13.5px;color:#202829">1. Python SDK (<code>base_url</code>)</strong>
+              <span class="pa-pill pa-pill-emerald">snake_case</span>
+            </div>
+            <pre class="mono" style="margin:0;padding:10px 12px;border-radius:8px;background:#14191a;color:#e2e8f0;font-size:11.8px;line-height:1.55;overflow-x:auto">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.openai.com/v1",
+    api_key="sk-your-key",
+)</pre>
+            <p style="margin:8px 0 0;font-size:12px;color:#525c5e;line-height:1.5">In <code>openai&gt;=1.0</code>, pass <code>base_url</code> on <code>OpenAI()</code> or <code>AsyncOpenAI()</code>. If omitted, the SDK reads <code>os.environ["OPENAI_BASE_URL"]</code> automatically.</p>
+          </div>
+
+          <div class="pa-board-card" style="padding:14px 16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:13.5px;color:#202829">2. JavaScript / Node (<code>baseURL</code>)</strong>
+              <span class="pa-pill pa-pill-slate">camelCase URL</span>
+            </div>
+            <pre class="mono" style="margin:0;padding:10px 12px;border-radius:8px;background:#14191a;color:#e2e8f0;font-size:11.8px;line-height:1.55;overflow-x:auto">import OpenAI from "openai";
+
+const client = new OpenAI({
+  baseURL: "https://api.openai.com/v1",
+  apiKey: process.env.OPENAI_API_KEY,
+});</pre>
+            <p style="margin:8px 0 0;font-size:12px;color:#525c5e;line-height:1.5">Note capital <code>URL</code> in <code>baseURL</code> (not <code>baseUrl</code>). TypeScript silently ignores <code>baseUrl</code> in plain JS files and sends requests back to OpenAI.</p>
+          </div>
+
+          <div class="pa-board-card" style="padding:14px 16px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+              <strong style="font-size:13.5px;color:#202829">3. Shell / Docker <code>.env</code></strong>
+              <span class="pa-pill pa-pill-amber">v1+ vs Legacy</span>
+            </div>
+            <pre class="mono" style="margin:0;padding:10px 12px;border-radius:8px;background:#14191a;color:#e2e8f0;font-size:11.8px;line-height:1.55;overflow-x:auto">OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_API_KEY=sk-your-key
+# Legacy v0.28 / older LangChain fallback:
+OPENAI_API_BASE=https://api.openai.com/v1</pre>
+            <p style="margin:8px 0 0;font-size:12px;color:#525c5e;line-height:1.5">Official Python &amp; Node v1+ SDKs read <code>OPENAI_BASE_URL</code>. Only set <code>OPENAI_API_BASE</code> if an older wrapper ignores <code>OPENAI_BASE_URL</code>.</p>
+          </div>
+        </div>
+
+        <div class="pa-board-card">
+          <div class="pa-table-scroll">
+            <table class="pa-table">
+              <thead>
+                <tr>
+                  <th>SDK / Coding Tool</th>
+                  <th>Exact Variable or Option</th>
+                  <th>Expected Path Suffix</th>
+                  <th>Silent Failure If Misnamed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>OpenAI Python SDK (v1.x / v2.x)</strong></td>
+                  <td><code>base_url</code> or <code>OPENAI_BASE_URL</code></td>
+                  <td><code>.../v1</code></td>
+                  <td>Setting legacy <code>OPENAI_API_BASE</code> is ignored; calls hit <code>api.openai.com</code> and fail with 401.</td>
+                </tr>
+                <tr>
+                  <td><strong>OpenAI JS / TS SDK (Node, Deno, Bun)</strong></td>
+                  <td><code>baseURL</code> or <code>OPENAI_BASE_URL</code></td>
+                  <td><code>.../v1</code></td>
+                  <td>Writing <code>baseUrl</code> (lowercase <code>rl</code>) in untyped JS is ignored without throwing an error.</td>
+                </tr>
+                <tr>
+                  <td><strong>LangChain (`ChatOpenAI`)</strong></td>
+                  <td><code>base_url</code> &amp; <code>OPENAI_BASE_URL</code></td>
+                  <td><code>.../v1</code></td>
+                  <td>Older <code>langchain-openai&lt;0.1</code> checked <code>openai_api_base</code> / <code>OPENAI_API_BASE</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Cursor IDE / Cline / Roo Code</strong></td>
+                  <td>Override OpenAI Base URL field</td>
+                  <td><code>.../v1</code> (<code>/api/v1</code> on OpenRouter)</td>
+                  <td>Leaving a trailing <code>/chat/completions</code> triggers HTTP 404 on model validation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Claude Code CLI (<a href="/tools/claude-code-router">Router Config</a>)</strong></td>
+                  <td><code>ANTHROPIC_BASE_URL</code></td>
+                  <td>Root path <strong>without</strong> <code>/v1</code></td>
+                  <td>Appending <code>/v1</code> causes <code>/v1/v1/messages</code> 404; must also set <code>ANTHROPIC_API_KEY=""</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <section class="pa-ledger-block" aria-label="Live OpenAI Base URL Tester">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">Live Browser Connectivity &amp; SSE Probe (Zero Key Storage)</span>
@@ -619,6 +731,14 @@ export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?</h3>
             <div class="pa-qa-a"><p>For OpenRouter, use <code>https://openrouter.ai/api/v1</code>. For CometAPI and standard OneAPI or NewAPI gateways, use <code>https://api.cometapi.com/v1</code> (stop at <code>/v1</code> and let the SDK append <code>/chat/completions</code> or <code>/models</code> automatically).</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I set the OpenAI API base URL in Python and JavaScript?</h3>
+            <div class="pa-qa-a"><p>In the official Python SDK (<code>openai&gt;=1.0</code>), pass snake_case <code>base_url</code>: <code>OpenAI(base_url="https://api.openai.com/v1", api_key="sk-...")</code>. In the official JavaScript and TypeScript SDK, pass camelCase <code>baseURL</code>: <code>new OpenAI({ baseURL: "https://api.openai.com/v1", apiKey: "sk-..." })</code>.</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Is the environment variable OPENAI_BASE_URL or OPENAI_API_BASE?</h3>
+            <div class="pa-qa-a"><p>Official OpenAI Python and Node.js v1+ SDKs read <code>OPENAI_BASE_URL</code> automatically. <code>OPENAI_API_BASE</code> is the legacy v0.28 variable still referenced by older LangChain scripts and CLI wrappers. Export <code>OPENAI_BASE_URL</code> by default, and alias <code>OPENAI_API_BASE</code> only when an older tool requires it.</p></div>
           </div>
         </div>
       </section>

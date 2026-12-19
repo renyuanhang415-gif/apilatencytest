@@ -511,6 +511,17 @@ function initClaudeDuetCalculator() {
   const cardMaxStatus = root.querySelector("[data-duet-max-status]");
   const cardVpsPrice = root.querySelector("[data-duet-vps-price]");
   const tbody = root.querySelector("[data-duet-tbody]");
+  const hookNoteEl = root.querySelector("[data-v3-rig-label]");
+  const pingBtn = root.querySelector("[data-v3-ping-btn]");
+  const shareBtn = root.querySelector("[data-v3-share-btn]");
+
+  try {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get("inbox") && inboxRange) inboxRange.value = sp.get("inbox");
+    if (sp.get("vm") && vmRange) vmRange.value = sp.get("vm");
+    if (sp.get("code") && codeRange) codeRange.value = sp.get("code");
+    if (sp.get("tier") && tierSel) tierSel.value = sp.get("tier");
+  } catch {}
 
   const TIER_WEIGHT = {
     sonnet: { mult: 1.0, inRate: 3.0, cacheRate: 0.3, outRate: 15.0 },
@@ -605,24 +616,79 @@ function initClaudeDuetCalculator() {
     }
     if (cardVpsPrice) cardVpsPrice.textContent = `${fmtUsd(hybridVpsUsd)}/mo`;
 
+    if (hookNoteEl) {
+      const targetSubCost = !lockedOnPro ? 20 : needsUltra ? 200 : 100;
+      const targetSubName = !lockedOnPro ? "Claude Pro ($20)" : needsUltra ? "Claude Ultra ($200)" : "Claude Max 5x ($100)";
+      const vpsDiff = targetSubCost - hybridVpsUsd;
+      hookNoteEl.textContent = lockedOnPro
+        ? `$20 Pro hits 5h lockout (${totalPct}% load) · Best Anthropic plan: ${targetSubName}${vpsDiff > 10 ? ` · $6 VPS + Hybrid API saves ${fmtUsd(vpsDiff)}/mo` : ""}`
+        : `Fits comfortably inside $20/mo Claude Pro (${totalPct}% of 5-hour cap used · zero upgrade needed)`;
+    }
+
     if (tbody) {
-      tbody.innerHTML = [
-        ["Claude Free ($0)", "Excluded", "pa-pill-slate", "Duet background cloud VM is unavailable on Free accounts.", "$0/mo"],
-        ["Claude Pro", !lockedOnPro ? `Fits (${totalPct}%)` : `Locks Out (${totalPct}%)`, !lockedOnPro ? "pa-pill-emerald" : "pa-pill-amber", "Shares 1× 5-hour pool across Duet, Chat & Claude Code.", "$20/mo"],
-        ["Claude Team Standard", totalPct <= 140 ? "Fits (~1.45× Pool)" : "Tight on Bursts", totalPct <= 140 ? "pa-pill-emerald" : "pa-pill-amber", "Workspace admin toggle for Duet seats (min 5 users).", "$25/seat"],
-        ["Claude Max 5x", totalPct <= 480 ? `Safe (${Math.round(totalPct / 5)}% Peak)` : "Near Cap", totalPct <= 480 ? "pa-pill-emerald" : "pa-pill-amber", "5× Pro rolling pool + $100/mo API credit & Fable access.", "$100/mo"],
-        ["Claude Ultra", "Uncapped 5h Window ✓", "pa-pill-emerald", "Removes 5-hour rolling throttle + 10× weekly + $200 API credit.", "$200/mo"],
-        ["$6 VPS + Hybrid API", "Zero 5h Lockouts ✓", "pa-pill-emerald", `24/7 cron agent on Vultr/Vast.ai + Qwen 4 / Sonnet API.`, `${fmtUsd(hybridVpsUsd)}/mo`],
-      ]
+      const maxScale = Math.max(200, hybridVpsUsd);
+      const rows = [
+        {
+          cell: v3ProvCell({ icon: "claude", bg: "#f4f4f5", name: "Claude Free ($0)", sub: "claude.ai free tier · No background VM" }),
+          fit: "Excluded",
+          cls: "pa-pill-slate",
+          desc: "Duet background cloud VM is unavailable on Free accounts.",
+          billHtml: v3BillCell("$0/mo", 0, maxScale),
+          best: false,
+        },
+        {
+          cell: v3ProvCell({ icon: "claude", bg: "#fdf0eb", name: "Claude Pro", sub: "$20/mo ($17/mo annual) · 1× shared 5h cap", pingKey: "anthropic" }),
+          fit: !lockedOnPro ? `Fits (${totalPct}%)` : `Locks Out (${totalPct}%)`,
+          cls: !lockedOnPro ? "pa-pill-emerald" : "pa-pill-amber",
+          desc: "Shares 1× 5-hour pool across Duet, Chat & Claude Code.",
+          billHtml: v3BillCell("$20/mo", 20, maxScale, lockedOnPro),
+          best: !lockedOnPro,
+        },
+        {
+          cell: v3ProvCell({ icon: "anthropic", bg: "#f7f3ef", name: "Claude Team Standard", sub: "$25/seat ($20 annual) · Min 5 seats", pingKey: "anthropic" }),
+          fit: totalPct <= 140 ? "Fits (~1.45× Pool)" : "Tight on Bursts",
+          cls: totalPct <= 140 ? "pa-pill-emerald" : "pa-pill-amber",
+          desc: "Workspace admin toggle for Duet seats + optional metered extra usage.",
+          billHtml: v3BillCell("$25/seat", 25, maxScale),
+          best: false,
+        },
+        {
+          cell: v3ProvCell({ icon: "claudecode", bg: "#fdf0eb", name: "Claude Max 5x", sub: "5× Pro rolling & weekly pool + $100 API credit", pingKey: "anthropic" }),
+          fit: totalPct <= 480 ? `Safe (${Math.round(totalPct / 5)}% Peak)` : "Near Cap",
+          cls: totalPct <= 480 ? "pa-pill-emerald" : "pa-pill-amber",
+          desc: "Sweet spot for daily Duet + Claude Code CLI + Fable model access.",
+          billHtml: v3BillCell("$100/mo", 100, maxScale),
+          best: lockedOnPro && !needsUltra,
+        },
+        {
+          cell: v3ProvCell({ icon: "anthropic", bg: "#f7f3ef", name: "Claude Ultra", sub: "Uncapped 5-hour window + $200 API credit", pingKey: "anthropic" }),
+          fit: "Uncapped 5h Window ✓",
+          cls: "pa-pill-emerald",
+          desc: "Removes 5-hour rolling throttle + 10× weekly allowance + priority VM.",
+          billHtml: v3BillCell("$200/mo", 200, maxScale, !needsUltra),
+          best: needsUltra,
+        },
+        {
+          cell: v3ProvCell({ icon: "vultr", bg: "#eff6ff", name: "$6 Vultr VPS + Hybrid API", sub: "24/7 cron agent + Qwen 4 / cached Sonnet", pingKey: "vultr" }),
+          fit: "Zero 5h Lockouts ✓",
+          cls: "pa-pill-emerald",
+          desc: "Offload background inbox/browser jobs off your Anthropic 5h meter.",
+          billHtml: v3BillCell(`${fmtUsd(hybridVpsUsd)}/mo`, hybridVpsUsd, maxScale),
+          best: lockedOnPro && hybridVpsUsd < 100,
+        },
+      ];
+
+      tbody.innerHTML = rows
         .map(
-          ([n, f, cls, desc, c]) => `<tr>
-            <td><strong>${esc(n)}</strong></td>
-            <td><span class="pa-pill ${cls}">${esc(f)}</span></td>
-            <td style="font-size:13px;color:#4f5758">${esc(desc)}</td>
-            <td class="is-num mono" style="font-weight:700">${esc(c)}</td>
+          (r) => `<tr${r.best ? ' style="background:#f3faf6"' : ""}>
+            <td>${r.cell}</td>
+            <td><span class="pa-pill ${r.cls}">${esc(r.fit)}</span></td>
+            <td style="font-size:13px;color:#4f5758">${esc(r.desc)}</td>
+            <td class="is-num mono" style="font-weight:700">${r.billHtml}</td>
           </tr>`
         )
         .join("");
+      root._v3ReapplyPing?.();
     }
   };
 
@@ -645,6 +711,22 @@ function initClaudeDuetCalculator() {
       render();
       trackToolAction("claude_duet", "preset_click");
     });
+  });
+
+  pingBtn?.addEventListener("click", () => {
+    trackToolAction("claude_duet", "live_ping");
+    v3RunLiveGatewayPing(root, pingBtn, ["anthropic", "vultr", "openrouter", "vast"]);
+  });
+
+  shareBtn?.addEventListener("click", () => {
+    const u = new URL(window.location.href);
+    if (inboxRange) u.searchParams.set("inbox", inboxRange.value);
+    if (vmRange) u.searchParams.set("vm", vmRange.value);
+    if (codeRange) u.searchParams.set("code", codeRange.value);
+    if (tierSel) u.searchParams.set("tier", tierSel.value);
+    window.history.replaceState(null, "", u.toString());
+    copyWithFeedback(shareBtn, u.toString());
+    trackToolAction("claude_duet", "share_config");
   });
 
   render();
