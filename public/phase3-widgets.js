@@ -554,9 +554,16 @@ function initClaudeDuetCalculator() {
     const totalPct = Math.max(4, uInbox + uVm + uCode);
 
     const scale = Math.max(100, totalPct);
-    if (barInbox) barInbox.style.width = `${(uInbox / scale) * 100}%`;
-    if (barVm) barVm.style.width = `${(uVm / scale) * 100}%`;
-    if (barCode) barCode.style.width = `${(uCode / scale) * 100}%`;
+    const applySeg = (el, units, fullLabel, shortLabel) => {
+      if (!el) return;
+      const pct = (units / scale) * 100;
+      el.style.width = `${pct}%`;
+      el.style.overflow = "hidden";
+      el.textContent = pct >= 16 ? fullLabel : pct >= 9 ? shortLabel : "";
+    };
+    applySeg(barInbox, uInbox, "Inbox", "Mail");
+    applySeg(barVm, uVm, "Browser VM", "VM");
+    applySeg(barCode, uCode, "Your Chat", "Chat");
 
     const lockedOnPro = totalPct > 95;
     if (batCard) batCard.classList.toggle("is-locked", lockedOnPro);
