@@ -53,6 +53,7 @@ const commonModels = [
   { key: "fable52", name: "Claude Fable 5.2", id: "claude-fable-5-2", profile: "claude-fable-5-2", badge: "NEW" },
   { key: "opus55", name: "Claude Opus 5.5", id: "claude-opus-5-5", profile: "claude-opus-5-5" },
   { key: "sonnet55", name: "Claude Sonnet 5.5", id: "claude-sonnet-5-5", profile: "claude-sonnet-5-5" },
+  { key: "geminihelium", name: "Gemini Helium", id: "gemini-helium", profile: "gemini-helium", badge: "NEW" },
   { key: "gemini4carbon", name: "Gemini 4 Carbon", id: "gemini-4-carbon", profile: "gemini-4-carbon", badge: "NEW" },
   { key: "gemini4neon", name: "Gemini 4 Neon", id: "gemini-4-neon", profile: "gemini-4-neon", badge: "NEW" },
   { key: "gemini38flash", name: "Gemini 3.8 Flash", id: "gemini-3.8-flash", profile: "gemini-3.8-flash" },
@@ -68,7 +69,7 @@ const commonModels = [
 ];
 const defaultCommonModelId = "gpt-6.3-astra";
 const defaultCommonModelKey = "gpt63astra";
-const FEATURED_MODEL_KEYS = ["gpt63astra", "opus55", "gemini4carbon", "deepseekv4pro"];
+const FEATURED_MODEL_KEYS = ["gpt63astra", "opus55", "geminihelium", "deepseekv4pro"];
 let commonModelsExpanded = false;
 let lastReportData = null;
 let waterfallEl = null;

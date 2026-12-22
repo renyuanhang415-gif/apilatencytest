@@ -504,6 +504,7 @@ async function handleRequest(req, res) {
           { id: "claude-fable-5-2", object: "model", owned_by: "anthropic" },
           { id: "claude-opus-5-5", object: "model", owned_by: "anthropic" },
           { id: "claude-sonnet-5-5", object: "model", owned_by: "anthropic" },
+          { id: "gemini-helium", object: "model", owned_by: "google" },
           { id: "gemini-4-carbon", object: "model", owned_by: "google" },
           { id: "gemini-4-neon", object: "model", owned_by: "google" },
           { id: "gemini-3.8-flash", object: "model", owned_by: "google" },
