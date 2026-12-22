@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniMax H3 VRAM Calculator – ComfyUI GPU &amp; RAM Requirements</title>
+    <meta name="description" content="Estimate MiniMax H3 VRAM requirements for ComfyUI. Choose your GPU, RAM, resolution and clip length to compare INT8, BF16 and GGUF files against real runs." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/glimmer.css" />
+    <link rel="stylesheet" href="/minimax-h3.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/minimax-h3-vram-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MiniMax H3 VRAM Calculator",
+      "url": "https://apilatencytest.com/calculators/minimax-h3-vram-calculator",
+      "description": "Estimate MiniMax H3 VRAM requirements for ComfyUI. Choose your GPU, RAM, resolution and clip length to compare INT8, BF16 and GGUF files against real runs.",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "API Latency Test",
+          "item": "https://apilatencytest.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MiniMax H3 VRAM Calculator",
+          "item": "https://apilatencytest.com/calculators/minimax-h3-vram-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I run MiniMax H3 on 8 or 12 GB of VRAM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An 8 GB card needs substantial offload even in the smallest example here. On 12 GB, start by comparing Q2_K at 640 × 384 and 124 frames with the encoder on CPU. Check that the loader supports both files. Budget time for transfers and watch RAM during the first decode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which files should I try on a 16 GB GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare GGUF Q4_K with pruned INT8. Q4_K saves about 8.89 GiB on the denoiser alone. The pruned INT8 example uses a native ComfyUI weight file and depends on dynamic loading at this capacity. If you have 32 GB of system RAM, check the host budget before you download either set."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a 24 GB card finish a job budgeted above 24 GiB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The estimate keeps the whole video model available while sampling. ComfyUI can move some layers to system memory and bring them back when needed. That may reduce the observed GPU peak while extending the run. The RAM figure also changes if the operating system can reclaim mapped files."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this cover Singularity V3 or H3 Image?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This calculator covers the FL2VA video weights with one output and no reference inputs. Singularity V3 uses a different checkpoint. Reference video, control networks, upscalers and parallel jobs need separate measurements. H3 Image also has a different workflow. Choose the exact checkpoint before comparing file sizes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator use my GPU or upload my files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculation runs in the browser with a small table of file sizes. It never loads a checkpoint or starts a generation job. You can check a desktop setup from a phone. Sharing copies a link with the selected settings in the fragment, so a teammate can reopen the same example."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="active" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/zh/calculators/minimax-h3-vram-calculator">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/minimax-h3-vram-calculator" aria-current="page"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>MiniMax H3 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/muse-glimmer-1-5-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-h3>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>MiniMax H3 VRAM Calculator</h1>
+            <p class="pa-subtitle">Use the MiniMax H3 VRAM calculator to check GPU memory, system RAM and model files for your ComfyUI video.</p>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status" role="status">
+              <span class="v3-live-dot"></span><a href="#h3-result" class="h3-jump"><span id="h3-summary">23.76–27.00 GiB · Little headroom</span> <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="v3-hook-actions">
+              <button class="v3-hook-btn" id="h3-demo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8z"/></svg>Try 3090 sample</button>
+              <button class="v3-hook-btn" id="h3-reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button>
+              <button class="v3-hook-btn" id="h3-share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>Share setup</span></button>
+            </div>
+          </div>
+          <noscript>Enable JavaScript to change the example. The file comparison and measured runs are below.</noscript>
+          <div class="p3-step-label" id="gpu-step"><span class="p3-step-num">1</span>Pick your GPU memory</div>
+          <div class="p3-hw-grid" role="group" aria-labelledby="gpu-step">
+            <button type="button" class="p3-hw-card" data-gpu="8" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">8 GB</span>
+              <span class="p3-hw-name">RTX 4060 / 5060</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="12" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">12 GB</span>
+              <span class="p3-hw-name">RTX 3060 / 4070</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="16" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">RTX 4080 / 5080</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-gpu="24" aria-pressed="true">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">RTX 3090 / 4090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="32" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">32 GB</span>
+              <span class="p3-hw-name">RTX 5090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="80" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">80 GB</span>
+              <span class="p3-hw-name">A100 / H100</span>
+            </button>
+          </div>
+          <div class="p3-step-label" id="profile-step"><span class="p3-step-num">2</span>Choose model weights and video settings</div>
+          <div class="p3-quant-pills" role="group" aria-labelledby="profile-step">
+            <button type="button" class="p3-q-pill" data-profile="q2" data-label="GGUF Q2_K" aria-pressed="false">GGUF Q2_K <span>· 6.26 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="q4" data-label="GGUF Q4_K" aria-pressed="false">GGUF Q4_K <span>· 10.64 GiB</span></button>
+            <button type="button" class="p3-q-pill is-active" data-profile="pruned" data-label="Pruned INT8" aria-pressed="true">Pruned INT8 <span>· 19.53 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="int8" data-label="Full INT8" aria-pressed="false">Full INT8 <span>· 31.70 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="bf16" data-label="BF16" aria-pressed="false">BF16 <span>· 61.73 GiB</span></button>
+          </div>
+          <div class="p3-sliders-row">
+            <label class="p3-slider-box"><span>System RAM</span>
+              <select name="ram"><option value="16">16 GiB</option><option value="24">24 GiB</option><option value="32">32 GiB</option><option value="48">48 GiB</option><option value="64" selected>64 GiB</option><option value="96">96 GiB</option><option value="128">128 GiB</option><option value="192">192 GiB</option><option value="256">256 GiB</option></select>
+            </label>
+            <label class="p3-slider-box"><span>Resolution</span>
+              <select name="size"><option value="640x384">640 × 384</option><option value="832x480">832 × 480</option><option value="864x480" selected>864 × 480</option><option value="1152x640">1152 × 640</option><option value="1344x768">1344 × 768</option></select>
+            </label>
+            <label class="p3-slider-box"><span>Clip length · 24 fps</span>
+              <select name="frames"><option value="124" selected>5.17 s · 124 f</option><option value="243">10.13 s · 243 f</option><option value="362">15.08 s · 362 f</option></select>
+            </label>
+            <label class="p3-slider-box"><span>VRAM reserve</span>
+              <select name="reserve"><option value="0.5">0.5 GiB</option><option value="1" selected>1 GiB</option><option value="1.5">1.5 GiB</option><option value="2">2 GiB</option><option value="3">3 GiB</option><option value="4">4 GiB</option><option value="6">6 GiB</option><option value="8">8 GiB</option></select>
+            </label>
+          </div>
+
+          <div class="p3-gauge-panel" id="h3-result" tabindex="-1">
+            <div class="p3-gauge-top" aria-live="polite" aria-atomic="true">
+              <span class="p3-gauge-title">Estimated VRAM <strong id="h3-range">23.76 – 27.00 GiB</strong></span>
+              <strong id="h3-balance"></strong>
+            </div>
+            <div class="h3-meter" aria-hidden="true">
+              <span id="part-0" class="mg-color-0"></span><span id="part-1" class="mg-color-2"></span><span id="part-2" class="h3-extra"></span><span id="part-3" class="mg-color-3"></span>
+              <i id="h3-limit"></i>
+            </div>
+            <div class="mg-legend">
+              <span><i class="p3-leg-dot mg-color-0"></i>Model <b id="value-0"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-2"></i>Sampler <b id="value-1"></b> GiB</span>
+              <span><i class="p3-leg-dot h3-extra"></i>Second branch <b id="value-2"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-3"></i>Reserve <b id="value-3"></b> GiB</span>
+            </div>
+            <div class="mg-stats">
+              <div><span>Host RAM budget / installed</span><strong id="h3-host"></strong></div>
+              <div><span>Output at 24 fps</span><strong id="h3-clip"></strong></div>
+              <div><span>Four files on disk</span><strong id="h3-download"></strong></div>
+            </div>
+            <p class="mg-note"><span id="h3-advice"></span> <button type="button" id="h3-suggest" class="v3-hook-btn" hidden></button></p>
+            <p class="mg-note" id="h3-ram-note"></p>
+            <p class="mg-note">The red line marks GPU capacity. The range compares one and two sampling branches. Actual peaks vary with offload and decode. <a href="#method">How this works</a></p>
+          </div>
+          <div class="h3-test">
+            <strong>Published runs</strong>
+            <span data-test="832x480-362" hidden>RTX 3090 · 24 GB VRAM / 32 GB RAM. With pinned memory disabled, all 362 frames rendered. The default settings exhausted system RAM. <a href="https://github.com/tonyd2wild/MiniMax-H3-Local">Run log ↗</a></span>
+            <span data-test="1344x768-124" hidden>An RTX 5070 Ti with 16 GB VRAM and 125 GB RAM reached 14,437 MiB in a roughly 5 s run. The author used dynamic offload. <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions/6">Test details ↗</a></span>
+            <span id="h3-no-test">No test for this exact file set and clip size here. <a href="#runs">See examples ↓</a></span>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">3</span>Get the four model files</div>
+          <div class="mg-files h3-files">
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"><strong>Video model</strong><code>minimax_h3_fl2va_pruned_int8_convrot.safetensors</code><span>20.97 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"><strong>Text encoder</strong><code>qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors</code><span>15.69 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors"><strong>Video VAE</strong><code>minimax_h3_video_vae_fp16.safetensors</code><span>5.21 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors"><strong>Audio VAE</strong><code>minimax_h3_audio_vae_fp32.safetensors</code><span>0.61 GB ↗</span></a>
+          </div>
+          <p class="mg-note" id="h3-native">Use the FL2VA workflow. Put the first file under diffusion_models, the second under text_encoders and both VAEs under vae in ComfyUI/models. <a href="https://huggingface.co/Comfy-Org/MiniMax-H3">Check the loader requirements ↗</a></p>
+          <p class="mg-note" id="h3-loader" hidden>GGUF is a size comparison with the encoder on CPU. Unsloth documents stable-diffusion.cpp. Confirm H3 support in your loader before downloading. The sampler estimate uses ComfyUI assumptions. <a href="https://huggingface.co/unsloth/MiniMax-H3-GGUF">GGUF setup ↗</a></p>
+          <p class="mg-note">Planning memory for a language model? <a href="/calculators/qwen-4-vram-calculator">Qwen 4</a> · <a href="/calculators/muse-glimmer-1-5-vram-calculator">Muse Glimmer 1.5</a></p>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block mg-guide h3-guide">
+        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">File comparison</span><h2>How much VRAM does MiniMax H3 need in ComfyUI?</h2></div>
+        <p>For a 24 GB GPU, the pruned INT8 example lands at <strong>23.76–27.00 GiB</strong>. The lower figure leaves about 0.24 GiB beyond the chosen reserve. The larger allowance crosses the card limit. A first test at 640 × 384 gives you more room to see how the workflow behaves.</p>
+        <p>The table holds the clip at 864 × 480, 124 frames and 24 fps with a 1 GiB reserve. Each row includes one denoiser, one text encoder and both audio and video decoders. The GPU and host columns are estimates. Download totals use the original byte counts before rounding.</p>
+        <table>
+          <thead><tr><th scope="col">Video model</th><th scope="col">Download</th><th scope="col">VRAM budget</th><th scope="col">Host RAM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GGUF Q2_K</th><td data-label="Download">25.64 GB</td><td data-label="VRAM">10.49–13.73 GiB</td><td data-label="RAM">29.88 GiB</td></tr>
+            <tr><th scope="row">GGUF Q4_K</th><td data-label="Download">35.45 GB</td><td data-label="VRAM">14.87–18.10 GiB</td><td data-label="RAM">39.02 GiB</td></tr>
+            <tr><th scope="row">Pruned INT8</th><td data-label="Download">42.47 GB</td><td data-label="VRAM">23.76–27.00 GiB</td><td data-label="RAM">45.55 GiB</td></tr>
+            <tr><th scope="row">Full INT8</th><td data-label="Download">66.99 GB</td><td data-label="VRAM">35.93–39.17 GiB</td><td data-label="RAM">68.39 GiB</td></tr>
+            <tr><th scope="row">BF16</th><td data-label="Download">123.60 GB</td><td data-label="VRAM">65.96–69.19 GiB</td><td data-label="RAM">121.11 GiB</td></tr>
+          </tbody>
+        </table>
+        <h2 id="runs">What happened on 16 GB and 24 GB cards?</h2>
+        <p>On an RTX 5070 Ti with 16 GB VRAM and 125 GB of RAM, a contributor reported a peak of <strong>14,437 MiB</strong> for about five seconds at 1344 × 768. That setup used pruned INT8 and dynamic loading. The large host memory matters if you want to repeat the test on a smaller PC. <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions/6">Read the memory trace ↗</a></p>
+        <p>On an RTX 3090 with 32 GB of system RAM, a 362-frame job at 832 × 480 ran out of host memory under the default settings. The same job finished after the operator disabled pinned memory. Load the 3090 sample to compare that run with the full-copy budget. Test the setting on your machine before adopting it for every workflow. <a href="https://github.com/tonyd2wild/MiniMax-H3-Local/blob/main/docs/3090-comfyui.md">See the 3090 setup ↗</a></p>
+        <h2 id="method">How does the calculator estimate memory?</h2>
+        <p>Choose a GPU capacity, then select a file set. Use the installed memory of one card. A GB on the download row is one billion bytes. GPU and RAM budgets use GiB, with 1,073,741,824 bytes per GiB. We use file sizes as a proxy for resident weights. Runtime conversion can expand those weights. <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main">ComfyUI files</a> · <a href="https://huggingface.co/unsloth/MiniMax-H3-GGUF">Unsloth GGUF sizes</a></p>
+        <p>Set the video size and duration. H3 aligns a clip to 5 plus a multiple of 17 frames. At 24 fps the three options are 124, 243 and 362 frames. The calculator packs video and audio together just as ComfyUI does. It uses one sample, BF16 inference and the optimized attention path. Other backends can make different allocations. <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy_extras/nodes_minimax_h3.py#L47-L94">Frame and audio shapes</a></p>
+        <p>For each packed element, the sampler allowance uses 2 bytes × 0.01 × the H3 factor of 0.114 in the ComfyUI memory formula. The smaller figure uses one branch. The larger one doubles that workspace. These are two scheduling scenarios. Real usage can fall outside the range. GGUF entries apply the same comparison with the text encoder on CPU. <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/supported_models.py#L1003">H3 factor</a> · <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/model_base.py#L441-L464">Memory formula</a> · <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/sampler_helpers.py#L165-L179">Sampler budgets</a></p>
+        <p>Finally, compare three stages. We take the largest of the GPU text encoder, the denoiser plus sampler workspace, and the two VAE files together. We add the selected reserve once. The host budget allows one copy of every file plus 6 GiB for the OS and app. This assumption can overstate RAM for memory-mapped files and understate it for large preview buffers. Check actual peaks during loading, sampling and decoding.</p>
+        <h2 class="mg-faq-title">MiniMax H3 hardware questions</h2>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Can I run MiniMax H3 on 8 or 12 GB of VRAM?</h3>
+            <div class="pa-qa-a"><p>An 8 GB card needs substantial offload even in the smallest example here. On 12 GB, start by comparing Q2_K at 640 × 384 and 124 frames with the encoder on CPU. Check that the loader supports both files. Budget time for transfers and watch RAM during the first decode.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Which files should I try on a 16 GB GPU?</h3>
+            <div class="pa-qa-a"><p>Compare GGUF Q4_K with pruned INT8. Q4_K saves about 8.89 GiB on the denoiser alone. The pruned INT8 example uses a native ComfyUI weight file and depends on dynamic loading at this capacity. If you have 32 GB of system RAM, check the host budget before you download either set.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why can a 24 GB card finish a job budgeted above 24 GiB?</h3>
+            <div class="pa-qa-a"><p>The estimate keeps the whole video model available while sampling. ComfyUI can move some layers to system memory and bring them back when needed. That may reduce the observed GPU peak while extending the run. The RAM figure also changes if the operating system can reclaim mapped files.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does this cover Singularity V3 or H3 Image?</h3>
+            <div class="pa-qa-a"><p>This calculator covers the FL2VA video weights with one output and no reference inputs. Singularity V3 uses a different checkpoint. Reference video, control networks, upscalers and parallel jobs need separate measurements. H3 Image also has a different workflow. Choose the exact checkpoint before comparing file sizes.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does the calculator use my GPU or upload my files?</h3>
+            <div class="pa-qa-a"><p>The calculation runs in the browser with a small table of file sizes. It never loads a checkpoint or starts a generation job. You can check a desktop setup from a phone. Sharing copies a link with the selected settings in the fragment, so a teammate can reopen the same example.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/minimax-h3.js"></script>
+  </body>
+</html>

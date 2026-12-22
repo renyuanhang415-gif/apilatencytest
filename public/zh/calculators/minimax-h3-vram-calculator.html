@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MiniMax H3 显存计算器 - ComfyUI 视频生成、显卡与内存需求估算</title>
+    <meta name="description" content="用 MiniMax H3 显存计算器估算在 ComfyUI 本地生成视频需要的显存和系统内存。选择 8 到 80 GB 显卡、分辨率和时长，对比 INT8、BF16 和 GGUF 的权重预算与下载大小，查看同规格实测和卸载建议。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/glimmer.css" />
+    <link rel="stylesheet" href="/minimax-h3.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/minimax-h3-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/minimax-h3-vram-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MiniMax H3 显存计算器",
+      "url": "https://apilatencytest.com/zh/calculators/minimax-h3-vram-calculator",
+      "description": "用 MiniMax H3 显存计算器估算在 ComfyUI 本地生成视频需要的显存和系统内存。选择 8 到 80 GB 显卡、分辨率和时长，对比 INT8、BF16 和 GGUF 的权重预算与下载大小，查看同规格实测和卸载建议。",
+      "inLanguage": "zh-CN",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://apilatencytest.com/zh"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MiniMax H3 显存计算器",
+          "item": "https://apilatencytest.com/zh/calculators/minimax-h3-vram-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "8 GB 或 12 GB 显卡能跑 MiniMax H3 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按这里的最小组合估算，8 GB 显卡仍要把部分权重留在系统内存里。12 GB 可以先对照 Q2_K、640 × 384 和 124 帧这一档，文本编码器放在 CPU 上。先确认加载器能读两个 GGUF，再观察第一段视频解码时的内存峰值和传输耗时。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "16 GB 显卡先试哪一套？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以比较 GGUF Q4_K 和精简 INT8。只看去噪模型，Q4_K 少约 8.89 GiB。精简 INT8 使用 ComfyUI 原生权重文件，在这个容量下要考虑动态加载。如果机器只有 32 GB 系统内存，下载前先看两套方案各自需要缓存多少文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么显存预算超过 24 GB，实测却能跑完？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "计算时假设采样阶段整份视频模型留在显卡上。ComfyUI 可以把部分层移到系统内存，用到时再载入。这能降低显存峰值，但会增加传输耗时。开启文件映射后，操作系统还可能回收部分缓存，因此系统内存占用也会变化。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "能计算 Singularity V3 或 H3 Image 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "这里只覆盖 FL2VA 文生视频，按单条输出、没有参考素材计算。Singularity V3 使用另一套权重，参考视频、控制网络、超分和多任务并发都会改变占用。H3 Image 也有独立工作流。对照文件大小前，先确认模型名称、精度和工作流都一致。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会调用本机显卡或上传文件吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "计算器在浏览器里读取内置文件大小表，无需登录、填写 API Key 或上传模型，也不会启动生成任务。用手机同样可以估算台式机配置。分享按钮会把参数放在链接的井号后面，别人打开链接就能复现你选的组合。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 错峰与显存</strong><small>北京时间半价时段倒计时与 552B 混合部署</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/ai-coding-plan-calculator"><img class="pa-nav-dd-icon" src="/icons/alibabacloud.svg" alt="Coding Plan Calc icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内外 AI Coding Plan 包月计算器</strong><small>百炼9折 / 智谱立减10% / Kimi / Cursor 比价</small></span></a>
+                <a class="is-sub-active" href="/zh/calculators/minimax-h3-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" /><span class="pa-nav-dd-copy"><strong>MiniMax H3 显存计算器</strong><small>视频生成、显存与系统内存预算</small></span></a>
+                <a href="/zh/calculators/muse-glimmer-1-5-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" /><span class="pa-nav-dd-copy"><strong>Muse Glimmer 1.5 显存计算器</strong><small>30B GGUF、图像与 DFlash2 内存估算</small></span></a>
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 552B 显存</strong><small>错峰半价 API vs 4090+DDR5 混合卸载</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 包月 vs API 算账</strong><small>5 小时滚动窗口与并行子代理测算</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Anti-ban Calculator icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内防封路线与成品号亏损算账</strong><small>对比灰产封号沉没成本与支付宝直充</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 缓存账单计算器</strong><small>按量 API vs $200 Pro 订阅盈亏线</small></span></a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/calculators/minimax-h3-vram-calculator">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip is-current" href="/zh/calculators/minimax-h3-vram-calculator" aria-current="page"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>MiniMax H3 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>国内直连比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/muse-glimmer-1-5-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-h3>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>MiniMax H3 显存计算器</h1>
+            <p class="pa-subtitle">选显卡和片长，估算 ComfyUI 生成视频所需的显存和内存，查看模型文件。</p>
+          </div>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status" role="status">
+              <span class="v3-live-dot"></span><a href="#h3-result" class="h3-jump"><span id="h3-summary">23.76–27.00 GiB · 显存余量偏紧</span> <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="v3-hook-actions">
+              <button class="v3-hook-btn" id="h3-demo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8z"/></svg>试用 3090 示例</button>
+              <button class="v3-hook-btn" id="h3-reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>重置</button>
+              <button class="v3-hook-btn" id="h3-share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span>分享配置</span></button>
+            </div>
+          </div>
+          <noscript>开启 JavaScript 可调整配置。下方提供文件对比与公开实测。</noscript>
+          <div class="p3-step-label" id="gpu-step"><span class="p3-step-num">1</span>选择显卡容量</div>
+          <div class="p3-hw-grid" role="group" aria-labelledby="gpu-step">
+            <button type="button" class="p3-hw-card" data-gpu="8" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">8 GB</span>
+              <span class="p3-hw-name">RTX 4060 / 5060</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="12" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">12 GB</span>
+              <span class="p3-hw-name">RTX 3060 / 4070</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="16" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">RTX 4080 / 5080</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-gpu="24" aria-pressed="true">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">RTX 3090 / 4090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="32" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">32 GB</span>
+              <span class="p3-hw-name">RTX 5090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-gpu="80" aria-pressed="false">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">80 GB</span>
+              <span class="p3-hw-name">A100 / H100</span>
+            </button>
+          </div>
+          <div class="p3-step-label" id="profile-step"><span class="p3-step-num">2</span>选择模型权重与视频参数</div>
+          <div class="p3-quant-pills" role="group" aria-labelledby="profile-step">
+            <button type="button" class="p3-q-pill" data-profile="q2" data-label="GGUF Q2_K" aria-pressed="false">GGUF Q2_K <span>· 6.26 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="q4" data-label="GGUF Q4_K" aria-pressed="false">GGUF Q4_K <span>· 10.64 GiB</span></button>
+            <button type="button" class="p3-q-pill is-active" data-profile="pruned" data-label="精简 INT8" aria-pressed="true">精简 INT8 <span>· 19.53 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="int8" data-label="完整 INT8" aria-pressed="false">完整 INT8 <span>· 31.70 GiB</span></button>
+            <button type="button" class="p3-q-pill" data-profile="bf16" data-label="BF16" aria-pressed="false">BF16 <span>· 61.73 GiB</span></button>
+          </div>
+          <div class="p3-sliders-row">
+            <label class="p3-slider-box"><span>系统内存</span>
+              <select name="ram"><option value="16">16 GiB</option><option value="24">24 GiB</option><option value="32">32 GiB</option><option value="48">48 GiB</option><option value="64" selected>64 GiB</option><option value="96">96 GiB</option><option value="128">128 GiB</option><option value="192">192 GiB</option><option value="256">256 GiB</option></select>
+            </label>
+            <label class="p3-slider-box"><span>视频分辨率</span>
+              <select name="size"><option value="640x384">640 × 384</option><option value="832x480">832 × 480</option><option value="864x480" selected>864 × 480</option><option value="1152x640">1152 × 640</option><option value="1344x768">1344 × 768</option></select>
+            </label>
+            <label class="p3-slider-box"><span>视频时长 · 24 fps</span>
+              <select name="frames"><option value="124" selected>5.17 s · 124 帧</option><option value="243">10.13 s · 243 帧</option><option value="362">15.08 s · 362 帧</option></select>
+            </label>
+            <label class="p3-slider-box"><span>显存预留</span>
+              <select name="reserve"><option value="0.5">0.5 GiB</option><option value="1" selected>1 GiB</option><option value="1.5">1.5 GiB</option><option value="2">2 GiB</option><option value="3">3 GiB</option><option value="4">4 GiB</option><option value="6">6 GiB</option><option value="8">8 GiB</option></select>
+            </label>
+          </div>
+
+          <div class="p3-gauge-panel" id="h3-result" tabindex="-1">
+            <div class="p3-gauge-top" aria-live="polite" aria-atomic="true">
+              <span class="p3-gauge-title">显存预算 <strong id="h3-range">23.76 – 27.00 GiB</strong></span>
+              <strong id="h3-balance"></strong>
+            </div>
+            <div class="h3-meter" aria-hidden="true">
+              <span id="part-0" class="mg-color-0"></span><span id="part-1" class="mg-color-2"></span><span id="part-2" class="h3-extra"></span><span id="part-3" class="mg-color-3"></span>
+              <i id="h3-limit"></i>
+            </div>
+            <div class="mg-legend">
+              <span><i class="p3-leg-dot mg-color-0"></i>模型 <b id="value-0"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-2"></i>采样工作区 <b id="value-1"></b> GiB</span>
+              <span><i class="p3-leg-dot h3-extra"></i>第二分支 <b id="value-2"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-3"></i>预留 <b id="value-3"></b> GiB</span>
+            </div>
+            <div class="mg-stats">
+              <div><span>内存预算 / 已安装</span><strong id="h3-host"></strong></div>
+              <div><span>输出 · 24 fps</span><strong id="h3-clip"></strong></div>
+              <div><span>四个文件合计</span><strong id="h3-download"></strong></div>
+            </div>
+            <p class="mg-note"><span id="h3-advice"></span> <button type="button" id="h3-suggest" class="v3-hook-btn" hidden></button></p>
+            <p class="mg-note" id="h3-ram-note"></p>
+            <p class="mg-note">红线标记显卡容量。区间两端对应两档采样工作区预算，实际峰值受卸载和解码方式影响。 <a href="#method">计算方法</a></p>
+          </div>
+          <div class="h3-test">
+            <strong>公开实测</strong>
+            <span data-test="832x480-362" hidden>RTX 3090 · 24 GB 显存 / 32 GB 内存。关闭锁页内存后成功生成 362 帧，默认配置下系统内存耗尽。 <a href="https://github.com/tonyd2wild/MiniMax-H3-Local">运行记录 ↗</a></span>
+            <span data-test="1344x768-124" hidden>16 GB 的 RTX 5070 Ti 搭配 125 GB 内存，在约 5 秒的测试中记录到 14,437 MiB 峰值，使用了动态卸载。 <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions/6">实测详情 ↗</a></span>
+            <span id="h3-no-test">本页暂未收录同规格实测，可对照下方两组公开配置。 <a href="#runs">查看实测 ↓</a></span>
+          </div>
+
+          <div class="p3-step-label"><span class="p3-step-num">3</span>核对并获取四个模型文件</div>
+          <div class="mg-files h3-files">
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"><strong>视频模型</strong><code>minimax_h3_fl2va_pruned_int8_convrot.safetensors</code><span>20.97 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"><strong>文本编码器</strong><code>qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors</code><span>15.69 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_video_vae_fp16.safetensors"><strong>视频 VAE</strong><code>minimax_h3_video_vae_fp16.safetensors</code><span>5.21 GB ↗</span></a>
+            <a target="_blank" rel="noopener" href="https://huggingface.co/Comfy-Org/MiniMax-H3/blob/main/vae/minimax_h3_audio_vae_fp32.safetensors"><strong>音频 VAE</strong><code>minimax_h3_audio_vae_fp32.safetensors</code><span>0.61 GB ↗</span></a>
+          </div>
+          <p class="mg-note" id="h3-native">选择 FL2VA 工作流。在 ComfyUI/models 下，依次把模型放进 diffusion_models，编码器放进 text_encoders，两个 VAE 放进 vae。 <a href="https://huggingface.co/Comfy-Org/MiniMax-H3">查看加载环境要求 ↗</a></p>
+          <p class="mg-note" id="h3-loader" hidden>GGUF 按文本编码器放在 CPU 上估算。Unsloth 给出的是 stable-diffusion.cpp 示例，采样预算沿用 ComfyUI 假设，下载前请核对加载器是否支持 H3。 <a href="https://huggingface.co/unsloth/MiniMax-H3-GGUF">GGUF 配置说明 ↗</a></p>
+          <p class="mg-note">要估算大语言模型的显存？ <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4</a> · <a href="/zh/calculators/muse-glimmer-1-5-vram-calculator">Muse Glimmer 1.5</a></p>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block mg-guide h3-guide">
+        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">文件对比</span><h2>MiniMax H3 在 ComfyUI 里需要多少显存？</h2></div>
+        <p>用 24 GB 显卡运行精简 INT8 示例，显存预算约为 <strong>23.76–27.00 GiB</strong>。较低一档扣除预留后还剩约 0.24 GiB，较高一档则超过显卡容量。首次运行可以把分辨率降到 640 × 384，多留一点空间观察加载和解码。</p>
+        <p>下表固定为 864 × 480、124 帧、24 fps，预留 1 GiB 显存。每行都包含一个去噪模型、一个文本编码器和音视频两个解码器。显存和内存两列均为预算参考。下载量先按字节相加，再统一四舍五入。</p>
+        <table>
+          <thead><tr><th scope="col">视频模型</th><th scope="col">总下载量</th><th scope="col">显存预算</th><th scope="col">内存预算</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">GGUF Q2_K</th><td data-label="总下载量">25.64 GB</td><td data-label="显存预算">10.49–13.73 GiB</td><td data-label="内存预算">29.88 GiB</td></tr>
+            <tr><th scope="row">GGUF Q4_K</th><td data-label="总下载量">35.45 GB</td><td data-label="显存预算">14.87–18.10 GiB</td><td data-label="内存预算">39.02 GiB</td></tr>
+            <tr><th scope="row">精简 INT8</th><td data-label="总下载量">42.47 GB</td><td data-label="显存预算">23.76–27.00 GiB</td><td data-label="内存预算">45.55 GiB</td></tr>
+            <tr><th scope="row">完整 INT8</th><td data-label="总下载量">66.99 GB</td><td data-label="显存预算">35.93–39.17 GiB</td><td data-label="内存预算">68.39 GiB</td></tr>
+            <tr><th scope="row">BF16</th><td data-label="总下载量">123.60 GB</td><td data-label="显存预算">65.96–69.19 GiB</td><td data-label="内存预算">121.11 GiB</td></tr>
+          </tbody>
+        </table>
+        <h2 id="runs">16 GB 与 24 GB 显卡实测</h2>
+        <p>一位用户用 16 GB 的 RTX 5070 Ti 和 125 GB 系统内存，在 1344 × 768 下生成约 5 秒的视频，记录到的显存峰值是 <strong>14,437 MiB</strong>。这台机器使用精简 INT8 和动态加载。若你的主机只有 32 GB 内存，不能仅凭显卡相同就推断出相同结果。 <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/discussions/6">查看内存记录 ↗</a></p>
+        <p>另一台机器用 RTX 3090 搭配 32 GB 系统内存，输出 832 × 480、362 帧视频。默认设置下系统内存耗尽，关闭锁页内存后完成了同一任务。点击上方的 3090 示例，可将这次实测与完整缓存预算对照。是否调整锁页设置，还要看本机系统和其他工作流。 <a href="https://github.com/tonyd2wild/MiniMax-H3-Local/blob/main/docs/3090-comfyui.md">查看 3090 配置 ↗</a></p>
+        <h2 id="method">显存和内存预算是怎么算的？</h2>
+        <p>先选单张显卡的容量，再选文件组合。下载量以十进制 GB 计，1 GB 是十亿字节。显存和内存按 GiB 换算，1 GiB 是 1,073,741,824 字节。这里用文件体积近似估算权重占用，运行时转换数据类型可能让体积变大。 <a href="https://huggingface.co/Comfy-Org/MiniMax-H3/tree/main">ComfyUI 文件</a> · <a href="https://huggingface.co/unsloth/MiniMax-H3-GGUF">Unsloth GGUF 大小</a></p>
+        <p>选择分辨率和时长。H3 将帧数对齐到 5 加上 17 的整数倍。本页按 24 fps 提供 124、243 和 362 帧三档。计算时参考 ComfyUI 的处理方式，将视频和音频张量打包，按单个样本、BF16 推理、优化注意力路径估算。使用其他后端时，申请的工作区可能不同。 <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy_extras/nodes_minimax_h3.py#L47-L94">帧数与音频形状</a></p>
+        <p>根据 ComfyUI 的估算规则，打包后的元素数乘以 2、0.01 和 H3 系数 0.114，得到单分支采样工作区的 MiB 数。高档按两倍工作区计算。这是两种调度情景，真实占用可能落在区间之外。GGUF 组合按文本编码器留在 CPU 上、沿用相同工作区规则来比较。 <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/supported_models.py#L1003">模型系数</a> · <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/model_base.py#L441-L464">工作区公式</a> · <a href="https://github.com/Comfy-Org/ComfyUI/blob/dd235f0d0f3b43079258702d99e97f6ceba9f1d9/comfy/sampler_helpers.py#L165-L179">采样预算</a></p>
+        <p>最后对比三个阶段，分别是显卡上的文本编码器、去噪模型加采样工作区、两个 VAE 文件之和。取三者最大值，再加一次所选的显存预留。内存预算按每个文件缓存一份，另为系统和程序留出 6 GiB。使用内存映射时可能高估，开启大尺寸预览时又可能低估。建议分别记录加载、采样和解码三个阶段的峰值。</p>
+        <h2 class="mg-faq-title">MiniMax H3 本地配置常见问题</h2>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">8 GB 或 12 GB 显卡能跑 MiniMax H3 吗？</h3>
+            <div class="pa-qa-a"><p>按这里的最小组合估算，8 GB 显卡仍要把部分权重留在系统内存里。12 GB 可以先对照 Q2_K、640 × 384 和 124 帧这一档，文本编码器放在 CPU 上。先确认加载器能读两个 GGUF，再观察第一段视频解码时的内存峰值和传输耗时。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">16 GB 显卡先试哪一套？</h3>
+            <div class="pa-qa-a"><p>可以比较 GGUF Q4_K 和精简 INT8。只看去噪模型，Q4_K 少约 8.89 GiB。精简 INT8 使用 ComfyUI 原生权重文件，在这个容量下要考虑动态加载。如果机器只有 32 GB 系统内存，下载前先看两套方案各自需要缓存多少文件。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么显存预算超过 24 GB，实测却能跑完？</h3>
+            <div class="pa-qa-a"><p>计算时假设采样阶段整份视频模型留在显卡上。ComfyUI 可以把部分层移到系统内存，用到时再载入。这能降低显存峰值，但会增加传输耗时。开启文件映射后，操作系统还可能回收部分缓存，因此系统内存占用也会变化。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">能计算 Singularity V3 或 H3 Image 吗？</h3>
+            <div class="pa-qa-a"><p>这里只覆盖 FL2VA 文生视频，按单条输出、没有参考素材计算。Singularity V3 使用另一套权重，参考视频、控制网络、超分和多任务并发都会改变占用。H3 Image 也有独立工作流。对照文件大小前，先确认模型名称、精度和工作流都一致。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">会调用本机显卡或上传文件吗？</h3>
+            <div class="pa-qa-a"><p>计算器在浏览器里读取内置文件大小表，无需登录、填写 API Key 或上传模型，也不会启动生成任务。用手机同样可以估算台式机配置。分享按钮会把参数放在链接的井号后面，别人打开链接就能复现你选的组合。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/models/mistral-5">Mistral 5 显存</a>
+          <a href="/zh/models/nano-banana-3-api-pricing">Nano Banana 3 算账</a>
+          <a href="/zh/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a data-lang href="/calculators/minimax-h3-vram-calculator">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/minimax-h3.js"></script>
+  </body>
+</html>
