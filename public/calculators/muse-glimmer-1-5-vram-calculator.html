@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muse Glimmer 1.5 VRAM Calculator for 30B GGUF &amp; Mac</title>
+    <meta name="description" content="Estimate Muse Glimmer 1.5 30B GGUF memory on your GPU or Mac. Check context limits, image and DFlash2 files, and copy a llama.cpp command." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/glimmer.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Muse Glimmer 1.5 VRAM Calculator",
+      "url": "https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator",
+      "description": "Estimate Muse Glimmer 1.5 30B GGUF memory on your GPU or Mac. Check context limits, image and DFlash2 files, and copy a llama.cpp command.",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Will Muse Glimmer 1.5 run on a 12 GB GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 30B Q4_K file alone takes about 14.61 GiB as a weight estimate. A 12 GB card cannot hold the entire model, even with an empty conversation. Cutting the context from 32K to 4K saves only about 0.36 GiB. If you have spare system RAM, try a partial CPU offload in llama.cpp and check how many layers actually land on the GPU. Expect the split to affect speed. This calculator estimates a full load on one device and does not predict offload performance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 16 GB enough for a chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a first test, select 16 GB, text only and 8K. The estimated total is 15.79 GiB with a 1 GiB reserve. At 16K it rises to 15.89 GiB, leaving just over a tenth of a GiB. Both settings are tight. Check free VRAM with your usual desktop apps open before you launch. If those apps already use 1 GiB, the default reserve leaves no room for the inference engine’s temporary buffers. Increase it to reflect your machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What changes on a 24 GB card or Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A 24 GB GPU at 32K has roughly 7.91 GiB left in the text example. Adding both optional files brings the estimate to 19.40 GiB. On a Mac, the CPU, GPU and apps draw on the same pool. The calculator starts with a 4 GiB reserve for Mac instead of 1 GiB for a dedicated card. These are editable starting points. Look at memory pressure in Activity Monitor and leave room for your other apps, especially when processing images."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much memory does a 1M context need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The main model’s FP16 key and value cache takes about 13.08 GiB at 1,048,576 tokens. With the text weights and a 1 GiB reserve, the estimate reaches 28.69 GiB. A 24 GB GPU falls short even when the model file fits easily. The largest fitting preset is the highest step on the slider that stays inside your budget. It can be lower than a custom context length that would also fit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which GGUF files should I download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For text, start with the main Q4_K file. Add the mmproj file if you want the model to read screenshots or photos. The DFlash2 file is a separate draft model that proposes tokens for the main model to check. Try it after the basic chat works, then compare the same prompt with and without it. The benefit depends on the workload. All three files total 19.23 GB on disk. The file links above open individual pages so you can check the size before downloading."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why might the measured usage differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator converts each selected file from bytes to GiB and uses that as a proxy for resident weights. The engine can allocate extra space for prompt batches, image processing, the draft cache and backend buffers. Some builds allocate a larger sliding cache. The reserve is your allowance for these costs and other programs. Read the memory allocations in the startup log, then test a prompt near your planned length. If you run several conversations at once, measure that workload separately."
+          }
+        }
+      ]
+    }
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="active" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/zh/calculators/muse-glimmer-1-5-vram-calculator">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/muse-glimmer-1-5-vram-calculator" aria-current="page"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-glimmer>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" />Meta · Muse Glimmer 1.5 30B</span>
+              <span class="v3-crest">llama.cpp · GGUF Q4_K</span>
+            </div>
+            <h1>Muse Glimmer 1.5 VRAM Calculator</h1>
+            <p class="pa-subtitle">Check whether the 30B GGUF fits your GPU or Mac. Adjust the context, add image support or DFlash2, then copy a llama.cpp command.</p>
+          </div>
+          <a class="pa-btn-dark" href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF" target="_blank" rel="noopener">Official GGUF files ↗</a>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status" aria-live="polite" aria-atomic="true">
+              <span class="v3-live-dot"></span><span data-summary>GPU · 24 GiB · 32K</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8z"/></svg>Try 128K sample</button>
+              <button type="button" class="v3-hook-btn" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>Share config</button>
+            </div>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">1</span>Pick your graphics card or Mac</div>
+          <div class="p3-hw-grid" role="group" aria-label="Hardware">
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="12">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">12 GB</span>
+              <span class="p3-hw-name">RTX 3060 / 4070</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="16">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">RTX 4080 / 5080</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-device="gpu" data-capacity="24">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">RTX 3090 / 4090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="32">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">32 GB</span>
+              <span class="p3-hw-name">RTX 5090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="mac" data-capacity="24">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">Mac · Apple Silicon</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="mac" data-capacity="36">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">36 GB</span>
+              <span class="p3-hw-name">Mac · Apple Silicon</span>
+            </button>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">2</span>Choose a workload</div>
+          <div class="p3-quant-pills" role="group" aria-label="Workload">
+            <button type="button" class="p3-q-pill is-active" data-mode="text">Text only</button>
+            <button type="button" class="p3-q-pill" data-mode="vision">Text + images</button>
+            <button type="button" class="p3-q-pill" data-mode="draft">Text + DFlash2</button>
+            <button type="button" class="p3-q-pill" data-mode="both">Images + DFlash2</button>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">3</span>Adjust your memory budget</div>
+          <div class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="memory" data-cap-label>Graphics memory</label><output for="memory" class="p3-slider-val" data-memory>24 GiB</output></div>
+              <input class="p3-range" type="range" id="memory" min="8" max="96" step="1" value="24" />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="context">Context length</label><output for="context" class="p3-slider-val" data-context>32K</output></div>
+              <input class="p3-range" type="range" id="context" min="0" max="8" step="1" value="3" />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="reserve">System &amp; runtime reserve</label><output for="reserve" class="p3-slider-val" data-reserve>1 GiB</output></div>
+              <input class="p3-range" type="range" id="reserve" min="0.5" max="10" step="0.5" value="1" />
+            </div>
+          </div>
+          <div class="p3-gauge-panel is-ok" data-gauge>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-total></span><strong data-balance></strong>
+            </div>
+            <div class="p3-vram-track" aria-hidden="true">
+              <span class="p3-seg mg-color-0" data-part></span><span class="p3-seg mg-color-1" data-part></span><span class="p3-seg mg-color-2" data-part></span><span class="p3-seg mg-color-3" data-part></span><span class="p3-seg p3-seg-oom" data-excess></span>
+            </div>
+            <div class="mg-legend">
+              <span><i class="p3-leg-dot mg-color-0"></i>Model <b data-size="0"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-1"></i>Extras <b data-size="1"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-2"></i>KV cache <b data-size="2"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-3"></i>Reserve <b data-size="3"></b> GiB</span>
+            </div>
+            <div class="mg-stats">
+              <div><span>Largest fitting preset</span><strong data-max></strong><button type="button" class="v3-hook-btn" data-auto hidden></button></div>
+              <div><span>FP16 KV cache</span><strong data-kv></strong></div>
+              <div><span>Total download</span><strong data-download></strong></div>
+            </div>
+            <p class="mg-note" data-advice></p>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">4</span>Get the files and launch locally</div>
+          <div class="mg-files">
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-file="Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-bytes="15686273440" target="_blank" rel="noopener"><strong>Main model</strong><code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code><span>15.69 GB ↗</span></a>
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" data-file="mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" data-bytes="1664293760" target="_blank" rel="noopener" hidden><strong>Image projector</strong><code>mmproj-Muse-Glimmer-1.5-30B-INT4.gguf</code><span>1.66 GB ↗</span></a>
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-file="dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-bytes="1883980192" target="_blank" rel="noopener" hidden><strong>Draft model</strong><code>dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code><span>1.88 GB ↗</span></a>
+          </div>
+          <p class="mg-note">Open each file on Hugging Face to download it. Run the command from that folder with a <a href="https://dev.meta.ai/docs/muse-glimmer/deploy">compatible llama.cpp build</a>.</p>
+          <p class="mg-note" data-vision-note hidden>Images require the Muse vision patch. Allow extra space for image processing.</p>
+          <p class="mg-note" data-draft-note hidden>Use a build with DFlash2 support. Increase the reserve for draft cache and working buffers.</p>
+          <p class="mg-note" data-over-note hidden>This configuration exceeds your budget. Adjust the settings before running the command.</p>
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>llama.cpp · llama-server</span>
+              <button type="button" class="pa-code-copy-btn" data-copy>Copy command</button>
+            </div>
+            <pre class="pa-code-pre" data-command></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block mg-guide">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Memory estimates</span>
+          <h2>How much VRAM does Muse Glimmer 1.5 30B need?</h2>
+        </div>
+        <p>At 32K, the text model needs about <strong>16.09 GiB</strong> with a 1 GiB reserve. A 16 GB card is close to the limit. A 24 GB card gives you room for images and a longer conversation. These examples assume one session and all weights on one device.</p>
+        <table>
+          <thead><tr><th scope="col">Device</th><th scope="col">Workload</th><th scope="col">Context</th><th scope="col">Reserve</th><th scope="col">Estimated total</th><th scope="col">Margin</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">16 GB GPU</th><td>Text</td><td data-label="Context">16K</td><td data-label="Reserve">1 GiB</td><td data-label="Total">15.89 GiB</td><td class="">+0.11 GiB</td></tr>
+            <tr><th scope="row">16 GB GPU</th><td>Text</td><td data-label="Context">32K</td><td data-label="Reserve">1 GiB</td><td data-label="Total">16.09 GiB</td><td data-label="Margin" class="mg-short">−0.09 GiB</td></tr>
+            <tr><th scope="row">24 GB GPU</th><td>Text</td><td data-label="Context">32K</td><td data-label="Reserve">1 GiB</td><td data-label="Total">16.09 GiB</td><td class="">+7.91 GiB</td></tr>
+            <tr><th scope="row">24 GB GPU</th><td>Images + DFlash2</td><td data-label="Context">32K</td><td data-label="Reserve">1 GiB</td><td data-label="Total">19.40 GiB</td><td class="">+4.60 GiB</td></tr>
+            <tr><th scope="row">24 GB Mac</th><td>Images + DFlash2</td><td data-label="Context">32K</td><td data-label="Reserve">4 GiB</td><td data-label="Total">22.40 GiB</td><td class="">+1.60 GiB</td></tr>
+            <tr><th scope="row">32 GB GPU</th><td>Text</td><td data-label="Context">1M</td><td data-label="Reserve">1 GiB</td><td data-label="Total">28.69 GiB</td><td class="">+3.31 GiB</td></tr>
+          </tbody>
+        </table>
+        <p>The <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json">model configuration</a> uses 13 global attention layers and 39 local layers with a 2,048-token window. Each stored token uses 1,024 bytes per layer for FP16 keys and values across two heads of width 128. For a context of T tokens, the main cache in bytes is <code>(13 × T + 39 × min(T, 2048)) × 1024</code>. The estimate assumes a compact sliding cache.</p>
+        <p>The device presets treat a 24 GB card as 24 GiB of capacity. Downloads use decimal GB. A 15.69 GB download therefore translates to about 14.61 GiB before the cache and reserve. See Meta’s <a href="https://dev.meta.ai/docs/muse-glimmer/get-the-model">file list</a> and <a href="https://dev.meta.ai/docs/muse-glimmer/spec-decode">DFlash2 setup</a> for the matching components.</p>
+      </section>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">Local inference FAQ</span>
+          <p class="mg-faq-title">Choosing a GPU and setting up llama.cpp</p>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Will Muse Glimmer 1.5 run on a 12 GB GPU?</h2>
+            <div class="pa-qa-a"><p>The 30B Q4_K file alone takes about 14.61 GiB as a weight estimate. A 12 GB card cannot hold the entire model, even with an empty conversation. Cutting the context from 32K to 4K saves only about 0.36 GiB. If you have spare system RAM, try a partial CPU offload in llama.cpp and check how many layers actually land on the GPU. Expect the split to affect speed. This calculator estimates a full load on one device and does not predict offload performance.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Is 16 GB enough for a chat?</h2>
+            <div class="pa-qa-a"><p>For a first test, select 16 GB, text only and 8K. The estimated total is 15.79 GiB with a 1 GiB reserve. At 16K it rises to 15.89 GiB, leaving just over a tenth of a GiB. Both settings are tight. Check free VRAM with your usual desktop apps open before you launch. If those apps already use 1 GiB, the default reserve leaves no room for the inference engine’s temporary buffers. Increase it to reflect your machine.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">What changes on a 24 GB card or Mac?</h2>
+            <div class="pa-qa-a"><p>A 24 GB GPU at 32K has roughly 7.91 GiB left in the text example. Adding both optional files brings the estimate to 19.40 GiB. On a Mac, the CPU, GPU and apps draw on the same pool. The calculator starts with a 4 GiB reserve for Mac instead of 1 GiB for a dedicated card. These are editable starting points. Look at memory pressure in Activity Monitor and leave room for your other apps, especially when processing images.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">How much memory does a 1M context need?</h2>
+            <div class="pa-qa-a"><p>The main model’s FP16 key and value cache takes about 13.08 GiB at 1,048,576 tokens. With the text weights and a 1 GiB reserve, the estimate reaches 28.69 GiB. A 24 GB GPU falls short even when the model file fits easily. The largest fitting preset is the highest step on the slider that stays inside your budget. It can be lower than a custom context length that would also fit.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Which GGUF files should I download?</h2>
+            <div class="pa-qa-a"><p>For text, start with the main Q4_K file. Add the mmproj file if you want the model to read screenshots or photos. The DFlash2 file is a separate draft model that proposes tokens for the main model to check. Try it after the basic chat works, then compare the same prompt with and without it. The benefit depends on the workload. All three files total 19.23 GB on disk. The file links above open individual pages so you can check the size before downloading.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">Why might the measured usage differ?</h2>
+            <div class="pa-qa-a"><p>The calculator converts each selected file from bytes to GiB and uses that as a proxy for resident weights. The engine can allocate extra space for prompt batches, image processing, the draft cache and backend buffers. Some builds allocate a larger sliding cache. The reserve is your allowance for these costs and other programs. Read the memory allocations in the startup log, then test a prompt near your planned length. If you run several conversations at once, measure that workload separately.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/glimmer.js"></script>
+  </body>
+</html>

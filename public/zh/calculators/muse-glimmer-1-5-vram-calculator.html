@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muse Glimmer 1.5 显存计算器 - 30B GGUF、Mac 统一内存与上下文估算</title>
+    <meta name="description" content="估算 Muse Glimmer 1.5 30B GGUF 在 12、16、24、32 GB 显卡或 Mac 上的内存占用。调整上下文，查看图像和 DFlash2 所需文件，复制 llama.cpp 启动命令。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/glimmer.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/muse-glimmer-1-5-vram-calculator" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Muse Glimmer 1.5 显存计算器",
+      "url": "https://apilatencytest.com/zh/calculators/muse-glimmer-1-5-vram-calculator",
+      "description": "估算 Muse Glimmer 1.5 30B GGUF 在 12、16、24、32 GB 显卡或 Mac 上的内存占用。调整上下文，查看图像和 DFlash2 所需文件，复制 llama.cpp 启动命令。",
+      "inLanguage": "zh-CN",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "12 GB 显卡能完整加载吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主模型的 Q4_K 文件折合约 14.61 GiB，已经超过 12 GB 显卡的容量。把上下文从 32K 缩到 4K 只能省约 0.36 GiB，解决不了权重本身放不下的问题。系统内存充足时，可以让 llama.cpp 把部分层留在 CPU 端。启动后查看日志，确认实际有多少层放进显卡。这里按单设备完整加载估算，未模拟部分卸载时的速度和内存分配。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "16 GB 显卡建议从多长的上下文开始？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先选纯文本和 8K，按预留 1 GiB 算，约需 15.79 GiB。调到 16K，预计占用 15.89 GiB，只剩约 0.11 GiB。这两个配置都比较紧张。启动前先看看桌面和浏览器用了多少显存。如果它们已经占了 1 GiB，默认预留就没给推理框架的临时缓冲区留空间。建议按实际情况调高预留，再看是否需要缩短上下文。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "同样是 24 GB，显卡和 Mac 有什么不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "24 GB 独显在纯文本、32K 的默认配置下约剩 7.91 GiB。加上视觉投影器和草稿模型，预计占用升至 19.40 GiB。Mac 的 CPU、GPU、系统和应用共用一块内存，计算器默认给 Mac 留 4 GiB，独显留 1 GiB。两者都能手动调整。可以打开 Mac 的“活动监视器”查看内存压力，尤其要注意批量处理图片时的峰值。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "开满 1M 上下文需要多少显存？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1M 对应 1,048,576 个 token。仅主模型的 FP16 KV 缓存就约需 13.08 GiB，加上纯文本权重和 1 GiB 预留，总计约 28.69 GiB。即使 24 GB 显卡能放下主模型，也装不下这组配置。“可用最大档位”只从滑杆列出的档位中选取。实际能容纳的长度可能落在两个档位之间。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "三个 GGUF 文件都要下载吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "只聊天时下载主模型即可。要读截图或照片，再加上文件名以 mmproj 开头的视觉投影器。DFlash2 草稿模型负责预先生成候选 token，交给主模型验证。建议先用纯文本跑通，再用同一条提示词对照开启前后的生成速度。三个文件合计约 19.23 GB，点击上方文件名可以逐个核对大小。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么启动后看到的占用和这里不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "计算器把所选文件的字节数换算成 GiB，用它近似估算常驻权重。实际推理还有批处理、图像处理、草稿模型缓存和后端工作缓冲区等开销，部分版本也可能分配更大的滑动窗口缓存。这些额外开销需要从预留中扣除。建议先看启动日志里的内存分配，再拿接近实际长度的提示词测一次峰值。多路并发需单独测量。"
+          }
+        }
+      ]
+    }
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 错峰与显存</strong><small>北京时间半价时段倒计时与 552B 混合部署</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/ai-coding-plan-calculator"><img class="pa-nav-dd-icon" src="/icons/alibabacloud.svg" alt="Coding Plan Calc icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内外 AI Coding Plan 包月计算器</strong><small>百炼9折 / 智谱立减10% / Kimi / Cursor 比价</small></span></a>
+                <a class="is-sub-active" href="/zh/calculators/muse-glimmer-1-5-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" /><span class="pa-nav-dd-copy"><strong>Muse Glimmer 1.5 显存计算器</strong><small>30B GGUF、图像与 DFlash2 内存估算</small></span></a>
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 552B 显存</strong><small>错峰半价 API vs 4090+DDR5 混合卸载</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 包月 vs API 算账</strong><small>5 小时滚动窗口与并行子代理测算</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Anti-ban Calculator icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内防封路线与成品号亏损算账</strong><small>对比灰产封号沉没成本与支付宝直充</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 缓存账单计算器</strong><small>按量 API vs $200 Pro 订阅盈亏线</small></span></a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/calculators/muse-glimmer-1-5-vram-calculator">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>国内直连比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip is-current" href="/zh/calculators/muse-glimmer-1-5-vram-calculator" aria-current="page"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-glimmer>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <div class="v3-hero-badges">
+              <span class="v3-crest"><img src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" />Meta · Muse Glimmer 1.5 30B</span>
+              <span class="v3-crest">llama.cpp · GGUF Q4_K</span>
+            </div>
+            <h1>Muse Glimmer 1.5 显存计算器</h1>
+            <p class="pa-subtitle">选择显卡或 Mac，估算 30B GGUF 能容纳多长的上下文。打开图像输入或 DFlash2，即可查看所需文件和对应的 llama.cpp 启动命令。</p>
+          </div>
+          <a class="pa-btn-dark" href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF" target="_blank" rel="noopener">官方 GGUF 文件 ↗</a>
+        </div>
+
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status" aria-live="polite" aria-atomic="true">
+              <span class="v3-live-dot"></span><span data-summary>GPU · 24 GiB · 32K</span>
+            </div>
+            <div class="v3-hook-actions">
+              <button type="button" class="v3-hook-btn" data-demo><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 13 8-13 8z"/></svg>试用 128K 示例</button>
+              <button type="button" class="v3-hook-btn" data-share><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>分享配置</button>
+            </div>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">1</span>选择显卡或 Mac</div>
+          <div class="p3-hw-grid" role="group" aria-label="设备">
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="12">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">12 GB</span>
+              <span class="p3-hw-name">RTX 3060 / 4070</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="16">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">16 GB</span>
+              <span class="p3-hw-name">RTX 4080 / 5080</span>
+            </button>
+            <button type="button" class="p3-hw-card is-active" data-device="gpu" data-capacity="24">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">RTX 3090 / 4090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="gpu" data-capacity="32">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/nvidia.svg" alt="NVIDIA" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">32 GB</span>
+              <span class="p3-hw-name">RTX 5090</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="mac" data-capacity="24">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">24 GB</span>
+              <span class="p3-hw-name">Mac · Apple Silicon</span>
+            </button>
+            <button type="button" class="p3-hw-card" data-device="mac" data-capacity="36">
+              <span class="v3-hw-top"><img class="v3-hw-icon" src="/icons/apple.svg" alt="Apple" width="18" height="18" /><span class="v3-hw-fit-dot"></span></span>
+              <span class="p3-hw-vram">36 GB</span>
+              <span class="p3-hw-name">Mac · Apple Silicon</span>
+            </button>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">2</span>选择使用场景</div>
+          <div class="p3-quant-pills" role="group" aria-label="使用场景">
+            <button type="button" class="p3-q-pill is-active" data-mode="text">纯文本</button>
+            <button type="button" class="p3-q-pill" data-mode="vision">文本 + 图像</button>
+            <button type="button" class="p3-q-pill" data-mode="draft">文本 + DFlash2</button>
+            <button type="button" class="p3-q-pill" data-mode="both">图像 + DFlash2</button>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">3</span>调整内存预算</div>
+          <div class="p3-sliders-row">
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="memory" data-cap-label>显存容量</label><output for="memory" class="p3-slider-val" data-memory>24 GiB</output></div>
+              <input class="p3-range" type="range" id="memory" min="8" max="96" step="1" value="24" />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="context">上下文长度</label><output for="context" class="p3-slider-val" data-context>32K</output></div>
+              <input class="p3-range" type="range" id="context" min="0" max="8" step="1" value="3" />
+            </div>
+            <div class="p3-slider-box">
+              <div class="p3-slider-head"><label for="reserve">系统与运行时预留</label><output for="reserve" class="p3-slider-val" data-reserve>1 GiB</output></div>
+              <input class="p3-range" type="range" id="reserve" min="0.5" max="10" step="0.5" value="1" />
+            </div>
+          </div>
+          <div class="p3-gauge-panel is-ok" data-gauge>
+            <div class="p3-gauge-top">
+              <span class="p3-gauge-title" data-total></span><strong data-balance></strong>
+            </div>
+            <div class="p3-vram-track" aria-hidden="true">
+              <span class="p3-seg mg-color-0" data-part></span><span class="p3-seg mg-color-1" data-part></span><span class="p3-seg mg-color-2" data-part></span><span class="p3-seg mg-color-3" data-part></span><span class="p3-seg p3-seg-oom" data-excess></span>
+            </div>
+            <div class="mg-legend">
+              <span><i class="p3-leg-dot mg-color-0"></i>主模型 <b data-size="0"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-1"></i>附加组件 <b data-size="1"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-2"></i>KV 缓存 <b data-size="2"></b> GiB</span>
+              <span><i class="p3-leg-dot mg-color-3"></i>预留 <b data-size="3"></b> GiB</span>
+            </div>
+            <div class="mg-stats">
+              <div><span>可用最大档位</span><strong data-max></strong><button type="button" class="v3-hook-btn" data-auto hidden></button></div>
+              <div><span>FP16 KV 缓存</span><strong data-kv></strong></div>
+              <div><span>下载总量</span><strong data-download></strong></div>
+            </div>
+            <p class="mg-note" data-advice></p>
+          </div>
+          <div class="p3-step-label"><span class="p3-step-num">4</span>准备文件并在本地启动</div>
+          <div class="mg-files">
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-file="Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-bytes="15686273440" target="_blank" rel="noopener"><strong>主模型</strong><code>Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code><span>15.69 GB ↗</span></a>
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" data-file="mmproj-Muse-Glimmer-1.5-30B-INT4.gguf" data-bytes="1664293760" target="_blank" rel="noopener" hidden><strong>视觉投影器</strong><code>mmproj-Muse-Glimmer-1.5-30B-INT4.gguf</code><span>1.66 GB ↗</span></a>
+            <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/blob/main/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-file="dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf" data-bytes="1883980192" target="_blank" rel="noopener" hidden><strong>草稿模型</strong><code>dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf</code><span>1.88 GB ↗</span></a>
+          </div>
+          <p class="mg-note">点击文件名到 Hugging Face 下载，将文件放在同一目录，再用<a href="https://dev.meta.ai/docs/muse-glimmer/deploy">支持该模型的 llama.cpp 版本</a>在该目录执行命令。</p>
+          <p class="mg-note" data-vision-note hidden>图像输入需要 Muse 视觉补丁，请为图像处理留出额外空间。</p>
+          <p class="mg-note" data-draft-note hidden>请使用支持 DFlash2 的版本，并为草稿模型缓存及工作缓冲区增加预留。</p>
+          <p class="mg-note" data-over-note hidden>当前配置超出容量，请调整后再运行下方命令。</p>
+          <div class="pa-code-panel">
+            <div class="pa-code-head">
+              <span>llama.cpp · llama-server</span>
+              <button type="button" class="pa-code-copy-btn" data-copy>复制命令</button>
+            </div>
+            <pre class="pa-code-pre" data-command></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block mg-guide">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">显存参考</span>
+          <h2>Muse Glimmer 1.5 30B 需要多少显存？</h2>
+        </div>
+        <p>纯文本、32K 上下文、预留 1 GiB 时，预计需要 <strong>16.09 GiB</strong>。16 GB 显卡的余量很紧，24 GB 显卡还有空间处理图像或更长的对话。下表按单会话、权重全部放在同一设备上估算。</p>
+        <table>
+          <thead><tr><th scope="col">设备</th><th scope="col">场景</th><th scope="col">上下文</th><th scope="col">预留</th><th scope="col">预计占用</th><th scope="col">余量</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">16 GB GPU</th><td>纯文本</td><td data-label="上下文">16K</td><td data-label="预留">1 GiB</td><td data-label="占用">15.89 GiB</td><td class="">+0.11 GiB</td></tr>
+            <tr><th scope="row">16 GB GPU</th><td>纯文本</td><td data-label="上下文">32K</td><td data-label="预留">1 GiB</td><td data-label="占用">16.09 GiB</td><td data-label="余量" class="mg-short">−0.09 GiB</td></tr>
+            <tr><th scope="row">24 GB GPU</th><td>纯文本</td><td data-label="上下文">32K</td><td data-label="预留">1 GiB</td><td data-label="占用">16.09 GiB</td><td class="">+7.91 GiB</td></tr>
+            <tr><th scope="row">24 GB GPU</th><td>图像 + DFlash2</td><td data-label="上下文">32K</td><td data-label="预留">1 GiB</td><td data-label="占用">19.40 GiB</td><td class="">+4.60 GiB</td></tr>
+            <tr><th scope="row">24 GB Mac</th><td>图像 + DFlash2</td><td data-label="上下文">32K</td><td data-label="预留">4 GiB</td><td data-label="占用">22.40 GiB</td><td class="">+1.60 GiB</td></tr>
+            <tr><th scope="row">32 GB GPU</th><td>纯文本</td><td data-label="上下文">1M</td><td data-label="预留">1 GiB</td><td data-label="占用">28.69 GiB</td><td class="">+3.31 GiB</td></tr>
+          </tbody>
+        </table>
+        <p>根据<a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/blob/main/config.json">模型配置</a>，13 层使用全局注意力，39 层使用 2,048 token 的局部窗口。每层有两个 KV 头，头维度为 128。用 FP16 保存键和值时，一个 token 在每层占 1,024 字节。设上下文长度为 T，按紧凑滑动缓存计算，主模型缓存字节数为 <code>(13 × T + 39 × min(T, 2048)) × 1024</code>。</p>
+        <p>设备预设把标称 24 GB 的显卡按 24 GiB 计算。下载大小用十进制 GB 表示，所以 15.69 GB 的主文件换算后约为 14.61 GiB，还需另加缓存和预留。可对照 Meta 的<a href="https://dev.meta.ai/docs/muse-glimmer/get-the-model">文件清单</a>和 <a href="https://dev.meta.ai/docs/muse-glimmer/spec-decode">DFlash2 配置说明</a>核对版本。</p>
+      </section>
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header">
+          <span class="pa-ledger-eyebrow">常见问题</span>
+          <p class="mg-faq-title">显卡选择与 llama.cpp 配置</p>
+        </div>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">12 GB 显卡能完整加载吗？</h2>
+            <div class="pa-qa-a"><p>主模型的 Q4_K 文件折合约 14.61 GiB，已经超过 12 GB 显卡的容量。把上下文从 32K 缩到 4K 只能省约 0.36 GiB，解决不了权重本身放不下的问题。系统内存充足时，可以让 llama.cpp 把部分层留在 CPU 端。启动后查看日志，确认实际有多少层放进显卡。这里按单设备完整加载估算，未模拟部分卸载时的速度和内存分配。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">16 GB 显卡建议从多长的上下文开始？</h2>
+            <div class="pa-qa-a"><p>先选纯文本和 8K，按预留 1 GiB 算，约需 15.79 GiB。调到 16K，预计占用 15.89 GiB，只剩约 0.11 GiB。这两个配置都比较紧张。启动前先看看桌面和浏览器用了多少显存。如果它们已经占了 1 GiB，默认预留就没给推理框架的临时缓冲区留空间。建议按实际情况调高预留，再看是否需要缩短上下文。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">同样是 24 GB，显卡和 Mac 有什么不同？</h2>
+            <div class="pa-qa-a"><p>24 GB 独显在纯文本、32K 的默认配置下约剩 7.91 GiB。加上视觉投影器和草稿模型，预计占用升至 19.40 GiB。Mac 的 CPU、GPU、系统和应用共用一块内存，计算器默认给 Mac 留 4 GiB，独显留 1 GiB。两者都能手动调整。可以打开 Mac 的“活动监视器”查看内存压力，尤其要注意批量处理图片时的峰值。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">开满 1M 上下文需要多少显存？</h2>
+            <div class="pa-qa-a"><p>1M 对应 1,048,576 个 token。仅主模型的 FP16 KV 缓存就约需 13.08 GiB，加上纯文本权重和 1 GiB 预留，总计约 28.69 GiB。即使 24 GB 显卡能放下主模型，也装不下这组配置。“可用最大档位”只从滑杆列出的档位中选取。实际能容纳的长度可能落在两个档位之间。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">三个 GGUF 文件都要下载吗？</h2>
+            <div class="pa-qa-a"><p>只聊天时下载主模型即可。要读截图或照片，再加上文件名以 mmproj 开头的视觉投影器。DFlash2 草稿模型负责预先生成候选 token，交给主模型验证。建议先用纯文本跑通，再用同一条提示词对照开启前后的生成速度。三个文件合计约 19.23 GB，点击上方文件名可以逐个核对大小。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h2 class="pa-qa-q">为什么启动后看到的占用和这里不同？</h2>
+            <div class="pa-qa-a"><p>计算器把所选文件的字节数换算成 GiB，用它近似估算常驻权重。实际推理还有批处理、图像处理、草稿模型缓存和后端工作缓冲区等开销，部分版本也可能分配更大的滑动窗口缓存。这些额外开销需要从预留中扣除。建议先看启动日志里的内存分配，再拿接近实际长度的提示词测一次峰值。多路并发需单独测量。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/models/mistral-5">Mistral 5 显存</a>
+          <a href="/zh/models/nano-banana-3-api-pricing">Nano Banana 3 算账</a>
+          <a href="/zh/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a data-lang href="/calculators/muse-glimmer-1-5-vram-calculator">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/glimmer.js"></script>
+  </body>
+</html>
