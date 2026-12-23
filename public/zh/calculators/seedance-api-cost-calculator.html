@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seedance API 成本计算器 | 2.6 与 2.5 视频价格对比</title>
+    <meta name="description" content="按 fal 公开费率估算 Seedance 2.6 和 2.5 视频 API 的单次费用、成片成本与整批预算。可调输出分辨率、画面比例、参考视频时长和付费重试次数，查看每千 token 单价与计费明细，免登录，无需 API Key。" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/seedance.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/zh/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/seedance-api-cost-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Seedance API 成本计算器",
+      "url": "https://apilatencytest.com/zh/calculators/seedance-api-cost-calculator",
+      "inLanguage": "zh-CN",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "按 fal 公开费率估算 Seedance 2.6 和 2.5 视频 API 的单次费用、成片成本与整批预算。可调输出分辨率、画面比例、参考视频时长和付费重试次数，查看每千 token 单价与计费明细，免登录，无需 API Key。"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "API Latency Test",
+          "item": "https://apilatencytest.com/zh"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seedance API 成本计算器",
+          "item": "https://apilatencytest.com/zh/calculators/seedance-api-cost-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "为什么加了一段参考视频，费用反而低了？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "参考视频增加了计费秒数，也降低了整次请求的单价。以 2.6 输出 10 秒、720p 横屏视频为例，加上 5 秒参考视频，总共约 324,000 个 token，每千 token 收 0.0140 美元，单次约 4.536 美元。参考视频加长到 10 秒后，同一次请求就要 6.048 美元。参考素材也会改变动作和构图，应按实际拍摄需求选择。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有多段参考视频，时长怎么填？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "把一次请求中所有参考视频的时长加起来。比如一段 3 秒、一段 5 秒，合计填 8 秒。普通参考模式最多可传十段视频，每段须在 1.8 到 30.2 秒之间，合计也不能超过 30.2 秒。计算器只检查总时长，每段素材的规格要在调用前单独核对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "每条成片尝试三次，重试填几次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "填 2。第一次生成已算在内。十条成片、每条再付费生成两次，合计三十次。按默认的 2.6 参数，这批视频预计花费 151.63 美元，平均每条成片约 15.16 美元。服务商没有扣费的失败请求无需计入。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "加上声音会更贵吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按 fal 接口说明，开启或关闭同步音频的生成价格相同。即使原始参考素材是每秒 60 帧，计费公式中的系数仍按 24 计算。如果另外购买配音或音乐服务，请单独预算。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "为什么实际账单和预估有差异？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "请先核对供应商、接口、实际输出尺寸和时长。这里估算的是标准版文生视频、图生视频和参考视频模式，输出可选 4 到 30 整秒。Flash、草稿、编辑、视频续写、会员积分、税费和协议折扣未计入。如果使用自动时长，可以按最终成片的实际秒数回算。最终扣费以服务商计量记录和账单为准。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "要上传素材或填写 API Key 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不用。你可以在准备素材前先试算。浏览器根据填入的参数计算费用，不会调用付费生成接口。点击复制链接会把当前选项保存在网址的井号后，方便同事打开同一份预算。"
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+    <script>
+      var _hmt = _hmt || [];
+      (function() {
+        if (window.__APILATENCY_ANALYTICS_IGNORED__) return;
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?d95cd812d8e048c3a71a6d6324b187d0";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+  </head>
+  <body class="is-radar-page" data-locale="zh">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/zh">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>大模型接口测速与渠道比价台</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock has-zh-menus" aria-label="主导航">
+            <div class="pa-nav-group">
+              <a href="/zh">接口测速<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh"><img class="pa-nav-dd-icon" src="/icons/all.svg" alt="API Tester icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>API 延迟与流式测速台</strong><small>在线测 TTFT、吐字速度与流式兼容</small></span></a>
+                <a href="/zh/load-test"><img class="pa-nav-dd-icon" src="/icons/vllm.svg" alt="Load Test icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>多并发 TPS / TTFT 压测</strong><small>多路并发吞吐与 P95 卡顿基准</small></span></a>
+                <a href="/zh/guides/openai-api-base-url"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Base URL icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>OpenAI Base URL 官方速查</strong><small>14 大平台 /v1 接口地址一键复制</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商 7 日延迟实测榜</strong><small>公开网关连通率与响应耗时排行</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/mcp-inspector">MCP 检测</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/claude-code-router">Claude Code<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/claude-code-router"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Claude Code Router icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 路由配置生成器</strong><small>零冲突导出环境变量与 /v1/messages 测速</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude China icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内免封号与支付宝直充指南</strong><small>防封算账、支付宝扫码与独享固定 IP</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/anthropic.svg" alt="Claude Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 5h 限额与费用计算</strong><small>Pro / Max 包月 vs 按量 API 盈亏对比</small></span></a>
+              </div>
+            </div>
+            <a href="/zh/free-llm-api">免费 API</a>
+            <div class="pa-nav-group">
+              <a href="/zh/tools/new-api-deploy">API 网关<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/tools/new-api-deploy"><img class="pa-nav-dd-icon" src="/icons/relay.svg" alt="New-API icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>5分钟自建 New-API 与 CF 反代</strong><small>一键生成 Docker、防缓冲 Nginx 与边缘网关脚本</small></span></a>
+                <a href="/zh/directory/llm-gateways"><img class="pa-nav-dd-icon" src="/icons/cloudflare.svg" alt="LLM Gateways icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>12 款 AI 网关选型目录 (LiteLLM)</strong><small>Go / Rust 高性能开源与托管网关筛选</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a href="/zh/cn-llm-api-pricing">价格对比<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/cn-llm-api-pricing"><img class="pa-nav-dd-icon" src="/icons/siliconcloud.svg" alt="CNY Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内直连大模型 API 价格对比</strong><small>硅基流动 / 百炼9折 / 智谱 / 专票筛选</small></span></a>
+                <a href="/zh/pricing"><img class="pa-nav-dd-icon" src="/icons/openrouter.svg" alt="Global Pricing icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>大模型 API 价格对比</strong><small>官方直连、国内云9折、缓存价与月费换算</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 错峰与显存</strong><small>北京时间半价时段倒计时与 552B 混合部署</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 价格与缓存计算</strong><small>95% 提示词缓存折扣与在线首字测速</small></span></a>
+                <a href="/zh/leaderboard"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="Leaderboard icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>服务商实测连通率与延迟排行</strong><small>按主力模型筛选公开测速快照</small></span></a>
+              </div>
+            </div>
+            <div class="pa-nav-group">
+              <a class="active" href="/zh/calculators/qwen-4-vram-calculator">费用/显存计算<span class="pa-nav-caret" aria-hidden="true">▾</span></a>
+              <div class="pa-nav-dropdown">
+                <a href="/zh/calculators/ai-coding-plan-calculator"><img class="pa-nav-dd-icon" src="/icons/alibabacloud.svg" alt="Coding Plan Calc icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内外 AI Coding Plan 包月计算器</strong><small>百炼9折 / 智谱立减10% / Kimi / Cursor 比价</small></span></a>
+                <a class="is-sub-active" href="/zh/calculators/seedance-api-cost-calculator"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#196c65" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span class="pa-nav-dd-copy"><strong>Seedance API 成本计算器</strong><small>2.6 和 2.5 视频生成预算</small></span></a>
+                <a href="/zh/calculators/minimax-h3-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" /><span class="pa-nav-dd-copy"><strong>MiniMax H3 显存计算器</strong><small>视频生成、显存与系统内存预算</small></span></a>
+                <a href="/zh/calculators/muse-glimmer-1-5-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/huggingface.svg" alt="Hugging Face" width="18" height="18" /><span class="pa-nav-dd-copy"><strong>Muse Glimmer 1.5 显存计算器</strong><small>30B GGUF、图像与 DFlash2 内存估算</small></span></a>
+                <a href="/zh/calculators/qwen-4-vram-calculator"><img class="pa-nav-dd-icon" src="/icons/qwen.svg" alt="Qwen 4 VRAM icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Qwen 4 本地部署显存与卸载计算</strong><small>GGUF 量化精度与 20.5B 词表内存卸载</small></span></a>
+                <a href="/zh/models/deepseek-v4-1-flash"><img class="pa-nav-dd-icon" src="/icons/deepseek.svg" alt="DeepSeek V4.1 Flash icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>DeepSeek V4.1 Flash 552B 显存</strong><small>错峰半价 API vs 4090+DDR5 混合卸载</small></span></a>
+                <a href="/zh/calculators/claude-code-pricing"><img class="pa-nav-dd-icon" src="/icons/claude.svg" alt="Claude Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>Claude Code 包月 vs API 算账</strong><small>5 小时滚动窗口与并行子代理测算</small></span></a>
+                <a href="/zh/guides/claude-openrouter-china"><img class="pa-nav-dd-icon" src="/icons/claudecode.svg" alt="Anti-ban Calculator icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>国内防封路线与成品号亏损算账</strong><small>对比灰产封号沉没成本与支付宝直充</small></span></a>
+                <a href="/zh/models/gpt-6-3-astra"><img class="pa-nav-dd-icon" src="/icons/openai.svg" alt="GPT-6.3 Cost icon" width="18" height="18" decoding="async" /><span class="pa-nav-dd-copy"><strong>GPT-6.3 Astra 缓存账单计算器</strong><small>按量 API vs $200 Pro 订阅盈亏线</small></span></a>
+              </div>
+            </div>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/calculators/seedance-api-cost-calculator">EN</a>
+          <a class="pa-icon-pill" href="/zh/contact">联系我们</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="快捷工具与模型导航">
+        <a class="pa-brand-chip" href="/zh"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>接口测速台</span></a>
+        <a class="pa-brand-chip is-current" href="/zh/calculators/seedance-api-cost-calculator" aria-current="page"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#196c65" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span>Seedance 成本</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/minimax-h3-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>MiniMax H3 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/ai-coding-plan-calculator"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="16" height="16" decoding="async" /><span>Coding Plan 包月比价</span></a>
+        <a class="pa-brand-chip" href="/zh/cn-llm-api-pricing"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="16" height="16" decoding="async" /><span>国内直连比价</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/new-api-deploy"><img class="brand-icon-img" src="/icons/relay.svg" alt="New-API icon" width="16" height="16" decoding="async" /><span>自建 New-API</span></a>
+        <a class="pa-brand-chip" href="/zh/guides/claude-openrouter-china"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude China icon" width="16" height="16" decoding="async" /><span>Claude 防封/支付宝</span></a>
+        <a class="pa-brand-chip" href="/zh/tools/claude-code-router"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude Code Router icon" width="16" height="16" decoding="async" /><span>Claude 路由</span></a>
+        <a class="pa-brand-chip" href="/zh/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>免费 API</span></a>
+        <a class="pa-brand-chip" href="/zh/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP 检测</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/muse-glimmer-1-5-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen 4 icon" width="16" height="16" decoding="async" /><span>Qwen 4 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 显存</span></a>
+        <a class="pa-brand-chip" href="/zh/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1</span></a>
+        <a class="pa-brand-chip" href="/zh/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3</span></a>
+        <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-seedance>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Seedance API 成本计算器</h1>
+            <p class="pa-subtitle">按 fal 公开费率对比 Seedance 2.6 和 2.5。输入视频时长、成片数量和付费重试次数，估算单次费用和整批预算。</p>
+          </div>
+        </div>
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status"><span class="v3-live-dot"></span><a href="#rates">fal.ai 费率 · 美元 ↓</a></div>
+            <a href="#sd-output" id="sd-summary">总预算 $50.54 ↓</a>
+            <div class="v3-hook-actions">
+              <button class="v3-hook-btn" type="button" id="sd-reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>重置</button>
+              <button class="v3-hook-btn" type="button" id="sd-share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1L6 13a4 4 0 0 0 6 6l2-2m-4-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg><span id="sd-copy">复制链接</span></button>
+            </div>
+          </div>
+          <div class="sd-grid">
+            <form id="sd-form">
+              <div class="sd-head">
+                <span class="p3-step-label"><span class="p3-step-num">1</span>模型与输入方式</span>
+                <div class="sd-versions" role="group" aria-label="模型版本">
+                  <label><input type="radio" name="version" value="2.6" checked><span><b>Seedance </b>2.6</span></label>
+                  <label><input type="radio" name="version" value="2.5"><span><b>Seedance </b>2.5</span></label>
+                </div>
+              </div>
+              <div class="sd-modes" role="group" aria-label="输入方式">
+                <label><input type="radio" name="mode" value="text" checked><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><span>文生视频</span></span></label>
+                <label><input type="radio" name="mode" value="image"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-4-10 10"/></svg><span>图生视频</span></span></label>
+                <label><input type="radio" name="mode" value="video"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span>参考视频</span></span></label>
+              </div>
+              <label id="sd-reference-field" hidden>参考视频总时长（1.8–30.2 秒）
+                <input type="number" inputmode="decimal" name="reference" min="1.8" max="30.2" step="0.001" required value="5" data-error="参考视频总时长须在 1.8 到 30.2 秒之间，最多保留三位小数。">
+              </label>
+              <span class="p3-step-label"><span class="p3-step-num">2</span>输出设置</span>
+              <div class="sd-fields">
+                <label>分辨率
+                  <select name="resolution">
+                    <option value="480p" disabled>480p · 仅限 2.5</option>
+                    <option selected>720p</option><option>1080p</option><option>4K</option>
+                  </select>
+                </label>
+                <label>画面比例
+                  <select name="aspect">
+                    <option value="16:9">16:9 · 横屏</option>
+                    <option value="9:16">9:16 · 竖屏</option>
+                    <option value="1:1">1:1 · 方形</option>
+                    <option>4:3</option><option>3:4</option><option>21:9</option>
+                  </select>
+                </label>
+              </div>
+              <label class="sd-duration">
+                <span class="p3-slider-head">输出时长<span id="sd-time" class="p3-slider-val">10 秒</span></span>
+                <input class="p3-range" type="range" name="duration" min="4" max="30" value="10" step="1">
+                <span class="sd-ends"><span>4 s</span><span>30 s</span></span>
+              </label>
+              <span class="p3-step-label"><span class="p3-step-num">3</span>批量与重试</span>
+              <div class="sd-fields">
+                <label>需要的成片数量
+                  <input name="clips" type="number" min="1" max="100000" value="10" required inputmode="numeric" data-error="成片数量须为 1 到 100,000 的整数。">
+                </label>
+                <label>每条额外付费重试次数
+                  <input name="retries" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="每条额外重试次数须为 0 到 999 的整数。">
+                </label>
+                <div class="sd-counts" role="group" aria-label="快捷设置成片数量">
+                  <button type="button" data-count="1">1 条</button><button type="button" data-count="10">10 条</button><button type="button" data-count="100">100 条</button>
+                </div>
+                <small>填 0 表示每条只付费生成一次。</small>
+              </div>
+            </form>
+            <aside id="sd-output" class="p3-gauge-panel is-ok" aria-label="预估费用">
+              <p id="sd-error" role="alert" hidden></p>
+              <div id="sd-result">
+                <div class="sd-head"><h2>预计总费用</h2><span class="p3-slider-val" id="sd-calls">10 次付费生成</span></div>
+                <div class="sd-price" id="sd-total" aria-live="polite">$50.54</div>
+                <div class="sd-math" id="sd-math"></div>
+                <dl class="sd-stats">
+                  <div><dt>单次生成</dt><dd id="sd-run">$5.05</dd></div>
+                  <div><dt>输出每秒¹</dt><dd id="sd-second">$0.51</dd></div>
+                  <div><dt>每条成片</dt><dd id="sd-clip">$5.05</dd></div>
+                </dl>
+                <h3>同一批次，两个版本</h3>
+                <div id="sd-v0" class="sd-bar"><span>Seedance 2.6</span><span aria-hidden="true"><i></i></span><strong></strong></div>
+                <div id="sd-v1" class="sd-bar"><span>Seedance 2.5</span><span aria-hidden="true"><i></i></span><strong></strong></div>
+                <h3>单次计费明细</h3>
+                <dl class="sd-details">
+                  <div><dt>输出像素</dt><dd id="sd-pixels">1280 × 720</dd></div>
+                  <div><dt>计费时长</dt><dd id="sd-billable">10 s</dd></div>
+                  <div><dt>预计 token 数</dt><dd id="sd-tokens">216,000</dd></div>
+                  <div><dt>每千 token 费率</dt><dd id="sd-rate">$0.0234</dd></div>
+                </dl>
+                <small>¹ 单次生成费用除以输出秒数，含参考视频费用。总价按未舍入的金额计算。</small>
+              </div>
+            </aside>
+          </div>
+          <noscript>请启用 JavaScript 进行试算。下表列出标准费率。</noscript>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block sd-guide" id="rates">
+        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">美元 / 千 token · 2026 年 12 月 23 日核对</span><h2>Seedance 2.6 和 2.5 在 fal 上怎么收费？</h2></div>
+        <p>生成一条 10 秒、720p、16:9 的视频，不带参考视频时，Seedance 2.6 单次约 <strong>5.05 美元</strong>，2.5 约 <strong>4.62 美元</strong>。这两个价格都按第一次就能出片计算。如果一条成片要挑好几个版本，可以在上方填入每条额外付费重试的次数。</p>
+        <table>
+          <thead><tr><th scope="col">模型</th><th scope="col">分辨率</th><th scope="col">无视频输入</th><th scope="col">有视频输入</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2.6</th><td>720p</td><td>$0.0234</td><td>$0.0140</td></tr>
+            <tr><th scope="row">2.6</th><td>1080p</td><td>$0.0256</td><td>$0.0154</td></tr>
+            <tr><th scope="row">2.6</th><td>4K</td><td>$0.0104</td><td>$0.0064</td></tr>
+            <tr><th scope="row">2.5</th><td>480p</td><td>$0.0214</td><td>$0.0128</td></tr>
+            <tr><th scope="row">2.5</th><td>720p</td><td>$0.0214</td><td>$0.0128</td></tr>
+            <tr><th scope="row">2.5</th><td>1080p</td><td>$0.0234</td><td>$0.0140</td></tr>
+            <tr><th scope="row">2.5</th><td>4K</td><td>$0.0094</td><td>$0.0058</td></tr>
+          </tbody>
+        </table>
+        <p>费率取自 fal 的 <a href="https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api">2.6 接口说明</a>和 <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api">2.5 接口说明</a>。只提供图片、首尾帧或音频时，按“无视频输入”一栏计算。一旦提供参考视频，输入和输出时长都按“有视频输入”的单价计算。每档价格单独列出，统一乘六折会算出不同的金额，尤其是 4K。</p>
+        <h2>怎么核对一条视频的费用？</h2>
+        <p><code>预计 token 数 = 输出宽度 × 输出高度 × 24 ×（输出秒数 + 参考视频总秒数）÷ 1,024</code></p>
+        <p>将 token 数乘以每千 token 的单价，再除以 1,000，就得到一次生成的费用。以 1280 × 720 的视频为例，每秒预计消耗 21,600 个 token。生成 10 秒就是 216,000 个 token。按 2.6 无视频输入的单价 0.0234 美元算，单次需要 5.0544 美元。生成十次后再取整到美分，总共是 50.54 美元。如果直接拿页面上显示的 5.05 美元乘十，就会少算 4 美分。</p>
+        <p>720p、1080p 和 4K 的输出尺寸采用 <a href="https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/seedance-2-5-and-2-6">BytePlus 的分辨率表</a>。2.5 的 480p 档采用 <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video">fal 列出的尺寸</a>，例如横屏为 864 × 496。画面比例变了，实际像素数也可能变化。如果发送请求时选了自动比例，请先对照输出文件的宽高，再核对账单。</p>
+        <p>做一批不同镜头时，建议按参数分组。比如十条商品展示都是 10 秒、720p，片尾另做一条 20 秒的 4K 视频，就分别算两次，再把两笔金额相加。计算器假设同一批里的每次生成使用相同的参数，包括参考视频时长。</p>
+        <h2>Seedance 视频计费常见问题</h2>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么加了一段参考视频，费用反而低了？</h3>
+            <div class="pa-qa-a"><p>参考视频增加了计费秒数，也降低了整次请求的单价。以 2.6 输出 10 秒、720p 横屏视频为例，加上 5 秒参考视频，总共约 324,000 个 token，每千 token 收 0.0140 美元，单次约 4.536 美元。参考视频加长到 10 秒后，同一次请求就要 6.048 美元。参考素材也会改变动作和构图，应按实际拍摄需求选择。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">有多段参考视频，时长怎么填？</h3>
+            <div class="pa-qa-a"><p>把一次请求中所有参考视频的时长加起来。比如一段 3 秒、一段 5 秒，合计填 8 秒。普通参考模式最多可传十段视频，每段须在 1.8 到 30.2 秒之间，合计也不能超过 30.2 秒。计算器只检查总时长，每段素材的规格要在调用前单独核对。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">每条成片尝试三次，重试填几次？</h3>
+            <div class="pa-qa-a"><p>填 2。第一次生成已算在内。十条成片、每条再付费生成两次，合计三十次。按默认的 2.6 参数，这批视频预计花费 151.63 美元，平均每条成片约 15.16 美元。服务商没有扣费的失败请求无需计入。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">加上声音会更贵吗？</h3>
+            <div class="pa-qa-a"><p>按 fal 接口说明，开启或关闭同步音频的生成价格相同。即使原始参考素材是每秒 60 帧，计费公式中的系数仍按 24 计算。如果另外购买配音或音乐服务，请单独预算。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">为什么实际账单和预估有差异？</h3>
+            <div class="pa-qa-a"><p>请先核对供应商、接口、实际输出尺寸和时长。这里估算的是标准版文生视频、图生视频和参考视频模式，输出可选 4 到 30 整秒。Flash、草稿、编辑、视频续写、会员积分、税费和协议折扣未计入。如果使用自动时长，可以按最终成片的实际秒数回算。最终扣费以服务商计量记录和账单为准。</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">要上传素材或填写 API Key 吗？</h3>
+            <div class="pa-qa-a"><p>不用。你可以在准备素材前先试算。浏览器根据填入的参数计算费用，不会调用付费生成接口。点击复制链接会把当前选项保存在网址的井号后，方便同事打开同一份预算。</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/zh"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/zh/calculators/minimax-h3-vram-calculator">MiniMax H3 显存计算器</a>
+          <a href="/zh">接口测速</a>
+          <a href="/zh/load-test">并发压测</a>
+          <a href="/zh/mcp-inspector">MCP 在线检测</a>
+          <a href="/zh/tools/claude-code-router">Claude Code 路由</a>
+          <a href="/zh/calculators/claude-code-pricing">Claude Code 价格计算</a>
+          <a href="/zh/free-llm-api">免费大模型 API</a>
+          <a href="/zh/directory/llm-gateways">API 网关选型</a>
+          <a href="/zh/calculators/qwen-4-vram-calculator">Qwen 4 显存计算</a>
+          <a href="/zh/models/mistral-5">Mistral 5 显存</a>
+          <a href="/zh/models/nano-banana-3-api-pricing">Nano Banana 3 算账</a>
+          <a href="/zh/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/zh/guides/openai-api-base-url">Base URL 速查</a>
+          <a href="/zh/pricing">全球网关比价</a>
+          <a href="/zh/leaderboard">延迟榜单</a>
+          <a href="/zh/contact">联系我们</a>
+          <a data-lang href="/calculators/seedance-api-cost-calculator">English</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/seedance.js"></script>
+  </body>
+</html>

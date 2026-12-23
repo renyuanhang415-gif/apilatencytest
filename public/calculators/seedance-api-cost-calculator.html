@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seedance API Cost Calculator | 2.6 &amp; 2.5 Pricing on fal</title>
+    <meta name="description" content="Compare Seedance 2.6 and 2.5 API costs on fal. Set output length, resolution, video references and paid retries to estimate USD per clip and per batch." />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/seo-landing.css" />
+    <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/seedance.css" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href="https://apilatencytest.com/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="en" href="https://apilatencytest.com/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="zh-CN" href="https://apilatencytest.com/zh/calculators/seedance-api-cost-calculator" />
+    <link rel="alternate" hreflang="x-default" href="https://apilatencytest.com/calculators/seedance-api-cost-calculator" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Seedance API Cost Calculator",
+      "url": "https://apilatencytest.com/calculators/seedance-api-cost-calculator",
+      "inLanguage": "en",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Compare Seedance 2.6 and 2.5 API costs on fal. Set output length, resolution, video references and paid retries to estimate USD per clip and per batch."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "API Latency Test",
+          "item": "https://apilatencytest.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Seedance API Cost Calculator",
+          "item": "https://apilatencytest.com/calculators/seedance-api-cost-calculator"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can a short reference video lower the estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A video reference adds seconds but also switches the entire request to a lower rate. For 10 seconds of 720p output on 2.6, a five-second input gives 324,000 tokens at $0.0140 per thousand, or $4.536. A ten-second input raises the same request to $6.048. Use a reference when the shot calls for it. It also affects the motion and composition of the generated video."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I enter multiple reference clips?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the lengths of all the video clips sent with one request. A three-second clip plus a five-second clip means eight seconds of input. For standard reference mode, fal allows up to ten videos. Each must last 1.8 to 30.2 seconds and the total must stay within 30.2 seconds. The calculator checks the combined duration. Check individual files before you submit them to the API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I set aside for retries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Count only additional runs you expect to pay for. If you generate three variations for each of ten finished clips, enter 10 clips and 2 retries. That gives 30 runs. At the default 2.6 settings the budget is $151.63, or about $15.16 per finished clip. Leave out any failed jobs that your provider does not charge for."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does audio change the price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "fal lists the same video generation cost with and without generated audio. The frame factor in the estimate stays at 24 even if your input footage was filmed at 60 fps. A separate voiceover or music service would need its own budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my bill differs from this estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Flash, draft, editing, extension, subscription credits, taxes and private discounts are outside this estimate. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a fal key or a video file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can work out the budget before shooting any footage. The calculator uses your settings in this browser and never starts a paid generation. Copy link saves the current choices in the URL fragment so a teammate can check the same estimate."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+    <script>
+      (function () {
+        var KEY = "apilatency_ga_ignore";
+        var toastMsg = "";
+        try {
+          var sp = new URLSearchParams(window.location.search);
+          if (sp.get("ignore_me") === "1") {
+            localStorage.setItem(KEY, "1");
+            toastMsg = "✓ 已开启站长免统计：当前浏览器访问不再计入 GA4（恢复访问 ?ignore_me=0）";
+          } else if (sp.get("ignore_me") === "0") {
+            localStorage.removeItem(KEY);
+            toastMsg = "已恢复当前浏览器的 GA4 正常统计";
+          }
+          if (sp.has("ignore_me") && window.history && window.history.replaceState) {
+            sp.delete("ignore_me");
+            var qs = sp.toString();
+            window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+          }
+        } catch (e) {}
+        var isProdHost = /^(www\.)?apilatencytest\.com$/i.test(window.location.hostname || "");
+        var isIgnored = false;
+        try {
+          isIgnored = !isProdHost || Boolean(navigator.webdriver) || localStorage.getItem(KEY) === "1";
+        } catch (e) {
+          isIgnored = !isProdHost;
+        }
+        window.__APILATENCY_ANALYTICS_IGNORED__ = isIgnored;
+        window["ga-disable-G-WJSZRPQLHE"] = isIgnored;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          if (!window.__APILATENCY_ANALYTICS_IGNORED__) {
+            window.dataLayer.push(arguments);
+          }
+        };
+        if (!isIgnored) {
+          var gs = document.createElement("script");
+          gs.async = true;
+          gs.src = "https://www.googletagmanager.com/gtag/js?id=G-WJSZRPQLHE";
+          document.head.appendChild(gs);
+          window.gtag("js", new Date());
+          window.gtag("config", "G-WJSZRPQLHE");
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+          })(window, document, "clarity", "script", "zveqsx5gnu");
+        }
+        if (toastMsg) {
+          window.addEventListener("DOMContentLoaded", function () {
+            var el = document.createElement("div");
+            el.textContent = toastMsg;
+            el.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:9999;padding:10px 16px;border-radius:999px;background:#202829;color:#fff;font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.22)";
+            document.body.appendChild(el);
+            setTimeout(function () { el.remove(); }, 4000);
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body data-locale="en" class="is-radar-page">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="pa-brand" href="/">
+          <span class="brand-mark"></span>
+          <span class="pa-brand-text">
+            <strong>API Latency Test</strong>
+            <small>Tools &amp; API Directory</small>
+          </span>
+        </a>
+
+        <div class="pa-nav-center">
+          <nav class="pa-nav-dock" aria-label="Primary navigation">
+            <a class="" href="/">API Tester</a>
+            <a class="" href="/mcp-inspector">MCP Inspector</a>
+            <a class="" href="/tools/mcp-token-calculator">MCP Tokens</a>
+            <a class="" href="/free-llm-api">Free APIs</a>
+            <a class="" href="/directory/llm-gateways">Gateways</a>
+            <a class="" href="/models/gpt-6-3-astra">Model Pricing</a>
+            <a class="active" href="/calculators/qwen-4-vram-calculator">Calculators</a>
+          </nav>
+        </div>
+
+        <div class="pa-right-pills">
+          <a class="pa-icon-pill" data-lang href="/zh/calculators/seedance-api-cost-calculator">中文</a>
+          <a class="pa-icon-pill" href="/contact">Contact</a>
+        </div>
+      </header>
+
+      <nav class="pa-brand-substrip" aria-label="Developer tools and directory shortcuts">
+        <a class="pa-brand-chip" href="/"><img class="brand-icon-img" src="/icons/all.svg" alt="All Models icon" width="16" height="16" decoding="async" /><span>API Tester</span></a>
+        <a class="pa-brand-chip is-current" href="/calculators/seedance-api-cost-calculator" aria-current="page"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#196c65" stroke-width="2"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span>Seedance Cost</span></a>
+        <a class="pa-brand-chip" href="/calculators/minimax-h3-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>MiniMax H3 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/muse-glimmer-1-5-vram-calculator"><img class="brand-icon-img" src="/icons/huggingface.svg" alt="Hugging Face" width="16" height="16" /><span>Glimmer 1.5 VRAM</span></a>
+        <a class="pa-brand-chip" href="/calculators/qwen-4-vram-calculator"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 VRAM</span></a>
+        <a class="pa-brand-chip" href="/models/mistral-5"><img class="brand-icon-img" src="/icons/mistral.svg" alt="Mistral icon" width="16" height="16" decoding="async" /><span>Mistral 5 / NemoChonk</span></a>
+        <a class="pa-brand-chip" href="/models/deepseek-v4-1-flash"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /><span>DeepSeek V4.1 Flash</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-duet-pricing"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="16" height="16" decoding="async" /><span>Claude Duet Pricing</span></a>
+        <a class="pa-brand-chip" href="/tools/mcp-token-calculator"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Token Calc</span></a>
+        <a class="pa-brand-chip" href="/models/gpt-6-3-astra"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="16" height="16" decoding="async" /><span>GPT-6.3 Astra</span></a>
+        <a class="pa-brand-chip" href="/calculators/claude-code-pricing"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="16" height="16" decoding="async" /><span>Claude Code Cost</span></a>
+        <a class="pa-brand-chip" href="/mcp-inspector"><img class="brand-icon-img" src="/icons/mcp.svg" alt="MCP icon" width="16" height="16" decoding="async" /><span>MCP Inspector</span></a>
+        <a class="pa-brand-chip" href="/free-llm-api"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="16" height="16" decoding="async" /><span>Free LLM APIs</span></a>
+        <a class="pa-brand-chip" href="/directory/llm-gateways"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="16" height="16" decoding="async" /><span>LLM Gateways</span></a>
+        <a class="pa-brand-chip" href="/models/qwen-4"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /><span>Qwen 4 API</span></a>
+      </nav>
+
+      <section class="pa-header-zone" data-seedance>
+        <div class="pa-hero-head">
+          <div class="pa-hero-copy">
+            <h1>Seedance API Cost Calculator</h1>
+            <p class="pa-subtitle">Compare Seedance 2.6 and 2.5 on fal. Estimate the cost of one video or a full batch, including reference footage and paid retries.</p>
+          </div>
+        </div>
+        <div class="p3-workbench">
+          <div class="v3-hook-bar">
+            <div class="v3-rig-status"><span class="v3-live-dot"></span><a href="#rates">fal.ai rates · USD ↓</a></div>
+            <a href="#sd-output" id="sd-summary">Batch $50.54 ↓</a>
+            <div class="v3-hook-actions">
+              <button class="v3-hook-btn" type="button" id="sd-reset"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset</button>
+              <button class="v3-hook-btn" type="button" id="sd-share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1L6 13a4 4 0 0 0 6 6l2-2m-4-10 2-2a4 4 0 0 1 6 6l-2 2"/></svg><span id="sd-copy">Copy link</span></button>
+            </div>
+          </div>
+          <div class="sd-grid">
+            <form id="sd-form">
+              <div class="sd-head">
+                <span class="p3-step-label"><span class="p3-step-num">1</span>Model and input</span>
+                <div class="sd-versions" role="group" aria-label="Model version">
+                  <label><input type="radio" name="version" value="2.6" checked><span><b>Seedance </b>2.6</span></label>
+                  <label><input type="radio" name="version" value="2.5"><span><b>Seedance </b>2.5</span></label>
+                </div>
+              </div>
+              <div class="sd-modes" role="group" aria-label="Input type">
+                <label><input type="radio" name="mode" value="text" checked><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7V4h16v3m-8-3v16m-4 0h8"/></svg><span>Text to video</span></span></label>
+                <label><input type="radio" name="mode" value="image"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-4-10 10"/></svg><span>Image to video</span></span></label>
+                <label><input type="radio" name="mode" value="video"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span>Video reference</span></span></label>
+              </div>
+              <label id="sd-reference-field" hidden>Total reference video length (1.8–30.2 s)
+                <input type="number" inputmode="decimal" name="reference" min="1.8" max="30.2" step="0.001" required value="5" data-error="Enter 1.8 to 30.2 seconds, with up to three decimal places.">
+              </label>
+              <span class="p3-step-label"><span class="p3-step-num">2</span>Output settings</span>
+              <div class="sd-fields">
+                <label>Resolution
+                  <select name="resolution">
+                    <option value="480p" disabled>480p · 2.5 only</option>
+                    <option selected>720p</option><option>1080p</option><option>4K</option>
+                  </select>
+                </label>
+                <label>Aspect ratio
+                  <select name="aspect">
+                    <option value="16:9">16:9 · Wide</option>
+                    <option value="9:16">9:16 · Tall</option>
+                    <option value="1:1">1:1</option>
+                    <option>4:3</option><option>3:4</option><option>21:9</option>
+                  </select>
+                </label>
+              </div>
+              <label class="sd-duration">
+                <span class="p3-slider-head">Output duration<span id="sd-time" class="p3-slider-val">10 s</span></span>
+                <input class="p3-range" type="range" name="duration" min="4" max="30" value="10" step="1">
+                <span class="sd-ends"><span>4 s</span><span>30 s</span></span>
+              </label>
+              <span class="p3-step-label"><span class="p3-step-num">3</span>Batch and retries</span>
+              <div class="sd-fields">
+                <label>Finished clips
+                  <input name="clips" type="number" min="1" max="100000" value="10" required inputmode="numeric" data-error="Enter 1 to 100,000 finished clips as a whole number.">
+                </label>
+                <label>Paid retries per clip
+                  <input name="retries" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="Enter 0 to 999 extra paid runs per clip as a whole number.">
+                </label>
+                <div class="sd-counts" role="group" aria-label="Set finished clip count">
+                  <button type="button" data-count="1">1 clip</button><button type="button" data-count="10">10 clips</button><button type="button" data-count="100">100 clips</button>
+                </div>
+                <small>0 means one paid run per clip.</small>
+              </div>
+            </form>
+            <aside id="sd-output" class="p3-gauge-panel is-ok" aria-label="Estimated costs">
+              <p id="sd-error" role="alert" hidden></p>
+              <div id="sd-result">
+                <div class="sd-head"><h2>Estimated batch cost</h2><span class="p3-slider-val" id="sd-calls">10 paid runs</span></div>
+                <div class="sd-price" id="sd-total" aria-live="polite">$50.54</div>
+                <div class="sd-math" id="sd-math"></div>
+                <dl class="sd-stats">
+                  <div><dt>Per run</dt><dd id="sd-run">$5.05</dd></div>
+                  <div><dt>Per output second¹</dt><dd id="sd-second">$0.51</dd></div>
+                  <div><dt>Per finished clip</dt><dd id="sd-clip">$5.05</dd></div>
+                </dl>
+                <h3>Batch cost by version</h3>
+                <div id="sd-v0" class="sd-bar"><span>Seedance 2.6</span><span aria-hidden="true"><i></i></span><strong></strong></div>
+                <div id="sd-v1" class="sd-bar"><span>Seedance 2.5</span><span aria-hidden="true"><i></i></span><strong></strong></div>
+                <h3>Cost per run</h3>
+                <dl class="sd-details">
+                  <div><dt>Output pixels</dt><dd id="sd-pixels">1280 × 720</dd></div>
+                  <div><dt>Billable duration</dt><dd id="sd-billable">10 s</dd></div>
+                  <div><dt>Estimated tokens</dt><dd id="sd-tokens">216,000</dd></div>
+                  <div><dt>USD per 1,000 tokens</dt><dd id="sd-rate">$0.0234</dd></div>
+                </dl>
+                <small>¹ One run divided by output seconds. Includes any video input. Totals use unrounded costs.</small>
+              </div>
+            </aside>
+          </div>
+          <noscript>Enable JavaScript for live estimates. The table below shows standard rates.</noscript>
+        </div>
+      </section>
+
+      <section class="pa-ledger-block sd-guide" id="rates">
+        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">USD per 1,000 tokens · Checked Dec 23, 2026</span><h2>Seedance 2.6 and 2.5 pricing on fal</h2></div>
+        <p>A 10-second Seedance 2.6 video at 720p in 16:9 costs about <strong>$5.05</strong> on fal without video input. The same shot costs <strong>$4.62</strong> on 2.5. These estimates use the standard API and assume you keep the first result. Change the number of paid retries above to budget for multiple takes.</p>
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Output</th><th scope="col">No video input</th><th scope="col">With video input</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2.6</th><td>720p</td><td>$0.0234</td><td>$0.0140</td></tr>
+            <tr><th scope="row">2.6</th><td>1080p</td><td>$0.0256</td><td>$0.0154</td></tr>
+            <tr><th scope="row">2.6</th><td>4K</td><td>$0.0104</td><td>$0.0064</td></tr>
+            <tr><th scope="row">2.5</th><td>480p</td><td>$0.0214</td><td>$0.0128</td></tr>
+            <tr><th scope="row">2.5</th><td>720p</td><td>$0.0214</td><td>$0.0128</td></tr>
+            <tr><th scope="row">2.5</th><td>1080p</td><td>$0.0234</td><td>$0.0140</td></tr>
+            <tr><th scope="row">2.5</th><td>4K</td><td>$0.0094</td><td>$0.0058</td></tr>
+          </tbody>
+        </table>
+        <p>The rates come from fal’s <a href="https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api">2.6 API</a> and <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api">2.5 API</a>. Each row applies to the whole request. A photo, first frame or audio reference alone uses the no-video column. A video reference changes the rate for both the input and the output. Use the listed prices for each tier. A flat percentage discount gives different answers, especially at 4K.</p>
+        <h2>How to check a quote against your video</h2>
+        <p><code>Estimated tokens = output width × output height × 24 × (output seconds + video input seconds) ÷ 1,024</code></p>
+        <p>Multiply the token count by the selected rate and divide by 1,000. For a 1280 × 720 frame, one second uses 21,600 estimated tokens. Ten seconds of output uses 216,000. At $0.0234 per thousand, one run comes to $5.0544. Ten identical runs cost $50.54 after rounding the batch. Multiplying the rounded $5.05 by ten would understate the budget by four cents.</p>
+        <p>The frame size in the breakdown comes from the <a href="https://ai.byteplus.com/ark/region%3Aap-southeast-1/docs/seedance-2-5-and-2-6">BytePlus resolution table</a> for 720p, 1080p and 4K. For 2.5 at 480p we use <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video">fal’s own dimensions</a>, including 864 × 496 for landscape. Check the size of your actual output if you used automatic framing. A higher resolution changes both the number of pixels and, in some cases, the rate per thousand tokens.</p>
+        <p>If your project has different shot lengths, estimate each group separately. For example, put ten matching product shots in one batch and calculate the longer closing shot on its own. Add the two budgets. The batch controls assume every paid attempt in a group uses the same settings, including reference length.</p>
+        <h2>Questions about Seedance API costs</h2>
+        <div class="pa-qa-ledger">
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Why can a short reference video lower the estimate?</h3>
+            <div class="pa-qa-a"><p>A video reference adds seconds but also switches the entire request to a lower rate. For 10 seconds of 720p output on 2.6, a five-second input gives 324,000 tokens at $0.0140 per thousand, or $4.536. A ten-second input raises the same request to $6.048. Use a reference when the shot calls for it. It also affects the motion and composition of the generated video.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How do I enter multiple reference clips?</h3>
+            <div class="pa-qa-a"><p>Add the lengths of all the video clips sent with one request. A three-second clip plus a five-second clip means eight seconds of input. For standard reference mode, fal allows up to ten videos. Each must last 1.8 to 30.2 seconds and the total must stay within 30.2 seconds. The calculator checks the combined duration. Check individual files before you submit them to the API.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">How much should I set aside for retries?</h3>
+            <div class="pa-qa-a"><p>Count only additional runs you expect to pay for. If you generate three variations for each of ten finished clips, enter 10 clips and 2 retries. That gives 30 runs. At the default 2.6 settings the budget is $151.63, or about $15.16 per finished clip. Leave out any failed jobs that your provider does not charge for.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Does audio change the price?</h3>
+            <div class="pa-qa-a"><p>fal lists the same video generation cost with and without generated audio. The frame factor in the estimate stays at 24 even if your input footage was filmed at 60 fps. A separate voiceover or music service would need its own budget.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">What if my bill differs from this estimate?</h3>
+            <div class="pa-qa-a"><p>Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Flash, draft, editing, extension, subscription credits, taxes and private discounts are outside this estimate. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence.</p></div>
+          </article>
+          <article class="pa-qa-row">
+            <h3 class="pa-qa-q">Do I need a fal key or a video file?</h3>
+            <div class="pa-qa-a"><p>No. You can work out the budget before shooting any footage. The calculator uses your settings in this browser and never starts a paid generation. Copy link saves the current choices in the URL fragment so a teammate can check the same estimate.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer authority-footer">
+        <a class="footer-brand" href="/"><span class="brand-mark"></span><span>API Latency Test</span></a>
+        <div class="footer-links">
+          <a href="/calculators/minimax-h3-vram-calculator">MiniMax H3 VRAM Calculator</a>
+          <a href="/">API Tester</a>
+          <a href="/calculators/qwen-4-vram-calculator">Qwen 4 VRAM Calculator</a>
+          <a href="/models/deepseek-v4-1-flash">DeepSeek V4.1 Flash</a>
+          <a href="/calculators/claude-duet-pricing">Claude Duet Pricing</a>
+          <a href="/tools/mcp-token-calculator">MCP Token Calculator</a>
+          <a href="/models/gpt-6-3-astra">GPT-6.3 Astra Pricing</a>
+          <a href="/models/qwen-4">Qwen 4 API Pricing</a>
+          <a href="/calculators/claude-code-pricing">Claude Code Pricing</a>
+          <a href="/mcp-inspector">MCP Inspector</a>
+          <a href="/free-llm-api">Free LLM APIs</a>
+          <a href="/directory/llm-gateways">LLM Gateways</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/contact">Contact</a>
+          <span>© 2026</span>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/seedance.js"></script>
+  </body>
+</html>
