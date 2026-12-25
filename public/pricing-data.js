@@ -10,11 +10,11 @@ export const FX_CNY_PER_USD = 7.0;
 
 /* __SYNC_META_START__ */
 export const PRICE_SYNC_META = {
-  "updatedDate": "2026-12-24",
-  "updatedAtIso": "2026-12-24T07:28:53Z",
+  "updatedDate": "2026-12-25",
+  "updatedAtIso": "2026-12-25T07:43:10Z",
   "verifiedEndpointsCount": 34,
-  "openRouterModelsCount": 481,
-  "litellmModelsCount": 5319,
+  "openRouterModelsCount": 480,
+  "litellmModelsCount": 5446,
   "upstreamPriceOverridesUsd": {
     "gpt63astra": {
       "matchedId": "openai/gpt-6.3-astra",
@@ -44,7 +44,7 @@ export const PRICE_SYNC_META = {
     "deepseekv4pro": {
       "matchedId": "deepseek/deepseek-v4-pro",
       "inputUsd": 0.89,
-      "outputUsd": 1.5016
+      "outputUsd": 1.5069
     },
     "qwen4max": {
       "matchedId": "qwen/qwen4-max",
@@ -61,172 +61,172 @@ export const PRICE_SYNC_META = {
     "openai-batch": {
       "ok": true,
       "status": 401,
-      "pingMs": 146
+      "pingMs": 114
     },
     "openai": {
       "ok": true,
       "status": 401,
-      "pingMs": 136
+      "pingMs": 122
     },
     "azure": {
       "ok": true,
       "status": 301,
-      "pingMs": 71
+      "pingMs": 218
     },
     "cloudflare": {
       "ok": true,
       "status": 200,
-      "pingMs": 60
+      "pingMs": 80
     },
     "portkey": {
       "ok": true,
       "status": 401,
-      "pingMs": 98
+      "pingMs": 202
     },
     "vultr": {
       "ok": true,
       "status": 403,
-      "pingMs": 72
+      "pingMs": 209
     },
     "openrouter": {
       "ok": true,
       "status": 200,
-      "pingMs": 20
+      "pingMs": 26
     },
     "anthropic-batch": {
       "ok": true,
       "status": 401,
-      "pingMs": 154
+      "pingMs": 281
     },
     "anthropic": {
       "ok": true,
       "status": 401,
-      "pingMs": 179
+      "pingMs": 301
     },
     "bedrock": {
       "ok": true,
       "status": 200,
-      "pingMs": 251
+      "pingMs": 475
     },
     "vertex": {
       "ok": true,
       "status": 200,
-      "pingMs": 185
+      "pingMs": 296
     },
     "vertex-batch": {
       "ok": true,
       "status": 200,
-      "pingMs": 153
+      "pingMs": 298
     },
     "aistudio": {
       "ok": true,
       "status": 403,
-      "pingMs": 153
+      "pingMs": 282
     },
     "vast": {
       "ok": true,
       "status": 200,
-      "pingMs": 307
+      "pingMs": 519
     },
     "runpod": {
       "ok": true,
       "status": 200,
-      "pingMs": 408
+      "pingMs": 533
     },
     "deepinfra": {
       "ok": true,
       "status": 200,
-      "pingMs": 440
+      "pingMs": 762
     },
     "novita": {
       "ok": true,
       "status": 200,
-      "pingMs": 345
+      "pingMs": 772
     },
     "deepseek": {
       "ok": true,
       "status": 401,
-      "pingMs": 688
+      "pingMs": 1285
     },
     "fireworks": {
       "ok": true,
       "status": 401,
-      "pingMs": 417
+      "pingMs": 752
     },
     "together": {
       "ok": true,
       "status": 401,
-      "pingMs": 427
+      "pingMs": 999
     },
     "groq": {
       "ok": true,
       "status": 401,
-      "pingMs": 400
+      "pingMs": 947
     },
     "alibaba": {
       "ok": true,
       "status": 401,
-      "pingMs": 1183
+      "pingMs": 1982
     },
     "zai-free": {
       "ok": true,
       "status": 401,
-      "pingMs": 786
+      "pingMs": 1328
     },
     "zai": {
       "ok": true,
       "status": 401,
-      "pingMs": 786
+      "pingMs": 1336
     },
     "xai": {
       "ok": true,
       "status": 401,
-      "pingMs": 646
+      "pingMs": 1147
     },
     "bailian-coding": {
       "ok": true,
       "status": 401,
-      "pingMs": 1321
+      "pingMs": 1911
     },
     "zhipu-coding": {
       "ok": true,
       "status": 401,
-      "pingMs": 1277
+      "pingMs": 1936
     },
     "siliconflow": {
       "ok": true,
       "status": 401,
-      "pingMs": 1948
+      "pingMs": 2435
     },
     "bailian": {
       "ok": true,
       "status": 401,
-      "pingMs": 1349
+      "pingMs": 2222
     },
     "volcengine": {
-      "ok": true,
-      "status": 401,
-      "pingMs": 2226
+      "ok": false,
+      "status": 0,
+      "pingMs": null
     },
     "tencent": {
       "ok": true,
       "status": 401,
-      "pingMs": 2444
+      "pingMs": 3603
     },
     "bailian-std": {
       "ok": true,
       "status": 401,
-      "pingMs": 1479
+      "pingMs": 2429
     },
     "zhipu-free": {
       "ok": true,
       "status": 401,
-      "pingMs": 1265
+      "pingMs": 2130
     },
     "kimi": {
       "ok": true,
       "status": 401,
-      "pingMs": 2186
+      "pingMs": 2838
     }
   }
 };
