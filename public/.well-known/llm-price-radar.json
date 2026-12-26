@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-25T07:43:10Z",
+  "updatedAt": "2026-12-26T07:20:12Z",
   "publisher": {
     "name": "API Latency Test",
     "url": "https://apilatencytest.com",
@@ -532,9 +532,9 @@
     }
   ],
   "upstreamSync": {
-    "syncedDate": "2026-12-25",
+    "syncedDate": "2026-12-26",
     "verifiedEndpointsCount": 34,
-    "openRouterVerifiedModels": 480,
-    "litellmVerifiedModels": 5446
+    "openRouterVerifiedModels": 482,
+    "litellmVerifiedModels": 5448
   }
 }
