@@ -16,9 +16,10 @@
 #sd-form label { display: block; position: relative; min-width: 0; }
 #sd-form input[type=radio] { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .sd-versions { display: flex; border-radius: 10px; padding: 3px; background: #eef1f2; }
-.sd-versions b { font-weight: inherit; }
-.sd-versions span { display: block; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.sd-versions span { display: block; padding: 8px 14px; min-width: 52px; text-align: center; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .sd-versions :checked + span { background: #202829; color: #fff; }
+#sd-form input:disabled + span, #sd-form input[type=number]:disabled { opacity: .54; cursor: not-allowed; }
+#sd-limit { display: block; margin: -10px 0 18px; }
 .sd-modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 11px 0 22px; }
 .sd-modes .p3-hw-card { gap: 8px; height: 100%; padding: 13px; position: relative; color: #3b4748; font-size: 13px; font-weight: 650; }
 .sd-modes svg { width: 21px; height: 21px; }
@@ -32,8 +33,14 @@
 .sd-duration { margin: 14px 0 20px; padding: 11px 14px 9px; background: #f7f9f9; border: 1px solid #e1e6e7; border-radius: 11px; }
 .sd-duration .p3-range { margin: 0; height: 23px; display: block; }
 .sd-ends { color: #687677; font: 11px var(--mono); }
+.sd-batch { display: grid; grid-template-columns: 1fr 2fr; align-items: end; gap: 12px; }
 .sd-counts { display: flex; gap: 6px; }
-.sd-counts button { flex: 1; cursor: pointer; border-radius: 7px; border: 1px solid #dbe3e4; background: #f8fafa; color: #374444; font: 600 12px var(--sans); min-height: 32px; padding: 4px; }
+.sd-retries { margin: 14px 0 0; padding: 0; border: 0; min-width: 0; }
+.sd-retries legend { padding: 0; margin-bottom: 6px; }
+.sd-retries > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sd-retries label { font-size: 12px; color: #526362; }
+.sd-retries small { display: block; margin-top: 6px; }
+.sd-counts button { flex: 1; cursor: pointer; border-radius: 7px; border: 1px solid #dbe3e4; background: #f8fafa; color: #374444; font: 600 12px var(--sans); min-height: 40px; padding: 4px; }
 .sd-counts button:hover, .sd-counts [aria-pressed=true] { background: #e9f5ee; color: #145b43; border-color: #97c5af; }
 .sd-grid small, .sd-math { font-size: 12px; line-height: 1.5; color: #526362; font-weight: 400; align-self: center; }
 #sd-output { margin-bottom: 0; scroll-margin-top: 12px; padding: 20px; color: #182828; font-size: 13px; }
@@ -44,21 +51,24 @@
 #sd-output dt { color: #526362; font-size: 12px; }
 #sd-output dd { margin: 0; font: 600 13px var(--mono); }
 #sd-output .sd-stats dd { margin-top: 5px; font-size: 15px; }
-.sd-bar { display: grid; grid-template-columns: max-content 1fr minmax(60px,auto); align-items: center; gap: 10px; margin: 9px 0; font-size: 12px; font-variant-numeric: tabular-nums; }
+.sd-bars { display: grid; grid-template-columns: max-content minmax(0,1fr) auto auto; gap: 9px 12px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.sd-bar { display: grid; grid-column: 1/-1; grid-template-columns: subgrid; align-items: center; }
+.sd-columns { color: #526362; }
+.sd-columns span:nth-child(n+3), .sd-per-clip, .sd-bar strong { text-align: right; overflow-wrap: anywhere; }
 .sd-bar.selected { font-weight: 700; }
-.sd-bar span:nth-child(2) { height: 10px; border-radius: 4px; overflow: hidden; background: #e4edeb; }
+.sd-bar span[aria-hidden] { height: 10px; border-radius: 4px; overflow: hidden; background: #e4edeb; }
 .sd-bar i { display: block; height: 100%; background: #2b50aa; border-radius: 4px; }
-#sd-v1 i { background: #0e9086; }
-.sd-bar strong { text-align: right; }
+#sd-flash i { background: #0e9086; }
+#sd-v1 i { background: #869ba1; }
+#sd-comparison { margin-top: 13px; padding: 10px 12px; border-radius: 9px; background: #fff; border: 1px solid #d9e9e1; }
+#sd-savings { color: #116849; }
+#sd-savings.higher { color: #974512; }
+#sd-threshold { display: block; margin-top: 3px; }
 .sd-details { display: grid; gap: 7px; margin: 0 0 12px; }
 #sd-error { color: #a33523; font-weight: 600; }
 .sd-guide { scroll-margin-top: 15px; }
 .sd-guide h2 { font-size: 21px; letter-spacing: -.02em; }
 .sd-guide table + p { margin-top: 14px; }
-@media (max-width: 1060px) {
-  .sd-versions b { display: none; }
-  .sd-versions span { min-width: 52px; text-align: center; }
-}
 .sd-guide p { font-size: 15px; line-height: 1.7; color: #435152; }
 .sd-guide a { color: #165f55; text-decoration: underline; text-underline-offset: 3px; }
 .sd-guide table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; font-variant-numeric: tabular-nums; }
@@ -75,7 +85,7 @@
   [data-seedance] .v3-hook-bar { gap: 8px; padding: 9px; }
   #sd-summary { display: inline-block; font-size: 13px; font-weight: 700; }
   .sd-versions span { padding: 12px; }
-  .sd-counts button, [data-seedance] .v3-hook-btn { min-height: 40px; }
+  .sd-counts button, [data-seedance] .v3-hook-btn { min-height: 44px; }
   #sd-form :is(select, input[type=number]) { font-size: 16px; height: 44px; }
   .sd-duration .p3-range { height: 32px; }
   #sd-output .sd-stats dd { font-size: 14px; }
@@ -90,10 +100,14 @@
   .sd-modes .p3-hw-card { padding: 10px 5px; text-align: center; align-items: center; line-height: 1.35; }
   .sd-modes .p3-hw-card > span { margin: auto; text-wrap: balance; }
   .sd-modes :checked + span::after { width: 14px; line-height: 14px; top: 4px; right: 4px; font-size: 10px; }
-  .sd-versions span { padding: 12px 9px; font-size: 12px; }
+  .sd-versions { width: 100%; }
+  .sd-versions label { flex: 1; }
+  .sd-versions span { padding: 12px 4px; font-size: 13px; }
   .sd-fields { gap: 8px; }
-  .sd-counts { grid-column: 1/-1; }
-  .sd-fields small { grid-column: 1/-1; }
+  .sd-batch { grid-template-columns: minmax(0,1fr) auto; gap: 8px; }
+  .sd-counts button { padding: 4px 7px; white-space: nowrap; flex: auto; }
+  .sd-bars { column-gap: 7px; }
+  .sd-retries > div { gap: 6px; }
   .sd-fields label { font-size: 12px; }
   #sd-form select { padding: 0 4px; font-size: 16px; }
   .sd-head { flex-wrap: wrap; }
@@ -109,5 +123,6 @@
   #sd-output .sd-stats dd { font-size: 12px; }
   #sd-output .sd-stats dt { font-size: 11px; }
   .sd-modes svg { margin-right: 10px; }
-  .sd-bar { gap: 5px; }
+  .sd-batch { grid-template-columns: 1fr; }
+  .sd-bars { column-gap: 5px; }
 }

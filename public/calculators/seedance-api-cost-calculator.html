@@ -91,7 +91,7 @@
           "name": "What if my bill differs from this estimate?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Flash, draft, editing, extension, subscription credits, taxes and private discounts are outside this estimate. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence."
+            "text": "Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Seedance 2.6 Flash estimates cover text and image inputs at 720p and 1080p. We exclude Flash video references until fal clarifies the rate. Drafts, edits, extensions, subscription credits, taxes and private discounts are excluded. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence."
           }
         },
         {
@@ -217,7 +217,7 @@
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
             <h1>Seedance API Cost Calculator</h1>
-            <p class="pa-subtitle">Compare Seedance 2.6 and 2.5 on fal. Estimate the cost of one video or a full batch, including reference footage and paid retries.</p>
+            <p class="pa-subtitle">Compare Seedance 2.6, 2.6 Flash and 2.5 on fal. Set paid retries for each model to see the cost per finished clip and when Flash gets more expensive.</p>
           </div>
         </div>
         <div class="p3-workbench">
@@ -234,8 +234,9 @@
               <div class="sd-head">
                 <span class="p3-step-label"><span class="p3-step-num">1</span>Model and input</span>
                 <div class="sd-versions" role="group" aria-label="Model version">
-                  <label><input type="radio" name="version" value="2.6" checked><span><b>Seedance </b>2.6</span></label>
-                  <label><input type="radio" name="version" value="2.5"><span><b>Seedance </b>2.5</span></label>
+                  <label><input type="radio" name="version" value="2.6" checked><span>2.6</span></label>
+                  <label><input type="radio" name="version" value="2.6-flash"><span>2.6 Flash</span></label>
+                  <label><input type="radio" name="version" value="2.5"><span>2.5</span></label>
                 </div>
               </div>
               <div class="sd-modes" role="group" aria-label="Input type">
@@ -243,6 +244,7 @@
                 <label><input type="radio" name="mode" value="image"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-4-10 10"/></svg><span>Image to video</span></span></label>
                 <label><input type="radio" name="mode" value="video"><span class="p3-hw-card"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg><span>Video reference</span></span></label>
               </div>
+              <small id="sd-limit" hidden>For Flash, choose text or image input and 720p or 1080p output. Video reference rates are unconfirmed.</small>
               <label id="sd-reference-field" hidden>Total reference video length (1.8–30.2 s)
                 <input type="number" inputmode="decimal" name="reference" min="1.8" max="30.2" step="0.001" required value="5" data-error="Enter 1.8 to 30.2 seconds, with up to three decimal places.">
               </label>
@@ -269,18 +271,29 @@
                 <span class="sd-ends"><span>4 s</span><span>30 s</span></span>
               </label>
               <span class="p3-step-label"><span class="p3-step-num">3</span>Batch and retries</span>
-              <div class="sd-fields">
+              <div class="sd-batch">
                 <label>Finished clips
                   <input name="clips" type="number" min="1" max="100000" value="10" required inputmode="numeric" data-error="Enter 1 to 100,000 finished clips as a whole number.">
-                </label>
-                <label>Paid retries per clip
-                  <input name="retries" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="Enter 0 to 999 extra paid runs per clip as a whole number.">
                 </label>
                 <div class="sd-counts" role="group" aria-label="Set finished clip count">
                   <button type="button" data-count="1">1 clip</button><button type="button" data-count="10">10 clips</button><button type="button" data-count="100">100 clips</button>
                 </div>
-                <small>0 means one paid run per clip.</small>
               </div>
+              <fieldset class="sd-retries">
+                <legend>Paid retries per clip</legend>
+                <div>
+                  <label>2.6
+                    <input name="retries" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="Enter a whole number from 0 to 999 for 2.6 retries.">
+                  </label>
+                  <label>2.6 Flash
+                    <input name="flashRetries" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="Enter a whole number from 0 to 999 for 2.6 Flash retries.">
+                  </label>
+                  <label>2.5
+                    <input name="retries25" type="number" min="0" max="999" value="0" required inputmode="numeric" data-error="Enter a whole number from 0 to 999 for 2.5 retries.">
+                  </label>
+                </div>
+                <small>0 retries means one paid run. Count only extra runs you pay for.</small>
+              </fieldset>
             </form>
             <aside id="sd-output" class="p3-gauge-panel is-ok" aria-label="Estimated costs">
               <p id="sd-error" role="alert" hidden></p>
@@ -293,9 +306,17 @@
                   <div><dt>Per output second¹</dt><dd id="sd-second">$0.51</dd></div>
                   <div><dt>Per finished clip</dt><dd id="sd-clip">$5.05</dd></div>
                 </dl>
-                <h3>Batch cost by version</h3>
-                <div id="sd-v0" class="sd-bar"><span>Seedance 2.6</span><span aria-hidden="true"><i></i></span><strong></strong></div>
-                <div id="sd-v1" class="sd-bar"><span>Seedance 2.5</span><span aria-hidden="true"><i></i></span><strong></strong></div>
+                <h3>Cost with retries</h3>
+                <div class="sd-bars">
+                  <div class="sd-bar sd-columns"><span>Model</span><span></span><span>Per clip</span><span>Batch</span></div>
+                  <div id="sd-v0" class="sd-bar"><span>2.6</span><span aria-hidden="true"><i></i></span><span class="sd-per-clip"></span><strong></strong></div>
+                  <div id="sd-flash" class="sd-bar"><span>2.6 Flash</span><span aria-hidden="true"><i></i></span><span class="sd-per-clip"></span><strong></strong></div>
+                  <div id="sd-v1" class="sd-bar"><span>2.5</span><span aria-hidden="true"><i></i></span><span class="sd-per-clip"></span><strong></strong></div>
+                </div>
+                <div id="sd-comparison" aria-live="polite" hidden>
+                  <strong id="sd-savings"></strong>
+                  <small id="sd-threshold"></small>
+                </div>
                 <h3>Cost per run</h3>
                 <dl class="sd-details">
                   <div><dt>Output pixels</dt><dd id="sd-pixels">1280 × 720</dd></div>
@@ -303,7 +324,7 @@
                   <div><dt>Estimated tokens</dt><dd id="sd-tokens">216,000</dd></div>
                   <div><dt>USD per 1,000 tokens</dt><dd id="sd-rate">$0.0234</dd></div>
                 </dl>
-                <small>¹ One run divided by output seconds. Includes any video input. Totals use unrounded costs.</small>
+                <small>¹ One run divided by output seconds, including any video input costs. Totals and differences are rounded only at the end.</small>
               </div>
             </aside>
           </div>
@@ -312,21 +333,24 @@
       </section>
 
       <section class="pa-ledger-block sd-guide" id="rates">
-        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">USD per 1,000 tokens · Checked Dec 23, 2026</span><h2>Seedance 2.6 and 2.5 pricing on fal</h2></div>
-        <p>A 10-second Seedance 2.6 video at 720p in 16:9 costs about <strong>$5.05</strong> on fal without video input. The same shot costs <strong>$4.62</strong> on 2.5. These estimates use the standard API and assume you keep the first result. Change the number of paid retries above to budget for multiple takes.</p>
+        <div class="pa-ledger-header"><span class="pa-ledger-eyebrow">USD per 1,000 tokens · Checked Dec 26, 2026</span><h2>Seedance 2.6, 2.6 Flash and 2.5 pricing on fal</h2></div>
+        <p>A 10-second, 16:9 video at 720p without video input costs about <strong>$5.05</strong> on Seedance 2.6, <strong>$2.03</strong> on 2.6 Flash and <strong>$4.62</strong> on 2.5. If you keep the first 2.6 result, two paid Flash runs still cost less at $4.06. A third Flash run brings the cost to $6.09.</p>
         <table>
           <thead><tr><th scope="col">Model</th><th scope="col">Output</th><th scope="col">No video input</th><th scope="col">With video input</th></tr></thead>
           <tbody>
             <tr><th scope="row">2.6</th><td>720p</td><td>$0.0234</td><td>$0.0140</td></tr>
             <tr><th scope="row">2.6</th><td>1080p</td><td>$0.0256</td><td>$0.0154</td></tr>
             <tr><th scope="row">2.6</th><td>4K</td><td>$0.0104</td><td>$0.0064</td></tr>
+            <tr><th scope="row">2.6 Flash</th><td>720p</td><td>$0.0094</td><td>—</td></tr>
+            <tr><th scope="row">2.6 Flash</th><td>1080p</td><td>$0.0084</td><td>—</td></tr>
             <tr><th scope="row">2.5</th><td>480p</td><td>$0.0214</td><td>$0.0128</td></tr>
             <tr><th scope="row">2.5</th><td>720p</td><td>$0.0214</td><td>$0.0128</td></tr>
             <tr><th scope="row">2.5</th><td>1080p</td><td>$0.0234</td><td>$0.0140</td></tr>
             <tr><th scope="row">2.5</th><td>4K</td><td>$0.0094</td><td>$0.0058</td></tr>
           </tbody>
         </table>
-        <p>The rates come from fal’s <a href="https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api">2.6 API</a> and <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api">2.5 API</a>. Each row applies to the whole request. A photo, first frame or audio reference alone uses the no-video column. A video reference changes the rate for both the input and the output. Use the listed prices for each tier. A flat percentage discount gives different answers, especially at 4K.</p>
+        <p>For Flash, fal lists the same rates for <a href="https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api">text</a> and <a href="https://fal.ai/models/bytedance/seedance-2.6/flash/image-to-video/api">image</a> inputs. The <a href="https://fal.ai/models/bytedance/seedance-2.6/flash/reference-to-video/api">reference API</a> labels both price tiers as requests without video. A dash means we cannot confirm the price.</p>
+        <p>Standard rates come from fal’s <a href="https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api">2.6 API</a> and <a href="https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api">2.5 API</a>. Each row applies to the whole request. A photo, first frame or audio reference alone uses the no-video column. A video reference changes the rate for both the input and the output. Use the listed prices for each tier. A flat percentage discount gives different answers, especially at 4K.</p>
         <h2>How to check a quote against your video</h2>
         <p><code>Estimated tokens = output width × output height × 24 × (output seconds + video input seconds) ÷ 1,024</code></p>
         <p>Multiply the token count by the selected rate and divide by 1,000. For a 1280 × 720 frame, one second uses 21,600 estimated tokens. Ten seconds of output uses 216,000. At $0.0234 per thousand, one run comes to $5.0544. Ten identical runs cost $50.54 after rounding the batch. Multiplying the rounded $5.05 by ten would understate the budget by four cents.</p>
@@ -352,7 +376,7 @@
           </article>
           <article class="pa-qa-row">
             <h3 class="pa-qa-q">What if my bill differs from this estimate?</h3>
-            <div class="pa-qa-a"><p>Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Flash, draft, editing, extension, subscription credits, taxes and private discounts are outside this estimate. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence.</p></div>
+            <div class="pa-qa-a"><p>Check the endpoint and the output dimensions first. This tool covers the standard text, image and reference modes with a fixed output of 4 to 30 whole seconds. Seedance 2.6 Flash estimates cover text and image inputs at 720p and 1080p. We exclude Flash video references until fal clarifies the rate. Drafts, edits, extensions, subscription credits, taxes and private discounts are excluded. If the model chose the length automatically, use the delivered duration. Your provider’s metered usage and invoice take precedence.</p></div>
           </article>
           <article class="pa-qa-row">
             <h3 class="pa-qa-q">Do I need a fal key or a video file?</h3>

@@ -1,8 +1,12 @@
-// fal standard endpoints. Rates in 1/10,000 USD per 1,000 tokens, [no video, with video].
+// fal rates in 1/10,000 USD per 1,000 tokens, [no video, with video].
 // Sources: https://fal.ai/models/bytedance/seedance-2.6/reference-to-video/api
+//          https://fal.ai/models/bytedance/seedance-2.6/flash/text-to-video/api
+//          https://fal.ai/models/bytedance/seedance-2.6/flash/image-to-video/api
 //          https://fal.ai/models/bytedance/seedance-2.5/reference-to-video/api
 export const rates = {
   "2.6": { "720p": [234, 140], "1080p": [256, 154], "4K": [104, 64] },
+  // The Flash reference endpoint labels both tiers "without video input".
+  "2.6-flash": { "720p": [94], "1080p": [84] },
   "2.5": { "480p": [214, 128], "720p": [214, 128], "1080p": [234, 140], "4K": [94, 58] },
 };
 
@@ -15,17 +19,47 @@ const sizes = {
   "4K":    { "16:9": [3840, 2160], "4:3": [3326, 2494], "1:1": [2880, 2880], "21:9": [4398, 1886] },
 };
 
+// Pixel-frames in milliseconds / 1,024,000 gives tokens. One rate unit
+// costs 1/100,000 of a cent per token. Round only the final charge.
+function dollars(pixelTime, rateUnits, divisor = 1) {
+  const denominator = 1_024_000n * 100_000n * BigInt(divisor);
+  const numerator = BigInt(pixelTime) * BigInt(Math.abs(rateUnits));
+  const cents = (numerator + denominator / 2n) / denominator;
+  return Math.sign(rateUnits) * Number(cents) / 100;
+}
+
 export function estimate({ version, resolution, aspect, duration, reference, clips, retries }) {
+  const rate = rates[version][resolution]?.[reference > 0 ? 1 : 0];
+  if (rate == null) return null;
   const landscape = { "9:16": "16:9", "3:4": "4:3" }[aspect];
   const [w, h] = sizes[resolution][landscape || aspect];
   const [width, height] = landscape ? [h, w] : [w, h];
-  const rate = rates[version][resolution][reference > 0 ? 1 : 0];
   const milliseconds = duration * 1000 + Math.round(reference * 1000);
   const seconds = milliseconds / 1000;
-  const tokens = width * height * 24 * milliseconds / 1024000;
+  const pixelTime = width * height * 24 * milliseconds;
+  const tokens = pixelTime / 1_024_000;
   const requests = (1 + retries) * clips;
   // Keep fractional tokens and sub-cent charges until the requested total is displayed.
   const run = tokens * rate / 1e7;
   return { width, height, seconds, tokens, rate: rate / 10000, requests, run,
-    perClip: run * (1 + retries), total: run * requests };
+    perClip: run * (1 + retries), total: run * requests,
+    usd: {
+      run: dollars(pixelTime, rate),
+      second: dollars(pixelTime, rate, duration),
+      perClip: dollars(pixelTime, rate * (1 + retries)),
+      total: dollars(pixelTime, rate * requests),
+    },
+  };
+}
+
+// The same shot uses the same token count. Compare integer rates so an exact
+// tie (e.g. 47 standard runs and 117 Flash runs at 720p) stays a tie.
+export function compareFlash({ resolution, clips }, standard, flash) {
+  const standardRate = rates["2.6"][resolution][0];
+  const flashRate = rates["2.6-flash"][resolution][0];
+  const runs = standard.requests / clips;
+  const firstHigher = Math.floor(runs * standardRate / flashRate) + 1;
+  const pixelTime = standard.width * standard.height * 24 * standard.seconds * 1000;
+  const savings = dollars(pixelTime, standard.requests * standardRate - flash.requests * flashRate);
+  return { runs, firstHigher, savings };
 }
