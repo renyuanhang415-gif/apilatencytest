@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/base-url-guide.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -43,7 +44,7 @@
       "name": "填写 OPENAI_BASE_URL 时末尾要不要带斜杠或 /chat/completions？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "不要。请严格停在 /v1（末尾不加斜杠，也不要手动拼上 /chat/completions）。如果你把完整的 .../v1/chat/completions 填进 Base URL，SDK 实际会请求 .../v1/chat/completions/chat/completions 并直接返回 HTTP 404。"
+        "text": "直接复制表里的地址即可。不同平台的路径可能以 /v1、/openai 或其他前缀结尾。调用 Chat Completions 时，OpenAI SDK 会追加 /chat/completions。重复填写可能导致 404。"
       }
     },
     {
@@ -222,11 +223,11 @@
             <h1>OpenAI 兼容 API Base URL 速查表</h1>
             <p class="pa-subtitle">汇总 OpenAI、OpenRouter、Gemini、DeepSeek、Groq、Ollama 与 vLLM 的标准 /v1 接口地址，支持一键复制与在线连通性检测。</p>
             <div class="pa-sync-meta">
-              <span>收录 14 家主流平台</span>
+              <span>14 个平台和部署方案，硅基流动分两站，另附 Azure 模板</span>
               <span class="pa-meta-dot"></span>
               <span>一键复制 / 带入测速 / 生成代码</span>
               <span class="pa-meta-dot"></span>
-              <span>末尾零斜杠规范</span>
+              <span>请按密钥所属站点选地址</span>
             </div>
           </div>
           <a class="pa-btn-dark" href="#test-tool">跳至在线连通测速 ↓</a>
@@ -235,21 +236,25 @@
 
       <section class="pa-ledger-block" id="base-url-table" data-baseurl-directory>
         <div class="pa-ledger-header">
-          <span class="pa-ledger-eyebrow">点击「测速 ↓」自动填入下方检测台 · 点击「代码」生成对应 SDK 配置</span>
+          <span class="pa-ledger-eyebrow">「测速 ↓」只填入地址，点击「开始检测」才会发起测试</span>
           <h2>主流大模型与推理引擎 OpenAI Base URL 一键复制表</h2>
         </div>
 
         <div class="pa-board-card">
           <div class="gw-table-toolbar">
             <div class="pa-segmented" aria-label="按类型筛选服务商">
-              <button type="button" class="pa-seg-btn is-active" data-bu-filter="all">全部平台 (14)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="official">官方直连 (5)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="gateway">聚合与算力云 (6)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="local">本地 / 私有部署 (3)</button>
+              <button type="button" class="pa-seg-btn is-active" data-bu-filter="all" aria-pressed="true">全部地址 (16)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="official" aria-pressed="false">官方直连 (5)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="gateway" aria-pressed="false">聚合与算力云 (8)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="local" aria-pressed="false">本地 / 私有部署 (3)</button>
             </div>
-            <input type="search" class="gw-search-input" placeholder="搜索厂商名称或 /v1 路径..." data-bu-search aria-label="搜索厂商或 Base URL" />
+            <input type="search" class="gw-search-input" placeholder="搜索服务商或接口路径…" data-bu-search aria-label="搜索厂商或 Base URL" />
           </div>
 
+          <div class="bu-empty" data-bu-empty hidden>
+            <span role="status">当前分类下没有匹配的地址。</span>
+            <button type="button" class="inline-action-btn" data-bu-reset>清除筛选</button>
+          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
@@ -282,7 +287,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle is-top"><img src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">OpenRouter <span class="pa-pill pa-pill-slate">300+ Models</span></div><span class="pa-entity-sub">Unified key + <code>:free</code> models</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">OpenRouter <span class="pa-pill pa-pill-slate">300+ Models</span></div><span class="pa-entity-sub">统一密钥 · 支持 <code>:free</code> 模型</span></div>
                     </div>
                   </td>
                   <td><code>https://openrouter.ai/api/v1</code></td>
@@ -316,7 +321,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/groq.svg" alt="Groq icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">GroqCloud <span class="pa-pill pa-pill-emerald">LPU Fast</span></div><span class="pa-entity-sub">Llama 4 · Qwen · Free dev tier</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">GroqCloud <span class="pa-pill pa-pill-emerald">LPU Fast</span></div><span class="pa-entity-sub">Llama 4 · Qwen · 开发者免费额度</span></div>
                     </div>
                   </td>
                   <td><code>https://api.groq.com/openai/v1</code></td>
@@ -350,7 +355,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/xai.svg" alt="xAI Grok icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">xAI Grok Official</div><span class="pa-entity-sub">Grok 4.7 · Vision &amp; Reasoning</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">xAI Grok Official</div><span class="pa-entity-sub">Grok 4.7 · 视觉与推理</span></div>
                     </div>
                   </td>
                   <td><code>https://api.x.ai/v1</code></td>
@@ -367,7 +372,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/together.svg" alt="Together AI icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">Together AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">SOC2 open-weight GPU cloud</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Together AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">开放权重模型推理</span></div>
                     </div>
                   </td>
                   <td><code>https://api.together.xyz/v1</code></td>
@@ -378,13 +383,13 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="https://api.together.xyz/v1" data-provider-name="Together AI">代码</button>
                     </span>
                   </td>
-                  <td>注意域名后缀是 <code>.xyz</code> 而非 <code>.ai</code></td>
+                  <td>使用 API 域名 <code>api.together.xyz</code>。</td>
                 </tr>
                 <tr data-bu-cat="gateway">
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">Fireworks AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">Fastest Qwen 4 &amp; DeepSeek V4</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Fireworks AI <span class="pa-pill pa-pill-emerald">0% Fee</span></div><span class="pa-entity-sub">Qwen 4 与 DeepSeek V4</span></div>
                     </div>
                   </td>
                   <td><code>https://api.fireworks.ai/inference/v1</code></td>
@@ -401,7 +406,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">DeepInfra</div><span class="pa-entity-sub">Low-cost postpaid FP8/BF16</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">DeepInfra</div><span class="pa-entity-sub">按量付费 · FP8 / BF16</span></div>
                     </div>
                   </td>
                   <td><code>https://api.deepinfra.com/v1/openai</code></td>
@@ -418,7 +423,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/cometapi.svg" alt="CometAPI icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow / CometAPI</div><span class="pa-entity-sub">Multi-model relay &amp; CN/Global</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">CometAPI</div><span class="pa-entity-sub">多模型网关</span></div>
                     </div>
                   </td>
                   <td><code>https://api.cometapi.com/v1</code></td>
@@ -429,24 +434,58 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="https://api.cometapi.com/v1" data-provider-name="CometAPI">代码</button>
                     </span>
                   </td>
-                  <td>SiliconFlow uses <code>https://api.siliconflow.cn/v1</code></td>
+                  <td>使用 CometAPI 的密钥。SDK 会补上 <code>/chat/completions</code>。</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/siliconcloud.svg" alt="SiliconFlow CN icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow <span class="pa-pill pa-pill-neutral">国内站</span></div><span class="pa-entity-sub">硅基流动 · 中国大陆</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.siliconflow.cn/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.siliconflow.cn/v1">复制</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.siliconflow.cn/v1">测速 ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.siliconflow.cn/v1" data-provider-name="SiliconFlow CN">代码</button>
+                    </span>
+                  </td>
+                  <td>使用 <code>cloud.siliconflow.cn</code> 创建的密钥。</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/siliconcloud.svg" alt="SiliconFlow Global icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow <span class="pa-pill pa-pill-neutral">国际站</span></div><span class="pa-entity-sub">硅基流动 · 海外</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.siliconflow.com/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.siliconflow.com/v1">复制</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.siliconflow.com/v1">测速 ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.siliconflow.com/v1" data-provider-name="SiliconFlow Global">代码</button>
+                    </span>
+                  </td>
+                  <td>使用 <code>cloud.siliconflow.com</code> 创建的密钥。</td>
                 </tr>
                 <tr data-bu-cat="official">
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">Azure OpenAI (v1 Route)</div><span class="pa-entity-sub">Enterprise regional SLA</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Azure OpenAI (v1 Route)</div><span class="pa-entity-sub">按资源名称填写</span></div>
                     </div>
                   </td>
                   <td><code>https://&lt;resource&gt;.openai.azure.com/openai/v1</code></td>
-                  <td><span class="pa-pill pa-pill-neutral">Replace &lt;resource&gt;</span></td>
-                  <td>Unified <code>/openai/v1</code> route accepts standard Bearer auth</td>
+                  <td><span class="pa-pill pa-pill-neutral">替换 &lt;resource&gt;</span></td>
+                  <td>将 <code>&lt;resource&gt;</code> 换成你的 Azure 资源名。</td>
                 </tr>
                 <tr data-bu-cat="local">
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/ollama.svg" alt="Ollama icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">Ollama (Local Server)</div><span class="pa-entity-sub">macOS / Linux / Windows</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">Ollama（本地）</div><span class="pa-entity-sub">macOS / Linux / Windows</span></div>
                     </div>
                   </td>
                   <td><code>http://localhost:11434/v1</code></td>
@@ -456,13 +495,13 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:11434/v1" data-provider-name="Ollama Local">代码</button>
                     </span>
                   </td>
-                  <td>Pass any non-empty placeholder string as <code>api_key</code></td>
+                  <td>本地未启用鉴权时，给 SDK 的 <code>api_key</code> 填入非空占位值。</td>
                 </tr>
                 <tr data-bu-cat="local">
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">vLLM / SGLang</div><span class="pa-entity-sub">Self-hosted GPU cluster</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">vLLM / SGLang</div><span class="pa-entity-sub">自建 GPU 集群</span></div>
                     </div>
                   </td>
                   <td><code>http://localhost:8000/v1</code></td>
@@ -472,13 +511,13 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:8000/v1" data-provider-name="vLLM / SGLang">代码</button>
                     </span>
                   </td>
-                  <td>Size GPU memory first with our <a href="/zh/calculators/qwen-4-vram-calculator">显存计算器</a></td>
+                  <td>部署前先用<a href="/zh/calculators/qwen-4-vram-calculator">显存计算器</a>估算需求。</td>
                 </tr>
                 <tr data-bu-cat="local">
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">LiteLLM / Bifrost / AI Gateway</div><span class="pa-entity-sub">Internal VPC proxy</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">LiteLLM / Bifrost / AI Gateway</div><span class="pa-entity-sub">内网代理</span></div>
                     </div>
                   </td>
                   <td><code>http://localhost:4000/v1</code></td>
@@ -488,29 +527,32 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="http://localhost:4000/v1" data-provider-name="LiteLLM Proxy">代码</button>
                     </span>
                   </td>
-                  <td>Compare Go/Rust proxies in our <a href="/zh/directory/llm-gateways">API 网关选型库</a></td>
+                  <td>查看<a href="/zh/directory/llm-gateways">API 网关选型库</a>，比较不同代理方案。</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <div class="gw-terminal" style="margin-top:16px">
+        <div class="gw-terminal bu-snippets" tabindex="-1">
+          <div class="bu-selection" aria-live="polite"><strong data-bu-provider>OpenRouter</strong><code data-bu-endpoint>https://openrouter.ai/api/v1</code></div>
           <div class="gw-term-bar">
             <div class="gw-term-left">
               <span class="gw-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div class="gw-term-tabs" role="tablist" aria-label="选择 SDK 配置格式">
-                <button type="button" class="gw-term-tab is-active" data-bu-sdktab="env">.env 环境变量</button>
-                <button type="button" class="gw-term-tab" data-bu-sdktab="python">Python OpenAI SDK</button>
-                <button type="button" class="gw-term-tab" data-bu-sdktab="node">TypeScript / Node</button>
-                <button type="button" class="gw-term-tab" data-bu-sdktab="cursor">Cursor / Cline 配置</button>
+              <div class="gw-term-tabs" role="group" aria-label="选择 SDK 配置格式">
+                <button type="button" class="gw-term-tab is-active" data-bu-sdktab="env">.env</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="python">Python</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="node">Node.js</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="cursor">Cursor / Cline</button>
               </div>
               <span class="gw-term-file" data-bu-sdkfile>.env</span>
             </div>
             <button type="button" class="gw-copy-btn" data-bu-sdkcopy>复制代码</button>
           </div>
-          <pre class="gw-term-pre" data-bu-sdkcode>export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
-export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
+          <pre class="gw-term-pre" data-bu-sdkcode># OpenRouter
+OPENAI_BASE_URL="https://openrouter.ai/api/v1"
+OPENAI_API_KEY="your-provider-key"
+OPENAI_MODEL="your-provider-model-id"</pre>
         </div>
       </section>
 
@@ -618,13 +660,14 @@ export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
 
       <section class="pa-ledger-block">
         <div class="pa-ledger-header">
-          <span class="pa-ledger-eyebrow">新手最高频的三类路径错误</span>
+          <span class="pa-ledger-eyebrow">中转地址怎么填 · Cursor 与 SDK 排错</span>
           <h2>为什么改了 Base URL 后还是报 404 或 JSON 解析失败？</h2>
         </div>
         <ol class="gw-step-ledger">
-          <li><div class="gw-step-body"><strong>误填网页后台控制台地址：</strong>把充值网页（如 <code>https://provider.com/console</code>）填进 SDK，返回的是 HTML 登录页，会直接触发 <code>Unexpected token '&lt;'</code> 异常。</div></li>
-          <li><div class="gw-step-body"><strong>漏写子路径前缀：</strong>OpenRouter 必须带 <code>/api/v1</code>，Groq 必须带 <code>/openai/v1</code>，Fireworks 必须带 <code>/inference/v1</code>；只写域名加 <code>/v1</code> 会直接返回 404。</div></li>
-          <li><div class="gw-step-body"><strong>画蛇添足多写了 <code>/chat/completions</code>：</strong>官方 SDK 会自动往 Base URL 后面追加 <code>/chat/completions</code>，手动多写一遍会拼出双重复路径导致请求失败。</div></li>
+          <li><div class="gw-step-body"><strong>先看密钥在哪个站点创建。</strong>硅基流动国内站用 <code>https://api.siliconflow.cn/v1</code>，国际站用 <code>https://api.siliconflow.com/v1</code>。CometAPI 用 <code>https://api.cometapi.com/v1</code>。如果返回 HTML 或 <code>Unexpected token '&lt;'</code>，先检查是否填成了控制台登录页。</div></li>
+          <li><div class="gw-step-body"><strong>中转地址要加 /v1 吗？</strong>把服务商提供的兼容地址完整复制到 Base URL。OpenRouter 要保留 <code>/api/v1</code>，Groq 要保留 <code>/openai/v1</code>，Fireworks 要保留 <code>/inference/v1</code>。如果请求路径出现 <code>/v1/v1</code>，检查客户端有没有自动补上版本号。</div></li>
+          <li><div class="gw-step-body"><strong>Cursor 自定义 Base URL 报 404 怎么办？</strong>点击对应平台的「代码」，切到 Cursor / Cline，把地址填入 OpenAI 兼容配置。以 OpenRouter 为例，填 <code>https://openrouter.ai/api/v1</code>，去掉末尾的 <code>/chat/completions</code>。再核对当前密钥能否使用所选模型。</div></li>
+          <li><div class="gw-step-body"><strong>Claude Code 请求到了 /v1/v1/messages？</strong>检查 <code>ANTHROPIC_BASE_URL</code>。例如 OpenRouter 的 Claude Code 入口是 <code>https://openrouter.ai/api</code>，客户端会追加 <code>/v1/messages</code>。可用<a href="/zh/tools/claude-code-router"> Claude Code 配置工具</a>核对路径。</div></li>
         </ol>
       </section>
 
@@ -640,7 +683,7 @@ export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">填写 OPENAI_BASE_URL 时末尾要不要带斜杠或 /chat/completions？</h3>
-            <div class="pa-qa-a"><p>不要。请严格停在 /v1（末尾不加斜杠，也不要手动拼上 /chat/completions）。如果你把完整的 .../v1/chat/completions 填进 Base URL，SDK 实际会请求 .../v1/chat/completions/chat/completions 并直接返回 HTTP 404。</p></div>
+            <div class="pa-qa-a"><p>直接复制表里的地址即可。不同平台的路径可能以 /v1、/openai 或其他前缀结尾。调用 Chat Completions 时，OpenAI SDK 会追加 /chat/completions。重复填写可能导致 404。</p></div>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">切换 Base URL 后报错 Unexpected token '<' in JSON 是什么原因？</h3>

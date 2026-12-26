@@ -13,21 +13,23 @@ async function copySnippet(text, btn) {
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      document.execCommand("copy");
+      const copied = document.execCommand("copy");
       ta.remove();
+      if (!copied) return false;
     }
     if (btn) {
       const prev = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = prev;
-      btn.textContent = "Copied ✓";
+      btn.textContent = btn.hasAttribute("data-bu-sdkcopy") && document.documentElement.lang.startsWith("zh") ? "已复制 ✓" : "Copied ✓";
       btn.classList.add("is-copied");
       window.setTimeout(() => {
         btn.textContent = prev;
         btn.classList.remove("is-copied");
       }, 1600);
     }
+    return true;
   } catch {
-    // ignore clipboard restrictions
+    return false;
   }
 }
 
@@ -769,11 +771,13 @@ function initBaseUrlDirectory() {
   const sdkCode = document.querySelector("[data-bu-sdkcode]");
   const sdkFile = document.querySelector("[data-bu-sdkfile]");
   const sdkCopy = document.querySelector("[data-bu-sdkcopy]");
+  const empty = dir.querySelector("[data-bu-empty]");
+  const terminal = dir.querySelector(".bu-snippets");
+  const zh = document.documentElement.lang.startsWith("zh");
 
   let activeCat = "all";
   let activeSdk = "env";
-  let selectedUrl = "https://openrouter.ai/api/v1";
-  let selectedProvider = "OpenRouter";
+  let selected = dir.querySelector('[data-provider-name="OpenRouter"]');
 
   function applyFilter() {
     const q = (searchInput?.value || "").trim().toLowerCase();
@@ -784,22 +788,35 @@ function initBaseUrlDirectory() {
       const qOk = !q || hay.includes(q);
       row.hidden = !(catOk && qOk);
     });
+    empty.hidden = !!dir.querySelector("tr[data-bu-cat]:not([hidden])");
+    dir.querySelector(".pa-table-scroll").hidden = !empty.hidden;
+    if (!selected || selected.closest("tr").hidden) {
+      selected = dir.querySelector("tr[data-bu-cat]:not([hidden]) [data-use-snippet]");
+    }
+    renderSdk();
   }
 
   function renderSdk() {
-    if (!sdkCode) return;
+    terminal.hidden = !selected;
+    if (!selected) return;
+    const { useSnippet: selectedUrl, providerName: selectedProvider } = selected.dataset;
+    dir.querySelector("[data-bu-provider]").textContent = selectedProvider;
+    dir.querySelector("[data-bu-endpoint]").textContent = selectedUrl;
+    sdkTabs.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.buSdktab === activeSdk)));
+    rows.forEach(row => row.classList.toggle("bu-selected", row.contains(selected)));
     if (activeSdk === "python") {
       if (sdkFile) sdkFile.textContent = "client.py";
-      sdkCode.textContent = `from openai import OpenAI
+      sdkCode.textContent = `import os
+from openai import OpenAI
 
-# ${selectedProvider} — OpenAI-compatible SDK root (stop at /v1)
+# ${selectedProvider}
 client = OpenAI(
     base_url="${selectedUrl}",
-    api_key="sk-your-test-key",
+    api_key=os.environ["OPENAI_API_KEY"],
 )
 
 resp = client.chat.completions.create(
-    model="gpt-6.3-astra",
+    model=os.environ["OPENAI_MODEL"],  # ${zh ? "使用当前平台的模型 ID" : "Use a model ID from this provider"}
     messages=[{"role": "user", "content": "Ping"}],
 )`;
     } else if (activeSdk === "node") {
@@ -813,27 +830,36 @@ const client = new OpenAI({
 });`;
     } else if (activeSdk === "cursor") {
       if (sdkFile) sdkFile.textContent = "IDE Override Settings";
-      sdkCode.textContent = `# Cursor / Cline / Continue.dev OpenAI-Compatible Override (${selectedProvider})
-Override OpenAI Base URL : ${selectedUrl}
-API Key                  : sk-your-scoped-key
-Verify /models first     : https://apilatencytest.com/?baseUrl=${encodeURIComponent(selectedUrl)}#test-tool`;
+      sdkCode.textContent = `# ${selectedProvider} · Cursor / Cline
+Override OpenAI Base URL = ${selectedUrl}
+API Key = ${zh ? "使用该平台签发的密钥" : "Use a key from this provider"}
+Model = ${zh ? "填写该平台提供的模型 ID" : "Use a model ID from this provider"}`;
     } else {
       if (sdkFile) sdkFile.textContent = ".env";
-      sdkCode.textContent = `# ${selectedProvider} — read automatically by official Python & Node OpenAI SDKs
-export OPENAI_BASE_URL="${selectedUrl}"
-export OPENAI_API_KEY="sk-your-temporary-test-key"`;
+      sdkCode.textContent = `# ${selectedProvider}
+OPENAI_BASE_URL="${selectedUrl}"
+OPENAI_API_KEY="your-provider-key"
+OPENAI_MODEL="your-provider-model-id"`;
     }
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       activeCat = btn.dataset.buFilter || "all";
-      filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+      filterBtns.forEach((b) => {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       applyFilter();
     });
   });
 
   searchInput?.addEventListener("input", applyFilter);
+  dir.querySelector("[data-bu-reset]").addEventListener("click", () => {
+    searchInput.value = "";
+    filterBtns[0].click();
+    searchInput.focus();
+  });
 
   sdkTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -844,20 +870,32 @@ export OPENAI_API_KEY="sk-your-temporary-test-key"`;
   });
 
   dir.addEventListener("click", (e) => {
-    const useBtn = e.target.closest("[data-use-snippet]");
-    if (useBtn) {
-      selectedUrl = useBtn.dataset.useSnippet || selectedUrl;
-      selectedProvider = useBtn.dataset.providerName || "Selected Provider";
-      renderSdk();
-      sdkCode?.closest(".gw-terminal")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const action = e.target.closest(".url-inline-actions button");
+    if (!action) return;
+    selected = action.closest("tr").querySelector("[data-use-snippet]");
+    renderSdk();
+    if (action === selected) {
+      terminal.focus({ preventScroll: true });
+      terminal.scrollIntoView({ block: "start" });
     }
   });
 
-  sdkCopy?.addEventListener("click", () => {
-    if (sdkCode) copySnippet(sdkCode.textContent || "", sdkCopy);
+  sdkCopy?.addEventListener("click", async () => {
+    const provider = selected.dataset.providerName;
+    const sdk = activeSdk;
+    if (await copySnippet(sdkCode.textContent, sdkCopy)) {
+      window.gtag?.("event", "base_url_code_copied", {
+        app_locale: zh ? "zh" : "en", placement: "guide_sdk", provider, sdk,
+      });
+    } else {
+      window.getSelection().selectAllChildren(sdkCode);
+      const label = sdkCopy.textContent;
+      sdkCopy.textContent = zh ? "请手动复制" : "Copy manually";
+      window.setTimeout(() => { sdkCopy.textContent = label; }, 1600);
+    }
   });
 
-  renderSdk();
+  applyFilter();
 }
 
 /* --------------------------------------------------------------------------

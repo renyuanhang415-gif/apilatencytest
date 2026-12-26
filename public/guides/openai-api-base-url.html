@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/base-url-guide.css" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -69,7 +70,7 @@
             "name": "What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For OpenRouter, use https://openrouter.ai/api/v1. For CometAPI and standard OneAPI or NewAPI gateways, use https://api.cometapi.com/v1 (stop at /v1 and let the SDK append /chat/completions or /models automatically)."
+              "text": "Use https://openrouter.ai/api/v1 for OpenRouter and https://api.cometapi.com/v1 for CometAPI. For a self-hosted gateway, use its own host and API prefix. The SDK appends the operation path."
             }
           },
           {
@@ -218,14 +219,18 @@
         <div class="pa-board-card">
           <div class="gw-table-toolbar">
             <div class="pa-segmented" aria-label="Filter Base URL providers">
-              <button type="button" class="pa-seg-btn is-active" data-bu-filter="all">All (14)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="official">Official Direct (5)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="gateway">Cloud Gateways (6)</button>
-              <button type="button" class="pa-seg-btn" data-bu-filter="local">Local / VPC (3)</button>
+              <button type="button" class="pa-seg-btn is-active" data-bu-filter="all" aria-pressed="true">All URLs (16)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="official" aria-pressed="false">Official Direct (5)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="gateway" aria-pressed="false">Cloud Gateways (8)</button>
+              <button type="button" class="pa-seg-btn" data-bu-filter="local" aria-pressed="false">Local / VPC (3)</button>
             </div>
-            <input type="search" class="gw-search-input" placeholder="Filter provider or /v1 path..." data-bu-search aria-label="Filter provider or base URL" />
+            <input type="search" class="gw-search-input" placeholder="Find a provider or path…" data-bu-search aria-label="Filter provider or base URL" />
           </div>
 
+          <div class="bu-empty" data-bu-empty hidden>
+            <span role="status">No matching addresses in this category.</span>
+            <button type="button" class="inline-action-btn" data-bu-reset>Clear filters</button>
+          </div>
           <div class="pa-table-scroll">
             <table class="pa-table">
               <thead>
@@ -394,7 +399,7 @@
                   <td>
                     <div class="pa-entity">
                       <span class="pa-logo-circle"><img src="/icons/cometapi.svg" alt="CometAPI icon" width="18" height="18" /></span>
-                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow / CometAPI</div><span class="pa-entity-sub">Multi-model relay &amp; CN/Global</span></div>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">CometAPI</div><span class="pa-entity-sub">Multi-model gateway</span></div>
                     </div>
                   </td>
                   <td><code>https://api.cometapi.com/v1</code></td>
@@ -405,7 +410,41 @@
                       <button class="inline-action-btn" type="button" data-use-snippet="https://api.cometapi.com/v1" data-provider-name="CometAPI">Code</button>
                     </span>
                   </td>
-                  <td>SiliconFlow uses <code>https://api.siliconflow.cn/v1</code></td>
+                  <td>Use your CometAPI key. The SDK adds <code>/chat/completions</code>.</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/siliconcloud.svg" alt="SiliconFlow Global icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow <span class="pa-pill pa-pill-neutral">Global</span></div><span class="pa-entity-sub">SiliconCloud Global</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.siliconflow.com/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.siliconflow.com/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.siliconflow.com/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.siliconflow.com/v1" data-provider-name="SiliconFlow Global">Code</button>
+                    </span>
+                  </td>
+                  <td>For keys from <code>cloud.siliconflow.com</code>.</td>
+                </tr>
+                <tr data-bu-cat="gateway">
+                  <td>
+                    <div class="pa-entity">
+                      <span class="pa-logo-circle"><img src="/icons/siliconcloud.svg" alt="SiliconFlow CN icon" width="18" height="18" /></span>
+                      <div class="pa-entity-meta"><div class="pa-entity-title">SiliconFlow <span class="pa-pill pa-pill-neutral">China</span></div><span class="pa-entity-sub">SiliconCloud China · 硅基流动</span></div>
+                    </div>
+                  </td>
+                  <td><code>https://api.siliconflow.cn/v1</code></td>
+                  <td>
+                    <span class="url-inline-actions">
+                      <button class="inline-action-btn" type="button" data-copy-url="https://api.siliconflow.cn/v1">Copy</button>
+                      <button class="inline-action-btn" type="button" data-fill-url="https://api.siliconflow.cn/v1">Test ↓</button>
+                      <button class="inline-action-btn" type="button" data-use-snippet="https://api.siliconflow.cn/v1" data-provider-name="SiliconFlow CN">Code</button>
+                    </span>
+                  </td>
+                  <td>For keys from <code>cloud.siliconflow.cn</code>.</td>
                 </tr>
                 <tr data-bu-cat="official">
                   <td>
@@ -471,22 +510,26 @@
           </div>
         </div>
 
-        <div class="gw-terminal" style="margin-top:16px">
+        <p class="bu-key-note">The table covers 14 provider and server configurations. SiliconFlow has separate China and global addresses. The Azure template needs your resource name.</p>
+        <div class="gw-terminal bu-snippets" tabindex="-1">
+          <div class="bu-selection" aria-live="polite"><strong data-bu-provider>OpenRouter</strong><code data-bu-endpoint>https://openrouter.ai/api/v1</code></div>
           <div class="gw-term-bar">
             <div class="gw-term-left">
               <span class="gw-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div class="gw-term-tabs" role="tablist" aria-label="SDK configuration format">
-                <button type="button" class="gw-term-tab is-active" data-bu-sdktab="env">.env / Shell</button>
-                <button type="button" class="gw-term-tab" data-bu-sdktab="python">Python OpenAI SDK</button>
-                <button type="button" class="gw-term-tab" data-bu-sdktab="node">TypeScript / Node</button>
+              <div class="gw-term-tabs" role="group" aria-label="SDK configuration format">
+                <button type="button" class="gw-term-tab is-active" data-bu-sdktab="env">.env</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="python">Python</button>
+                <button type="button" class="gw-term-tab" data-bu-sdktab="node">Node.js</button>
                 <button type="button" class="gw-term-tab" data-bu-sdktab="cursor">Cursor / Cline</button>
               </div>
               <span class="gw-term-file" data-bu-sdkfile>.env</span>
             </div>
             <button type="button" class="gw-copy-btn" data-bu-sdkcopy>Copy Config</button>
           </div>
-          <pre class="gw-term-pre" data-bu-sdkcode>export OPENAI_BASE_URL="https://openrouter.ai/api/v1"
-export OPENAI_API_KEY="sk-your-temporary-test-key"</pre>
+          <pre class="gw-term-pre" data-bu-sdkcode># OpenRouter
+OPENAI_BASE_URL="https://openrouter.ai/api/v1"
+OPENAI_API_KEY="your-provider-key"
+OPENAI_MODEL="your-provider-model-id"</pre>
         </div>
       </section>
 
@@ -540,7 +583,7 @@ OPENAI_API_BASE=https://api.openai.com/v1</pre>
 
         <div class="pa-board-card">
           <div class="pa-table-scroll">
-            <table class="pa-table">
+            <table class="pa-table bu-sdk-table">
               <thead>
                 <tr>
                   <th>SDK / Coding Tool</th>
@@ -578,7 +621,7 @@ OPENAI_API_BASE=https://api.openai.com/v1</pre>
                   <td><strong>Claude Code CLI (<a href="/tools/claude-code-router">Router Config</a>)</strong></td>
                   <td><code>ANTHROPIC_BASE_URL</code></td>
                   <td>Root path <strong>without</strong> <code>/v1</code></td>
-                  <td>Appending <code>/v1</code> causes <code>/v1/v1/messages</code> 404; must also set <code>ANTHROPIC_API_KEY=""</code>.</td>
+                  <td>For OpenRouter, use <code>https://openrouter.ai/api</code>. Adding <code>/v1</code> can produce <code>/v1/v1/messages</code> and a 404.</td>
                 </tr>
               </tbody>
             </table>
@@ -694,7 +737,7 @@ OPENAI_API_BASE=https://api.openai.com/v1</pre>
         <ol class="gw-step-ledger">
           <li><div class="gw-step-body"><strong>Pasting the web console URL:</strong> Entering <code>https://provider.com/console</code> returns an HTML login page instead of JSON, causing <code>Unexpected token '&lt;'</code> parser crashes in JavaScript and Python.</div></li>
           <li><div class="gw-step-body"><strong>Dropping the <code>/v1</code> prefix:</strong> Official OpenAI SDKs append <code>/chat/completions</code> directly to your base URL. Without <code>/v1</code> (or <code>/api/v1</code> on OpenRouter, <code>/openai/v1</code> on Groq), requests hit <code>/chat/completions</code> at the root domain and return HTTP 404.</div></li>
-          <li><div class="gw-step-body"><strong>Pasting the full completion URL:</strong> Setting <code>OPENAI_BASE_URL</code> to <code>https://api.example.com/v1/chat/completions</code> makes the SDK call <code>.../v1/chat/completions/chat/completions</code>. Always stop at <code>/v1</code> unless a raw HTTP client explicitly asks for the complete route, then verify speed with our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/openai-api-validator">OpenAI API validator</a>.</div></li>
+          <li><div class="gw-step-body"><strong>Pasting the full completion URL:</strong> Setting <code>OPENAI_BASE_URL</code> to <code>https://api.example.com/v1/chat/completions</code> makes the SDK call <code>.../v1/chat/completions/chat/completions</code>. Use the provider’s exact base path from the table. Verify speed with our <a href="/openai-api-latency-test">OpenAI API latency test</a> and <a href="/openai-api-validator">OpenAI API validator</a>.</div></li>
         </ol>
       </section>
 
@@ -722,7 +765,7 @@ OPENAI_API_BASE=https://api.openai.com/v1</pre>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">What is the OpenRouter or CometAPI base URL for OpenAI SDK calls?</h3>
-            <div class="pa-qa-a"><p>For OpenRouter, use <code>https://openrouter.ai/api/v1</code>. For CometAPI and standard OneAPI or NewAPI gateways, use <code>https://api.cometapi.com/v1</code> (stop at <code>/v1</code> and let the SDK append <code>/chat/completions</code> or <code>/models</code> automatically).</p></div>
+            <div class="pa-qa-a"><p>Use <code>https://openrouter.ai/api/v1</code> for OpenRouter and <code>https://api.cometapi.com/v1</code> for CometAPI. For a self-hosted gateway, use its own host and API prefix. The SDK appends the operation path.</p></div>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">How do I set the OpenAI API base URL in Python and JavaScript?</h3>

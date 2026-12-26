@@ -4,6 +4,7 @@ import { bindAffiliateLinks, getFirstTouchSource } from "/affiliate-config.js";
 
 const form = document.querySelector("[data-test-form]");
 const baseUrlInput = document.querySelector("#baseUrl");
+const baseUrlDirectory = document.querySelector("[data-baseurl-directory]");
 const apiKeyInput = document.querySelector("#apiKey");
 const modelInput = document.querySelector("#model");
 const resultWrap = document.querySelector("[data-results]");
@@ -937,6 +938,19 @@ function trackEvent(name, params = {}) {
     window.clarity("event", name);
   }
 }
+
+// On the directory page only, report preset names, never the URL a visitor typed.
+function directoryMetrics(url, placement) {
+  if (!baseUrlDirectory) return {};
+  const preset = [...baseUrlDirectory.querySelectorAll("[data-use-snippet]")].find(
+    btn => btn.dataset.useSnippet === url.trim().replace(/\/+$/, "")
+  );
+  return { placement, provider: preset?.dataset.providerName || "custom" };
+}
+
+document.querySelector("[data-bu-guide]")?.addEventListener("click", () => {
+  trackEvent("base_url_guide_click", { placement: "tester_base_url" });
+});
 
 function injectDiagnosticAddonStyles() {
   if (document.querySelector("[data-diag-addon-styles]")) return;
@@ -2385,7 +2399,9 @@ async function runTestSubmission() {
     selectionMode: selectedModelMode,
     probes: selectedProbes(),
   };
+  const testMetrics = directoryMetrics(payload.baseUrl, "guide_tester");
   trackEvent("test_start", {
+    ...testMetrics,
     model_family: modelFamily(payload.model),
     has_api_key: Boolean(String(payload.apiKey || "").trim()),
   });
@@ -2401,6 +2417,7 @@ async function runTestSubmission() {
 
     renderTestResult(quickData);
     trackEvent("test_success", {
+      ...testMetrics,
       model_family: modelFamily(payload.model),
       score: quickData.score,
       compatibility: quickData.compatibility,
@@ -2418,6 +2435,7 @@ async function runTestSubmission() {
     checksEl.innerHTML = "";
     renderRequestFailed(error.message);
     trackEvent("test_failure", {
+      ...testMetrics,
       model_family: modelFamily(payload.model),
     });
   } finally {
@@ -2506,7 +2524,7 @@ document.addEventListener("click", async (event) => {
         copyBtn.classList.remove("is-copied");
       }, 1600);
       showTemporaryNotice(locale === "zh" ? `已复制：${urlToCopy}` : `Copied: ${urlToCopy}`, "success");
-      trackEvent("base_url_copied", { copied_url: urlToCopy });
+      trackEvent("base_url_copied", baseUrlDirectory ? directoryMetrics(urlToCopy, "directory") : { copied_url: urlToCopy });
     } catch {
       showTemporaryNotice(locale === "zh" ? "复制失败，请手动复制。" : "Copy failed. Please copy manually.", "fail");
     }
@@ -2517,6 +2535,16 @@ document.addEventListener("click", async (event) => {
   if (fillBtn && baseUrlInput) {
     const urlToFill = String(fillBtn.dataset.fillUrl || "").trim();
     if (!urlToFill) return;
+    if (baseUrlDirectory && baseUrlInput.value.trim().replace(/\/+$/, "") !== urlToFill) {
+      if (apiKeyInput?.value) {
+        const message = locale === "zh"
+          ? "切换地址会清空当前 API Key，请使用新平台的密钥。继续切换吗？"
+          : "Switching endpoints clears the current API key. Continue and enter a key for the new provider?";
+        if (!window.confirm(message)) return;
+        apiKeyInput.value = "";
+      }
+      resetFlow();
+    }
     warmUpBackend();
     baseUrlInput.value = urlToFill;
     const toolEl = document.querySelector("#test-tool") || form;
@@ -2530,7 +2558,9 @@ document.addEventListener("click", async (event) => {
         : `Filled ${urlToFill}. Paste your API key to test connectivity.`,
       "pass"
     );
-    trackEvent("base_url_prefilled", { filled_url: urlToFill });
+    trackEvent("base_url_prefilled", baseUrlDirectory
+      ? directoryMetrics(urlToFill, fillBtn.closest("[data-bu-cat]") ? "directory" : "tester_preset")
+      : { filled_url: urlToFill });
   }
 });
 
