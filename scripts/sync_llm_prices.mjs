@@ -351,7 +351,7 @@ async function main() {
   enLbHtml = replaceTagText(
     enLbHtml,
     "data-lb-stations-count",
-    escapeHtmlText(`${endpointsCount} Cloud Endpoints`)
+    escapeHtmlText(`${enLbView.verifiedEndpointsCount} listed targets`)
   );
   enLbHtml = replaceTagText(
     enLbHtml,
@@ -368,7 +368,7 @@ async function main() {
   zhLbHtml = replaceTagText(
     zhLbHtml,
     "data-lb-stations-count",
-    escapeHtmlText(`${endpointsCount} 个官方与云节点`)
+    escapeHtmlText(`${zhLbView.verifiedEndpointsCount} 个检测目标`)
   );
   zhLbHtml = replaceTagText(
     zhLbHtml,

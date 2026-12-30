@@ -14,6 +14,7 @@ const state = {
   rateMode: "price",
   currency: locale === "en" ? "USD" : "CNY",
   search: "",
+  sortBy: "latency",
 };
 
 try {
@@ -86,6 +87,7 @@ function renderBoard() {
     rateMode: state.rateMode,
     currency: state.currency,
     search: state.search,
+    sortBy: state.sortBy,
   });
 
   updatedAtEls.forEach((el) => {
@@ -118,6 +120,17 @@ document.addEventListener("click", (e) => {
     state.rateMode = rateBtn.dataset.rateMode === "discount" ? "discount" : "price";
     renderBoard();
   }
+});
+
+const sortControls = document.querySelector("[data-lb-sort]");
+sortControls?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-sort]");
+  if (!button || button.dataset.sort === state.sortBy) return;
+  state.sortBy = button.dataset.sort;
+  sortControls.querySelectorAll("[data-sort]").forEach(el => {
+    el.setAttribute("aria-pressed", String(el === button));
+  });
+  renderBoard();
 });
 
 currencySwitch?.addEventListener("click", (e) => {

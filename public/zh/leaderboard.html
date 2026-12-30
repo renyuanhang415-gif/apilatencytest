@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>大模型 API 延迟与价格排行榜 - 9 款旗舰模型网关测速与单价对比</title>
-    <meta name="description" content="双栏横向对比阿里云百炼、硅基流动、智谱、火山方舟、OpenRouter、AWS Bedrock 等主流大模型平台在 Claude Opus 5.5、GPT-6.3、DeepSeek V4、Qwen 4 等 9 款旗舰模型上的 HTTPS 握手耗时、缓存折扣与百万 Token 单价。" />
+    <meta name="description" content="对比 Claude、GPT、Gemini、DeepSeek、Qwen 等模型的 API 网关响应耗时和每百万 Token 输入价。实时接口与异步批处理分开列价，支持按延迟或价格排序。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/leaderboard.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href="https://apilatencytest.com/zh/leaderboard" />
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
@@ -23,7 +24,7 @@
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
-        "description": "按模型双栏对比主流大模型官方与云平台网关的 HTTPS 握手耗时、缓存折扣、发票支持与百万 Token 输入单价。"
+        "description": "对比 Claude、GPT、Gemini、DeepSeek、Qwen 等模型的 API 网关响应耗时和每百万 Token 输入价。实时接口与异步批处理分开列价，支持按延迟或价格排序。"
       }
     </script>
     <script type="application/ld+json">
@@ -33,18 +34,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "这份大模型 API 延迟与价格排行榜如何用来选型？",
+            "name": "榜单排序依据是什么？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "建议先在双栏卡片中对比目标模型在各家官方与云平台上的百万 Token 输入价与网关握手延迟，再结合价格对比页模拟 65% 缓存命中下的真实月账单，或使用在线测速台实测自有 API Key 的流式首字延迟（TTFT）。"
+              "text": "每款模型的实时接口默认按 HTTPS 响应耗时从低到高排列，未测得耗时的放在最后。切换到输入价后，按每百万未缓存输入 Token 的单价从低到高排列。同值沿用数据表顺序。批处理和参考项单列，不计入实时最低价。"
             }
           },
           {
             "@type": "Question",
-            "name": "为什么网关握手延迟低，在编辑器里偶尔还是会卡顿？",
+            "name": "HTTP 状态码能说明模型可用吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "网关 HTTPS 握手耗时反映的是网络链路往返速度，而多轮代码生成的体感速度还取决于模型推理队列负载与流式输出（SSE）每秒吐字速度，建议在正式接入 Cursor 或 Claude Code 前用在线流式探针实测。"
+              "text": "榜单记录探测端收到响应头的时间。200 表示该网址响应成功，3xx 表示重定向，401 或 403 表示请求需要鉴权或被拒绝。探测不带密钥，不会运行模型。请用自己的接口做流式测试，确认模型权限和首字延迟。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "实时价和批处理价有什么区别？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "聊天和交互式编程请看实时价。Batch 任务会排队异步处理，适合离线评测和批量生成。自建 GPU 成本估算、其他模型和订阅方案仅供参考，实际费用还与输出量、缓存和平台附加费有关。"
             }
           }
         ]
@@ -200,11 +209,11 @@
           <div class="pt-telemetry-line">
             <span>最近更新：<strong data-updated-at>2026-12-30</strong></span>
             <span class="pa-meta-dot"></span>
-            <span>双栏横向对比 9 款旗舰模型</span>
+            <span>9 款模型</span>
             <span class="pa-meta-dot"></span>
-            <span>每日实测各云平台网关 HTTPS 握手耗时</span>
+            <span>每日更新 HTTPS 响应耗时与价格</span>
           </div>
-          <p class="pt-hero-desc">按模型并排对比各家官方、国内主流云（阿里云百炼、硅基流动、智谱、火山方舟、腾讯云）、国际企业云（AWS Bedrock、Azure、OpenRouter 支付宝）与云 GPU 的网关握手延迟及每百万 Token 输入单价。</p>
+          <p class="pt-hero-desc">按模型对比 API 网关的响应耗时和每百万 Token 输入价。实时调用与异步批处理分开计价。实际首字延迟请用流式接口测试。</p>
         </div>
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" href="/zh#test-tool">在线测接口延迟 ↗</a>
@@ -214,8 +223,8 @@
 
       <section class="hv-kpi-strip" aria-label="数据概览">
         <div class="hv-kpi-item">
-          <span>覆盖平台节点</span>
-          <strong data-lb-stations-count>34 个官方与云节点</strong>
+          <span>网关探测</span>
+          <strong data-lb-stations-count>27 个检测目标</strong>
         </div>
         <div class="hv-kpi-item">
           <span>覆盖主力模型</span>
@@ -223,7 +232,7 @@
         </div>
         <div class="hv-kpi-item">
           <span>客观核验维度</span>
-          <strong>HTTPS握手 · 价格 · 架构</strong>
+          <strong>HTTPS · 价格 · 架构</strong>
         </div>
         <div class="hv-kpi-item">
           <span>高频旗舰一键钻取</span>
@@ -255,17 +264,23 @@
             class="price-search-input"
             type="search"
             data-lb-search
-            placeholder="搜索平台或优惠（如 百炼、硅基流动、智谱、火山方舟、Bedrock）..."
+            placeholder="搜索网关或平台，如百炼、OpenRouter"
             aria-label="搜索云平台或网关名称"
             autocomplete="off"
           />
           <button type="button" class="price-search-clear" data-lb-search-clear aria-label="清空">×</button>
+        </div>
+        <div class="lb-sort" role="group" aria-label="每个模型内从低到高排序" data-lb-sort>
+          <button type="button" data-sort="latency" aria-pressed="true">响应耗时 <span aria-hidden="true">↑</span></button>
+          <button type="button" data-sort="price" aria-pressed="false">输入单价 <span aria-hidden="true">↑</span></button>
         </div>
         <div class="currency-switch" data-currency-switch>
           <button type="button" class="currency-btn is-active" data-currency="CNY">¥ CNY</button>
           <button type="button" class="currency-btn" data-currency="USD">$ USD</button>
         </div>
       </div>
+
+      <p class="lb-note"><strong>仅测网关响应</strong> HTTP 401 / 403 表示需要鉴权或访问受限。耗时包含错误响应，未验证模型可用性。 换算按 1 美元 ≈ 7 元。<a href="#board-method">排序与计费说明 ↓</a></p>
 
       <div data-leaderboard-stage>
         <!-- __LB_STAGE_START__ -->
@@ -278,38 +293,21 @@
               </div>
               <button type="button" class="hv-full-link" data-select-model="opus55">完整榜单 ↗</button>
             </header>
-            <p class="hv-card-desc">Anthropic 长程编码与多步 Agent 旗舰；国内团队可通过 OpenRouter 支付宝、AWS Bedrock 或智谱 GLM-6 协议兼容方案合规接入。</p>
-            <div class="hv-card-statline">
-              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥6.3/M
-            </div>
+            <p class="hv-card-desc">对比 Anthropic 直连、AWS Bedrock 与 Vertex AI。兼容 Claude Code 的其他模型列在参考区。</p>
+            <div class="hv-card-statline">实时低至 ¥28/百万输入 · 批处理低至 ¥14/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 (原生兼容 Claude Code)</a>
-                      <small>原生 /v1/messages · 立减10%</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -320,41 +318,41 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建纯净 IP 独享中转 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 独享IP防封</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic 官方异步批处理</a>
-                      <small>官方直连 · 24h 异步队列</small>
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic 官方直连 API</a>
+                      <small>海外主体与外币卡直充</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (151ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (151ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI (送 $300)</a>
+                      <small>GCP 新户赠 $300 试用金</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
@@ -365,10 +363,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (268ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (268ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">批处理 · 异步任务</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic 官方异步批处理</a>
+                      <small>官方直连 · 24h 异步队列</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建纯净 IP 独享中转 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 独享IP防封</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 (原生兼容 Claude Code)</a>
+                      <small>原生 /v1/messages · 立减10%</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -382,52 +425,20 @@
               <button type="button" class="hv-full-link" data-select-model="gpt63astra">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 顶级推理与跨文件重构旗舰，支持 95% 提示词缓存折扣与 5 折异步 Batch 批跑。</p>
-            <div class="hv-card-statline">
-              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥9/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥56/百万输入 · 批处理低至 ¥28/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (Qwen4/Coding 平替)</a>
-                      <small>大使专属 9 折 + 百万免费额度</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1397ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1397ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1397ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建独享 New-API 中转站 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 0%抽成不跑路</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -438,26 +449,11 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch 异步批处理</a>
-                      <small>美元直连 · 24h 异步返回</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (124ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (124ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
@@ -468,10 +464,70 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 301，未测试模型推理">301</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (59ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (59ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 301，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 301，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI 官方直连 API</a>
+                      <small>外币卡直充 · 0%加价</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">批处理 · 异步任务</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch 异步批处理</a>
+                      <small>美元直连 · 24h 异步返回</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建独享 New-API 中转站 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 0%抽成不跑路</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥56</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (Qwen4/Coding 平替)</a>
+                      <small>大使专属 9 折 + 百万免费额度</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1397ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -485,52 +541,20 @@
               <button type="button" class="hv-full-link" data-select-model="gpt62sol">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI 日常高频编码与工具调用主力，兼顾低首字响应延迟与大规模并发吞吐。</p>
-            <div class="hv-card-statline">
-              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥6.3/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥14/百万输入 · 批处理低至 ¥7/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 (国内编码主力平替)</a>
-                      <small>Coding 套餐专属立减 10%</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建独享 New-API 中转站 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 0%抽成</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -541,26 +565,11 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch 异步批处理</a>
-                      <small>美元直连 · 24h 批处理</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥7</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (124ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (124ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
@@ -571,10 +580,70 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 301，未测试模型推理">301</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (59ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (59ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 301，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 301，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI 官方直连 API</a>
+                      <small>外币卡直充 · 0%加价</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">批处理 · 异步任务</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch 异步批处理</a>
+                      <small>美元直连 · 24h 批处理</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥7</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建独享 New-API 中转站 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 0%抽成</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 (国内编码主力平替)</a>
+                      <small>Coding 套餐专属立减 10%</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -588,52 +657,20 @@
               <button type="button" class="hv-full-link" data-select-model="sonnet55">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Claude Code 与 IDE 编程日常主力，可对比海外合规云网关与国内持牌专票 Coding 套餐方案。</p>
-            <div class="hv-card-statline">
-              对比 7 家主流平台 · 网关握手在线 7/7 · 最低 ¥2.45/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥14/百万输入 · 批处理低至 ¥7/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 Token Plan (9折平替)</a>
-                      <small>大使专属 9 折 + 百万体验金</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1397ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1397ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1397ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 Coding (兼容 Claude)</a>
-                      <small>原生 /v1/messages · 立减10%</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -644,26 +681,41 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建纯净 IP 独享中转 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 独享IP</small>
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic 官方直连 API</a>
+                      <small>海外主体与外币卡直充</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aws.amazon.com/cn/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">亚马逊 AWS Bedrock (Claude)</a>
+                      <small>AWS 企业结算 · 0%加价</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">批处理 · 异步任务</th></tr><tr data-lb-group="batch">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
@@ -674,10 +726,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥7</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (151ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (151ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建纯净 IP 独享中转 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 独享IP</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fdf0eb;border-color:rgba(217, 119, 87, 0.26)" aria-hidden="true"><img class="brand-icon-img" src="/icons/claude.svg" alt="Claude icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱 GLM-6 Coding (兼容 Claude)</a>
+                      <small>原生 /v1/messages · 立减10%</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 Token Plan (9折平替)</a>
+                      <small>大使专属 9 折 + 百万体验金</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1397ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -691,37 +788,20 @@
               <button type="button" class="hv-full-link" data-select-model="gemini4carbon">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">Google 百万上下文多模态推理主力，AI Studio 提供免费开发限额，Vertex AI 新户享 $300 试用金。</p>
-            <div class="hv-card-statline">
-              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥14/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥28/百万输入 · 批处理低至 ¥14/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio (含免费层)</a>
-                      <small>提供免费开发限额 + 按量</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">248ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (248ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (248ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -732,41 +812,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建海外独享中转网关 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 0%加价</small>
+                      <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway (BYOK)</a>
+                      <small>自带 Key · 0% Token 抽成</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex 异步批处理</a>
-                      <small>GCP 官方 5 折离线队列</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">224ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (224ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (224ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：官方5折批跑）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
@@ -777,10 +842,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (212ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (212ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio (含免费层)</a>
+                      <small>提供免费开发限额 + 按量</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">248ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">批处理 · 异步任务</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex 异步批处理</a>
+                      <small>GCP 官方 5 折离线队列</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">224ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方5折批跑</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建海外独享中转网关 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 0%加价</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -789,87 +899,40 @@
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="16" height="16" decoding="async" /></span>
                 <strong>DeepSeek V4 Pro 平台比价与延迟</strong>
-                <span class="hv-card-meta">官方 ¥4.5/M</span>
+                <span class="hv-card-meta">官方 ¥6.3/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">国产高性价比推理与编码旗舰，全面支持硅基流动、阿里云百炼 9 折、火山方舟、腾讯云及官方直连开具专票。</p>
-            <div class="hv-card-statline">
-              对比 8 家主流平台 · 网关握手在线 8/8 · 最低 ¥1.12/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥4/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 SiliconFlow</a>
-                      <small>新号实名送 ¥16 算力金</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (海外多云备份)</a>
+                      <small>支付宝扫码 (+5.5%通道费)</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (官方 9 折通道)</a>
-                      <small>大使专属 9 折 + 百万免费Token</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥4.05</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1456ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.volcengine.com/product/ark?utm_source=apilatencytest.com&amp;utm_medium=tool_referral&amp;utm_campaign=leaderboard_zh" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="volcengine_ark" data-aff-placement="leaderboard_zh">字节火山方舟 (Volcengine)</a>
-                      <small>送 50 万额度 · 500万 TPM</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1500ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1500ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1500ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.tencent.com/product/hunyuan" target="_blank" rel="noopener noreferrer nofollow">腾讯云大模型知识引擎 / TI</a>
-                      <small>微信/对公结算 · 新户赠额度</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">2930ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2930ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2930ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
@@ -880,10 +943,85 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">740ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (740ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (740ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="aliyun_bailian" data-aff-placement="leaderboard_zh">阿里云百炼 (官方 9 折通道)</a>
+                      <small>大使专属 9 折 + 百万免费Token</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4.05</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1456ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.volcengine.com/product/ark?utm_source=apilatencytest.com&amp;utm_medium=tool_referral&amp;utm_campaign=leaderboard_zh" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="volcengine_ark" data-aff-placement="leaderboard_zh">字节火山方舟 (Volcengine)</a>
+                      <small>送 50 万额度 · 500万 TPM</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1500ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 SiliconFlow</a>
+                      <small>新号实名送 ¥16 算力金</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_zh">RunPod 独享云 GPU (vLLM)</a>
+                      <small>Serverless / 独享 Pod</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.54</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.vast.ai/?ref_id=913652" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="leaderboard_zh">Vast.ai 云端 H100 自托管 (vLLM)</a>
+                      <small>按秒计费 · 满载折合底价</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.12</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">357ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -892,42 +1030,40 @@
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
                 <strong>Qwen 4 Max 平台比价与延迟</strong>
-                <span class="hv-card-meta">官方 ¥10/M</span>
+                <span class="hv-card-meta">官方 ¥9.975/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="qwen4max">完整榜单 ↗</button>
             </header>
-            <p class="hv-card-desc">阿里通义旗舰多语言与编码模型，国内生产直连百炼享 9 折与百万免费 Token，大流量亦可租云 GPU 自部署。</p>
-            <div class="hv-card-statline">
-              对比 7 家主流平台 · 网关握手在线 6/7 · 最低 ¥1.26/M
-            </div>
+            <p class="hv-card-desc">对比 Qwen 4 Max 实时接口。其他规格的通义模型和自建 GPU 估算单列参考。</p>
+            <div class="hv-card-statline">实时低至 ¥9/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (Qwen 4 35B 高速版)</a>
-                      <small>注册送 ¥16 + 9B以下永久免费</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter (支付宝全球路由)</a>
+                      <small>支付宝扫码 (+5.5%通道费)</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">¥9.975</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
@@ -938,41 +1074,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥9</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1456ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_zh">RunPod 云端 GPU (Qwen4-35B)</a>
-                      <small>RTX 4090 / A100 按秒计费</small>
+                      <a href="https://bailian.console.aliyun.com/" target="_blank" rel="noopener noreferrer nofollow">阿里云百炼 (标准原价基准)</a>
+                      <small>支付宝 / 对公直充</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥1.26</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (355ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (355ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (海外无服务器云)</a>
-                      <small>0% 加价 · 欧美节点低延迟</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (479ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (479ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：国际企业云）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">¥10</strong></td>
+                <td class="hv-num-col"><span class="lb-missing" title="网关 HTTP 未测得，未测试模型推理">未测得</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">—</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 未测得，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 未测得，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
@@ -983,10 +1104,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥1.68</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_zh">RunPod 云端 GPU (Qwen4-35B)</a>
+                      <small>RTX 4090 / A100 按秒计费</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.26</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (海外无服务器云)</a>
+                      <small>0% 加价 · 欧美节点低延迟</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国际企业云</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (Qwen 4 35B 高速版)</a>
+                      <small>注册送 ¥16 + 9B以下永久免费</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥2.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -999,68 +1165,21 @@
               </div>
               <button type="button" class="hv-full-link" data-select-model="glm6">完整榜单 ↗</button>
             </header>
-            <p class="hv-card-desc">智谱新一代编码与 Agent 旗舰，官方提供永久免费 Flash 层与立减 10% 的 Coding 套餐，原生兼容 Claude Code。</p>
-            <div class="hv-card-statline">
-              对比 6 家主流平台 · 网关握手在线 6/6 · 最低 ¥1.33/M
-            </div>
+            <p class="hv-card-desc">按输入单价对比 GLM 6 接口。Flash 免费档和 Coding 套餐单列参考。</p>
+            <div class="hv-card-statline">实时低至 ¥1.96/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_bigmodel" data-aff-placement="leaderboard_zh">智谱开放平台 (Flash 永久免费)</a>
-                      <small>API 永久免费 + 实名送2000万</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥0</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1360ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1360ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1360ms) · ②官方公开标价核验 · ③固定单价计费 · ④海外电子收据（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (GLM-6 开源托管版)</a>
-                      <small>注册送 ¥16 代金券</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥1.96</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1646ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱开放平台 (GLM-6 Coding 9折)</a>
-                      <small>专属通道立减 10% · 兼容Claude</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1029ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
@@ -1071,11 +1190,71 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1456ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (1456ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1efff;border-color:rgba(109, 90, 255, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="SiliconFlow icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.siliconflow.cn/i/6HaFhJBg" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="siliconflow" data-aff-placement="leaderboard_zh">硅基流动 (GLM-6 开源托管版)</a>
+                      <small>注册送 ¥16 代金券</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.96</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1646ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_zh">RunPod 独享云 GPU (GLM-6)</a>
+                      <small>按秒计费私有 vLLM 实例</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥1.33</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_coding" data-aff-placement="leaderboard_zh">智谱开放平台 (GLM-6 Coding 9折)</a>
+                      <small>专属通道立减 10% · 兼容Claude</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥6.3</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1029ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#ecf3ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="GLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.bigmodel.cn/invite?icode=6gvB7e5rQx2ZIHd%2FTyhjun3uFJ1nZ0jLLgipQkYjpcA%3D" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="zhipu_bigmodel" data-aff-placement="leaderboard_zh">智谱开放平台 (Flash 永久免费)</a>
+                      <small>API 永久免费 + 实名送2000万</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥0</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">1360ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 未列缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="reference">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef2f6;border-color:rgba(30, 41, 59, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/kimi.svg" alt="Kimi icon" width="18" height="18" decoding="async" /></span>
@@ -1086,10 +1265,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">2509ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">国内云平台</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (2509ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (2509ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④支持国内企业专票/对公账单（类型：国内云平台）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 有发票信息"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1103,22 +1282,20 @@
               <button type="button" class="hv-full-link" data-select-model="grok47">完整榜单 ↗</button>
             </header>
             <p class="hv-card-desc">xAI 高速长上下文推理模型，支持 75% 缓存折扣，可通过 OpenRouter 支付宝、Cloudflare 边缘网关或官方直连调用。</p>
-            <div class="hv-card-statline">
-              对比 5 家主流平台 · 网关握手在线 5/5 · 最低 ¥14/M
-            </div>
+            <div class="hv-card-statline">实时低至 ¥14/百万输入</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>平台 / 结算与优惠</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">价格</button><button type="button" class="" data-rate-mode="discount">折扣</button></span></th>
-                    <th class="hv-num-col">网关</th>
-                    <th class="hv-num-col">握手</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">耗时</th>
                     <th class="hv-num-col">渠道类型</th>
                     <th class="hv-pulse-col">核验项</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -1129,26 +1306,11 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (16ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建海外纯净反代 (Vultr)</a>
-                      <small>新号送 $300 赠金 · 0%抽成</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (91ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：独享自建）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
@@ -1159,11 +1321,11 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="网关 HTTP 200，未测试模型推理">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (52ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (52ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 200，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#e8f5ed;border-color:rgba(47, 122, 75, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="BYOK Direct API icon" width="18" height="18" decoding="async" /></span>
@@ -1174,11 +1336,11 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">103ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">聚合网关</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (103ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (103ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：聚合网关）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
@@ -1189,10 +1351,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">在线</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 401，未测试模型推理">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">636ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">官方直连</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4项参数核验：①当日HTTPS网关握手在线 (636ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）" aria-label="4项参数核验：①当日HTTPS网关握手在线 (636ms) · ②官方公开标价核验 · ③支持提示词缓存折扣 · ④海外电子收据（类型：官方直连）"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 401，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">参考项 · 不参与实时排名</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_zh">自建海外纯净反代 (Vultr)</a>
+                      <small>新号送 $300 赠金 · 0%抽成</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">¥14</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="网关 HTTP 403，未测试模型推理">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">独享自建</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台" aria-label="网关 HTTP 403，未测试模型推理 · 列示价格 · 有缓存折扣 · 发票请咨询平台"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1220,7 +1397,7 @@
       <section class="pa-ledger-block" id="leaderboard-notes" aria-label="中转站连通率与防掺水判定矩阵">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">判定标准对照</span>
-          <h2>在线率、流式延迟与掺水评估三项指标怎么看</h2>
+          <h2>选好网关后如何验证延迟、吞吐和模型响应</h2>
         </div>
         <div class="price-table-wrap">
           <table class="price-table">
@@ -1269,9 +1446,9 @@
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">为什么网关握手在线，接进 Cursor 或 Claude Code 偶尔还是觉得慢？</h3>
+            <h3 class="pa-qa-q">为什么网关有响应，接进 Cursor 或 Claude Code 偶尔还是觉得慢？</h3>
             <div class="pa-qa-a">
-              <p>网关 HTTPS 握手测的是网络链路到 API 入口的往返耗时，而长上下文编码时的体感响应还受模型推理队列与流式（SSE）吐字速度影响。选定候选平台后，可先用站内测速台实测真实流式首字延迟（TTFT）。</p>
+              <p>网关耗时从发出 HTTPS 请求算到收到响应头，而长上下文编码时的体感响应还受模型推理队列与流式（SSE）吐字速度影响。选定候选平台后，可先用站内测速台实测真实流式首字延迟（TTFT）。</p>
             </div>
           </div>
           <div class="pa-qa-row">
@@ -1286,19 +1463,31 @@
       <section class="pa-ledger-block" aria-label="常见问题">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">FAQ</span>
-          <h2>榜单指标说明</h2>
+          <h2 id="board-method">榜单指标、排序与计费说明</h2>
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">卡片里的「渠道类型」与「4格指标条」分别代表什么？</h3>
             <div class="pa-qa-a">
-              <p>每一行展示四项客观指标（鼠标悬停四格条可看明细）：① 当日网关 HTTPS 端点真实握手状态与毫秒耗时；② 官方公开定价同步；③ 是否支持提示词缓存折扣；④ 是否支持开具国内企业增值税专票或对公账单。</p>
+              <p>渠道类型说明请求经过的平台。四格条依次给出最近一次 HTTP 探测结果、价格信息、缓存折扣和发票信息。将鼠标停在条形图上可查看详情。四格条不代表历史在线率。</p>
             </div>
           </div>
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">榜单排序依据是什么？</h3>
             <div class="pa-qa-a">
-              <p>各模型卡片按网关当日连通状态、国内直连实用度与输入单价综合排列，点击表头「价格 / 折扣」可一键切换具体单价与相对官方基准价的折扣比例。</p>
+              <p>每款模型的实时接口默认按 HTTPS 响应耗时从低到高排列，未测得耗时的放在最后。切换到输入价后，按每百万未缓存输入 Token 的单价从低到高排列。同值沿用数据表顺序。批处理和参考项单列，不计入实时最低价。</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">HTTP 状态码能说明模型可用吗？</h3>
+            <div class="pa-qa-a">
+              <p>榜单记录探测端收到响应头的时间。200 表示该网址响应成功，3xx 表示重定向，401 或 403 表示请求需要鉴权或被拒绝。探测不带密钥，不会运行模型。请用自己的接口做流式测试，确认模型权限和首字延迟。</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">实时价和批处理价有什么区别？</h3>
+            <div class="pa-qa-a">
+              <p>聊天和交互式编程请看实时价。Batch 任务会排队异步处理，适合离线评测和批量生成。自建 GPU 成本估算、其他模型和订阅方案仅供参考，实际费用还与输出量、缓存和平台附加费有关。</p>
             </div>
           </div>
         </div>

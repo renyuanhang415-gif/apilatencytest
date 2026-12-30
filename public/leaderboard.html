@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI API Relay Leaderboard - Uptime, Latency &amp; Price Snapshot</title>
-    <meta name="description" content="Side-by-side AI API relay and LLM gateway leaderboard comparing uptime, streaming latency, model-spoofing risk, and per-1M token pricing across 9 models." />
+    <title>AI API Relay Leaderboard - Gateway Latency &amp; Pricing</title>
+    <meta name="description" content="Compare LLM gateways by HTTPS response time and input price per million tokens. Sort real-time API rates by model and check batch pricing separately." />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/leaderboard.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="canonical" href="https://apilatencytest.com/leaderboard" />
     <link rel="alternate" hreflang="en" href="https://apilatencytest.com/leaderboard" />
@@ -23,7 +24,7 @@
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Side-by-side AI API relay and LLM gateway benchmark comparing observed availability, response latency, model-spoofing risk, and input token pricing."
+        "description": "Compare LLM gateways by HTTPS response time and input price per million tokens. Sort real-time API rates by model and check batch pricing separately."
       }
     </script>
     <script type="application/ld+json">
@@ -33,26 +34,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How should I use this AI API relay leaderboard?",
+            "name": "How are gateways ranked for each model?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the 2-column model overview to shortlist two or three gateways with high availability and low spoofing risk, then run a live streaming TTFT and protocol check with your own minimal test key before funding production traffic."
+              "text": "Real-time APIs are sorted by HTTPS response time, fastest first. Missing times appear last. Choose Input price to sort by the cost of one million uncached input tokens, lowest first. Ties keep their original order. Batch jobs and reference offers have separate sections and do not affect the real-time minimum."
             }
           },
           {
             "@type": "Question",
-            "name": "Why can a gateway with 99% HTTP uptime still stall in Cursor or Claude Code?",
+            "name": "Does an HTTP response mean the model is available?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Synthetic HTTP 200 pings do not detect reverse-proxy SSE chunk buffering, silent context truncation, or peak-hour token generation throttling below 15 tokens per second. Always verify live Time to First Token (TTFT) with streaming enabled."
+              "text": "The daily check measures time to response headers without an API key. A 200 means the target responded successfully. A 3xx indicates a redirect. A 401 or 403 means the request needs authorization or was denied. Run a streaming test with your own endpoint to verify model access and time to first token."
             }
           },
           {
             "@type": "Question",
-            "name": "How are gateways ordered inside each model card?",
+            "name": "Which price should I use for chat and coding?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Providers are ordered by daily live HTTPS handshake reachability and effective per-1M input token pricing, with a Price vs % Off toggle relative to official list rates."
+              "text": "Use the real-time input rate for interactive calls. Batch rates apply to asynchronous jobs such as offline evaluations. GPU estimates, alternative models and subscription offers are listed for reference. Output tokens, caching and gateway fees also affect your final bill."
             }
           }
         ]
@@ -159,22 +160,22 @@
       <nav class="hv-subnav" aria-label="Gateway and relay radar views">
         <span class="hv-subnav-root">Gateway &amp; Relay Radar ›</span>
         <a class="hv-subnav-tab" href="/pricing">Channel Pricing &amp; Bill Simulator</a>
-        <a class="hv-subnav-tab is-active" href="/leaderboard">Model Uptime &amp; Integrity Leaderboard</a>
+        <a class="hv-subnav-tab is-active" href="/leaderboard">Gateway Latency &amp; Pricing Leaderboard</a>
         <a class="hv-subnav-tab" href="/directory/llm-gateways">0%-Markup Gateways</a>
         <a class="hv-subnav-tab" href="/#test-tool">Live Key Tester ↗</a>
       </nav>
 
       <section class="pt-hero-band">
         <div class="pt-hero-left">
-          <h1>LLM Gateway Latency &amp; Pricing Leaderboard</h1>
+          <h1>AI API Relay Leaderboard and Latency Snapshot</h1>
           <div class="pt-telemetry-line">
             <span>Last verified: <strong data-updated-at>2026-12-30</strong></span>
             <span class="pa-meta-dot"></span>
-            <span>2-up side-by-side cards across 9 flagship models</span>
+            <span>9 models</span>
             <span class="pa-meta-dot"></span>
-            <span>Live daily HTTPS gateway handshake RTT &amp; public rate verification</span>
+            <span>Daily HTTPS checks and input rates</span>
           </div>
-          <p class="pt-hero-desc">Compare live HTTPS gateway handshake latency, routing architecture (1st-Party SLA, Hyperscaler, 0%-Fee Serverless Cloud, BYOK Edge Proxy, Private VPC GPU), and per-1M input token pricing across trusted global LLM providers. Click "Full Board" on any model card to inspect cache discounts and launch a live streaming TTFT probe.</p>
+          <p class="pt-hero-desc">Compare LLM gateways by model, HTTPS response time and input price per million tokens. Run a streaming test to measure time to first token.</p>
         </div>
         <div class="pt-hero-actions">
           <a class="pa-btn-soft" href="/#test-tool">Test My Key Live ↗</a>
@@ -184,16 +185,16 @@
 
       <section class="hv-kpi-strip" aria-label="Benchmark telemetry summary">
         <div class="hv-kpi-item">
-          <span>Verified Gateways</span>
-          <strong data-lb-stations-count>34 Cloud Endpoints</strong>
+          <span>Gateway checks</span>
+          <strong data-lb-stations-count>25 listed targets</strong>
         </div>
         <div class="hv-kpi-item">
           <span>Flagship Models</span>
           <strong data-lb-models-count>9 Models</strong>
         </div>
         <div class="hv-kpi-item">
-          <span>Verified Axes</span>
-          <strong>HTTPS Ping · Rate · Tier</strong>
+          <span>Metrics</span>
+          <strong>HTTPS · Price · Tier</strong>
         </div>
         <div class="hv-kpi-item">
           <span>Quick Model Drill-Down</span>
@@ -225,17 +226,23 @@
             class="price-search-input"
             type="search"
             data-lb-search
-            placeholder="Filter gateway or cloud (e.g. Bedrock, DeepInfra, Fireworks)..."
+            placeholder="Filter gateways, e.g. Bedrock, OpenRouter"
             aria-label="Filter gateways or channel groups"
             autocomplete="off"
           />
           <button type="button" class="price-search-clear" data-lb-search-clear aria-label="Clear">×</button>
+        </div>
+        <div class="lb-sort" role="group" aria-label="Sort each model in ascending order" data-lb-sort>
+          <button type="button" data-sort="latency" aria-pressed="true">Response time <span aria-hidden="true">↑</span></button>
+          <button type="button" data-sort="price" aria-pressed="false">Input price <span aria-hidden="true">↑</span></button>
         </div>
         <div class="currency-switch" data-currency-switch>
           <button type="button" class="currency-btn is-active" data-currency="USD">$ USD</button>
           <button type="button" class="currency-btn" data-currency="CNY">¥ CNY</button>
         </div>
       </div>
+
+      <p class="lb-note"><strong>Gateway checks only</strong> HTTP 401 / 403 means authentication is required or access was denied. Times include error responses. Model access is untested. Conversion uses $1 ≈ ¥7. <a href="#board-method">How ranking works ↓</a></p>
 
       <div data-leaderboard-stage>
         <!-- __LB_STAGE_START__ -->
@@ -249,82 +256,35 @@
               <button type="button" class="hv-full-link" data-select-model="opus55">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">Anthropic's flagship long-horizon coding and agent model across direct API, AWS Bedrock, Vertex AI, and BYOK gateways.</p>
-            <div class="hv-card-statline">
-              7 global gateways · 7/7 live HTTP reachable · From $2/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $4/M input · Batch from $2/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic Message Batches</a>
-                      <small>USD Direct · 24h Batch</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (151ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%" aria-label="4-point check: 1.Live HTTPS handshake online (151ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct API</a>
-                      <small>USD Direct · 0% Markup</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (149ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (149ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock (Claude)</a>
-                      <small>AWS Billing · 0% Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (268ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (268ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI (Claude)</a>
-                      <small>$300 New GCP Credit</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
@@ -335,10 +295,85 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct API</a>
+                      <small>USD Direct · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI (Claude)</a>
+                      <small>$300 New GCP Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock (Claude)</a>
+                      <small>AWS Billing · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">Batch · asynchronous jobs</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic Message Batches</a>
+                      <small>USD Direct · 24h Batch</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Self-Hosted LiteLLM (Vultr)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -351,68 +386,36 @@
               </div>
               <button type="button" class="hv-full-link" data-select-model="gpt63astra">Full Board ↗</button>
             </header>
-            <p class="hv-card-desc">OpenAI's top-tier reasoning and repo refactoring flagship ($8/M list input, 95% cached-read discount).</p>
-            <div class="hv-card-statline">
-              7 global gateways · 7/7 live HTTP reachable · From $4/M input
-            </div>
+            <p class="hv-card-desc">Compare real-time GPT-6.3 Astra requests with asynchronous jobs for large code reviews.</p>
+            <div class="hv-card-statline">Real-time from $8/M input · Batch from $4/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
-                      <small>USD Direct · 24h Window</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (124ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%" aria-label="4-point check: 1.Live HTTPS handshake online (124ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
-                      <small>USD Direct · 0% Markup</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (121ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (121ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
-                      <small>Azure Commit / PAYG</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (59ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (59ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
@@ -423,11 +426,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
+                      <small>Azure Commit / PAYG</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 301, inference untested">301</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 301, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 301, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
@@ -438,10 +456,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">103ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
+                      <small>USD Direct · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">Batch · asynchronous jobs</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
+                      <small>USD Direct · 24h Window</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Self-Hosted LiteLLM (Vultr)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$8</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -455,67 +518,35 @@
               <button type="button" class="hv-full-link" data-select-model="gpt62sol">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">OpenAI's everyday coding and tool-calling workhorse balancing fast streaming TTFT and low token cost.</p>
-            <div class="hv-card-statline">
-              7 global gateways · 7/7 live HTTP reachable · From $1/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $2/M input · Batch from $1/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
-                      <small>USD Direct · 24h Window</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (124ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%" aria-label="4-point check: 1.Live HTTPS handshake online (124ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
-                      <small>USD Direct · 0% Markup</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (121ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (121ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
-                      <small>Azure Enterprise PAYG</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (59ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (59ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
@@ -526,11 +557,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3fc;border-color:rgba(0, 120, 212, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/azure.svg" alt="Azure OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://azure.microsoft.com/en-us/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer nofollow">Azure OpenAI Service</a>
+                      <small>Azure Enterprise PAYG</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 301, inference untested">301</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">59ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 301, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 301, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
@@ -541,10 +587,55 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">103ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/pricing" target="_blank" rel="noopener noreferrer nofollow">OpenAI Direct API</a>
+                      <small>USD Direct · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">121ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">Batch · asynchronous jobs</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f2f4f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openai.svg" alt="OpenAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener noreferrer nofollow">OpenAI Batch API</a>
+                      <small>USD Direct · 24h Window</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">124ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Self-Hosted LiteLLM (Vultr)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -558,82 +649,35 @@
               <button type="button" class="hv-full-link" data-select-model="sonnet55">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">Default daily coding model for Claude Code and IDE workflows across 0%-markup clouds and hyperscalers.</p>
-            <div class="hv-card-statline">
-              7 global gateways · 7/7 live HTTP reachable · From $1/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $2/M input · Batch from $1/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic Message Batches</a>
-                      <small>USD Direct · 24h Batch</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (151ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%" aria-label="4-point check: 1.Live HTTPS handshake online (151ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct API</a>
-                      <small>USD Direct · 0% Markup</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (149ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (149ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock (Claude)</a>
-                      <small>AWS Billing · 0% Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (268ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (268ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI (Claude)</a>
-                      <small>$300 New GCP Credit</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
@@ -644,10 +688,85 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.anthropic.com" target="_blank" rel="noopener noreferrer nofollow">Anthropic Direct API</a>
+                      <small>USD Direct · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">149ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI (Claude)</a>
+                      <small>$300 New GCP Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(37, 99, 235, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/bedrock.svg" alt="AWS Bedrock icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer nofollow">AWS Bedrock (Claude)</a>
+                      <small>AWS Billing · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">268ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">Batch · asynchronous jobs</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f7f3ef;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/anthropic.svg" alt="Anthropic icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://docs.anthropic.com/en/docs/build-with-claude/message-batches" target="_blank" rel="noopener noreferrer nofollow">Anthropic Message Batches</a>
+                      <small>USD Direct · 24h Batch</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">151ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Self-Hosted LiteLLM (Vultr)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -661,82 +780,20 @@
               <button type="button" class="hv-full-link" data-select-model="gemini4carbon">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">Google's 1M-context multimodal reasoning flagship built for full-repository analysis and long documents.</p>
-            <div class="hv-card-statline">
-              6 global gateways · 6/6 live HTTP reachable · From $2/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $4/M input · Batch from $2/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex Batch API</a>
-                      <small>GCP Direct · 50% Batch</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">224ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (224ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%" aria-label="4-point check: 1.Live HTTPS handshake online (224ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: Batch 50%"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a>
-                      <small>Free Dev Tier + PAYG</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">248ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (248ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (248ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI</a>
-                      <small>$300 GCP Credit · SLA</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler" aria-label="4-point check: 1.Live HTTPS handshake online (212ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Hyperscaler"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
-                      <small>BYOK · 0% Token Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -747,10 +804,85 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (16ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (16ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
+                      <small>BYOK · 0% Token Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex AI</a>
+                      <small>$300 GCP Credit · SLA</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">212ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Hyperscaler</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf3ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/gemini.svg" alt="Google Gemini icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://aistudio.google.com" target="_blank" rel="noopener noreferrer nofollow">Google AI Studio</a>
+                      <small>Free Dev Tier + PAYG</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">248ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-batch"><th colspan="6">Batch · asynchronous jobs</th></tr><tr data-lb-group="batch">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#edf4ff;border-color:rgba(66, 133, 244, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vertexai.svg" alt="Google Vertex AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Google Vertex Batch API</a>
+                      <small>GCP Direct · 50% Batch</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">224ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Batch 50%</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Self-Hosted LiteLLM (Vultr)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -764,67 +896,35 @@
               <button type="button" class="hv-full-link" data-select-model="deepseekv4pro">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">High-efficiency open-weight reasoning model across 0%-markup serverless clouds and private vLLM GPUs.</p>
-            <div class="hv-card-statline">
-              9 global gateways · 9/9 live HTTP reachable · From $0.16/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $0.48/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra</a>
-                      <small>0% Markup · US/EU Hosted</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.48</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://novita.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Novita AI</a>
-                      <small>0% Markup · PAYG</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.52</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">538ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (538ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (538ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#edf1ff;border-color:rgba(77, 107, 254, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepseek.svg" alt="DeepSeek icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://platform.deepseek.com" target="_blank" rel="noopener noreferrer nofollow">DeepSeek Official API</a>
-                      <small>USD Direct · Disk Cache</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$0.9</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">740ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (740ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (740ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
@@ -835,11 +935,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$0.7</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">423ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra</a>
+                      <small>0% Markup · US/EU Hosted</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.48</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#e8f3ff;border-color:rgba(15, 111, 255, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/together.svg" alt="Together AI icon" width="18" height="18" decoding="async" /></span>
@@ -850,10 +965,70 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$0.7</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">515ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (515ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (515ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://novita.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Novita AI</a>
+                      <small>0% Markup · PAYG</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.52</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">538ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Confirm billing with provider" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Confirm billing with provider"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Vultr Cloud GPU (SGLang)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.29</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_en">RunPod Cloud GPU (vLLM)</a>
+                      <small>Serverless / Pod GPU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.22</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.vast.ai/?ref_id=913652" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="leaderboard_en">Vast.ai Spot H100 (vLLM)</a>
+                      <small>Hourly GPU Billing</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.16</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">357ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -862,87 +1037,40 @@
               <div class="hv-card-title">
                 <span class="inline-brand-icon" aria-hidden="true"><img class="brand-icon-img" src="/icons/qwen.svg" alt="Qwen icon" width="16" height="16" decoding="async" /></span>
                 <strong>Qwen 4 Max Global Gateways</strong>
-                <span class="hv-card-meta">List $1.43/M</span>
+                <span class="hv-card-meta">List $1.425/M</span>
               </div>
               <button type="button" class="hv-full-link" data-select-model="qwen4max">Full Board ↗</button>
             </header>
-            <p class="hv-card-desc">Alibaba's flagship multilingual model across official Model Studio, US/EU inference clouds, and GPUs.</p>
-            <div class="hv-card-statline">
-              9 global gateways · 9/9 live HTTP reachable · From $0.12/M input
-            </div>
+            <p class="hv-card-desc">Compare Qwen 4 Max API prices. Other Qwen variants and GPU estimates are listed separately.</p>
+            <div class="hv-card-statline">Real-time from $1.4/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (Qwen 4)</a>
-                      <small>0% Markup · US/EU</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.35</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff0ed;border-color:rgba(245, 80, 54, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://groq.com/pricing/" target="_blank" rel="noopener noreferrer nofollow">Groq Cloud (Qwen Fast)</a>
-                      <small>Free Dev Tier + PAYG</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">528ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (528ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (528ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Fireworks AI (Qwen 4)</a>
-                      <small>0% Markup · US Hosted</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">423ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#e8f3ff;border-color:rgba(15, 111, 255, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/together.svg" alt="Together AI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://www.together.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Together AI (Qwen 4)</a>
-                      <small>0% Markup · US/EU</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.5</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">515ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (515ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (515ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">$1.425</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff3eb;border-color:rgba(255, 106, 0, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="Alibaba Cloud icon" width="18" height="18" decoding="async" /></span>
@@ -953,10 +1081,115 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$1.4</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">1288ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (1288ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (1288ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Vultr Cloud GPU (Qwen 4)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.24</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_en">RunPod Cloud GPU (Qwen 4)</a>
+                      <small>Serverless / Pod GPU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.18</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://cloud.vast.ai/?ref_id=913652" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vast" data-aff-placement="leaderboard_en">Vast.ai Spot GPU (Qwen 4)</a>
+                      <small>Hourly GPU Billing</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.12</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">357ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://fireworks.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Fireworks AI (Qwen 4)</a>
+                      <small>0% Markup · US Hosted</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.45</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">423ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (Qwen 4)</a>
+                      <small>0% Markup · US/EU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.35</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#e8f3ff;border-color:rgba(15, 111, 255, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/together.svg" alt="Together AI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.together.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Together AI (Qwen 4)</a>
+                      <small>0% Markup · US/EU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.5</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">515ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff0ed;border-color:rgba(245, 80, 54, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/groq.svg" alt="Groq icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://groq.com/pricing/" target="_blank" rel="noopener noreferrer nofollow">Groq Cloud (Qwen Fast)</a>
+                      <small>Free Dev Tier + PAYG</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.4</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">528ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -969,53 +1202,36 @@
               </div>
               <button type="button" class="hv-full-link" data-select-model="glm6">Full Board ↗</button>
             </header>
-            <p class="hv-card-desc">Z.ai's agentic coding flagship offering an official $0 Flash tier alongside serverless and GPU clouds.</p>
-            <div class="hv-card-statline">
-              8 global gateways · 8/8 live HTTP reachable · From $0.14/M input
-            </div>
+            <p class="hv-card-desc">Compare GLM 6 API prices. The free Flash tier and self-hosted GPU estimates are listed separately.</p>
+            <div class="hv-card-statline">Real-time from $0.28/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="18" height="18" decoding="async" /></span>
+                    <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
                     <div class="hv-card-st-copy">
-                      <a href="https://api.z.ai" target="_blank" rel="noopener noreferrer nofollow">Z.ai Official (GLM-6 Flash)</a>
-                      <small>$0 Free API Tier</small>
+                      <a href="https://openrouter.ai/models" target="_blank" rel="noopener noreferrer nofollow">OpenRouter</a>
+                      <small>+5.5% Credit Top-Up Fee</small>
                     </div>
                   </div>
                 </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">808ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (808ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (808ms) · 2.Official public pricing · 3.Flat token billing · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (GLM-6)</a>
-                      <small>0% Markup · US/EU</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$0.28</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (479ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#fff2e8;border-color:rgba(234, 88, 12, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/fireworks.svg" alt="Fireworks AI icon" width="18" height="18" decoding="async" /></span>
@@ -1026,11 +1242,26 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$0.45</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">423ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud" aria-label="4-point check: 1.Live HTTPS handshake online (423ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 0%-Fee Cloud"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eaf5f8;border-color:rgba(13, 148, 136, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/deepinfra.svg" alt="DeepInfra icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://deepinfra.com/models" target="_blank" rel="noopener noreferrer nofollow">DeepInfra (GLM-6)</a>
+                      <small>0% Markup · US/EU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.28</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">479ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">0%-Fee Cloud</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="18" height="18" decoding="async" /></span>
@@ -1041,11 +1272,41 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$1</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">855ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (855ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (855ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://www.vultr.com/?ref=9942066-9J" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="vultr_gpu" data-aff-placement="leaderboard_en">Vultr Cloud GPU (GLM-6)</a>
+                      <small>$300 Free Cloud Credit</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.25</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://runpod.io?ref=2vhev9ns" target="_blank" rel="sponsored nofollow noopener" data-aff-provider="runpod" data-aff-placement="leaderboard_en">RunPod Cloud GPU (GLM-6)</a>
+                      <small>Serverless / Pod GPU</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0.19</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">355ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
@@ -1056,10 +1317,25 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$0.14</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">357ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (357ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Private VPC" aria-label="4-point check: 1.Live HTTPS handshake online (357ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Private VPC"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="reference">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/zai.svg" alt="Z.ai icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://api.z.ai" target="_blank" rel="noopener noreferrer nofollow">Z.ai Official (GLM-6 Flash)</a>
+                      <small>$0 Free API Tier</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$0</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">808ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · No cache discount listed · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1073,67 +1349,20 @@
               <button type="button" class="hv-full-link" data-select-model="grok47">Full Board ↗</button>
             </header>
             <p class="hv-card-desc">xAI's fast long-context reasoning model across official API, BYOK edge proxies, and unified routers.</p>
-            <div class="hv-card-statline">
-              5 global gateways · 5/5 live HTTP reachable · From $2/M input
-            </div>
+            <div class="hv-card-statline">Real-time from $2/M input</div>
             <div class="hv-card-table-wrap">
               <table class="hv-card-table">
                 <thead>
                   <tr>
                     <th>Gateway / Tier</th>
                     <th class="hv-num-col"><span class="hv-th-toggle" data-rate-mode-toggle><button type="button" class="is-active" data-rate-mode="price">Price</button><button type="button" class="" data-rate-mode="discount">% Off</button></span></th>
-                    <th class="hv-num-col">HTTPS</th>
-                    <th class="hv-num-col">Ping</th>
+                    <th class="hv-num-col">HTTP</th>
+                    <th class="hv-num-col">Time</th>
                     <th class="hv-num-col">Routing</th>
                     <th class="hv-pulse-col">Checks</th>
                   </tr>
                 </thead>
-                <tbody><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer nofollow">xAI Direct API</a>
-                      <small>USD Direct · 0% Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">636ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (636ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA" aria-label="4-point check: 1.Live HTTPS handshake online (636ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: 1st-Party SLA"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
-                      <small>BYOK · 0% Token Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (52ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
-                <td>
-                  <div class="hv-card-station">
-                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
-                    <div class="hv-card-st-copy">
-                      <a href="https://portkey.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Portkey AI Gateway</a>
-                      <small>BYOK · 0% Token Markup</small>
-                    </div>
-                  </div>
-                </td>
-                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
-                <td class="hv-num-col"><span class="hv-lat-num">103ms</span></td>
-                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (103ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
-              </tr><tr>
+                <tbody><tr data-lb-group="realtime">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef0ff;border-color:rgba(100, 103, 242, 0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/openrouter.svg" alt="OpenRouter icon" width="18" height="18" decoding="async" /></span>
@@ -1144,11 +1373,56 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">16ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (16ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK" aria-label="4-point check: 1.Live HTTPS handshake online (16ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Router / BYOK"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
-              </tr><tr>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#fff4ea;border-color:rgba(243, 128, 32, 0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/cloudflare.svg" alt="Cloudflare icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://developers.cloudflare.com/ai-gateway/" target="_blank" rel="noopener noreferrer nofollow">Cloudflare AI Gateway</a>
+                      <small>BYOK · 0% Token Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-ok" title="Gateway HTTP 200, inference untested">200</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">52ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 200, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar " style="background:#eef2f6;border-color:rgba(71, 85, 105, 0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/relay.svg" alt="API Gateway icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://portkey.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">Portkey AI Gateway</a>
+                      <small>BYOK · 0% Token Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">103ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-slate">Router / BYOK</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Confirm billing with provider"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-neutral"></i></span></td>
+              </tr><tr data-lb-group="realtime">
+                <td>
+                  <div class="hv-card-station">
+                    <span class="provider-avatar is-brand" style="background:#f1f3f5;border-color:rgba(24, 24, 27, 0.18)" aria-hidden="true"><img class="brand-icon-img" src="/icons/xai.svg" alt="xAI icon" width="18" height="18" decoding="async" /></span>
+                    <div class="hv-card-st-copy">
+                      <a href="https://console.x.ai" target="_blank" rel="noopener noreferrer nofollow">xAI Direct API</a>
+                      <small>USD Direct · 0% Markup</small>
+                    </div>
+                  </div>
+                </td>
+                <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 401, inference untested">401</span></td>
+                <td class="hv-num-col"><span class="hv-lat-num">636ms</span></td>
+                <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">1st-Party SLA</span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 401, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+              </tr><tr class="lb-group is-reference"><th colspan="6">Other rates · outside the real-time ranking</th></tr><tr data-lb-group="reference">
                 <td>
                   <div class="hv-card-station">
                     <span class="provider-avatar is-brand" style="background:#eef6ff;border-color:rgba(59, 130, 246, 0.22)" aria-hidden="true"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="18" height="18" decoding="async" /></span>
@@ -1159,10 +1433,10 @@
                   </div>
                 </td>
                 <td class="hv-num-col"><strong class="hv-price-main">$2</strong></td>
-                <td class="hv-num-col"><span class="hv-up-ok">Online</span></td>
+                <td class="hv-num-col"><span class="hv-up-warn" title="Gateway HTTP 403, inference untested">403</span></td>
                 <td class="hv-num-col"><span class="hv-lat-num">91ms</span></td>
                 <td class="hv-num-col"><span class="hv-spoof-tag is-emerald">Private VPC</span></td>
-                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="4-point check: 1.Live HTTPS handshake online (91ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Private VPC" aria-label="4-point check: 1.Live HTTPS handshake online (91ms) · 2.Official public pricing · 3.Prompt cache discount supported · 4.Routing tier: Private VPC"><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
+                <td class="hv-pulse-col"><span class="hv-vcheck-strip" title="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing" aria-label="Gateway HTTP 403, inference untested · Listed rate · Cache discount · Official or enterprise billing"><i class="hv-vseg is-warn"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i><i class="hv-vseg is-ok"></i></span></td>
               </tr></tbody>
               </table>
             </div>
@@ -1190,7 +1464,7 @@
       <section class="pa-ledger-block" id="leaderboard-notes" aria-label="Gateway benchmark acceptance thresholds">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">Diagnostic Thresholds</span>
-          <h2>AI API Relay Leaderboard Metrics vs Production Reality</h2>
+          <h2>What to Test After Comparing AI API Relays</h2>
         </div>
         <div class="price-table-wrap">
           <table class="price-table">
@@ -1256,19 +1530,31 @@
       <section class="pa-ledger-block" aria-label="Frequently asked questions">
         <div class="pa-ledger-header">
           <span class="pa-ledger-eyebrow">FAQ</span>
-          <h2>Routing Tiers &amp; Verification Methodology</h2>
+          <h2 id="board-method">Ranking, HTTP Status and Billing</h2>
         </div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
             <h3 class="pa-qa-q">What do the Routing Tiers and 4-segment verification bars measure?</h3>
             <div class="pa-qa-a">
-              <p>Instead of publishing unverified uptime claims, each row reports four deterministic checks (hover any 4-bar strip for details): (1) daily live HTTPS gateway handshake status and TTFB latency in milliseconds; (2) verified public pricing transparency; (3) prompt-cache read discount support; and (4) routing architecture—<strong>1st-Party SLA</strong> (direct model lab APIs), <strong>Hyperscaler</strong> (AWS Bedrock, Vertex AI, Azure), <strong>0%-Fee Cloud</strong> (DeepInfra, Fireworks, Together, Groq), <strong>Router / BYOK</strong> (Cloudflare AI Gateway, Portkey, OpenRouter), or <strong>Private VPC</strong> (self-hosted vLLM / LiteLLM on cloud GPUs).</p>
+              <p>Routing identifies the service path, such as a direct API, cloud provider or proxy. The four marks summarize the HTTP check, price listing, cache discount and billing information. Hover over the marks for details. They do not represent uptime history.</p>
             </div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">How are gateways ordered inside each model card?</h3>
+            <h3 class="pa-qa-q">How are gateways ranked for each model?</h3>
             <div class="pa-qa-a">
-              <p>Providers are ordered by live HTTPS reachability and effective input token cost. Use the "Price | % Off" toggle in any card header to switch between per-1M token rates and percentage savings relative to official first-party list pricing.</p>
+              <p>Real-time APIs are sorted by HTTPS response time, fastest first. Missing times appear last. Choose Input price to sort by the cost of one million uncached input tokens, lowest first. Ties keep their original order. Batch jobs and reference offers have separate sections and do not affect the real-time minimum.</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Does an HTTP response mean the model is available?</h3>
+            <div class="pa-qa-a">
+              <p>The daily check measures time to response headers without an API key. A 200 means the target responded successfully. A 3xx indicates a redirect. A 401 or 403 means the request needs authorization or was denied. Run a streaming test with your own endpoint to verify model access and time to first token.</p>
+            </div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Which price should I use for chat and coding?</h3>
+            <div class="pa-qa-a">
+              <p>Use the real-time input rate for interactive calls. Batch rates apply to asynchronous jobs such as offline evaluations. GPU estimates, alternative models and subscription offers are listed for reference. Output tokens, caching and gateway fees also affect your final bill.</p>
             </div>
           </div>
         </div>
