@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>2026 国内 AI Coding Plan 与 Token Plan 包月套餐比价计算器</title>
-    <meta name="description" content="在线对比 2026 阿里云百炼 Token Plan、智谱 GLM Coding Plan、Kimi、字节火山方舟、百度千帆、腾讯云与海外 Cursor、Claude Max 官方包月编程套餐月费、5 小时滚动限额与夜间闲时折扣，实时测算按量 API 盈亏分水岭。" />
+    <meta name="description" content="在线对比国内 AI Coding Plan 和按量 API 月费，测算智谱 GLM-5.4 的 5 小时与每周限额、阿里云百炼 Token Plan 剩余额度和 DeepSeek V4.1 Flash 峰谷费用，查看 Claude Code 等客户端接入配置。" />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/seo-landing.css" />
     <link rel="stylesheet" href="/radar-pages.css" />
+    <link rel="stylesheet" href="/zh-coding-plan.css" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -29,7 +30,7 @@
     "price": "0",
     "priceCurrency": "CNY"
   },
-  "description": "在线对比阿里云百炼 Token Plan、智谱 GLM Coding Plan、Kimi Coding Plan、火山方舟、百度千帆、腾讯云与 Cursor/Claude Max 包月编程套餐月费、5小时滚动限额与闲时折扣。"
+  "description": "在线对比国内 AI Coding Plan 和按量 API 月费，测算智谱 GLM-5.4 的 5 小时与每周限额、阿里云百炼 Token Plan 剩余额度和 DeepSeek V4.1 Flash 峰谷费用，查看 Claude Code 等客户端接入配置。"
 }
     </script>
     <script type="application/ld+json">
@@ -39,42 +40,50 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "阿里云百炼 Coding Plan 和现在的 Token Plan 是同一个套餐吗？",
+      "name": "阿里云百炼 Coding Plan 和 Token Plan 能共用地址吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "是的。阿里云百炼已将原 Coding Plan 全面升级整合为 Token Plan 订阅服务，按统一 Credits 额度计费（个人版分 Lite ¥39/2万 Credits、Essential ¥79/4.5万 Credits、Standard ¥139/8万 Credits、Pro ¥312/20万 Credits 四档），单套订阅即可在 Claude Code、Cursor 与 Qoder 中通调 Qwen4、DeepSeek、GLM 与 Kimi 模型。注意订阅生成的专属密钥前缀为 sk-sp-，与百炼默认按量 API Key 互不混用，且当月未用完的 Credits 不结转下月。"
+        "text": "接入前先核对控制台显示的产品名称。个人版 Token Plan 需要专属 sk-sp- 密钥和北京地域的套餐地址。旧版 Coding Plan、公共按量端点和工作空间地址不能随意替换。先单独开一个终端验证配置，再看同一时段的 Credits 明细。若普通 API 余额还在减少，检查项目配置、子代理和后台任务是否仍使用原来的按量密钥。"
       }
     },
     {
       "@type": "Question",
-      "name": "智谱 GLM Coding Plan 的 5 小时限额和高峰倍率是怎么扣减的？",
+      "name": "智谱 GLM-5.4 的 5 小时限额和每周限额怎么算？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "智谱 GLM Coding Plan 采用“5 小时滚动窗口 + 每周总积分上限”双层机制：Lite 档（¥49/月）每 5 小时约 80 次请求、周上限 10,000 积分；Pro 档（¥149/月）每 5 小时约 400 次请求、周上限 60,000 积分并完整支持旗舰 GLM-6；Max 档（¥469/月）每 5 小时约 1,600 次请求、周上限 140,000 积分。需注意每日北京时间 14:00 至 18:00 高峰时段调用旗舰模型会产生额外积分倍率消耗。"
+        "text": "以每万 Token 为单位，未命中输入、缓存读取、输出分别乘 4.6、1.1、16，三项相加。北京时间周一到周五 14 点到 18 点按全额计算，其他时间模型积分减半。Lite 每 5 小时 2,000 分，每周 10,000 分。两项都要够用，短时集中编码可能先触发 5 小时限制。工具调用另计，快速估算只算模型文本用量。"
       }
     },
     {
       "@type": "Question",
-      "name": "Kimi Coding Plan 的 Moderato、Allegretto、Allegro 对应现在什么档位？",
+      "name": "百炼用量包和升级到 Pro，哪个划算？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Moderato（¥99/月）、Allegretto（¥199/月）与 Allegro（¥699/月）是 Kimi 早期的意大利语音乐术语编程档位，目前已与 Kimi 统一会员体系（Plus ¥99、Pro ¥199、Max ¥699、Ultra ¥1,399）打通共享 Token 额度池。Kimi 的优势在于一次性读取数万行老旧代码库与长日志的长上下文稳定性。"
+        "text": "如果 10 个使用日扣了 40,000 Credits，预计本月用 22 天，整月就需要 88,000。Standard 自带 80,000，还能按原速度用 10 天。完整周期选 Standard 加一个 20,000 的用量包共 239 元，低于 Pro 的 312 元。中途升级按剩余时间和实际订单补差，补发额度也可能按比例折算，不能直接用这两个整月价格相减。"
       }
     },
     {
       "@type": "Question",
-      "name": "每天写代码不到 1.5 小时的轻度开发者，买包月 Coding Plan 划算还是充按量 API 划算？",
+      "name": "每天写代码不到两小时，买包月还是用按量 API？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "轻度或仅周末写代码的开发者优先选 0 月租按量 API（如硅基流动 SiliconFlow 跑 Qwen4-35B-A3B 或 DeepSeek，命中缓存后月均仅 ¥10～¥25，且账户余额永不过期）。因为所有包月 Token Plan / Coding Plan 的月度额度均按 30 天周期清零不结转，日均低于 30 轮对话时按量计费更省钱；日均超过 45 轮全职开发时，包月套餐可省下 65%～80%。"
+        "text": "先看请求数和上下文。一次对话可能让 Agent 读文件、反复修改再重试，每次请求的输入也不一样。若账单已经统计了所有请求，切到“按我的账单”，把缓存读取计入总输入，再单独填写其中命中的部分。对比整个月按量费用与能覆盖用量的套餐费用，别把一次对话固定当成一次扣费。"
       }
     },
     {
       "@type": "Question",
-      "name": "国内官方 Coding Plan 和第三方非官方 API 中转站有什么本质区别？",
+      "name": "Kimi Code、火山方舟和国内其他套餐怎么选？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "阿里云百炼、智谱、火山方舟、Kimi、百度千帆与腾讯云均由国内持牌大厂直营，国内网络直连免代理、支持支付宝/对公打款与增值税专用发票，绝无卷款跑路或注入隐藏系统提示词虚增账单的风险。若你手里正在使用第三方中转接口，建议先用本站首页防伪测速台检测是否存在隐藏 Token 膨胀或假流式缓冲。"
+        "text": "购买前核实客户端、模型版本和限额单位。Kimi Code 的订阅配置与开放平台 API 分开，方舟 Coding Plan 有专属地址。千帆和腾讯云的产品入口也不同。若同一版模型、积分换算或客户端权限尚未确认，本页只给出对应说明，不把其他模型或工具的月费计作节省。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cursor 或 Claude Code 还需要另付钱吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "计算器只比较模型调用费用。客户端可能要求另购会员才能使用自定义端点，内置补全、辅助模型和团队席位也可能单独收费。多人使用时先确认企业合同的授权范围、数据保留政策和发票条件，个人版试算并不涵盖这些费用。"
       }
     }
   ]
@@ -231,530 +240,243 @@
         <a class="pa-brand-chip" href="/zh/load-test"><img class="brand-icon-img" src="/icons/vllm.svg" alt="vLLM icon" width="16" height="16" decoding="async" /><span>并发压测</span></a>
       </nav>
 
-      <section class="pa-header-zone" data-zh-coding-plan-widget>
+      <section class="pa-header-zone cp" data-zh-coding-plan-widget>
         <div class="pa-hero-head">
           <div class="pa-hero-copy">
-            <div class="v3-hero-badges">
-              <span class="v3-crest"><img src="/icons/alibabacloud.svg" alt="阿里云百炼图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/zhipu.svg" alt="智谱 GLM 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/kimi.svg" alt="Kimi 图标" width="18" height="18" /><span>100% 持牌正规直连</span></span>
-              <span class="v3-crest"><img src="/icons/cursor.svg" alt="Cursor 图标" width="18" height="18" /><span class="v3-crest-x">×</span><img src="/icons/claudecode.svg" alt="Claude Code 图标" width="18" height="18" /><span>海内外同口径折算</span></span>
-            </div>
             <h1>AI Coding 包月套餐与按量比价计算器</h1>
-            <p class="pa-subtitle">同一套代码上下文口径下，横向算清阿里云百炼、智谱 GLM、Kimi、火山方舟与 Cursor / Claude Max 的月支出与 5 小时限额。</p>
-            <div class="pa-sync-meta">
-              <span>含百炼 sk-sp- 独立积分测算</span>
-              <span class="pa-meta-dot"></span>
-              <span>含智谱 5h 滚动窗口与高峰倍率</span>
-              <span class="pa-meta-dot"></span>
-              <span>一键生成 Claude Code 直连配置</span>
-            </div>
+            <p class="pa-subtitle">按同一模型算月费，再看百炼 Token Plan 能撑几天、智谱 GLM Coding Plan 会不会限流。</p>
           </div>
-          <a class="pa-btn-dark" href="/zh">手里有第三方中转 Key？测测是否虚标计费 ↗</a>
+          <button type="button" class="cp-link" id="share">分享估算参数 ↗</button>
         </div>
-
-        <div class="pa-kpi-ledger">
-          <div class="pa-kpi-cell is-highlight">
-            <div class="pa-kpi-top"><span>当前用量最省正规方案</span><span class="pa-pill pa-pill-emerald">最优匹配</span></div>
-            <div class="pa-kpi-num" data-zcp-winner>¥125.1/月</div>
-            <span class="pa-kpi-sub" data-zcp-winner-sub>阿里云百炼 Token Plan · Standard</span>
-          </div>
-          <div class="pa-kpi-cell is-highlight">
-            <div class="pa-kpi-top"><span>相比按量调海外 API 立省</span><span class="pa-pill pa-pill-emerald">降本幅度</span></div>
-            <div class="pa-kpi-num" data-zcp-save>省 ¥767/月</div>
-            <span class="pa-kpi-sub" data-zcp-save-sub>相比纯按量调海外 API 省 86%</span>
-          </div>
-          <div class="pa-kpi-cell">
-            <div class="pa-kpi-top"><span>5 小时峰值与月度消耗</span><span class="pa-pill pa-pill-slate">限流阈值</span></div>
-            <div class="pa-kpi-num" data-zcp-burst>~140 次 / 5h</div>
-            <span class="pa-kpi-sub" data-zcp-burst-sub>月折算约 62K 百炼 Credits</span>
-          </div>
-          <div class="pa-kpi-cell">
-            <div class="pa-kpi-top"><span>纯按量调海外满血 API</span><span class="pa-pill pa-pill-amber">对照基线</span></div>
-            <div class="pa-kpi-num" data-zcp-payg>¥892/月</div>
-            <span class="pa-kpi-sub">Sonnet 5.5 (82% 缓存命中折算)</span>
-          </div>
-        </div>
-
-        <div class="pa-control-dock">
-          <div class="v3-hook-bar">
-            <div class="v3-rig-status">
-              <span class="v3-live-dot"></span>
-              <span data-v3-rig-label>当前 85 轮/天 × 45K 上下文：阿里云百炼 Token Plan（¥125.1/月）比纯按量海外 API 月省 ¥767（-86%）</span>
+        <noscript>启用 JavaScript 即可试算。下方保留套餐价格、计费示例和官方文档。</noscript>
+        <form id="cp-form" autocomplete="off" data-clarity-mask="true">
+          <div class="cp-grid">
+            <div class="cp-box">
+              <div class="cp-row">
+                <h2>你的编程用量</h2>
+                <div class="cp-tabs" aria-label="输入方式">
+                  <button type="button" data-mode="quick" aria-pressed="true">快速估算</button>
+                  <button type="button" data-mode="bill" aria-pressed="false">按我的账单</button>
+                </div>
+              </div>
+              <div class="cp-fields">
+                <label>使用模型<select id="model">
+                  <option value="ds">DeepSeek V4.1 Flash 1214</option>
+                  <option value="glm">GLM-5.4</option>
+                </select></label>
+                <label>编程客户端<select id="tool" data-zcp-tool>
+                  <option value="claudecode">Claude Code</option>
+                  <option value="cline">Cline</option>
+                  <option value="opencode">OpenCode</option>
+                  <option value="cursor">Cursor / Grok Build</option>
+                  <option value="windsurf">Windsurf</option>
+                </select></label>
+              </div>
+              <label class="cp-check" id="cursor-note" hidden><input type="checkbox" id="cursor-ok" />已开通自定义 API 的权限，客户端费用另计</label>
+              <a id="mobile-result" href="#results"></a>
+              <div id="quick">
+                <div class="cp-tabs cp-presets" aria-label="常用场景">
+                  <button type="button" data-runs="25" data-ctx="25">轻度 · 25 轮</button>
+                  <button type="button" data-runs="85" data-ctx="45" aria-pressed="true">日常 · 85 轮</button>
+                  <button type="button" data-runs="195" data-ctx="65">重度 · 195 轮</button>
+                </div>
+                <div class="cp-fields">
+                  <label>日均对话轮数<input id="runs" data-zcp-runs type="number" min="1" max="10000" value="85" required /></label>
+                  <label>每轮请求数<input id="calls" type="number" min="1" max="100" value="1" required /></label>
+                  <label>每次输入 · 千 Token<input id="ctx" data-zcp-ctx type="number" min="0.001" max="1000" step="0.001" value="45" required /></label>
+                  <label>每次输出 · Token<input id="out" type="number" min="0" max="1000000" value="1800" required /></label>
+                </div>
+              </div>
+              <div id="bill" hidden>
+                <p>只填该模型同一批用量，含重试。汇总数据仅在本页计算，不填日志或密钥。</p>
+                <div class="cp-fields">
+                  <label>已统计使用日<input id="sample" type="number" min="1" max="31" value="10" required /></label>
+                  <label>总输入 · Token<input id="total" type="number" min="0" max="1000000000000" required /></label>
+                  <label>其中缓存命中 · Token<input id="cached" type="number" min="0" max="1000000000000" value="0" required /></label>
+                  <label>总输出 · Token<input id="generated" type="number" min="0" max="1000000000000" required /></label>
+                </div>
+              </div>
+              <div class="cp-fields">
+                <label>每月计划使用日<input id="days" type="number" min="1" max="31" value="22" required /></label>
+                <label id="hit-label">输入缓存命中率 %<input id="hit" type="number" min="0" max="100" value="60" required /></label>
+                <label id="ds-peak">高峰用量占比 %<input id="peak" type="number" min="0" max="100" value="50" required /></label>
+                <label>实际月费 · 元（选填）<input id="paid" type="number" min="0" max="100000000" step="0.01" placeholder="同用量的整月支出" /></label>
+              </div>
+              <p id="rates"></p>
             </div>
-            <div class="v3-hook-actions">
-              <button type="button" class="v3-hook-btn" data-v3-ping-btn>⚡ 测国内/海外直连延迟</button>
-              <button type="button" class="v3-hook-btn" data-v3-share-btn>🔗 复制算账链接</button>
-            </div>
-          </div>
-
-          <div class="pa-dock-top">
-            <div class="pa-segmented" role="tablist" aria-label="开发者日常写代码强度预设">
-              <button type="button" class="pa-seg-btn" data-zcp-preset data-runs="25" data-ctx="25" data-tool="claudecode" data-scope="all">轻度副业 · ~1.5h/天 (25轮)</button>
-              <button type="button" class="pa-seg-btn is-active" data-zcp-preset data-runs="85" data-ctx="45" data-tool="claudecode" data-scope="all">全职主力研发 · ~4h/天 (85轮)</button>
-              <button type="button" class="pa-seg-btn" data-zcp-preset data-runs="195" data-ctx="65" data-tool="claudecode" data-scope="all">重度多 Agent 并行 · 8h+/天 (195轮)</button>
-            </div>
-          </div>
-
-          <form onsubmit="return false;">
-            <div class="pa-inputs-grid" style="margin-top:10px">
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="zcpRuns">每日编码对话 / Agent 轮数</label><span class="pa-pill pa-pill-emerald" data-zcp-runs-val>85 轮/天</span></div>
-                <input id="zcpRuns" class="pa-range" type="range" min="10" max="260" step="5" value="85" data-zcp-runs />
+            <div class="cp-box cp-output" id="results">
+              <div class="cp-row">
+                <h2>月费对比</h2>
+                <a class="cp-link" id="jump" href="#ali">查百炼额度 ↓</a>
               </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="zcpCtx">单轮平均代码库上下文</label><span class="pa-pill pa-pill-emerald" data-zcp-ctx-val>45K Tokens</span></div>
-                <input id="zcpCtx" class="pa-range" type="range" min="15" max="100" step="5" value="45" data-zcp-ctx />
-              </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="zcpTool">主力编程客户端</label><span class="pa-pill pa-pill-neutral">IDE / CLI</span></div>
-                <select id="zcpTool" data-zcp-tool>
-                  <option value="claudecode" selected>Claude Code / Cline / OpenCode (支持接入国产包月)</option>
-                  <option value="cursor">Cursor / Windsurf 桌面 IDE</option>
-                </select>
-              </div>
-              <div class="pa-input-box">
-                <div class="pa-input-head"><label for="zcpScope">筛选范围</label><span class="pa-pill pa-pill-neutral">专票/海内外</span></div>
-                <select id="zcpScope" data-zcp-scope>
-                  <option value="all" selected>全部 8 家官方包月与按量基线</option>
-                  <option value="cn_invoice">仅看国内直连 · 可开企业增值税发票</option>
-                  <option value="global_cmp">国内包月双雄 vs Cursor / Claude Max</option>
-                </select>
-              </div>
-            </div>
-          </form>
-
-          <div class="v3-think-card" style="margin:12px 0 0">
-            <div style="font-size:12px;font-weight:700;color:#1e292b;margin-bottom:8px">📊 当前强度月费横评（含纯按量海外 API 红色对照线）</div>
-            <div class="v3-margin-bars" data-zcp-race-bars></div>
-          </div>
-
-          <div class="pa-board-card" style="margin-top:14px">
-            <div class="pa-table-scroll">
-              <table class="pa-table">
-                <thead>
-                  <tr>
-                    <th style="min-width:225px">官方平台与自动匹配档位</th>
-                    <th>月度额度、5h 窗口与闲时/高峰规则</th>
-                    <th>兼容工具与发票</th>
-                    <th class="is-num">折算实付月费</th>
-                    <th class="is-num" style="width:186px;white-space:nowrap">接入配置与官方优惠</th>
-                  </tr>
-                </thead>
-                <tbody data-zcp-tbody>
-<tr style="background:rgba(16,185,129,0.04)">
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="阿里云百炼 Token Plan icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">阿里云百炼 Token Plan</span>
-                    <span class="pa-pill pa-pill-emerald">当前最省</span>
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Standard 档 (80,000 Credits)</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">预估月耗 ~61.5K Credits · 3~4 路并发 Agent · 赠 Harness</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">通调 Qwen4/DeepSeek/GLM/Kimi · 22:00-08:00 夜间4~5折 · sk-sp- 独立密钥</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Claude Code / Cursor / Qoder</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#059669;font-family:var(--font-mono,monospace);font-size:15px">¥125.1<span style="font-size:11.5px;font-weight:600">/月</span></div>
-                 <div style="font-size:11.5px;color:#71717a;text-decoration:line-through">官网原价 ¥139/月</div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">专属 9 折 · 新客首月低至半价</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="aliyun_bailian" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-dark" style="height:29px;min-width:108px;padding:0 10px;font-size:12px;justify-content:center" href="https://www.aliyun.com/minisite/goods?userCode=o74a8uwz" data-aff-provider="aliyun_bailian" data-aff-placement="zh_coding_plan_calc" target="_blank" rel="sponsored nofollow noopener">领官方9折券 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/glm.svg" alt="智谱 GLM Coding Plan icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">智谱 GLM Coding Plan</span>
-                    <span class="pa-pill pa-pill-slate">官方折扣</span>
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Pro 主力档 (400次/5h · 周6万积分)</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">峰值约 140 次/5h · 完整解锁 GLM-6 旗舰 · 原生 /v1/messages</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">原生兼容 /api/anthropic 免转译 · 14:00-18:00 高峰期有倍率消耗</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Claude Code (原生) / Cline / Cursor</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥134.1<span style="font-size:11.5px;font-weight:600">/月</span></div>
-                 <div style="font-size:11.5px;color:#71717a;text-decoration:line-through">官网原价 ¥149/月</div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">拼好模立减 10% · 包年低至7折</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="zhipu_coding" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-dark" style="height:29px;min-width:108px;padding:0 10px;font-size:12px;justify-content:center" href="https://www.bigmodel.cn/glm-coding?ic=KNX11L4IUY" data-aff-provider="zhipu_coding" data-aff-placement="zh_coding_plan_calc" target="_blank" rel="sponsored nofollow noopener">拼团立减10% ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/siliconcloud.svg" alt="硅基流动 (按量直连) icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">硅基流动 (按量直连)</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">0 月租按 Token 扣费 · 余额不清零</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">月约 84.2M 输入 + 3.4M 输出 (旗舰编码模型口径)</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">L1 实名 1,000 RPM · 9B以下小模型永久免费 · 用多少扣多少</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Cline / Roo Code / OpenCode / Cursor</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥144.7<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">同级旗舰按量基准 · 适合混搭打杂</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="siliconflow" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-dark" style="height:29px;min-width:108px;padding:0 10px;font-size:12px;justify-content:center" href="https://cloud.siliconflow.cn/i/6HaFhJBg" data-aff-provider="siliconflow" data-aff-placement="zh_coding_plan_calc" target="_blank" rel="sponsored nofollow noopener">领¥16代金券 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/byok.svg" alt="百度千帆 / 腾讯云 Token Plan icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">百度千帆 / 腾讯云 Token Plan</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Token Plan Pro 通用积分池</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">通用积分抵扣池（支持 DeepSeek / GLM / 混元 / Kimi）</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">适合夜间跑自动化脚本或已有百度云/腾讯云企业账户抵扣</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Cursor / OpenClaw / Claude Code</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥159<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">千帆晚 22:00-08:00 闲时低至 2 折</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="aliyun_bailian" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="https://cloud.baidu.com/product/wenxinworkshop" target="_blank" rel="noopener">官网查看 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/kimi.svg" alt="Kimi Coding Plan (Kimi Code) icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">Kimi Coding Plan (Kimi Code)</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Pro / 原 Allegretto 档</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">会员与 Kimi Code 共享统一 Token 额度池</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">适合一次性投喂数万行历史遗留仓库与复杂排障日志</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Kimi Code / Claude Code / Cline</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥199<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">长上下文代码库整仓读取强项</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="kimi_code" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="https://www.kimi.com/" target="_blank" rel="noopener">官网查看 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/all.svg" alt="字节火山方舟 Coding Plan icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">字节火山方舟 Coding Plan</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Coding Plan Pro (多模型高并发档)</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">聚合豆包编码版 / DeepSeek / GLM / Kimi 自由切换</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">依托火山高并发推理池，团队高频调用不易撞 429 限流</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-emerald">支持国内专票</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Cursor / Claude Code / OpenClaw</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥200<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">支持 Auto 智能路由多模型</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                <button type="button" class="pa-btn-soft" data-zcp-show-cfg="volcengine" style="height:29px;min-width:64px;padding:0 9px;font-size:12px;justify-content:center;cursor:pointer">配置</button>
-                <a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="https://www.volcengine.com/product/ark" target="_blank" rel="noopener">官网查看 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/cursor.svg" alt="Cursor IDE 官方订阅 icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">Cursor IDE 官方订阅</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Standard ($30 + 按量超额)</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">含 Tab 补全与内置 Claude / GPT 额度池，超额转按量计费</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">需外币卡/美区支付 · 仅提供英文电子收据（无国内专票）</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-neutral">仅海外电子收据</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Cursor 专属桌面 IDE</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥476<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">2026 改版 $8/$30/$100/$200 额度池</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                
-                <a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="https://www.cursor.com/pricing" target="_blank" rel="noopener">官方定价 ↗</a>
-              </div>
-            </td>
-          </tr><tr>
-            <td>
-              <div style="display:flex;align-items:center;gap:10px">
-                <img class="brand-icon-img" src="/icons/claudecode.svg" alt="Claude Code 官方 (Pro / Max) icon" width="22" height="22" decoding="async">
-                <div>
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                    <span style="font-weight:700;color:#202829">Claude Code 官方 (Pro / Max)</span>
-                    
-                  </div>
-                  <div style="font-size:12px;color:#059669;font-weight:600;margin-top:2px">Claude Max 5x ($100/月 · 5倍窗口)</div>
-                </div>
-              </div>
-            </td>
-            <td>
-              <div style="font-size:12.5px;color:#202829;font-weight:600">5 小时滚动硬上限（峰值需承受 ~140 轮/5h），0 超额账单</div>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:2px">需海外支付与合规网络环境，国内直连易触发账号风控封禁</div>
-            </td>
-            <td style="white-space:nowrap">
-              <span class="pa-pill pa-pill-neutral">仅海外电子收据</span>
-              <div style="font-size:11.5px;color:#5c6668;margin-top:3px">Claude Code CLI / 官方插件</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="font-weight:800;color:#202829;font-family:var(--font-mono,monospace);font-size:15px">¥725<span style="font-size:11.5px;font-weight:600">/月</span></div>
-              <div style="font-size:11px;color:#047857;margin-top:2px">满血 Opus 5.5 架构重构天花板</div>
-            </td>
-            <td class="is-num" style="white-space:nowrap">
-              <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap">
-                
-                <a class="pa-btn-soft" style="height:29px;min-width:92px;padding:0 10px;font-size:12px;justify-content:center" href="/zh/guides/claude-openrouter-china">防封指南 →</a>
-              </div>
-            </td>
-          </tr>
-</tbody>
-              </table>
+              <div id="summary" role="status"></div>
+              <div id="options"></div>
+              <p id="disclosure">按可覆盖用量的续费价排序。带“推广”的链接可能产生佣金，不影响排序。费用为人民币估算，不含客户端订阅。</p>
             </div>
           </div>
 
-          <div data-zcp-cfg-box style="margin-top:16px;padding:15px;border-radius:12px;background:#f8fafb;border:1px solid #d5dcdd">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px">
-              <div style="font-size:13.5px;font-weight:800;color:#202829" data-zcp-cfg-title>阿里云百炼 Token Plan（sk-sp- 订阅专属密钥接入 Claude Code / OpenCode）</div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px">
-                <button type="button" class="pa-seg-btn is-active" data-zcp-cfg-tab="aliyun_bailian" style="height:28px;font-size:12px">百炼 Token Plan</button>
-                <button type="button" class="pa-seg-btn" data-zcp-cfg-tab="zhipu_coding" style="height:28px;font-size:12px">智谱 GLM Coding</button>
-                <button type="button" class="pa-seg-btn" data-zcp-cfg-tab="siliconflow" style="height:28px;font-size:12px">硅基流动按量</button>
-                <button type="button" class="pa-btn-dark" data-zcp-cfg-copy style="height:28px;padding:0 12px;font-size:12px">复制环境变量</button>
-              </div>
+          <section class="cp-box" id="glm" hidden>
+            <div class="cp-row">
+              <h2><img src="/icons/zhipu.svg" width="23" height="23" alt="智谱标志" />智谱 GLM-5.4 双限额</h2>
+              <select id="tier" aria-label="查看智谱档位"><option>Lite</option><option>Pro</option><option>Max</option></select>
             </div>
-            <p style="margin:0 0 8px;font-size:12px;color:#7c4a03;background:#fff7e8;border:1px solid #f3d9a4;padding:6px 10px;border-radius:8px" data-zcp-cfg-note></p>
-            <pre class="code" data-zcp-cfg-pre style="margin:0;font-size:12.5px;line-height:1.55;overflow-x:auto"></pre>
+            <div class="cp-grid">
+              <div>
+                <div id="windows">
+                  <p>填同一订阅周最忙的连续 5 小时和整周请求数。下方是独立示例，不由日均轮数推断。</p>
+                  <div class="cp-fields">
+                    <label>5 小时请求数<input id="r5" type="number" min="0" max="10000000" value="60" /></label>
+                    <label>其中高峰占比 %<input id="p5" type="number" min="0" max="100" value="100" required /></label>
+                    <label>7 天总请求数<input id="r7" type="number" min="0" max="10000000" value="425" /></label>
+                    <label>全周高峰占比 %<input id="p7" type="number" min="0" max="100" value="50" required /></label>
+                  </div>
+                </div>
+                <div id="points" hidden>
+                  <p>填最忙的连续 5 小时与整个订阅周所需积分。账单已含高峰和缓存因素，不重复打折。</p>
+                  <div class="cp-fields">
+                    <label>5 小时积分<input id="g5" type="number" min="0" max="100000000" step="any" /></label>
+                    <label>7 天总积分<input id="g7" type="number" min="0" max="100000000" step="any" /></label>
+                  </div>
+                </div>
+                <p>北京时间周一至周五 14–18 点为高峰，其余时段模型积分减半。5 小时逐笔恢复，周额度从订阅时刻起算。<a href="https://docs.bigmodel.cn/cn/coding-plan/overview">智谱积分规则 ↗</a></p>
+              </div>
+              <div id="meters" aria-live="polite"></div>
+            </div>
+            <details><summary>核对个人版月价 · 可按订单修改</summary>
+              <div class="cp-fields">
+                <label>Lite 月价 · 元<input id="price0" type="number" min="0.01" max="1000000" step="0.01" value="118" required /></label>
+                <label>Pro 月价 · 元<input id="price1" type="number" min="0.01" max="1000000" step="0.01" value="538" required /></label>
+                <label>Max 月价 · 元<input id="price2" type="number" min="0.01" max="1000000" step="0.01" value="1078" required /></label>
+              </div>
+              <p>新版月付参考价以结算页为准。旧版续费、团队版和额外加油包不参与本表计算。</p>
+            </details>
+          </section>
+
+          <section class="cp-box" id="ali">
+            <div class="cp-row">
+              <h2><img src="/icons/alibabacloud.svg" width="23" height="23" alt="百炼标志" />百炼 Token Plan 还够用几天？</h2>
+              <button class="cp-link" type="button" id="example">试算 4 万 Credits 示例</button>
+            </div>
+            <div class="cp-grid">
+              <div>
+                <div class="cp-fields">
+                  <label>当前个人版套餐<select id="current"><option>Lite</option><option>Essential</option><option selected>Standard</option><option>Pro</option></select></label>
+                  <label>本周期已使用天数<input id="elapsed" type="number" min="1" max="31" value="10" required /></label>
+                  <label>已用 Credits（含加购）<input id="spent" type="number" min="0" max="1000000000" step="any" placeholder="按控制台明细填写" /></label>
+                  <label>预计每月使用日<input id="ali-days" type="number" min="1" max="31" value="22" required /></label>
+                </div>
+                <label class="cp-check"><input type="checkbox" id="same" />与上方同模型、同月用量，纳入月费对比</label>
+                <label class="cp-check" id="offer" hidden><input type="checkbox" id="intro" />本人所有账号均未购个人版，按新客首月价试算（北京时间 2027 年 1 月 1 日零时截止）</label>
+                <p>按使用日均值预测，剩余天数只计套餐内额度。混合模型可单独查余量。<a href="https://help.aliyun.com/zh/model-studio/token-plan-usage-quota">查看额度规则 ↗</a></p>
+              </div>
+              <div id="forecast" aria-live="polite"></div>
+            </div>
+          </section>
+        </form>
+        <div class="cp-box" id="setup" tabindex="-1">
+          <div class="cp-row">
+            <h2>接入配置</h2>
+            <select aria-label="配置服务商" id="provider">
+              <option value="api">原厂按量 API</option>
+              <option value="ali">百炼 Token Plan</option>
+              <option value="glm">智谱 Coding Plan</option>
+              <option value="kimi">Kimi Code</option>
+              <option value="ark">火山方舟 Coding Plan</option>
+              <option value="silicon">硅基流动按量</option>
+              <option value="baidu">百度千帆</option>
+              <option value="tencent">腾讯云</option>
+            </select>
           </div>
-        </div>
-
-        <div class="pa-amber-note" style="margin-top:14px">
-          <strong>包月 vs 按量黄金分水岭：</strong>所有官方包月套餐（百炼 Token Plan、智谱 GLM Coding、火山、Kimi）的月度额度均<strong>按 30 天清零不结转</strong>。若你日均少于 <strong>30 轮</strong>（仅下班或周末写代码），直接充 <strong>硅基流动 0 月租按量 API</strong>（月花 ¥10～¥25 且余额永不过期）最划算；一旦日均超过 <strong>45 轮</strong>全职写代码，开通<strong>阿里云百炼 9 折 Token Plan</strong> 或 <strong>智谱 GLM Coding 拼团 9 折</strong>可比纯按量省下 70% 以上。
-        </div>
-      </section>
-
-      <section class="pa-ledger-block">
-        <div class="pa-ledger-header">
-          <span class="pa-ledger-eyebrow">2026 年 12 月核验 · 全档位参数速查表</span>
-          <h2>国内六大官方 Coding Plan / Token Plan 档位与隐藏计费规则对照</h2>
-        </div>
-        <div class="pa-board-card">
-          <div class="pa-table-scroll">
-            <table class="pa-table">
-              <thead>
-                <tr>
-                  <th>官方平台</th>
-                  <th>个人版主力档位与官网挂牌价</th>
-                  <th>包含模型范围</th>
-                  <th>闲时特惠 / 高峰限制细节</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>
-                    <div class="pa-entity">
-                      <span class="pa-logo-circle is-top" style="background:#fff4ec;border-color:rgba(255,106,0,0.25)" aria-hidden="true"><img class="brand-icon-img" src="/icons/alibabacloud.svg" alt="阿里云百炼 icon" width="20" height="20" decoding="async" /></span>
-                      <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>阿里云百炼 Token Plan</span><span class="pa-pill pa-pill-emerald">专属9折</span></div>
-                        <span class="pa-entity-sub">原百炼 Coding Plan 全面升级</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="mono">Lite ¥39 (20K) · Essential ¥79 (45K)<br />Standard ¥139 (80K) · Pro ¥312 (200K)</td>
-                  <td>Qwen4-Max/Plus、DeepSeek、GLM、Kimi、MiniMax 多模型通调</td>
-                  <td>每晚 <code>22:00–08:00</code> 部分模型享 4～5 折积分；专属 <code>sk-sp-</code> 密钥与按量 Key 独立；可叠 ¥100/20K 加油包</td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="pa-entity">
-                      <span class="pa-logo-circle is-top" style="background:#eef4ff;border-color:rgba(37,99,235,0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/glm.svg" alt="智谱 GLM Coding icon" width="20" height="20" decoding="async" /></span>
-                      <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>智谱 GLM Coding Plan</span><span class="pa-pill pa-pill-emerald">立减10%</span></div>
-                        <span class="pa-entity-sub">原生 /api/anthropic 接口</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="mono">Lite ¥49 (80次/5h · 周1万分)<br />Pro ¥149 (400次/5h) · Max ¥469 (1,600次/5h)</td>
-                  <td>GLM-6 旗舰编程版 + GLM-6-Flash 高速副模型（Lite 对旗舰有限制）</td>
-                  <td>原生兼容 Claude Code <code>/v1/messages</code> 零转译；注意每日 <code>14:00–18:00</code> 高峰期调用旗舰有倍率消耗</td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#f3f4f6;border-color:rgba(24,24,27,0.16)" aria-hidden="true"><img class="brand-icon-img" src="/icons/kimi.svg" alt="Kimi Coding Plan icon" width="20" height="20" decoding="async" /></span>
-                      <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>Kimi Coding Plan</span></div>
-                        <span class="pa-entity-sub">Plus / Pro / Max (原音乐档位)</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="mono">Plus (原 Moderato) ¥99/月<br />Pro (原 Allegretto) ¥199 · Max (原 Allegro) ¥699</td>
-                  <td>Kimi K3.1 / K2.5 长上下文编程与深度研究统一模型池</td>
-                  <td>与 Kimi 会员共享统一额度池，超长历史代码仓库整仓读取与日志定位表现突出</td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#eef2ff;border-color:rgba(79,70,229,0.2)" aria-hidden="true"><img class="brand-icon-img" src="/icons/all.svg" alt="火山方舟 icon" width="20" height="20" decoding="async" /></span>
-                      <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>字节火山方舟 Coding Plan</span></div>
-                        <span class="pa-entity-sub">Coding Plan + Agent Plan</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="mono">Coding Plan Lite ¥40/月 (新客首月特惠)<br />Coding Plan Pro ~¥200/月</td>
-                  <td>豆包编码版、DeepSeek、GLM、Kimi 多模型自由切换</td>
-                  <td>内置 <code>Auto</code> 智能路由模式按任务复杂度自动选模型，企业级并发池稳定</td>
-                </tr>
-                <tr>
-                  <td>
-                    <div class="pa-entity">
-                      <span class="pa-logo-circle" style="background:#ecfdf5;border-color:rgba(16,185,129,0.24)" aria-hidden="true"><img class="brand-icon-img" src="/icons/byok.svg" alt="千帆与腾讯云 icon" width="20" height="20" decoding="async" /></span>
-                      <div class="pa-entity-meta">
-                        <div class="pa-entity-title"><span>百度千帆 / 腾讯云 TokenHub</span></div>
-                        <span class="pa-entity-sub">通用积分池 Token Plan</span>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="mono">千帆 Mini ¥4.9尝鲜 / Lite 首购¥19.9<br />腾讯云 Token Plan Lite ¥39/月起</td>
-                  <td>千帆聚合 DeepSeek/GLM/Kimi；腾讯云聚合混元/MiniMax/DeepSeek/GLM</td>
-                  <td>百度千帆每日 <code>22:00–08:00</code> 夜间闲时调用 DeepSeek / GLM 低至 <strong>2 折</strong>积分消耗</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="cp-grid">
+            <div>
+              <h3 id="config-label"></h3>
+              <p id="config-note"></p>
+              <div id="actions" class="cp-actions"></div>
+            </div>
+            <div id="snippet">
+              <pre id="code" data-clarity-mask="true"></pre>
+              <button class="pa-btn-soft" id="copy" type="button">复制配置</button>
+            </div>
+          </div>
+          <div class="cp-row cp-ping">
+            <p id="latency" role="status">浏览器只测服务域名往返时间，不传密钥，不代表模型出字速度或鉴权成功。</p>
+            <button type="button" class="cp-link" id="probe">实测直连延迟 ↗</button>
           </div>
         </div>
       </section>
 
-      <section class="pa-ledger-block">
-        <div class="pa-ledger-header">
-          <span class="pa-ledger-eyebrow">避坑实操指南</span>
-          <h2>买包月 Coding Plan 前必须算清的三个实战细节</h2>
+      <section class="pa-ledger-block cp">
+        <div class="pa-ledger-header cp-row">
+          <h2>国内 AI Coding Plan 与 Token Plan 套餐速查</h2>
+          <select id="scope" data-zcp-scope aria-label="速查范围">
+            <option value="all">全部方案</option>
+            <option value="cn_invoice">国内平台</option>
+            <option value="global_cmp">百炼、智谱与海外工具</option>
+          </select>
         </div>
+        <div class="cp-table">
+          <table>
+            <thead><tr><th>平台与产品</th><th>月费或计费口径</th><th>选购前核对</th><th>接入与定价</th></tr></thead>
+            <tbody>
+              <tr><th>百炼 Token Plan</th><td>Lite ¥39 · Essential ¥79<br />Standard ¥139 · Pro ¥312</td><td>依次为 2 万、4.5 万、8 万、20 万 Credits。用尽后可按每包 ¥100 补 2 万，有效期一个月，最多同时持有五包。</td><td><a href="https://help.aliyun.com/zh/model-studio/token-plan-personal-overview">个人版权益 ↗</a></td></tr>
+              <tr><th>智谱 GLM Coding Plan</th><td>Lite / Pro / Max<br />个人版双限额</td><td>每 5 小时分别为 2,000、12,000、28,000 分。每周分别为 1 万、6 万、14 万分。加油包另算。</td><td><a href="https://docs.bigmodel.cn/cn/coding-plan/overview">积分规则 ↗</a></td></tr>
+              <tr data-region="cn"><th>Kimi Code</th><td>权益以当前会员档位为准</td><td>Claude Code 使用专属 coding 地址。先检查会员剩余额度，再决定是否另购开放平台 API。</td><td><a href="https://www.kimi.com/code/docs/third-party-tools/claude-code.html">Kimi 配置 ↗</a></td></tr>
+              <tr data-region="cn"><th>火山方舟 Coding Plan</th><td>按所购档位核算</td><td>区分 Anthropic 和 OpenAI 兼容协议，后者地址以 /v3 结尾。请核对开通模型。</td><td><a href="https://docs.volcengine.com/docs/ark/coding-plan-personal-ai-other-tools?lang=zh">方舟接入 ↗</a></td></tr>
+              <tr data-region="cn"><th>百度千帆</th><td>按当前产品和模型核对</td><td>先确认套餐支持的模型版本、扣减单位和接入工具。</td><td><a href="https://cloud.baidu.com/product/wenxinworkshop">千帆产品 ↗</a></td></tr>
+              <tr data-region="cn"><th>腾讯云</th><td>按订阅与个人权限核对</td><td>先确认所购套餐对应的密钥、区域和模型列表。</td><td><a href="https://cloud.tencent.com/act/pro/tokenplan">腾讯云套餐 ↗</a></td></tr>
+              <tr data-region="cn"><th>硅基流动</th><td>按量 API</td><td>比较同一模型版本的输入、输出和缓存价。模型名称可能带组织前缀。</td><td><a href="https://cloud.siliconflow.cn/models" data-aff-provider="siliconflow" data-aff-placement="zh_plan_reference" rel="sponsored nofollow noopener">查看模型 · 推广 ↗</a></td></tr>
+              <tr data-region="global"><th>Cursor / Grok Build</th><td>客户端订阅</td><td>确认账户能否自定义 Base URL。已有会员费用与 API 用量应分开核算。</td><td><a href="https://cursor.com/pricing">会员价格 ↗</a></td></tr>
+              <tr data-region="global"><th>Claude Pro / Max</th><td>官方订阅</td><td>如需比较 Claude 自身不同订阅档位，可使用独立计算器。</td><td><a href="/zh/calculators/claude-code-pricing">Claude 算账 →</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>价格与规则核对日期为 2026 年 12 月 30 日。这里比较中国大陆个人版，促销、发票和续费条件以结算页为准。更多模型见<a href="/zh/cn-llm-api-pricing">国内 API 按量比价</a>。</p>
+      </section>
+
+      <section class="pa-ledger-block">
+        <div class="pa-ledger-header"><h2>买包月前，先算清同模型按量费用和额度缺口</h2></div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">为什么阿里云百炼买完 Token Plan 后，原来的 API Key 还是在扣按量余额？</h3>
-            <div class="pa-qa-a"><p>这是最多人踩的配置坑：阿里云百炼的<strong>订阅制 Token Plan</strong> 与默认的<strong>按量付费（Pay-As-You-Go）</strong>在计费底层完全隔离。开通套餐后，必须进入百炼控制台的「Token Plan 专区」单独复制以 <code>sk-sp-</code> 开头的订阅专属密钥填进 Claude Code 或 Cursor；如果继续填旧的普通 <code>sk-</code> 按量密钥，系统仍会直接扣你阿里云账户现金余额而不会抵扣套餐 Credits。</p></div>
+            <h3 class="pa-qa-q">DeepSeek V4.1 Flash 每月要花多少钱？</h3>
+            <div class="pa-qa-a"><p>按 1214 版本，每月用 22 天，每天 85 次请求，每次输入 45,000、输出 1,800 Token，月输入合计 8,415 万，输出 336.6 万。若输入有 60% 命中缓存，全高峰约 ¥96.27，全闲时约 ¥48.13。假设各时段请求结构相同，半数用量在高峰约 ¥72.20。只有能覆盖这些用量且整月花费更低，包月才有价格优势。<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek 原厂价格 ↗</a></p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">智谱 GLM Coding Plan 和阿里云百炼 Token Plan 二选一怎么挑？</h3>
-            <div class="pa-qa-a"><p>看你的主力客户端与模型偏好：如果你重度使用终端里的 <strong>Claude Code CLI</strong>，<strong>智谱 GLM Coding Plan（Pro ¥149，拼团立减 10% 后约 ¥134）</strong>原生开放了 <code>https://open.bigmodel.cn/api/anthropic</code> 端点，不需要搭任何本地协议转换器就能丝滑跑满工具调用与 MCP；如果你喜欢在 <strong>Qwen4-Max、DeepSeek-V4.1、GLM、Kimi</strong> 多家模型之间随时切换，或者经常在晚 22:00 后写代码吃 4～5 折闲时红利，<strong>阿里云百炼 Token Plan（Essential ¥79 / Standard ¥139，领券 9 折）</strong>的一卡多模性价比更高。</p></div>
+            <h3 class="pa-qa-q">智谱 Lite 为什么周额度够，下午还会受限？</h3>
+            <div class="pa-qa-a"><p>同样的输入、输出和缓存比例，GLM-5.4 每次高峰请求扣 14.13 分。若最忙 5 小时有 150 次高峰请求、全周 600 次都在高峰，分别需要 2,119.5 和 8,478 分。Lite 的短时额度差 119.5 分。把这些请求移到闲时，两项降到 1,059.75 和 4,239 分。该折扣针对订阅积分，不能套用到<a href="https://docs.bigmodel.cn/cn/guide/start/pricing">智谱标准按量价格</a>。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">为什么不建议买非官方个人中转站的“低价包月无限卡”？</h3>
-            <div class="pa-qa-a"><p>我们在本站 <a href="/zh">API 防伪与流式测速台</a> 的真实排查中反复抓到两类灰色套路：一是部分廉价第三方中转站通过逆向共享号池转发请求，单次 30 Token 的提问会在上游偷偷注入超过 <code>+4,000</code> 个隐藏系统提示词（若按倍率扣费相当于暗涨百倍，若包月则会在后台静默把 <code>claude-opus-5-5</code> 偷换成廉价小模型）；二是个人无备案中转站随时面临上游封号与充值跑路风险。目前国内正规大厂官方包月已降至 <strong>¥35～¥135/月</strong> 且可开具正规增值税专票，已经完全没有必要再去冒险买灰产中转卡。</p></div>
+            <h3 class="pa-qa-q">什么时候用量包也不够？</h3>
+            <div class="pa-qa-a"><p>百炼个人版 Pro 配五个用量包可以同时准备 30 万 Credits。如果预估需要 320,320，还差 20,320。计算器只比较一次备齐的组合，已用完后分批再购的情况需单独确认。可用额度用尽时套餐调用会停止，不会自动扣普通 API 余额。实扣还会受模型、工具调用和分时活动影响，不能直接将人民币换成 Credits。</p></div>
           </div>
         </div>
       </section>
 
       <section class="pa-ledger-block">
-        <div class="pa-ledger-header">
-          <span class="pa-ledger-eyebrow">常见问题解答（FAQ）</span>
-          <h2>AI Coding Plan 与 Token Plan 选型高频问答</h2>
-        </div>
+        <div class="pa-ledger-header"><h2>AI Coding Plan 与 Token Plan 选型高频问答</h2></div>
         <div class="pa-qa-ledger">
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">阿里云百炼 Coding Plan 和现在的 Token Plan 是同一个套餐吗？</h3>
-            <div class="pa-qa-a"><p>是的。阿里云百炼已将原 Coding Plan 全面升级整合为 Token Plan 订阅服务，按统一 Credits 额度计费（个人版分 Lite ¥39、Essential ¥79、Standard ¥139、Pro ¥312 四档），一套订阅即可在 Claude Code、Cursor 与 Qoder 中通调 Qwen4、DeepSeek、GLM 与 Kimi 模型。当月未用完的 Credits 按 30 天周期清零不结转。</p></div>
+            <h3 class="pa-qa-q">阿里云百炼 Coding Plan 和 Token Plan 能共用地址吗？</h3>
+            <div class="pa-qa-a"><p>接入前先核对控制台显示的产品名称。个人版 Token Plan 需要专属 sk-sp- 密钥和北京地域的套餐地址。旧版 Coding Plan、公共按量端点和工作空间地址不能随意替换。先单独开一个终端验证配置，再看同一时段的 Credits 明细。若普通 API 余额还在减少，检查项目配置、子代理和后台任务是否仍使用原来的按量密钥。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">智谱 GLM Coding Plan 的 5 小时限额和高峰倍率是怎么扣减的？</h3>
-            <div class="pa-qa-a"><p>智谱采用“5 小时滚动窗口 + 每周总积分上限”双层机制：Lite 档（¥49/月）每 5 小时约 80 次请求、周上限 10,000 积分；Pro 档（¥149/月）每 5 小时约 400 次请求、周上限 60,000 积分并完整解锁旗舰 GLM-6；Max 档（¥469/月）每 5 小时约 1,600 次请求、周上限 140,000 积分。每日北京时间 14:00 至 18:00 高峰时段调用旗舰模型会产生额外倍率消耗。</p></div>
+            <h3 class="pa-qa-q">智谱 GLM-5.4 的 5 小时限额和每周限额怎么算？</h3>
+            <div class="pa-qa-a"><p>以每万 Token 为单位，未命中输入、缓存读取、输出分别乘 4.6、1.1、16，三项相加。北京时间周一到周五 14 点到 18 点按全额计算，其他时间模型积分减半。Lite 每 5 小时 2,000 分，每周 10,000 分。两项都要够用，短时集中编码可能先触发 5 小时限制。工具调用另计，快速估算只算模型文本用量。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">Kimi Coding Plan 的 Moderato、Allegretto、Allegro 对应现在什么档位？</h3>
-            <div class="pa-qa-a"><p>Moderato（¥99/月）、Allegretto（¥199/月）与 Allegro（¥699/月）是 Kimi 早期的编程套餐命名，目前已与 Kimi 统一会员体系（Plus ¥99、Pro ¥199、Max ¥699、Ultra ¥1,399）打通共享 Token 额度池，核心优势在于超长代码仓库整仓读取与多 Agent 协同。</p></div>
+            <h3 class="pa-qa-q">百炼用量包和升级到 Pro，哪个划算？</h3>
+            <div class="pa-qa-a"><p>如果 10 个使用日扣了 40,000 Credits，预计本月用 22 天，整月就需要 88,000。Standard 自带 80,000，还能按原速度用 10 天。完整周期选 Standard 加一个 20,000 的用量包共 239 元，低于 Pro 的 312 元。中途升级按剩余时间和实际订单补差，补发额度也可能按比例折算，不能直接用这两个整月价格相减。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">每天写代码不到 1.5 小时的轻度开发者，买包月还是充按量 API 更划算？</h3>
-            <div class="pa-qa-a"><p>日均低于 30 轮对话或仅周末开发的轻度用户，直接用 <a href="/zh/cn-llm-api-pricing">硅基流动等 0 月租按量 API</a> 最省钱（月均仅 ¥10～¥25 且余额永不过期）；日均超过 45 轮的全职开发者选百炼或智谱包月可省下 70% 以上。需要复杂架构攻坚时，也可以参考 <a href="/zh/tools/claude-code-router">Claude Code 路由配置生成器</a> 把海外模型与国产包月高低混搭。</p></div>
+            <h3 class="pa-qa-q">每天写代码不到两小时，买包月还是用按量 API？</h3>
+            <div class="pa-qa-a"><p>先看请求数和上下文。一次对话可能让 Agent 读文件、反复修改再重试，每次请求的输入也不一样。若账单已经统计了所有请求，切到“按我的账单”，把缓存读取计入总输入，再单独填写其中命中的部分。对比整个月按量费用与能覆盖用量的套餐费用，别把一次对话固定当成一次扣费。</p></div>
           </div>
           <div class="pa-qa-row">
-            <h3 class="pa-qa-q">团队多人共用怎么买官方 Coding Plan 能开发票且代码不外泄？</h3>
-            <div class="pa-qa-a"><p>阿里云百炼提供独立的 Token Plan 团队版（¥150 / ¥550 / ¥1,298 每坐席每月，支持跨坐席共享加油包与对话数据不用于训练承诺），火山方舟、智谱与腾讯云也均支持企业实名账号自助开具增值税专用发票；若需要统一分发内部分组限额密钥，可配合本站 <a href="/zh/tools/new-api-deploy">5 分钟自建私有 New-API 网关教程</a> 在企业内部服务器纳管。</p></div>
+            <h3 class="pa-qa-q">Kimi Code、火山方舟和国内其他套餐怎么选？</h3>
+            <div class="pa-qa-a"><p>购买前核实客户端、模型版本和限额单位。Kimi Code 的订阅配置与开放平台 API 分开，方舟 Coding Plan 有专属地址。千帆和腾讯云的产品入口也不同。若同一版模型、积分换算或客户端权限尚未确认，本页只给出对应说明，不把其他模型或工具的月费计作节省。</p></div>
+          </div>
+          <div class="pa-qa-row">
+            <h3 class="pa-qa-q">Cursor 或 Claude Code 还需要另付钱吗？</h3>
+            <div class="pa-qa-a"><p>计算器只比较模型调用费用。客户端可能要求另购会员才能使用自定义端点，内置补全、辅助模型和团队席位也可能单独收费。多人使用时先确认企业合同的授权范围、数据保留政策和发票条件，个人版试算并不涵盖这些费用。</p></div>
           </div>
         </div>
       </section>
@@ -783,6 +505,6 @@
     </main>
 
     <script type="module" src="/radar-widgets.js"></script>
-    <script type="module" src="/zh-cn-widgets.js"></script>
+    <script type="module" src="/zh-coding-plan.js"></script>
   </body>
 </html>
